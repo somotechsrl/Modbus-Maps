@@ -14,7 +14,7 @@
     "kind": "meter",
     "model": "EMU-2it",
     "fields": [
-      {"name": "current_rms", "regs": [148, 149], "type": "float_badc", "factor": 1, "unit": "A"},
+      {"name": "x_current_rms", "regs": [148, 149], "type": "float_badc", "factor": 1, "unit": "A"},
       {"name": "current_dc", "regs": [150, 151], "type": "float_badc", "factor": 1, "unit": "A"},
       {"name": "frequency", "regs": [154, 155], "type": "float_badc", "factor": 1, "unit": "Hz"}
     ]

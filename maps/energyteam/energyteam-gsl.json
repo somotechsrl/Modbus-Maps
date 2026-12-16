@@ -15,10 +15,10 @@
     "class_name": "Loader.ModBus.EnergyTeamGSL",
     "model": "GSL",
     "fields": [
-      {"name": "sPdc", "regs": [1], "output": "sPdc", "type": "signed", "factor": 1.0, "unit": "W/m²"},
-      {"name": "Est_Temp", "regs": [2], "output": "Est_Temp", "type": "signed", "factor": 0.1, "unit": null},
-      {"name": "Int_Temp", "regs": [3], "output": "Int_Temp", "type": "signed", "factor": 0.1, "unit": "°C"},
-      {"name": "Temp", "regs": [3], "output": "Temp", "type": "signed", "factor": 0.1, "unit": "°C"}
+      {"name": "irradiance", "regs": [1], "type": "signed", "factor": 1.0, "unit": "W/m²"},
+      {"name": "temperature_ambient", "regs": [2], "type": "signed", "factor": 0.1, "unit": "°C"},
+      {"name": "temperature_internal", "regs": [3], "type": "signed", "factor": 0.1, "unit": "°C"},
+      {"name": "temperature", "regs": [3], "type": "signed", "factor": 0.1, "unit": "°C"}
     ]
   },
   "provenance": {

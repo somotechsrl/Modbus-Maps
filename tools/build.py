@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MAPS = ROOT / 'maps'
 DIST = ROOT / 'dist'
 FORBIDDEN_PATTERNS = ROOT / 'config/forbidden-patterns.txt'
+VOCABULARY = ROOT / 'config/fields.json'
 PRIVATE_WORDS_VARIABLE = 'MODBUS_MAPS_PRIVATE_WORDS'
 SCAN_SKIP_DIRS = {'.git', 'dist', '__pycache__'}
 SCAN_SUFFIXES = {'.json', '.md', '.py', '.txt', '.yml', '.yaml', '.toml', '.cfg', '.sh', ''}
@@ -53,7 +54,8 @@ MAP_KEYS = set(V2_PACKAGE_KEYS) | {'provenance'}
 READ_KEYS = {'function', 'registers', 'extent'}
 MODBUS_KEYS = {'function', 'registers', 'source', 'extent', 'decoder'}
 DECODER_KEYS = {'kind', 'class_name', 'model', 'rated_power_w', 'fields'}
-FIELD_KEYS = {'name', 'function', 'regs', 'output', 'type', 'factor', 'unit'}
+FIELD_KEYS = {'name', 'function', 'regs', 'type', 'factor', 'unit'}
+VOCABULARY_KEYS = {'name', 'unit', 'class', 'description'}
 WRITE_KEYS = {'name', 'function', 'regs', 'type', 'factor', 'unit', 'min', 'max', 'values',
               'persistent', 'description'}
 # 5 = write single coil, 6 = write single register, 16 = write multiple registers.
@@ -207,6 +209,56 @@ def _strings(value):
 
 
 
+
+class Vocabulary:
+    """Common names of the decoded fields (config/fields.json) and their canonical unit."""
+
+    def __init__(self, document: dict):
+        if document.get('schema_version') != 1:
+            raise MapError('vocabolario: schema_version non supportato')
+        self.document = document
+        self.units, self.patterns = {}, []
+        for key in ('fields', 'patterns'):
+            for item in document.get(key) or []:
+                if not isinstance(item, dict) or set(item) != VOCABULARY_KEYS:
+                    raise MapError(f'vocabolario: voce non valida {item!r}')
+                _text(item['description'], 500, 'vocabolario.description')
+                name = item['name']
+                if key == 'fields':
+                    if not re.fullmatch(r'[a-z][a-z0-9_]*', name) or name in self.units:
+                        raise MapError(f'vocabolario: nome non valido o ripetuto {name!r}')
+                    self.units[name] = item['unit']
+                else:
+                    if name.count('{n}') != 1 or not re.fullmatch(r'[a-z][a-z0-9_]*', name.replace('{n}', 'n')):
+                        raise MapError(f'vocabolario: schema non valido {name!r}')
+                    regex = re.escape(name).replace(r'\{n\}', '([1-9][0-9]*)')
+                    self.patterns.append((re.compile(regex), item['unit']))
+
+    def unit(self, name: str):
+        """Canonical unit of a field name; ``...`` for vendor fields (any unit); KeyError if unknown."""
+        if re.fullmatch(r'x_[A-Za-z0-9_]+', name):
+            return ...
+        match = re.fullmatch(r'(.+)_sf', name)
+        if match:
+            self.unit(match.group(1))
+            return None
+        match = re.fullmatch(r'(.+)_unit_[1-9][0-9]*', name)
+        if match:
+            return self.unit(match.group(1))
+        if name in self.units:
+            return self.units[name]
+        for pattern, unit in self.patterns:
+            if pattern.fullmatch(name):
+                return unit
+        raise KeyError(name)
+
+
+def load_vocabulary(path: Path = VOCABULARY) -> Vocabulary:
+    try:
+        return Vocabulary(json.loads(path.read_text(encoding='utf-8')))
+    except (OSError, json.JSONDecodeError) as error:
+        raise MapError(f'vocabolario {path.name} non leggibile: {error}') from None
+
 def _number(value) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool) and value == value
 
@@ -267,7 +319,8 @@ def validate_writes(writes) -> None:
                 _text(item['label'], 120, f'{label}.values.label')
                 seen.add(item['value'])
 
-def validate_map(entry: dict, blocked: list[re.Pattern], path: Path | None = None) -> None:
+def validate_map(entry: dict, blocked: list[re.Pattern], path: Path | None = None,
+                 vocabulary: Vocabulary | None = None) -> None:
     _keys(entry, MAP_KEYS, 'mappa')
     missing = sorted(MAP_KEYS - set(OPTIONAL_KEYS) - set(entry))
     if missing:
@@ -331,10 +384,16 @@ def validate_map(entry: dict, blocked: list[re.Pattern], path: Path | None = Non
             if label in names:
                 raise MapError(f'campo duplicato: {label}')
             names.add(label)
-            _text(field.get('output'), 120, f'{label}.output', required=False)
             _text(field.get('unit'), 32, f'{label}.unit', required=False)
             if 'unit' not in field or 'factor' not in field:
                 raise MapError(f'{label}: factor e unit (anche null) obbligatori')
+            if vocabulary is not None:
+                try:
+                    unit = vocabulary.unit(label)
+                except KeyError:
+                    raise MapError(f'{label}: nome fuori vocabolario (config/fields.json; campi propri: x_…)') from None
+                if unit is not ... and field['unit'] != unit:
+                    raise MapError(f'{label}: unità {field["unit"]!r}, attesa {unit!r} (riportare la scala con factor)')
             if 'function' in field:
                 function = field['function']
                 if isinstance(function, bool) or function not in read:
@@ -418,11 +477,12 @@ def load_maps(root: Path = MAPS) -> list[tuple[Path, dict]]:
 def validate(root: Path = MAPS, forbidden: list[re.Pattern] | None = None, check_format: bool = True,
              require_words: bool = False) -> list[dict]:
     blocked = load_forbidden(require_words=require_words) if forbidden is None else forbidden
+    vocabulary = load_vocabulary()
     errors, names, maps = [], set(), []
     for path, entry in load_maps(root):
         where = path.relative_to(root.parent)
         try:
-            validate_map(entry, blocked, path)
+            validate_map(entry, blocked, path, vocabulary)
             if entry['name'] in names:
                 raise MapError('nome duplicato')
             if check_format and path.read_text(encoding='utf-8') != pretty(entry):
@@ -513,7 +573,7 @@ def bundle_v2(maps: list[dict]) -> bytes:
     published = [{key: entry[key] for key in V2_PACKAGE_KEYS if key in entry}
                  for entry in maps if entry['status'] in PUBLISHED]
     published.sort(key=lambda item: item['name'])
-    return canonical({'schema_version': SCHEMA_V2, 'maps': published})
+    return canonical({'schema_version': SCHEMA_V2, 'vocabulary': load_vocabulary().document, 'maps': published})
 
 
 def manifest(payload: bytes, source_commit: str | None = None, name: str = 'catalog.json') -> bytes:

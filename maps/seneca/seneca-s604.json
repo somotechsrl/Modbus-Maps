@@ -15,22 +15,22 @@
     "kind": "meter",
     "model": "S604",
     "fields": [
-      {"name": "voltage_l1_n", "regs": [0, 1], "type": "ulong", "factor": 0.001, "unit": "V"},
-      {"name": "voltage_l2_n", "regs": [2, 3], "type": "ulong", "factor": 0.001, "unit": "V"},
-      {"name": "voltage_l3_n", "regs": [4, 5], "type": "ulong", "factor": 0.001, "unit": "V"},
+      {"name": "voltage_l1", "regs": [0, 1], "type": "ulong", "factor": 0.001, "unit": "V"},
+      {"name": "voltage_l2", "regs": [2, 3], "type": "ulong", "factor": 0.001, "unit": "V"},
+      {"name": "voltage_l3", "regs": [4, 5], "type": "ulong", "factor": 0.001, "unit": "V"},
       {"name": "voltage_l1_l2", "regs": [6, 7], "type": "ulong", "factor": 0.001, "unit": "V"},
       {"name": "current_l1", "regs": [14, 15], "type": "long", "factor": 0.001, "unit": "A"},
       {"name": "current_l2", "regs": [16, 17], "type": "long", "factor": 0.001, "unit": "A"},
       {"name": "current_l3", "regs": [18, 19], "type": "long", "factor": 0.001, "unit": "A"},
-      {"name": "active_power_l1", "regs": [24, 25, 26, 27], "type": "int64", "factor": 0.001, "unit": "W"},
-      {"name": "active_power_l2", "regs": [28, 29, 30, 31], "type": "int64", "factor": 0.001, "unit": "W"},
-      {"name": "active_power_l3", "regs": [32, 33, 34, 35], "type": "int64", "factor": 0.001, "unit": "W"},
-      {"name": "active_power", "regs": [36, 37, 38, 39], "type": "int64", "factor": 0.001, "unit": "W"},
-      {"name": "apparent_power", "regs": [52, 53, 54, 55], "type": "int64", "factor": 0.001, "unit": "VA"},
-      {"name": "reactive_power", "regs": [68, 69, 70, 71], "type": "int64", "factor": 0.001, "unit": "var"},
+      {"name": "power_active_l1", "regs": [24, 25, 26, 27], "type": "int64", "factor": 0.001, "unit": "W"},
+      {"name": "power_active_l2", "regs": [28, 29, 30, 31], "type": "int64", "factor": 0.001, "unit": "W"},
+      {"name": "power_active_l3", "regs": [32, 33, 34, 35], "type": "int64", "factor": 0.001, "unit": "W"},
+      {"name": "power_active", "regs": [36, 37, 38, 39], "type": "int64", "factor": 0.001, "unit": "W"},
+      {"name": "power_apparent", "regs": [52, 53, 54, 55], "type": "int64", "factor": 0.001, "unit": "VA"},
+      {"name": "power_reactive", "regs": [68, 69, 70, 71], "type": "int64", "factor": 0.001, "unit": "var"},
       {"name": "power_factor", "regs": [78, 79], "type": "long", "factor": 0.001, "unit": null},
-      {"name": "active_energy_import", "regs": [1048, 1049, 1050, 1051], "type": "int64", "factor": 0.1, "unit": "Wh"},
-      {"name": "active_energy_export", "regs": [1052, 1053, 1054, 1055], "type": "int64", "factor": 0.1, "unit": "Wh"}
+      {"name": "energy_active_import_total", "regs": [1048, 1049, 1050, 1051], "type": "int64", "factor": 0.1, "unit": "Wh"},
+      {"name": "energy_active_export_total", "regs": [1052, 1053, 1054, 1055], "type": "int64", "factor": 0.1, "unit": "Wh"}
     ]
   },
   "writes": [

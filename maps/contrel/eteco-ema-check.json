@@ -14,9 +14,9 @@
     "kind": "meter",
     "model": "EMA",
     "fields": [
-      {"name": "serial_number", "regs": [16384, 16385, 16386, 16387, 16388], "type": "string", "factor": 1, "unit": null},
-      {"name": "hw_revision", "regs": [16389, 16390, 16391, 16392], "type": "string", "factor": 1, "unit": null},
-      {"name": "hw_customization", "regs": [16393, 16394, 16395, 16396], "type": "string", "factor": 1, "unit": null}
+      {"name": "device_serial", "regs": [16384, 16385, 16386, 16387, 16388], "type": "string", "factor": 1, "unit": null},
+      {"name": "hardware_revision", "regs": [16389, 16390, 16391, 16392], "type": "string", "factor": 1, "unit": null},
+      {"name": "x_hw_customization", "regs": [16393, 16394, 16395, 16396], "type": "string", "factor": 1, "unit": null}
     ]
   },
   "provenance": {

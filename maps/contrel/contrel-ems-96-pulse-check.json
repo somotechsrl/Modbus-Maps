@@ -14,7 +14,7 @@
     "kind": "meter",
     "model": "EMS-96-PULSE",
     "fields": [
-      {"name": "serial_number", "regs": [16384, 16385, 16386, 16387, 16388], "type": "string", "factor": 1, "unit": null}
+      {"name": "device_serial", "regs": [16384, 16385, 16386, 16387, 16388], "type": "string", "factor": 1, "unit": null}
     ]
   },
   "provenance": {

@@ -15,18 +15,18 @@
     "kind": "inverter",
     "model": "PRO-33.0-TL",
     "fields": [
-      {"name": "dc_voltage", "regs": [3], "type": "unsigned", "factor": 0.1, "unit": "V"},
-      {"name": "current_ac", "regs": [4], "type": "unsigned", "factor": 0.1, "unit": "A"},
-      {"name": "power_ac", "regs": [7], "type": "signed", "factor": 0.1, "unit": "kW"},
-      {"name": "temperature_control_board", "regs": [34], "type": "signed", "factor": 1, "unit": "°C"},
-      {"name": "string_current_1", "regs": [38], "type": "signed", "factor": 0.01, "unit": "A"},
-      {"name": "string_current_2", "regs": [39], "type": "signed", "factor": 0.01, "unit": "A"},
-      {"name": "string_current_3", "regs": [40], "type": "signed", "factor": 0.01, "unit": "A"},
-      {"name": "string_current_4", "regs": [41], "type": "signed", "factor": 0.01, "unit": "A"},
-      {"name": "string_current_5", "regs": [42], "type": "signed", "factor": 0.01, "unit": "A"},
-      {"name": "string_current_6", "regs": [43], "type": "signed", "factor": 0.01, "unit": "A"},
-      {"name": "string_current_7", "regs": [44], "type": "signed", "factor": 0.01, "unit": "A"},
-      {"name": "string_current_8", "regs": [45], "type": "signed", "factor": 0.01, "unit": "A"}
+      {"name": "voltage_dc", "regs": [3], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "current", "regs": [4], "type": "unsigned", "factor": 0.1, "unit": "A"},
+      {"name": "power_active", "regs": [7], "type": "signed", "factor": 100, "unit": "W"},
+      {"name": "temperature_board", "regs": [34], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "current_dc_string_1", "regs": [38], "type": "signed", "factor": 0.01, "unit": "A"},
+      {"name": "current_dc_string_2", "regs": [39], "type": "signed", "factor": 0.01, "unit": "A"},
+      {"name": "current_dc_string_3", "regs": [40], "type": "signed", "factor": 0.01, "unit": "A"},
+      {"name": "current_dc_string_4", "regs": [41], "type": "signed", "factor": 0.01, "unit": "A"},
+      {"name": "current_dc_string_5", "regs": [42], "type": "signed", "factor": 0.01, "unit": "A"},
+      {"name": "current_dc_string_6", "regs": [43], "type": "signed", "factor": 0.01, "unit": "A"},
+      {"name": "current_dc_string_7", "regs": [44], "type": "signed", "factor": 0.01, "unit": "A"},
+      {"name": "current_dc_string_8", "regs": [45], "type": "signed", "factor": 0.01, "unit": "A"}
     ]
   },
   "writes": [

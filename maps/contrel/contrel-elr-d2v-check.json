@@ -14,8 +14,8 @@
     "kind": "meter",
     "model": "ELR-D2V",
     "fields": [
-      {"name": "alarm_led_status", "regs": [4096, 4097], "type": "ulong", "factor": 1, "unit": null},
-      {"name": "leakage_current", "regs": [4104, 4105], "type": "ulong", "factor": 0.001, "unit": "A"}
+      {"name": "x_alarm_led_status", "regs": [4096, 4097], "type": "ulong", "factor": 1, "unit": null},
+      {"name": "current_leakage", "regs": [4104, 4105], "type": "ulong", "factor": 0.001, "unit": "A"}
     ]
   },
   "provenance": {

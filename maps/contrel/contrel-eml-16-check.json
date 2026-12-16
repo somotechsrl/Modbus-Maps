@@ -14,10 +14,10 @@
     "kind": "meter",
     "model": "EML-16",
     "fields": [
-      {"name": "total_counter_1", "regs": [256, 257, 258, 259], "type": "uint64", "factor": 1, "unit": null},
-      {"name": "total_counter_2", "regs": [260, 261, 262, 263], "type": "uint64", "factor": 1, "unit": null},
-      {"name": "total_counter_3", "regs": [264, 265, 266, 267], "type": "uint64", "factor": 1, "unit": null},
-      {"name": "total_counter_4", "regs": [268, 269, 270, 271], "type": "uint64", "factor": 1, "unit": null}
+      {"name": "x_total_counter_1", "regs": [256, 257, 258, 259], "type": "uint64", "factor": 1, "unit": null},
+      {"name": "x_total_counter_2", "regs": [260, 261, 262, 263], "type": "uint64", "factor": 1, "unit": null},
+      {"name": "x_total_counter_3", "regs": [264, 265, 266, 267], "type": "uint64", "factor": 1, "unit": null},
+      {"name": "x_total_counter_4", "regs": [268, 269, 270, 271], "type": "uint64", "factor": 1, "unit": null}
     ]
   },
   "provenance": {

@@ -25,7 +25,7 @@
     ],
     "documents": [],
     "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Proposta Contrel: Modello non presente nel catalogo né nell’archivio Contrel: probabile nome interno, mantenuto senza modifiche. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Nessun documento trovato. Rimossa dal pacchetto (status draft) nel cross-check del 2026-12-16: nessun documento Contrel per EMU-8di e nessun decoder, né nel pacchetto né lato server.",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Proposta Contrel: Modello non presente nel catalogo né nell’archivio Contrel: probabile nome interno, mantenuto senza modifiche. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Nessun documento trovato. Rimossa dal pacchetto (status draft) nel cross-check del 2026-12-16: nessun documento Contrel per EMU-8di e nessun decoder, né nel pacchetto né lato server. Scritture (2026-12-16): nessuna documentata. Nessun documento del costruttore collegato alla mappa (provenance.documents vuoto; modello assente dal catalogo e dall'archivio Contrel): nessuna scrittura documentabile.",
     "doubts": [
       "Modello non presente nel catalogo Contrel attuale, nella cartella archiviata dei protocolli, né nei risultati di ricerca. Nei trasduttori EMU documentati (EMU-2it, EMU-3ea) i registri 0–5 sono identità e configurazione seriale: somiglianza non sufficiente per attribuire la mappa."
     ]

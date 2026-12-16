@@ -18,10 +18,10 @@
       {"name": "power_reactive", "regs": [3055, 3056], "type": "long", "factor": 1, "unit": "var"},
       {"name": "power_apparent", "regs": [3057, 3058], "type": "long", "factor": 1, "unit": "VA"},
       {"name": "power_factor", "regs": [3059], "type": "signed", "factor": 0.01, "unit": null},
-      {"name": "serial_1", "regs": [3060], "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "serial_2", "regs": [3061], "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "serial_3", "regs": [3062], "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "serial_4", "regs": [3063], "type": "unsigned", "factor": 1, "unit": null}
+      {"name": "x_serial_1", "regs": [3060], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_serial_2", "regs": [3061], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_serial_3", "regs": [3062], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_serial_4", "regs": [3063], "type": "unsigned", "factor": 1, "unit": null}
     ]
   },
   "provenance": {

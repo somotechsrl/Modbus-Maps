@@ -14,10 +14,10 @@
     "kind": "meter",
     "model": "CTT-4",
     "fields": [
-      {"name": "absolute_temperature_channel_1", "regs": [640], "type": "signed", "factor": 1, "unit": "°C"},
-      {"name": "absolute_temperature_channel_2", "regs": [641], "type": "signed", "factor": 1, "unit": "°C"},
-      {"name": "absolute_temperature_channel_3", "regs": [642], "type": "signed", "factor": 1, "unit": "°C"},
-      {"name": "absolute_temperature_channel_4", "regs": [643], "type": "signed", "factor": 1, "unit": "°C"}
+      {"name": "x_absolute_temperature_channel_1", "regs": [640], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_absolute_temperature_channel_2", "regs": [641], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_absolute_temperature_channel_3", "regs": [642], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_absolute_temperature_channel_4", "regs": [643], "type": "signed", "factor": 1, "unit": "°C"}
     ]
   },
   "provenance": {

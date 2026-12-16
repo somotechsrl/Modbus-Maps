@@ -15,16 +15,26 @@
     "kind": "meter",
     "model": "EMM µD3",
     "fields": [
-      {"name": "voltage_system", "regs": [4096, 4097], "type": "ulong", "factor": 1, "unit": "V"},
-      {"name": "voltage_l1_n", "regs": [4098, 4099], "type": "ulong", "factor": 1, "unit": "V"},
+      {"name": "voltage", "regs": [4096, 4097], "type": "ulong", "factor": 1, "unit": "V"},
+      {"name": "voltage_l1", "regs": [4098, 4099], "type": "ulong", "factor": 1, "unit": "V"},
       {"name": "current_l1", "regs": [4112, 4113], "type": "ulong", "factor": 0.001, "unit": "A"},
-      {"name": "apparent_power_system", "regs": [4134, 4135], "type": "ulong", "factor": 1, "unit": "VA"},
-      {"name": "active_energy_total", "regs": [4158, 4159], "type": "ulong", "factor": 100, "unit": "Wh"},
+      {"name": "power_apparent", "regs": [4134, 4135], "type": "ulong", "factor": 1, "unit": "VA"},
+      {"name": "energy_active_total", "regs": [4158, 4159], "type": "ulong", "factor": 100, "unit": "Wh"},
       {"name": "frequency", "regs": [4166, 4167], "type": "ulong", "factor": 0.001, "unit": "Hz"},
       {"name": "temperature", "regs": [4246, 4247], "type": "ulong", "factor": 1, "unit": "°C"},
-      {"name": "hours_counter", "regs": [4248, 4249], "type": "ulong", "factor": 0.1, "unit": "h"}
+      {"name": "operating_hours", "regs": [4248, 4249], "type": "ulong", "factor": 0.1, "unit": "h"}
     ]
   },
+  "writes": [
+    {"name": "reset_energy_counters", "function": 16, "regs": [4528, 4529], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 296768938, "label": "reset"}], "description": "Azzeramento di tutti i contatori di energia: parola alta 11B0h, parola bassa 55AAh (doc. pag. 11, COMANDI)"},
+    {"name": "reset_max_values", "function": 16, "regs": [4530, 4531], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 296900010, "label": "reset"}], "description": "Azzeramento valori massimi: 11B2h + 55AAh (doc. pag. 11)"},
+    {"name": "reset_max_demand", "function": 16, "regs": [4532, 4533], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 297031082, "label": "reset"}], "description": "Azzeramento max demand: 11B4h + 55AAh (doc. pag. 11)"},
+    {"name": "reset_all_values", "function": 16, "regs": [4534, 4535], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 297162154, "label": "reset"}], "description": "Azzeramento di tutti i valori: 11B6h + 55AAh (doc. pag. 11)"},
+    {"name": "ct_ratio", "function": 16, "regs": [4512, 4513], "type": "ulong", "factor": 1, "unit": null, "min": 1, "max": 2000, "description": "Rapporto TA, 1-2000, default 1 (doc. pag. 11, PARAMETRI SETUP)"},
+    {"name": "vt_ratio", "function": 16, "regs": [4514, 4515], "type": "ulong", "factor": 0.1, "unit": null, "min": 0.1, "max": 400, "description": "Rapporto TV: grezzo 1-4000 = 0,1-400,0, default 1 (doc. pag. 11)"},
+    {"name": "pulse_weight", "function": 16, "regs": [4516, 4517], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 1, "label": "0.01 kWh-kvarh/pulse"}, {"value": 2, "label": "0.1 kWh-kvarh/pulse"}, {"value": 3, "label": "1 kWh-kvarh/pulse"}, {"value": 4, "label": "10 kWh-kvarh/pulse"}], "description": "Uscita statica a impulsi: kWh-kvarh per impulso (doc. pag. 11)"},
+    {"name": "neutral_ct_ratio", "function": 16, "regs": [4518, 4519], "type": "ulong", "factor": 1, "unit": null, "min": 1, "max": 2000, "description": "Rapporto TA corrente di neutro, 1-2000, default 1 (doc. pag. 11)"}
+  ],
   "provenance": {
     "sources": [
       {
@@ -51,11 +61,15 @@
       }
     ],
     "verification": "dispositivo",
-    "notes": "Proposta Contrel: Verificata sul µD3 fisico: resta finché la mappa corretta di contrel-emm non è collaudata sullo stesso dispositivo. Verificata il 2026-12-02 su EMM µD3, Modbus RTU 9600 8N1. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». Il collaudo su dispositivo resta la verifica più forte; il documento conferma 4096:22, 4158:12 e 4246:4.",
+    "notes": "Proposta Contrel: Verificata sul µD3 fisico: resta finché la mappa corretta di contrel-emm non è collaudata sullo stesso dispositivo. Verificata il 2026-12-02 su EMM µD3, Modbus RTU 9600 8N1. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». Il collaudo su dispositivo resta la verifica più forte; il documento conferma 4096:22, 4158:12 e 4246:4. Scritture (2026-12-16, da «EMM-h IM150-IU v0.95 e EMM-h-M IM160-U v0.6 (solo scritture identiche nei due documenti)»): Indirizzi esadecimali = PDU a base zero (mappa: 4096 = 1000h). Solo funzione 10h (massimo 4 registri consecutivi); ogni voce è di 2 parole, ordine parole come le letture della mappa (ulong). Comandi di reset: valore a 32 bit = parola alta uguale all'indirizzo del comando + parola bassa 55AAh, come da tabella COMANDI. La mappa cita entrambi i documenti: riportate solo le scritture presenti con gli stessi indirizzi e valori in IM150 e IM160 (pag. 11 in entrambi). Il comando remoto delle uscite DO1/DO2 (11A8h/11AAh) esiste solo in IM150 ed è escluso.",
     "doubts": [
       "4174:12 non è documentato in IM150; corrisponde alle energie per fase della serie EMM-h-M (IM160, modalità BI-DIR).",
       "4133:10 divide cos φ3 e la potenza attiva trifase alle estremità: i soli registri 4134–4141 (potenze apparenti) sono interpretabili.",
-      "Proposta del cross-check, non applicata: Eventuale: «4134:8» al posto di «4133:10» per non dividere valori (da collaudare)."
+      "Proposta del cross-check, non applicata: Eventuale: «4134:8» al posto di «4133:10» per non dividere valori (da collaudare).",
+      "[scritture] Valori dei comandi espressi come intero a 32 bit ricavati dalle colonne MSB/LSB della tabella.",
+      "[scritture] Persistenza dei parametri di setup non indicata.",
+      "[scritture] Su EMM-h-M configurato TOT-PAR il comando 11B0h azzera solo i contatori parziali (IM160 pag. 11).",
+      "[scritture] Mappa verificata sul campo su EMM µD3 (serie h): per comandare le uscite usare contrel-emm."
     ]
   }
 }

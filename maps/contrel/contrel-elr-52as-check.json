@@ -14,9 +14,9 @@
     "kind": "meter",
     "model": "ELR-52AS",
     "fields": [
-      {"name": "leakage_current_i1", "regs": [256, 257], "type": "ulong", "factor": 0.001, "unit": "A"},
-      {"name": "leakage_current_i2", "regs": [258, 259], "type": "ulong", "factor": 0.001, "unit": "A"},
-      {"name": "thd_i1", "regs": [272, 273], "type": "ulong", "factor": 0.01, "unit": "%"}
+      {"name": "x_leakage_current_i1", "regs": [256, 257], "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "x_leakage_current_i2", "regs": [258, 259], "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "thd_current_l1", "regs": [272, 273], "type": "ulong", "factor": 0.01, "unit": "%"}
     ]
   },
   "provenance": {

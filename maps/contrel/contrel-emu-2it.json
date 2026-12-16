@@ -15,21 +15,45 @@
     "kind": "meter",
     "model": "EMU-2it",
     "fields": [
-      {"name": "device_status", "regs": [146], "output": "device_status", "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "current_rms", "regs": [148, 149], "output": "current_rms", "type": "float_badc", "factor": 1, "unit": "A"},
-      {"name": "current_dc", "regs": [150, 151], "output": "current_dc", "type": "float_badc", "factor": 1, "unit": "A"},
-      {"name": "current_ac", "regs": [152, 153], "output": "current_ac", "type": "float_badc", "factor": 1, "unit": "A"},
-      {"name": "frequency", "regs": [154, 155], "output": "frequency", "type": "float_badc", "factor": 1, "unit": "Hz"},
-      {"name": "crest_factor", "regs": [156, 157], "output": "crest_factor", "type": "float_badc", "factor": 1, "unit": null},
-      {"name": "current_thd", "regs": [158, 159], "output": "current_thd", "type": "float_badc", "factor": 1, "unit": "%"},
-      {"name": "internal_temperature", "regs": [288, 289], "output": "internal_temperature", "type": "float_badc", "factor": 1, "unit": "°C"},
-      {"name": "rtd_temperature", "regs": [290, 291], "output": "rtd_temperature", "type": "float_badc", "factor": 1, "unit": "°C"},
-      {"name": "ah_rms", "regs": [316, 317], "output": "ah", "type": "float_badc", "factor": 1, "unit": "Ah"},
-      {"name": "ah_dc", "regs": [318, 319], "output": "ah_bis", "type": "float_badc", "factor": 1, "unit": "Ah"},
-      {"name": "ah_ac", "regs": [320, 321], "output": "ah_bis_bis", "type": "float_badc", "factor": 1, "unit": "Ah"},
-      {"name": "current_peak", "regs": [324, 325], "output": "current_peak", "type": "float_badc", "factor": 1, "unit": "A"}
+      {"name": "status", "regs": [146], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_current_rms", "regs": [148, 149], "type": "float_badc", "factor": 1, "unit": "A"},
+      {"name": "current_dc", "regs": [150, 151], "type": "float_badc", "factor": 1, "unit": "A"},
+      {"name": "current", "regs": [152, 153], "type": "float_badc", "factor": 1, "unit": "A"},
+      {"name": "frequency", "regs": [154, 155], "type": "float_badc", "factor": 1, "unit": "Hz"},
+      {"name": "x_crest_factor", "regs": [156, 157], "type": "float_badc", "factor": 1, "unit": null},
+      {"name": "thd_current", "regs": [158, 159], "type": "float_badc", "factor": 1, "unit": "%"},
+      {"name": "temperature_internal", "regs": [288, 289], "type": "float_badc", "factor": 1, "unit": "°C"},
+      {"name": "temperature", "regs": [290, 291], "type": "float_badc", "factor": 1, "unit": "°C"},
+      {"name": "x_ah_rms", "regs": [316, 317], "type": "float_badc", "factor": 1, "unit": "Ah"},
+      {"name": "x_ah_dc", "regs": [318, 319], "type": "float_badc", "factor": 1, "unit": "Ah"},
+      {"name": "x_ah_ac", "regs": [320, 321], "type": "float_badc", "factor": 1, "unit": "Ah"},
+      {"name": "current_peak", "regs": [324, 325], "type": "float_badc", "factor": 1, "unit": "A"}
     ]
   },
+  "writes": [
+    {"name": "modbus_address", "function": 6, "regs": [2], "type": "unsigned", "factor": 1, "unit": null, "min": 1, "max": 247, "description": "Indirizzo nodo seriale, default 1 (doc. pag. 5)"},
+    {"name": "response_delay", "function": 6, "regs": [3], "type": "unsigned", "factor": 1, "unit": null, "description": "Tempo di ritardo risposta Modbus, default 1 (doc. pag. 5)"},
+    {"name": "baud_rate", "function": 6, "regs": [4], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 0, "label": "1200"}, {"value": 1, "label": "2400"}, {"value": 2, "label": "4800"}, {"value": 3, "label": "9600"}, {"value": 4, "label": "19200"}, {"value": 5, "label": "38400"}, {"value": 6, "label": "57600"}, {"value": 7, "label": "115200"}], "description": "Velocità seriale, default 3 (doc. pag. 5)"},
+    {"name": "data_format", "function": 6, "regs": [5], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 0, "label": "8 bit none"}], "description": "Formato dati: 0 = 8 bit nessuna parità (doc. pag. 5)"},
+    {"name": "measurement_setup", "function": 6, "regs": [6], "type": "unsigned", "factor": 1, "unit": null, "description": "Impostazioni misura a bit (salvataggio Ah, tipo ingresso, RTD, uscita analogica, FFT, THD, NTC, formato valori bit 11-12, integratore Rogowski, stato a riposo uscita); default 16408 (doc. pag. 5)"},
+    {"name": "led_comm_setup", "function": 6, "regs": [7], "type": "unsigned", "factor": 1, "unit": null, "description": "Impostazione LED COMM (codice evento 0-7), default 32 (doc. pag. 5-6)"},
+    {"name": "ct_ratio", "function": 16, "regs": [8, 9], "type": "float_badc", "factor": 1, "unit": null, "description": "Rapporto TA (5A/1A: primario/secondario; 1/10 V: 1/sensibilità), default 1 (doc. pag. 5-6)"},
+    {"name": "measurement_limit_threshold", "function": 16, "regs": [10, 11], "type": "float_badc", "factor": 1, "unit": null, "description": "Soglia limite misura, default 0 (doc. pag. 5)"},
+    {"name": "dc_filter", "function": 6, "regs": [12], "type": "unsigned", "factor": 1, "unit": null, "description": "Filtro CC, default 10 (doc. pag. 5)"},
+    {"name": "ac_filter", "function": 6, "regs": [13], "type": "unsigned", "factor": 1, "unit": null, "description": "Filtro CA, default 50 (doc. pag. 5)"},
+    {"name": "rms_average_time", "function": 6, "regs": [14], "type": "unsigned", "factor": 1, "unit": null, "description": "Tempo integrazione delle medie RMS (doc. pag. 5)"},
+    {"name": "rms_max_time", "function": 6, "regs": [15], "type": "unsigned", "factor": 1, "unit": null, "description": "Tempo integrazione dei massimi RMS (doc. pag. 5)"},
+    {"name": "rms_max_time_2", "function": 6, "regs": [16], "type": "unsigned", "factor": 1, "unit": null, "description": "Tempo integrazione 'dei massimi (RMS)' ripetuto a 0010h, probabilmente minimi RMS (doc. pag. 5)"},
+    {"name": "dc_average_time", "function": 6, "regs": [17], "type": "unsigned", "factor": 1, "unit": null, "description": "Tempo integrazione delle medie CC (doc. pag. 5)"},
+    {"name": "dc_max_time", "function": 6, "regs": [18], "type": "unsigned", "factor": 1, "unit": null, "description": "Tempo integrazione dei massimi CC (doc. pag. 5)"},
+    {"name": "dc_min_time", "function": 6, "regs": [19], "type": "unsigned", "factor": 1, "unit": null, "description": "Tempo integrazione dei minimi CC (doc. pag. 5)"},
+    {"name": "ac_average_time", "function": 6, "regs": [20], "type": "unsigned", "factor": 1, "unit": null, "description": "Tempo integrazione delle medie CA (doc. pag. 5)"},
+    {"name": "ac_max_time", "function": 6, "regs": [21], "type": "unsigned", "factor": 1, "unit": null, "description": "Tempo integrazione dei massimi CA (doc. pag. 5)"},
+    {"name": "ac_min_time", "function": 6, "regs": [22], "type": "unsigned", "factor": 1, "unit": null, "description": "Tempo integrazione dei minimi CA (doc. pag. 5)"},
+    {"name": "alarm_threshold", "function": 16, "regs": [38, 39], "type": "float_badc", "factor": 1, "unit": null, "description": "Soglia di allarme, default 0 (doc. pag. 5)"},
+    {"name": "alarm_hysteresis", "function": 16, "regs": [40, 41], "type": "float_badc", "factor": 1, "unit": null, "description": "Isteresi allarme, default 1 (doc. pag. 5)"},
+    {"name": "command", "function": 16, "regs": [328], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 49600, "label": "save parameters"}, {"value": 55978, "label": "remote command off (closed)"}, {"value": 55979, "label": "remote command on (open)"}], "description": "Comandi: C1C0h salva i parametri; DAAAh comando remoto OFF (contatto chiuso); DAABh comando remoto ON (aperto) (doc. pag. 6, COMANDI)"}
+  ],
   "provenance": {
     "sources": [
       {
@@ -48,6 +72,13 @@
       }
     ],
     "verification": "documento",
-    "notes": "Modelli: EMU-2it. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Indirizzi e tipi di tutti i 13 campi corretti. SHA-256 ricalcolato: coincide."
+    "notes": "Modelli: EMU-2it. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Indirizzi e tipi di tutti i 13 campi corretti. SHA-256 ricalcolato: coincide. Scritture (2026-12-16, da «EMU-2it series AC/DC current analyzer - Modbus communication protocol IM186-IU v0.1»): Indirizzi esadecimali = PDU a base zero (mappa: 148 = 0094h). Funzioni 06h e 10h per il setup (10h fino a 4 registri), comandi con 10h: 06 per registri singoli, 16 per i float e per il registro comandi. Float con parola bassa per prima (default bit 11-12 di 0006h = 0, 'Float LSW first'; la mappa legge float_badc). Persistenza: comando C1C0h 'Salvataggio parametri'. Escluso C1A0h 'Ripristina sistema'.",
+    "doubts": [
+      "[scritture] Unità dei tempi di integrazione e dei filtri non indicate.",
+      "[scritture] 0010h ha la stessa descrizione di 000Fh (refuso; per analogia con CC/CA probabilmente minimi RMS).",
+      "[scritture] Cambiare i bit 11-12 di 0006h modifica il formato dei float (e delle letture della mappa).",
+      "[scritture] Il registro comandi è indicato con funzioni 03h/10h: usata function 16 anche se a 1 registro.",
+      "[scritture] Indirizzo nodo: intervallo non indicato (1-247 assunto dallo standard)."
+    ]
   }
 }

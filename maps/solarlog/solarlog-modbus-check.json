@@ -14,11 +14,11 @@
     "kind": "inverter",
     "model": "Modbus TCP Free (area compact)",
     "fields": [
-      {"name": "last_update_time", "regs": [3500, 3501], "type": "ulong_cdab", "factor": 1, "unit": "s"},
-      {"name": "ac_power", "regs": [3502, 3503], "type": "ulong_cdab", "factor": 1, "unit": "W"},
-      {"name": "dc_power", "regs": [3504, 3505], "type": "ulong_cdab", "factor": 1, "unit": "W"},
-      {"name": "ac_voltage", "regs": [3506], "type": "unsigned", "factor": 1, "unit": "V"},
-      {"name": "dc_voltage", "regs": [3507], "type": "unsigned", "factor": 1, "unit": "V"}
+      {"name": "timestamp_last_update", "regs": [3500, 3501], "type": "ulong_cdab", "factor": 1, "unit": "s"},
+      {"name": "power_active", "regs": [3502, 3503], "type": "ulong_cdab", "factor": 1, "unit": "W"},
+      {"name": "power_dc", "regs": [3504, 3505], "type": "ulong_cdab", "factor": 1, "unit": "W"},
+      {"name": "voltage", "regs": [3506], "type": "unsigned", "factor": 1, "unit": "V"},
+      {"name": "voltage_dc", "regs": [3507], "type": "unsigned", "factor": 1, "unit": "V"}
     ]
   },
   "provenance": {

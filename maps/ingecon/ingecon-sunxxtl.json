@@ -15,11 +15,11 @@
     "class_name": "Loader.ModBus.IngeconSunXXTL",
     "model": "SunXXTL",
     "fields": [
-      {"name": "Idc", "regs": [32], "output": "Idc", "type": "unsigned", "factor": 0.01, "unit": "A"},
-      {"name": "Pdc", "regs": [34], "output": "Pdc", "type": "signed", "factor": 10.0, "unit": "W"},
-      {"name": "Udc", "regs": [33], "output": "Udc", "type": "unsigned", "factor": 1.0, "unit": "V"},
-      {"name": "Fac", "regs": [27], "output": "Fac", "type": "unsigned", "factor": 0.01, "unit": "Hz"},
-      {"name": "Pac", "regs": [29], "output": "Pac", "type": "signed", "factor": 10.0, "unit": "W"}
+      {"name": "current_dc", "regs": [32], "type": "unsigned", "factor": 0.01, "unit": "A"},
+      {"name": "power_dc", "regs": [34], "type": "signed", "factor": 10.0, "unit": "W"},
+      {"name": "voltage_dc", "regs": [33], "type": "unsigned", "factor": 1.0, "unit": "V"},
+      {"name": "frequency", "regs": [27], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+      {"name": "power_active", "regs": [29], "type": "signed", "factor": 10.0, "unit": "W"}
     ]
   },
   "provenance": {

@@ -15,14 +15,14 @@
     "kind": "inverter",
     "model": "Sofar ME3000-SP / HYD 3…6K-ES",
     "fields": [
-      {"name": "grid_port_power", "regs": [530], "type": "signed", "factor": 0.01, "unit": "kW"},
-      {"name": "load_power", "regs": [531], "type": "unsigned", "factor": 0.01, "unit": "kW"},
-      {"name": "io_power", "regs": [532], "type": "signed", "factor": 0.01, "unit": "kW"},
-      {"name": "power_active", "regs": [533], "type": "unsigned", "factor": 0.01, "unit": "kW"},
-      {"name": "energy_day", "regs": [536], "type": "unsigned", "factor": 0.01, "unit": "kWh"},
-      {"name": "grid_export_day", "regs": [537], "type": "unsigned", "factor": 0.01, "unit": "kWh"},
-      {"name": "grid_import_day", "regs": [538], "type": "unsigned", "factor": 0.01, "unit": "kWh"},
-      {"name": "load_energy_day", "regs": [539], "type": "unsigned", "factor": 0.01, "unit": "kWh"}
+      {"name": "power_grid", "regs": [530], "type": "signed", "factor": 10, "unit": "W"},
+      {"name": "power_load", "regs": [531], "type": "unsigned", "factor": 10, "unit": "W"},
+      {"name": "x_io_power", "regs": [532], "type": "signed", "factor": 0.01, "unit": "kW"},
+      {"name": "power_active", "regs": [533], "type": "unsigned", "factor": 10, "unit": "W"},
+      {"name": "energy_active_day", "regs": [536], "type": "unsigned", "factor": 10, "unit": "Wh"},
+      {"name": "energy_grid_export_day", "regs": [537], "type": "unsigned", "factor": 10, "unit": "Wh"},
+      {"name": "energy_grid_import_day", "regs": [538], "type": "unsigned", "factor": 10, "unit": "Wh"},
+      {"name": "energy_load_day", "regs": [539], "type": "unsigned", "factor": 10, "unit": "Wh"}
     ]
   },
   "provenance": {

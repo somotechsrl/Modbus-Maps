@@ -15,11 +15,11 @@
     "class_name": "Loader.ModBus.Astrid.Copernico",
     "model": "Copernico",
     "fields": [
-      {"name": "Fac", "regs": [6], "output": "Fac", "type": "unsigned", "factor": 0.01, "unit": "Hz"},
-      {"name": "Pac", "regs": [25], "output": "Pac", "type": "unsigned", "factor": 100.0, "unit": "W"},
-      {"name": "Pdc", "regs": [42], "output": "Pdc", "type": "unsigned", "factor": 100.0, "unit": "W"},
-      {"name": "nPac", "regs": [124], "output": "nPac", "type": "unsigned", "factor": 1.0, "unit": null},
-      {"name": "error_reg70", "regs": [70], "output": "error_reg70", "type": "unsigned", "factor": 1, "unit": null}
+      {"name": "frequency", "regs": [6], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+      {"name": "power_active", "regs": [25], "type": "unsigned", "factor": 100.0, "unit": "W"},
+      {"name": "power_dc", "regs": [42], "type": "unsigned", "factor": 100.0, "unit": "W"},
+      {"name": "power_installed", "regs": [124], "type": "unsigned", "factor": 1.0, "unit": "W"},
+      {"name": "x_error_reg70", "regs": [70], "type": "unsigned", "factor": 1, "unit": null}
     ]
   },
   "provenance": {

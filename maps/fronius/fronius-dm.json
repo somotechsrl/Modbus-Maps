@@ -16,15 +16,15 @@
     "class_name": "Loader.ModBus.FroniusDM",
     "model": "Datamanager (Modbus)",
     "fields": [
-      {"name": "Pac", "regs": [40091, 40092], "output": "Pac", "type": "float_dcba", "factor": 1.0, "unit": "W"},
-      {"name": "Fac", "regs": [40093, 40094], "output": "Fac", "type": "float_dcba", "factor": 1.0, "unit": "Hz"},
-      {"name": "Pdc", "regs": [40107, 40108], "output": "Pdc", "type": "float_dcba", "factor": 1.0, "unit": "W"},
-      {"name": "Temp", "regs": [40109, 40110], "output": "Temp", "type": "float_dcba", "factor": 1.0, "unit": "°C"},
-      {"name": "Idc_1", "regs": [40103, 40104], "output": "Idc_1", "type": "float_dcba", "factor": 1.0, "unit": "A"},
-      {"name": "Udc_1", "regs": [40105, 40106], "output": "Udc_1", "type": "float_dcba", "factor": 1.0, "unit": "V"},
-      {"name": "Pdc_1", "regs": [40107, 40108], "output": "Pdc_1", "type": "float_dcba", "factor": 1.0, "unit": "W"},
-      {"name": "status_reg40117", "regs": [40117], "output": "status_reg40117", "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "error_reg40117", "regs": [40117], "output": "error_reg40117", "type": "unsigned", "factor": 1, "unit": null}
+      {"name": "power_active", "regs": [40091, 40092], "type": "float_dcba", "factor": 1.0, "unit": "W"},
+      {"name": "frequency", "regs": [40093, 40094], "type": "float_dcba", "factor": 1.0, "unit": "Hz"},
+      {"name": "power_dc", "regs": [40107, 40108], "type": "float_dcba", "factor": 1.0, "unit": "W"},
+      {"name": "temperature", "regs": [40109, 40110], "type": "float_dcba", "factor": 1.0, "unit": "°C"},
+      {"name": "current_dc_mppt_1", "regs": [40103, 40104], "type": "float_dcba", "factor": 1.0, "unit": "A"},
+      {"name": "voltage_dc_mppt_1", "regs": [40105, 40106], "type": "float_dcba", "factor": 1.0, "unit": "V"},
+      {"name": "power_dc_mppt_1", "regs": [40107, 40108], "type": "float_dcba", "factor": 1.0, "unit": "W"},
+      {"name": "x_status_reg40117", "regs": [40117], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_error_reg40117", "regs": [40117], "type": "unsigned", "factor": 1, "unit": null}
     ]
   },
   "writes": [

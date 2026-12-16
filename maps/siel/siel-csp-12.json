@@ -15,15 +15,15 @@
     "class_name": "Loader.ModBus.SielCSP12",
     "model": "CSP-12",
     "fields": [
-      {"name": "Idc_1", "regs": [2001], "output": "Idc_1", "type": "unsigned", "factor": 0.1, "unit": "A"},
-      {"name": "Pdc_1", "regs": [2002], "output": "Pdc_1", "type": "unsigned", "factor": 100.0, "unit": "W"},
-      {"name": "Udc_1", "regs": [2000], "output": "Udc_1", "type": "unsigned", "factor": 1.0, "unit": "V"},
-      {"name": "status_reg2003", "regs": [2003], "output": "status_reg2003", "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "error_reg2003", "regs": [2003], "output": "error_reg2003", "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "status_reg2004", "regs": [2004], "output": "status_reg2004", "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "error_reg2004", "regs": [2004], "output": "error_reg2004", "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "status_reg2005", "regs": [2005], "output": "status_reg2005", "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "error_reg2005", "regs": [2005], "output": "error_reg2005", "type": "unsigned", "factor": 1, "unit": null}
+      {"name": "current_dc_mppt_1", "regs": [2001], "type": "unsigned", "factor": 0.1, "unit": "A"},
+      {"name": "power_dc_mppt_1", "regs": [2002], "type": "unsigned", "factor": 100.0, "unit": "W"},
+      {"name": "voltage_dc_mppt_1", "regs": [2000], "type": "unsigned", "factor": 1.0, "unit": "V"},
+      {"name": "x_status_reg2003", "regs": [2003], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_error_reg2003", "regs": [2003], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_status_reg2004", "regs": [2004], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_error_reg2004", "regs": [2004], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_status_reg2005", "regs": [2005], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_error_reg2005", "regs": [2005], "type": "unsigned", "factor": 1, "unit": null}
     ]
   },
   "provenance": {

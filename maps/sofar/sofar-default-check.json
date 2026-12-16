@@ -15,11 +15,11 @@
     "model": "ME3000-SP / HYD 3…6K-ES (accumulo)",
     "fields": [
       {"name": "status", "regs": [512], "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "voltage_ac_1", "regs": [518], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "voltage_l1", "regs": [518], "type": "unsigned", "factor": 0.1, "unit": "V"},
       {"name": "frequency", "regs": [524], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
-      {"name": "battery_soc", "regs": [528], "type": "unsigned", "factor": 1, "unit": "%"},
-      {"name": "grid_port_power", "regs": [530], "type": "signed", "factor": 0.01, "unit": "kW"},
-      {"name": "power_active", "regs": [533], "type": "unsigned", "factor": 0.01, "unit": "kW"}
+      {"name": "battery_state_of_charge", "regs": [528], "type": "unsigned", "factor": 1, "unit": "%"},
+      {"name": "power_grid", "regs": [530], "type": "signed", "factor": 10, "unit": "W"},
+      {"name": "power_active", "regs": [533], "type": "unsigned", "factor": 10, "unit": "W"}
     ]
   },
   "provenance": {

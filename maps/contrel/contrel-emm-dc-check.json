@@ -14,9 +14,9 @@
     "kind": "meter",
     "model": "EMM-dc",
     "fields": [
-      {"name": "voltage_vl", "regs": [4096, 4097], "type": "slong", "factor": 0.1, "unit": "V"},
-      {"name": "line_current_l1", "regs": [4100, 4101], "type": "slong", "factor": 0.001, "unit": "A"},
-      {"name": "line_power_l1", "regs": [4104, 4105], "type": "slong", "factor": 0.1, "unit": "W"}
+      {"name": "x_voltage_vl", "regs": [4096, 4097], "type": "slong", "factor": 0.1, "unit": "V"},
+      {"name": "current_l1", "regs": [4100, 4101], "type": "slong", "factor": 0.001, "unit": "A"},
+      {"name": "power_active_l1", "regs": [4104, 4105], "type": "slong", "factor": 0.1, "unit": "W"}
     ]
   },
   "provenance": {

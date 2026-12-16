@@ -14,8 +14,8 @@
     "kind": "inverter",
     "model": "Hybrid",
     "fields": [
-      {"name": "voltage_ac_1", "regs": [33073], "type": "unsigned", "factor": 0.1, "unit": "V"},
-      {"name": "current_ac_1", "regs": [33076], "type": "unsigned", "factor": 0.1, "unit": "A"},
+      {"name": "voltage_l1", "regs": [33073], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "current_l1", "regs": [33076], "type": "unsigned", "factor": 0.1, "unit": "A"},
       {"name": "power_active", "regs": [33079, 33080], "type": "long", "factor": 1, "unit": "W"},
       {"name": "temperature", "regs": [33093], "type": "signed", "factor": 0.1, "unit": "°C"},
       {"name": "frequency", "regs": [33094], "type": "unsigned", "factor": 0.01, "unit": "Hz"},

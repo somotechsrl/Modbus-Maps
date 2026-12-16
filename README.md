@@ -73,8 +73,8 @@ REPORT.md                   rapporto dell'unificazione iniziale e dubbi aperti
     "kind": "meter",
     "model": "M1",
     "fields": [
-      {"name": "voltage_l1_n", "function": 3, "regs": [4096, 4097], "output": "voltage_l1_n", "type": "ulong", "factor": 0.1, "unit": "V"},
-      {"name": "relay_1", "function": 1, "regs": [0], "type": "bool", "factor": 1, "unit": null}
+      {"name": "voltage_l1", "function": 3, "regs": [4096, 4097], "type": "ulong", "factor": 0.1, "unit": "V"},
+      {"name": "digital_output_1", "function": 1, "regs": [0], "type": "bool", "factor": 1, "unit": null}
     ]
   },
   "writes": [
@@ -103,7 +103,7 @@ Regole (controllate da `tools/build.py`):
 | `reads` | elenco non vuoto di letture `{"function", "registers"[, "extent"]}`, **una per funzione** (1 bobine, 2 ingressi digitali, 3 holding, 4 input register). `extent` solo `"auto"`. |
 | `reads[].registers` | blocchi `addr[:count]` decimali separati da uno spazio, **indirizzi a base zero sul filo** (PDU), `addr + count ≤ 65536`. Il motore divide le richieste a 125 registri. |
 | `decoder` | facoltativo; chiavi ammesse: `kind`, `class_name`, `model`, `rated_power_w`, `fields`. |
-| `fields[]` | chiavi ammesse: `name`, `function`, `regs`, `output` (facoltativa), `type`, `factor`, `unit` (anche `null`). `function` è obbligatoria solo con più letture (con una sola si sottintende). `regs` elenca ogni parola in ordine di significatività (anche non contigue) e deve essere coperto dai blocchi letti con quella funzione. Con le funzioni 1 e 2 il campo è `bool` a un solo indirizzo. |
+| `fields[]` | chiavi ammesse: `name`, `function`, `regs`, `type`, `factor`, `unit` (anche `null`). `name` dal **vocabolario comune** (sotto) e `unit` uguale alla sua unità canonica. `function` è obbligatoria solo con più letture (con una sola si sottintende). `regs` elenca ogni parola in ordine di significatività (anche non contigue) e deve essere coperto dai blocchi letti con quella funzione. Con le funzioni 1 e 2 il campo è `bool` a un solo indirizzo. |
 | `type` | semantica di IOTGate `modbus_postprocessor`: `unsigned`, `signed` (1 parola); `ulong`, `long`/`slong` (2 parole, alta per prima), `ulong_cdab`, `long_cdab`, `slong_cdab` (bassa per prima); `uint64`, `int64` (4 parole); `float_abcd`, `float_badc`, `float_cdab`, `float_dcba` (attenzione: IEEE-754 con parola alta per prima è `float_dcba`, con parola bassa per prima `float_badc`); `string` (n parole ASCII). |
 | `check` | facoltativo: nome della **mappa di check rapido** del dispositivo (una lettura breve di identità o stato e una misura viva, solo collaudo). Deve esistere, non avere a sua volta un `check` ed essere nel pacchetto se lo è la mappa completa. Più mappe complete possono condividere la stessa mappa di check. Entra nel pacchetto; Fieldbus-Toolkit la usa con «Check rapido». |
 | `aliases` | facoltativo, solo per un **cambio di nome della stessa mappa** (stesso modello, stessa versione). Mai per unire modelli o versioni diverse: ognuno è un driver distinto. Ogni alias è unico, non è il nome di un'altra mappa e non si usa in `check`. Oggi nessuna mappa lo usa. |
@@ -113,6 +113,25 @@ Regole (controllate da `tools/build.py`):
 
 Non sono ammessi altri campi nelle sezioni: la validazione rifiuta le chiavi sconosciute.
 
+### Vocabolario comune dei campi
+
+`config/fields.json` è il riferimento per i nomi dei campi decodificati: ogni voce ha nome
+canonico, unità canonica, classe d'uso e descrizione; gli schemi con `{n}` coprono ingressi,
+stringhe, canali e fasce. È allineato ai nomi standard di IOTGate (prima la grandezza, poi la
+specifica: `power_active_l1`, `energy_active_import_total`, `voltage_l1_l2`,
+`current_dc_string_3`, `device_serial`…). Regole:
+
+- fasi `_l1`, `_l2`, `_l3`; tensioni concatenate `_l1_l2`, `_l2_l3`, `_l3_l1`;
+- `<nome>_sf`: fattore di scala SunSpec del campo `<nome>` (unità `null`);
+- `<nome>_unit_<n>`: stessa grandezza dell'apparecchio n di un gateway con più apparecchi;
+- `x_<nome>`: campo proprio di un costruttore (codici, bit, registri di servizio), unità libera;
+- unità canoniche (W, var, VA, Wh, varh, VAh, V, A, Hz, °C, %, Ω, h…): le scale si portano con
+  `factor` (kW → W, kWh → Wh), mai cambiando i registri letti.
+
+`tools/build.py` rifiuta nomi fuori vocabolario e unità diverse da quella canonica. Un nome
+nuovo si aggiunge prima al vocabolario, con descrizione e unità; il vocabolario è incluso nel
+pacchetto v2 (`vocabulary`).
+
 ### Due pacchetti
 
 Dagli stessi sorgenti `tools/build.py` genera due pacchetti, pubblicati insieme in ogni release:
@@ -120,7 +139,7 @@ Dagli stessi sorgenti `tools/build.py` genera due pacchetti, pubblicati insieme 
 | Pacchetto | Asset | Contenuto |
 |---|---|---|
 | formato 1 | `manifest.json`, `catalog.json` | formato originale per i consumatori attuali: ogni mappa con `modbus` (`function`, `registers`, `source`, `decoder`), senza `writes` né campi `function` nel decoder. Contiene solo le mappe con **una sola** funzione di lettura; le altre sono elencate da `--check` come escluse dal v1. Byte per byte identico al pacchetto precedente alla migrazione. |
-| formato 2 | `manifest-v2.json`, `catalog-v2.json` | `{"schema_version":2,"maps":[…]}` con `source`, `reads`, `decoder`, `writes`, `check`, `aliases`: tutte le mappe pubblicate. |
+| formato 2 | `manifest-v2.json`, `catalog-v2.json` | `{"schema_version":2,"vocabulary":{…},"maps":[…]}` con `source`, `reads`, `decoder`, `writes`, `check`, `aliases`: tutte le mappe pubblicate. |
 
 I consumatori passano al formato 2 ciascuno nel proprio repository.
 
@@ -158,11 +177,13 @@ e restano nel catalogo di NoWireOS-U, finché non sarà definito un modello per 
    - `dist/catalog-v2.json` e `dist/manifest-v2.json`: stesso schema con `schema_version` 2 e
      `"bundle":"catalog-v2.json"`.
 2. Tag `vAAAA.MM.GG` (seconda release dello stesso giorno: `vAAAA.MM.GG.2`, poi `.3`…).
-3. Release GitHub pubblica sul tag con **esattamente** i quattro asset:
+3. Release GitHub pubblica sul tag con **esattamente** i quattro asset dei pacchetti più il
+   vocabolario `config/fields.json` (asset `fields.json`, solo consultazione: lo stesso contenuto
+   è in `catalog-v2.json`):
 
    ```sh
    gh release create v2026.12.16 dist/manifest.json dist/catalog.json \
-       dist/manifest-v2.json dist/catalog-v2.json \
+       dist/manifest-v2.json dist/catalog-v2.json config/fields.json \
        --repo somotechsrl/Modbus-Maps --title "Mappe Modbus 2026.12.16" --notes-file NOTE.md
    ```
 

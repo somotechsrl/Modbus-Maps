@@ -16,11 +16,11 @@
     "model": "SM1-485 PRO",
     "fields": [
       {"name": "irradiance", "regs": [256], "type": "unsigned", "factor": 1, "unit": "W/m²"},
-      {"name": "module_temperature", "regs": [257], "type": "signed", "factor": 0.25, "unit": "°C"},
+      {"name": "temperature_module", "regs": [257], "type": "signed", "factor": 0.25, "unit": "°C"},
       {"name": "status", "regs": [258], "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "serial_number", "regs": [32768, 32769], "type": "ulong_cdab", "factor": 1, "unit": null},
-      {"name": "firmware_major", "regs": [32770], "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "firmware_minor", "regs": [32771], "type": "unsigned", "factor": 1, "unit": null}
+      {"name": "device_serial", "regs": [32768, 32769], "type": "ulong_cdab", "factor": 1, "unit": null},
+      {"name": "x_firmware_major", "regs": [32770], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_firmware_minor", "regs": [32771], "type": "unsigned", "factor": 1, "unit": null}
     ]
   },
   "writes": [

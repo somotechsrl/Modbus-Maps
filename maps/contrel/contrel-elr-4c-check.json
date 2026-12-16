@@ -14,8 +14,8 @@
     "kind": "meter",
     "model": "ELR-4C",
     "fields": [
-      {"name": "leakage_current_channel_1", "regs": [256, 257], "type": "ulong", "factor": 0.001, "unit": "A"},
-      {"name": "leakage_current_channel_2", "regs": [258, 259], "type": "ulong", "factor": 0.001, "unit": "A"}
+      {"name": "current_leakage_1", "regs": [256, 257], "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "current_leakage_2", "regs": [258, 259], "type": "ulong", "factor": 0.001, "unit": "A"}
     ]
   },
   "provenance": {

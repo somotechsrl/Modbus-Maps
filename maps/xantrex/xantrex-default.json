@@ -15,19 +15,19 @@
     "class_name": "Loader.ModBus.Xantrex",
     "model": "Xantrex",
     "fields": [
-      {"name": "Pac", "regs": [18], "output": "Pac", "type": "unsigned", "factor": 100.0, "unit": "W"},
-      {"name": "Eac", "regs": [29, 30], "output": "Eac", "type": "ulong", "factor": 1.0, "unit": "Wh"},
-      {"name": "Temp", "regs": [19], "output": "Temp", "type": "unsigned", "factor": 1.0, "unit": "°C"},
-      {"name": "Fac", "regs": [24], "output": "Fac", "type": "unsigned", "factor": 0.1, "unit": "Hz"},
-      {"name": "invCumEac", "regs": [27, 28], "output": "invCumEac", "type": "ulong", "factor": 1.0, "unit": "Wh"},
-      {"name": "Udc_1", "regs": [21], "output": "Udc_1", "type": "unsigned", "factor": 1.0, "unit": "V"},
-      {"name": "Idc_1", "regs": [22], "output": "Idc_1", "type": "unsigned", "factor": 1.0, "unit": "A"},
-      {"name": "Udc", "regs": [21], "output": "Udc", "type": "unsigned", "factor": 1.0, "unit": "V"},
-      {"name": "Idc", "regs": [22], "output": "Idc", "type": "unsigned", "factor": 1.0, "unit": "A"},
-      {"name": "status_reg2", "regs": [2], "output": "status_reg2", "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "status_reg4", "regs": [4], "output": "status_reg4", "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "status_reg5", "regs": [5], "output": "status_reg5", "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "error_reg3", "regs": [3], "output": "error_reg3", "type": "unsigned", "factor": 1, "unit": null}
+      {"name": "power_active", "regs": [18], "type": "unsigned", "factor": 100.0, "unit": "W"},
+      {"name": "x_eac", "regs": [29, 30], "type": "ulong", "factor": 1.0, "unit": "Wh"},
+      {"name": "temperature", "regs": [19], "type": "unsigned", "factor": 1.0, "unit": "°C"},
+      {"name": "frequency", "regs": [24], "type": "unsigned", "factor": 0.1, "unit": "Hz"},
+      {"name": "energy_active_total", "regs": [27, 28], "type": "ulong", "factor": 1.0, "unit": "Wh"},
+      {"name": "voltage_dc_mppt_1", "regs": [21], "type": "unsigned", "factor": 1.0, "unit": "V"},
+      {"name": "current_dc_mppt_1", "regs": [22], "type": "unsigned", "factor": 1.0, "unit": "A"},
+      {"name": "voltage_dc", "regs": [21], "type": "unsigned", "factor": 1.0, "unit": "V"},
+      {"name": "current_dc", "regs": [22], "type": "unsigned", "factor": 1.0, "unit": "A"},
+      {"name": "x_status_reg2", "regs": [2], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_status_reg4", "regs": [4], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_status_reg5", "regs": [5], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_error_reg3", "regs": [3], "type": "unsigned", "factor": 1, "unit": null}
     ]
   },
   "provenance": {

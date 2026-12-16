@@ -16,8 +16,8 @@
     "fields": [
       {"name": "voltage_dc", "regs": [32], "type": "unsigned", "factor": 1, "unit": "V"},
       {"name": "temperature", "regs": [34], "type": "signed", "factor": 0.1, "unit": "°C"},
-      {"name": "hw_version", "regs": [35], "type": "unsigned", "factor": 0.01, "unit": null},
-      {"name": "fw_version", "regs": [36], "type": "unsigned", "factor": 0.01, "unit": null}
+      {"name": "hardware_revision", "regs": [35], "type": "unsigned", "factor": 0.01, "unit": null},
+      {"name": "firmware_revision", "regs": [36], "type": "unsigned", "factor": 0.01, "unit": null}
     ]
   },
   "provenance": {

@@ -518,4 +518,21 @@ Santerno/Sunaway, Zucchetti ZCS hybrid. Escluse: firmware, password, ripristino 
 rete IP, calibrazioni, soglie di protezione di rete, curve e programmazioni orarie; escluso
 anche l'indirizzo SunSpec (modello 1) di SolarEdge e ABB PVS, non confermato dai costruttori.
 Le mappe senza documento o con documenti di sola lettura non hanno scritture (motivo nelle
-note). Contrel: estrazione in corso, in una release successiva.
+note). Contrel: vedi §10.
+
+## 10. Vocabolario comune dei campi (2026-12-16)
+
+Prima: 1665 campi con 784 nomi diversi per le stesse grandezze (`Pac`, `active_power`,
+`power_ac`, `system_active_power`…), `output` presente solo su metà dei campi e scale miste
+(W/kW, Wh/kWh). Ora `config/fields.json` (172 nomi e 19 schemi, allineati ai nomi standard di
+IOTGate) è il riferimento e `build.py` lo impone. Rinomina: 1062 campi portati al nome canonico,
+275 già canonici, 276 campi propri dei costruttori con prefisso `x_`, 52 letture duplicate
+rimosse (stringbox in stile PVPortal che ripetevano per ogni stringa la stessa tensione o
+temperatura). Scale riportate all'unità canonica con `factor` (registri invariati); `output`
+eliminato. Casi particolari: gli inverter virtuali di `friem-recon-alt` (0–5) diventano
+`_unit_1`…`_unit_6`; i due contatori di `elsist-slimline` `_unit_1`/`_unit_2`; gli ingressi di
+Seneca Z4-AI sono analogici (`analog_input_<n>`); `Eac` di `xantrex-default` resta `x_eac`
+(periodo non documentato, distinto dal totale).
+
+Scritture Contrel aggiunte (1003 su 25 mappe, solo dai documenti Contrel); escluse quelle di
+`contrel-ema` ed `eteco-ema`, finché la generazione dell'apparecchio non è accertata.

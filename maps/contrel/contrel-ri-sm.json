@@ -15,13 +15,22 @@
     "kind": "meter",
     "model": "RI-SM / RI-R44",
     "fields": [
-      {"name": "insulation_resistance", "regs": [4608, 4609], "output": "insulation_resistance", "type": "ulong", "factor": 1, "unit": null},
-      {"name": "minimum_resistance", "regs": [4610, 4611], "output": "minimum_resistance", "type": "ulong", "factor": 1, "unit": null},
-      {"name": "state", "regs": [4616, 4617], "output": "state", "type": "ulong", "factor": 1, "unit": null},
-      {"name": "insulation_resistance_ri_r44h_v_ri_r44_v", "regs": [4688, 4689], "output": "insulation_resistance_ri_r44h_v_ri_r44_v", "type": "ulong", "factor": 1, "unit": "kOhm"},
-      {"name": "state_ri_r44_v", "regs": [4696, 4697], "output": "state_ri_r44_v", "type": "ulong", "factor": 1, "unit": null}
+      {"name": "insulation_resistance", "regs": [4608, 4609], "type": "ulong", "factor": 1, "unit": "Ω"},
+      {"name": "x_minimum_resistance", "regs": [4610, 4611], "type": "ulong", "factor": 1, "unit": null},
+      {"name": "status", "regs": [4616, 4617], "type": "ulong", "factor": 1, "unit": null},
+      {"name": "x_insulation_resistance_ri_r44h_v_ri_r44_v", "regs": [4688, 4689], "type": "ulong", "factor": 1, "unit": "kOhm"},
+      {"name": "x_state_ri_r44_v", "regs": [4696, 4697], "type": "ulong", "factor": 1, "unit": null}
     ]
   },
+  "writes": [
+    {"name": "remote_test", "function": 16, "regs": [4864, 4865], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 21845, "label": "test trip led"}, {"value": 43690, "label": "test trip relay and led"}], "description": "Test remoto: 5555h solo LED trip, AAAAh relè e LED trip; in recovery automatico dura 5 s, in manuale serve il reset (doc. pag. 4, Remote Test/Reset)"},
+    {"name": "remote_reset", "function": 16, "regs": [4866, 4867], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 23130, "label": "reset trip/alarm"}, {"value": 57568, "label": "reset minimum resistance"}], "description": "Reset: 5A5Ah azzera trip/allarme (se la resistenza è tornata sopra soglia); E0E0h azzera la resistenza minima memorizzata (doc. pag. 4)"},
+    {"name": "modbus_address", "function": 16, "regs": [5120, 5121], "type": "ulong", "factor": 1, "unit": null, "min": 1, "max": 247, "description": "Indirizzo nodo 1-247, applicato dopo la risposta (doc. pag. 5, COM setup)"},
+    {"name": "baud_rate", "function": 16, "regs": [5122, 5123], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 0, "label": "4800"}, {"value": 1, "label": "9600"}, {"value": 2, "label": "19200"}, {"value": 3, "label": "38400"}, {"value": 4, "label": "57600"}, {"value": 5, "label": "115200"}], "description": "Velocità, default 3 (doc. pag. 5)"},
+    {"name": "stop_bits", "function": 16, "regs": [5124, 5125], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 0, "label": "1"}, {"value": 1, "label": "2"}], "description": "Bit di stop (doc. pag. 5)"},
+    {"name": "parity", "function": 16, "regs": [5126, 5127], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 0, "label": "none"}, {"value": 1, "label": "odd"}, {"value": 2, "label": "even"}], "description": "Parità (doc. pag. 5)"},
+    {"name": "min_response_delay", "function": 16, "regs": [5128, 5129], "type": "ulong", "factor": 1, "unit": "ms", "min": 5, "max": 100, "description": "Ritardo minimo di risposta, 5-100 ms, default 10 (doc. pag. 5)"}
+  ],
   "provenance": {
     "sources": [
       {
@@ -40,13 +49,16 @@
       }
     ],
     "verification": "documento",
-    "notes": "Modelli: RI-SM485, RI-SM-V, RI-R44, RI-R44V. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «discrepanze». Indirizzi corretti, ma la mappa unisce due famiglie con tabelle diverse. SHA-256 ricalcolato: coincide.",
+    "notes": "Modelli: RI-SM485, RI-SM-V, RI-R44, RI-R44V. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «discrepanze». Indirizzi corretti, ma la mappa unisce due famiglie con tabelle diverse. SHA-256 ricalcolato: coincide. Scritture (2026-12-16, da «Modbus RTU communication protocol for RI-SM and RI-R44 series IM173-U v0.8 (solo scritture comuni alle due famiglie)»): Indirizzi HEX/DEC = PDU a base zero (mappa: 4608 = 1200h). Funzione 10h, parametro intero di 2 parole; ordine parole come le letture (ulong). La mappa unisce RI-SM/RI-R44 e RI-R44-V/RI-R44H-V: i registri di setup 1350h-135Eh hanno significato diverso nelle due famiglie (RI-SM/RI-R44: percentuali di recupero/allarme, abilitazione segnali, over limit; RI-R44-V/H-V: soglie trip/allarme in kΩ, debounce, recovery, fail safe, link fail) e NON sono riportati: servono mappe separate per famiglia.",
     "doubts": [
       "Il documento descrive entrambe le famiglie con registri diversi; ordine delle parole dedotto.",
       "Ordine delle parole non dichiarato (non risolto).",
       "Fuori scala lo strumento restituisce 0xFFFFFFFF (pag. 4).",
       "Proposta del cross-check, non applicata: Dividere in due mappe: RI-SM/RI-R44 «4608:10», RI-R44(H)-V «4688:10».",
-      "IM173: RI-SM in kΩ, RI-R44 in Ω×100 (fattore 0,1 per kΩ): la stessa mappa mescola due famiglie con tabelle diverse; valutare due mappe (4608:10 e 4688:10)."
+      "IM173: RI-SM in kΩ, RI-R44 in Ω×100 (fattore 0,1 per kΩ): la stessa mappa mescola due famiglie con tabelle diverse; valutare due mappe (4608:10 e 4688:10).",
+      "[scritture] Test/reset e COM setup sono presentati come comuni; non è detto esplicitamente che valgano per tutte le varianti.",
+      "[scritture] Il valore 5555h (test solo LED) compare nel testo del documento ma non nel riepilogo iniziale.",
+      "[scritture] Persistenza non indicata."
     ]
   }
 }

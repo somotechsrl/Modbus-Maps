@@ -14,9 +14,9 @@
     "kind": "meter",
     "model": "Stringbox",
     "fields": [
-      {"name": "model_id", "regs": [1000], "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "hw_version", "regs": [1001], "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "fw_version", "regs": [1002], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "sunspec_model_id", "regs": [1000], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "hardware_revision", "regs": [1001], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "firmware_revision", "regs": [1002], "type": "unsigned", "factor": 1, "unit": null},
       {"name": "temperature", "regs": [1003], "type": "signed", "factor": 0.1, "unit": "°C"},
       {"name": "voltage_dc", "regs": [1004], "type": "unsigned", "factor": 1, "unit": "V"}
     ]

@@ -14,8 +14,8 @@
     "kind": "meter",
     "model": "RI-SM / RI-R44",
     "fields": [
-      {"name": "insulation_resistance", "regs": [4608, 4609], "type": "ulong", "factor": 1, "unit": null},
-      {"name": "state", "regs": [4616, 4617], "type": "ulong", "factor": 1, "unit": null}
+      {"name": "insulation_resistance", "regs": [4608, 4609], "type": "ulong", "factor": 1, "unit": "Ω"},
+      {"name": "status", "regs": [4616, 4617], "type": "ulong", "factor": 1, "unit": null}
     ]
   },
   "provenance": {

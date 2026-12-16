@@ -15,7 +15,7 @@
     "model": "TTC-V-485",
     "fields": [
       {"name": "device_model", "regs": [0], "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "firmware_version", "regs": [1], "type": "unsigned", "factor": 1, "unit": null}
+      {"name": "firmware_revision", "regs": [1], "type": "unsigned", "factor": 1, "unit": null}
     ]
   },
   "provenance": {

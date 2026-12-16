@@ -15,18 +15,18 @@
     "class_name": "Loader.ModBus.HuaweiDTSU666H",
     "model": "DTSU666-H",
     "fields": [
-      {"name": "Uac_1", "regs": [2110, 2111], "output": "Uac_1", "type": "float_dcba", "factor": 1, "unit": "V"},
-      {"name": "Uac_2", "regs": [2112, 2113], "output": "Uac_2", "type": "float_dcba", "factor": 1, "unit": "V"},
-      {"name": "Uac_3", "regs": [2114, 2115], "output": "Uac_3", "type": "float_dcba", "factor": 1, "unit": "V"},
-      {"name": "Iac_1", "regs": [2102, 2103], "output": "Iac_1", "type": "float_dcba", "factor": 1, "unit": "A"},
-      {"name": "Iac_2", "regs": [2104, 2105], "output": "Iac_2", "type": "float_dcba", "factor": 1, "unit": "A"},
-      {"name": "Iac_3", "regs": [2106, 2107], "output": "Iac_3", "type": "float_dcba", "factor": 1, "unit": "A"},
-      {"name": "Pac", "regs": [2126, 2127], "output": "Pac", "type": "float_dcba", "factor": 1, "unit": "W"},
-      {"name": "Qac", "regs": [2134, 2135], "output": "Qac", "type": "float_dcba", "factor": 1, "unit": "var"},
-      {"name": "PF", "regs": [2150, 2151], "output": "PF", "type": "float_dcba", "factor": 1, "unit": null},
-      {"name": "Fac", "regs": [2124, 2125], "output": "Fac", "type": "float_dcba", "factor": 1, "unit": "Hz"},
-      {"name": "Eac_Grid", "regs": [2174, 2175], "output": "Eac_Grid", "type": "float_dcba", "factor": 1000, "unit": "Wh"},
-      {"name": "Eac_Use", "regs": [2166, 2167], "output": "Eac_Use", "type": "float_dcba", "factor": 1000, "unit": "Wh"}
+      {"name": "voltage_l1", "regs": [2110, 2111], "type": "float_dcba", "factor": 1, "unit": "V"},
+      {"name": "voltage_l2", "regs": [2112, 2113], "type": "float_dcba", "factor": 1, "unit": "V"},
+      {"name": "voltage_l3", "regs": [2114, 2115], "type": "float_dcba", "factor": 1, "unit": "V"},
+      {"name": "current_l1", "regs": [2102, 2103], "type": "float_dcba", "factor": 1, "unit": "A"},
+      {"name": "current_l2", "regs": [2104, 2105], "type": "float_dcba", "factor": 1, "unit": "A"},
+      {"name": "current_l3", "regs": [2106, 2107], "type": "float_dcba", "factor": 1, "unit": "A"},
+      {"name": "power_active", "regs": [2126, 2127], "type": "float_dcba", "factor": 1, "unit": "W"},
+      {"name": "power_reactive", "regs": [2134, 2135], "type": "float_dcba", "factor": 1, "unit": "var"},
+      {"name": "power_factor", "regs": [2150, 2151], "type": "float_dcba", "factor": 1, "unit": null},
+      {"name": "frequency", "regs": [2124, 2125], "type": "float_dcba", "factor": 1, "unit": "Hz"},
+      {"name": "energy_grid_export_total", "regs": [2174, 2175], "type": "float_dcba", "factor": 1000, "unit": "Wh"},
+      {"name": "energy_grid_import_total", "regs": [2166, 2167], "type": "float_dcba", "factor": 1000, "unit": "Wh"}
     ]
   },
   "provenance": {

@@ -15,8 +15,8 @@
     "class_name": "Loader.ModBus.ElsistSlimline",
     "model": "SlimLine",
     "fields": [
-      {"name": "Eac_1", "regs": [40063], "output": "Eac_1", "type": "unsigned", "factor": 100.0, "unit": "Wh"},
-      {"name": "Eac_2", "regs": [40263], "output": "Eac_2", "type": "unsigned", "factor": 100.0, "unit": "Wh"}
+      {"name": "energy_active_total_unit_1", "regs": [40063], "type": "unsigned", "factor": 100.0, "unit": "Wh"},
+      {"name": "energy_active_total_unit_2", "regs": [40263], "type": "unsigned", "factor": 100.0, "unit": "Wh"}
     ]
   },
   "provenance": {

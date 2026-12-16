@@ -15,14 +15,14 @@
     "class_name": "Loader.ModBus.SielDSPSoleil",
     "model": "Soleil",
     "fields": [
-      {"name": "Pac", "regs": [2008], "output": "Pac", "type": "unsigned", "factor": 1000.0, "unit": "W"},
-      {"name": "Temp", "regs": [2009], "output": "Temp", "type": "unsigned", "factor": 1.0, "unit": "°C"},
-      {"name": "Udc", "regs": [2011], "output": "Udc", "type": "unsigned", "factor": 1.0, "unit": "V"},
-      {"name": "Idc", "regs": [2012], "output": "Idc", "type": "unsigned", "factor": 1.0, "unit": "A"},
-      {"name": "status_reg2000", "regs": [2000], "output": "status_reg2000", "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "status_reg2001", "regs": [2001], "output": "status_reg2001", "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "error_reg2000", "regs": [2000], "output": "error_reg2000", "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "error_reg2001", "regs": [2001], "output": "error_reg2001", "type": "unsigned", "factor": 1, "unit": null}
+      {"name": "power_active", "regs": [2008], "type": "unsigned", "factor": 1000.0, "unit": "W"},
+      {"name": "temperature", "regs": [2009], "type": "unsigned", "factor": 1.0, "unit": "°C"},
+      {"name": "voltage_dc", "regs": [2011], "type": "unsigned", "factor": 1.0, "unit": "V"},
+      {"name": "current_dc", "regs": [2012], "type": "unsigned", "factor": 1.0, "unit": "A"},
+      {"name": "x_status_reg2000", "regs": [2000], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_status_reg2001", "regs": [2001], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_error_reg2000", "regs": [2000], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_error_reg2001", "regs": [2001], "type": "unsigned", "factor": 1, "unit": null}
     ]
   },
   "provenance": {

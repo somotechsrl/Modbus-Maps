@@ -16,7 +16,7 @@
     "fields": [
       {"name": "voltage", "regs": [72, 73], "type": "float_badc", "factor": 1, "unit": "V"},
       {"name": "current", "regs": [74, 75], "type": "float_badc", "factor": 0.001, "unit": "A"},
-      {"name": "active_power", "regs": [76, 77], "type": "float_badc", "factor": 1, "unit": "W"}
+      {"name": "power_active", "regs": [76, 77], "type": "float_badc", "factor": 1, "unit": "W"}
     ]
   },
   "provenance": {

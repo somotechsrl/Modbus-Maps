@@ -15,7 +15,7 @@
     "model": "SM1-485",
     "fields": [
       {"name": "irradiance", "regs": [256], "type": "unsigned", "factor": 1, "unit": "W/m²"},
-      {"name": "module_temperature", "regs": [257], "type": "signed", "factor": 0.25, "unit": "°C"},
+      {"name": "temperature_module", "regs": [257], "type": "signed", "factor": 0.25, "unit": "°C"},
       {"name": "status", "regs": [258], "type": "unsigned", "factor": 1, "unit": null}
     ]
   },

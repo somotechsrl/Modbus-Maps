@@ -15,19 +15,32 @@
     "kind": "meter",
     "model": "EMT-1C",
     "fields": [
-      {"name": "voltage", "regs": [72, 73], "output": "voltage", "type": "float_badc", "factor": 1, "unit": "V"},
-      {"name": "current", "regs": [74, 75], "output": "current", "type": "float_badc", "factor": 0.001, "unit": "A"},
-      {"name": "active_power", "regs": [76, 77], "output": "active_power", "type": "float_badc", "factor": 1, "unit": "W"},
-      {"name": "reactive_power", "regs": [78, 79], "output": "reactive_power", "type": "float_badc", "factor": 1, "unit": "var"},
-      {"name": "apparent_power", "regs": [80, 81], "output": "apparent_power", "type": "float_badc", "factor": 1, "unit": "VA"},
-      {"name": "cosphi", "regs": [82, 83], "output": "cosphi", "type": "float_badc", "factor": 1, "unit": null},
-      {"name": "frequency", "regs": [84, 85], "output": "frequency", "type": "float_badc", "factor": 1, "unit": "Hz"},
-      {"name": "thd", "regs": [86, 87], "output": "thd", "type": "float_badc", "factor": 1, "unit": "%"},
-      {"name": "active_energy_total", "regs": [88, 89], "output": "active_energy_total", "type": "float_badc", "factor": 1, "unit": "kWh"},
-      {"name": "active_energy_imported", "regs": [90, 91], "output": "active_energy_imported", "type": "float_badc", "factor": 1, "unit": "kWh"},
-      {"name": "active_energy_exported", "regs": [92, 93], "output": "active_energy_exported", "type": "float_badc", "factor": 1, "unit": "kWh"}
+      {"name": "voltage", "regs": [72, 73], "type": "float_badc", "factor": 1, "unit": "V"},
+      {"name": "current", "regs": [74, 75], "type": "float_badc", "factor": 0.001, "unit": "A"},
+      {"name": "power_active", "regs": [76, 77], "type": "float_badc", "factor": 1, "unit": "W"},
+      {"name": "power_reactive", "regs": [78, 79], "type": "float_badc", "factor": 1, "unit": "var"},
+      {"name": "power_apparent", "regs": [80, 81], "type": "float_badc", "factor": 1, "unit": "VA"},
+      {"name": "cos_phi", "regs": [82, 83], "type": "float_badc", "factor": 1, "unit": null},
+      {"name": "frequency", "regs": [84, 85], "type": "float_badc", "factor": 1, "unit": "Hz"},
+      {"name": "x_thd", "regs": [86, 87], "type": "float_badc", "factor": 1, "unit": "%"},
+      {"name": "energy_active_total", "regs": [88, 89], "type": "float_badc", "factor": 1000, "unit": "Wh"},
+      {"name": "energy_active_import_total", "regs": [90, 91], "type": "float_badc", "factor": 1000, "unit": "Wh"},
+      {"name": "energy_active_export_total", "regs": [92, 93], "type": "float_badc", "factor": 1000, "unit": "Wh"}
     ]
   },
+  "writes": [
+    {"name": "modbus_address", "function": 6, "regs": [2], "type": "unsigned", "factor": 1, "unit": null, "min": 1, "max": 250, "description": "Indirizzo seriale nodo, 1-250, default 1 (doc. pag. 4, PARAMETRI SETUP, 40003)"},
+    {"name": "response_delay", "function": 6, "regs": [3], "type": "unsigned", "factor": 1, "unit": null, "min": 1, "max": 1000, "description": "Ritardo di risposta in cicli macchina, 1-1000 (doc. pag. 4, 40004)"},
+    {"name": "baud_rate", "function": 6, "regs": [4], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 0, "label": "1200"}, {"value": 1, "label": "2400"}, {"value": 2, "label": "4800"}, {"value": 3, "label": "9600"}, {"value": 4, "label": "19200"}, {"value": 5, "label": "38400"}, {"value": 6, "label": "57600"}, {"value": 7, "label": "115200"}], "description": "Velocità seriale, default 1 (doc. pag. 4, 40005)"},
+    {"name": "data_format", "function": 6, "regs": [5], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 0, "label": "8N1"}, {"value": 1, "label": "8O1"}, {"value": 2, "label": "8E1"}], "description": "Formato dati (doc. pag. 4, 40006)"},
+    {"name": "dc_rms_time", "function": 6, "regs": [6], "type": "unsigned", "factor": 0.1, "unit": "s", "min": 0.1, "max": 6553.5, "description": "Decimi di secondo per il calcolo RMS in CC, 1-65535, default 10 (doc. pag. 4, 40007)"},
+    {"name": "measurement_flags", "function": 6, "regs": [7], "type": "unsigned", "factor": 1, "unit": null, "description": "Impostazioni misure (bit): bit0 0=TRMS/1=CC con segno, bit1 memorizzazione energia, bit2 frequenza da corrente; default 0x10 (doc. pag. 4, 40008)"},
+    {"name": "vt_ratio", "function": 16, "regs": [8, 9], "type": "ulong_cdab", "factor": 1, "unit": null, "min": 1, "max": 65535, "description": "Rapporto di trasformazione tensione, 1-65535, 2 parole (doc. pag. 4, 40009)"},
+    {"name": "ct_ratio", "function": 16, "regs": [10, 11], "type": "ulong_cdab", "factor": 1, "unit": null, "min": 1, "max": 65535, "description": "Rapporto di trasformazione corrente, 1-65535, 2 parole (doc. pag. 4, 40011)"},
+    {"name": "ac_zero_crossings", "function": 6, "regs": [13], "type": "unsigned", "factor": 1, "unit": null, "min": 1, "max": 65535, "description": "Numero di passaggi per lo zero per la misura RMS in CA, 1-65535, default 50 (doc. pag. 4, 40014)"},
+    {"name": "command", "function": 6, "regs": [251], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 49600, "label": "save settings to flash"}, {"value": 47802, "label": "load total energy"}, {"value": 47803, "label": "load imported energy"}, {"value": 47804, "label": "load exported energy"}], "description": "Registro comandi: C1C0h salva i parametri in flash; BABAh/BABBh/BABCh caricano l'energia totale/importata/esportata scritta prima nel registro ausiliario (doc. pag. 4, COMANDI, 40252)"},
+    {"name": "energy_load_value", "function": 16, "regs": [252, 253], "type": "float_badc", "factor": 1, "unit": "kWh", "description": "Registro ausiliario: valore di energia da caricare con i comandi BABAh-BABCh, float parola bassa per prima (doc. pag. 4, 40253)"}
+  ],
   "provenance": {
     "sources": [
       {
@@ -46,11 +59,14 @@
       }
     ],
     "verification": "documento",
-    "notes": "Modelli: EMT-1C/50, EMT-1C/300. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Tutti gli 11 campi corretti (corrente in mA → factor 0,001). SHA-256 ricalcolato: coincide.",
+    "notes": "Modelli: EMT-1C/50, EMT-1C/300. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Tutti gli 11 campi corretti (corrente in mA → factor 0,001). SHA-256 ricalcolato: coincide. Scritture (2026-12-16, da «EMT-1C series single-phase network analyzer - Modbus communication protocol IM178-IU v0.1»): Il documento usa indirizzi 4xxxx con base 40001 (40073 = registro 72 letto dalla mappa; esempio di scrittura 06h al registro 0008h = 40009). Scrittura con funzione 06h (unica indicata); persistenza: i parametri vanno salvati in flash con il comando C1C0h (40252). Escluso C1A0h (reset del dispositivo). Le misure di picco/massime/minime sono marcate R/W ma senza semantica di azzeramento documentata: non riportate.",
     "doubts": [
       "Velocità predefinita codice 1 = 2400 bps secondo la tabella del documento: verificare.",
       "Velocità predefinita: confermata dal documento (40005, DEF 1 = 2400 bps, formato 0 = 8N1): non è un errore della mappa.",
-      "Esempio pag. 1: risposta 95D7h 3FF0h su 0058h coerente con float a parola bassa per prima (0x3FF095D7 ≈ 1,88 kWh); il testo cita per errore 24h."
+      "Esempio pag. 1: risposta 95D7h 3FF0h su 0058h coerente con float a parola bassa per prima (0x3FF095D7 ≈ 1,88 kWh); il testo cita per errore 24h.",
+      "[scritture] Rapporti TA/TV a 2 parole: il documento indica solo la funzione 06h; qui function 16 per il valore a 32 bit: se lo strumento non accetta 10h scrivere le due parole con 06h. Formato e ordine parole non indicati: assunto intero con parola bassa per prima come i float del documento (LSW first).",
+      "[scritture] Registro ausiliario energia: function 16 (2 parole) mentre il documento cita solo 06h.",
+      "[scritture] Senza C1C0h le impostazioni non sono dichiarate persistenti."
     ]
   }
 }

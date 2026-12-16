@@ -14,12 +14,12 @@
     "kind": "inverter",
     "model": "SunSpec",
     "fields": [
-      {"name": "model_id", "regs": [40185], "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "model_length", "regs": [40186], "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "voltage_l1_n", "regs": [40195], "type": "unsigned", "factor": 1, "unit": "V"},
+      {"name": "sunspec_model_id", "regs": [40185], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "sunspec_model_length", "regs": [40186], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "voltage_l1", "regs": [40195], "type": "unsigned", "factor": 1, "unit": "V"},
       {"name": "voltage_sf", "regs": [40198], "type": "signed", "factor": 1, "unit": null},
-      {"name": "power_ac", "regs": [40199], "type": "signed", "factor": 1, "unit": "W"},
-      {"name": "power_ac_sf", "regs": [40200], "type": "signed", "factor": 1, "unit": null},
+      {"name": "power_active", "regs": [40199], "type": "signed", "factor": 1, "unit": "W"},
+      {"name": "power_active_sf", "regs": [40200], "type": "signed", "factor": 1, "unit": null},
       {"name": "status", "regs": [40223], "type": "unsigned", "factor": 1, "unit": null}
     ]
   },

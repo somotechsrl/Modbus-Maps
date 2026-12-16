@@ -15,18 +15,18 @@
     "kind": "inverter",
     "model": "ZCS Azzurro HYD (mappa Sofar)",
     "fields": [
-      {"name": "serial_number", "regs": [1093, 1094, 1095, 1096, 1097, 1098, 1099], "type": "string", "factor": 1, "unit": null},
-      {"name": "grid_frequency", "regs": [1156], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
-      {"name": "active_power", "regs": [1157], "type": "signed", "factor": 10, "unit": "W"},
-      {"name": "reactive_power", "regs": [1158], "type": "signed", "factor": 10, "unit": "var"},
-      {"name": "apparent_power", "regs": [1159], "type": "signed", "factor": 10, "unit": "VA"},
-      {"name": "pcc_active_power", "regs": [1160], "type": "signed", "factor": 10, "unit": "W"},
-      {"name": "pv1_voltage", "regs": [1412], "type": "unsigned", "factor": 0.1, "unit": "V"},
-      {"name": "pv1_current", "regs": [1413], "type": "unsigned", "factor": 0.01, "unit": "A"},
-      {"name": "pv1_power", "regs": [1414], "type": "unsigned", "factor": 10, "unit": "W"},
-      {"name": "pv2_voltage", "regs": [1415], "type": "unsigned", "factor": 0.1, "unit": "V"},
-      {"name": "pv2_current", "regs": [1416], "type": "unsigned", "factor": 0.01, "unit": "A"},
-      {"name": "pv2_power", "regs": [1417], "type": "unsigned", "factor": 10, "unit": "W"}
+      {"name": "device_serial", "regs": [1093, 1094, 1095, 1096, 1097, 1098, 1099], "type": "string", "factor": 1, "unit": null},
+      {"name": "frequency", "regs": [1156], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+      {"name": "power_active", "regs": [1157], "type": "signed", "factor": 10, "unit": "W"},
+      {"name": "power_reactive", "regs": [1158], "type": "signed", "factor": 10, "unit": "var"},
+      {"name": "power_apparent", "regs": [1159], "type": "signed", "factor": 10, "unit": "VA"},
+      {"name": "power_grid", "regs": [1160], "type": "signed", "factor": 10, "unit": "W"},
+      {"name": "voltage_dc_mppt_1", "regs": [1412], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "current_dc_mppt_1", "regs": [1413], "type": "unsigned", "factor": 0.01, "unit": "A"},
+      {"name": "power_dc_mppt_1", "regs": [1414], "type": "unsigned", "factor": 10, "unit": "W"},
+      {"name": "voltage_dc_mppt_2", "regs": [1415], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "current_dc_mppt_2", "regs": [1416], "type": "unsigned", "factor": 0.01, "unit": "A"},
+      {"name": "power_dc_mppt_2", "regs": [1417], "type": "unsigned", "factor": 10, "unit": "W"}
     ]
   },
   "writes": [

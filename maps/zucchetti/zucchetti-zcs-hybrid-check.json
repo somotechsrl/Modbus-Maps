@@ -14,9 +14,9 @@
     "kind": "inverter",
     "model": "ZCS Hybrid Inverter",
     "fields": [
-      {"name": "grid_frequency", "regs": [1156], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
-      {"name": "active_power", "regs": [1157], "type": "signed", "factor": 10, "unit": "W"},
-      {"name": "pcc_active_power", "regs": [1160], "type": "signed", "factor": 10, "unit": "W"}
+      {"name": "frequency", "regs": [1156], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+      {"name": "power_active", "regs": [1157], "type": "signed", "factor": 10, "unit": "W"},
+      {"name": "power_grid", "regs": [1160], "type": "signed", "factor": 10, "unit": "W"}
     ]
   },
   "provenance": {

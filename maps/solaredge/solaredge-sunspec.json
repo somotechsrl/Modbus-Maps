@@ -16,18 +16,18 @@
     "class_name": "Loader.ModBus.Solaredge",
     "model": "Sunspec",
     "fields": [
-      {"name": "Iac", "regs": [40071], "output": "Iac", "type": "unsigned", "factor": 1.0, "unit": "A"},
-      {"name": "Iac_SF", "regs": [40075], "output": "Iac_SF", "type": "signed", "factor": 1.0, "unit": "A"},
-      {"name": "Pac", "regs": [40083], "output": "Pac", "type": "unsigned", "factor": 1.0, "unit": "W"},
-      {"name": "Pac_SF", "regs": [40084], "output": "Pac_SF", "type": "signed", "factor": 1.0, "unit": "W"},
-      {"name": "Fac", "regs": [40085], "output": "Fac", "type": "unsigned", "factor": 1.0, "unit": "Hz"},
-      {"name": "Fac_SF", "regs": [40086], "output": "Fac_SF", "type": "signed", "factor": 1.0, "unit": "Hz"},
-      {"name": "Idc", "regs": [40096], "output": "Idc", "type": "unsigned", "factor": 1.0, "unit": "A"},
-      {"name": "Idc_SF", "regs": [40097], "output": "Idc_SF", "type": "signed", "factor": 1.0, "unit": "A"},
-      {"name": "Pdc", "regs": [40100], "output": "Pdc", "type": "unsigned", "factor": 1.0, "unit": "W"},
-      {"name": "Pdc_SF", "regs": [40101], "output": "Pdc_SF", "type": "signed", "factor": 1.0, "unit": "W"},
-      {"name": "Temp", "regs": [40103], "output": "Temp", "type": "unsigned", "factor": 1.0, "unit": "°C"},
-      {"name": "Temp_SF", "regs": [40106], "output": "Temp_SF", "type": "signed", "factor": 1.0, "unit": "°C"}
+      {"name": "current", "regs": [40071], "type": "unsigned", "factor": 1.0, "unit": "A"},
+      {"name": "current_sf", "regs": [40075], "type": "signed", "factor": 1.0, "unit": null},
+      {"name": "power_active", "regs": [40083], "type": "unsigned", "factor": 1.0, "unit": "W"},
+      {"name": "power_active_sf", "regs": [40084], "type": "signed", "factor": 1.0, "unit": null},
+      {"name": "frequency", "regs": [40085], "type": "unsigned", "factor": 1.0, "unit": "Hz"},
+      {"name": "frequency_sf", "regs": [40086], "type": "signed", "factor": 1.0, "unit": null},
+      {"name": "current_dc", "regs": [40096], "type": "unsigned", "factor": 1.0, "unit": "A"},
+      {"name": "current_dc_sf", "regs": [40097], "type": "signed", "factor": 1.0, "unit": null},
+      {"name": "power_dc", "regs": [40100], "type": "unsigned", "factor": 1.0, "unit": "W"},
+      {"name": "power_dc_sf", "regs": [40101], "type": "signed", "factor": 1.0, "unit": null},
+      {"name": "temperature", "regs": [40103], "type": "unsigned", "factor": 1.0, "unit": "°C"},
+      {"name": "temperature_sf", "regs": [40106], "type": "signed", "factor": 1.0, "unit": null}
     ]
   },
   "provenance": {

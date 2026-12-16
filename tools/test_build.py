@@ -215,6 +215,31 @@ class ValidationTest(unittest.TestCase):
         self.assertEqual([(item['name'], item['aliases']) for item in maps], [('acme-meter', ['acme-old', 'acme-older'])])
         self.assertEqual(json.loads(build.bundle([dict(canon, status='draft')]))['maps'], [])
 
+    def test_vocabulary(self):
+        vocabulary = build.load_vocabulary()
+        self.assertEqual(vocabulary.unit('power_active'), 'W')
+        self.assertEqual(vocabulary.unit('voltage_l1_l2'), 'V')
+        self.assertEqual(vocabulary.unit('current_dc_string_12'), 'A')
+        self.assertIsNone(vocabulary.unit('power_active_sf'))
+        self.assertEqual(vocabulary.unit('energy_active_total_unit_2'), 'Wh')
+        self.assertIs(vocabulary.unit('x_vendor_word'), ...)
+        for name in ('Pac', 'active_power', 'current_dc_string_0', 'current_dc_string_01', 'nonsense_sf', 'x_'):
+            with self.subTest(name=name), self.assertRaises(KeyError):
+                vocabulary.unit(name)
+        good = sample(**{'decoder.fields': [{'name': 'voltage_l1', 'regs': [4096, 4097], 'type': 'ulong',
+                                             'factor': 0.1, 'unit': 'V'}]})
+        build.validate_map(good, self.blocked, vocabulary=vocabulary)
+        for field in ({'name': 'v', 'unit': 'V'}, {'name': 'voltage_l1', 'unit': 'kV'}, {'name': 'power_active', 'unit': 'kW'}):
+            bad = copy.deepcopy(good)
+            bad['decoder']['fields'][0].update(field)
+            with self.subTest(field=field), self.assertRaises(build.MapError):
+                build.validate_map(bad, self.blocked, vocabulary=vocabulary)
+        vendor = copy.deepcopy(good)
+        vendor['decoder']['fields'][0].update(name='x_raw_word', unit='kV')
+        build.validate_map(vendor, self.blocked, vocabulary=vocabulary)
+        self.assertEqual(json.loads(build.bundle_v2([good]))['vocabulary'], vocabulary.document)
+        self.assertNotIn('vocabulary', json.loads(build.bundle([good])))
+
     def test_several_reads(self):
         entry = sample(reads=[{'function': 3, 'registers': '4096:4'}, {'function': 1, 'registers': '0:8'}])
         with self.assertRaises(build.MapError):            # field without function, several reads

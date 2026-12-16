@@ -15,15 +15,15 @@
     "kind": "meter",
     "model": "Z-4AI",
     "fields": [
-      {"name": "machine_id", "regs": [0], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "device_model_code", "regs": [0], "type": "unsigned", "factor": 1, "unit": null},
       {"name": "status", "regs": [15], "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "input_1", "regs": [16], "type": "signed", "factor": 1, "unit": null},
-      {"name": "input_2", "regs": [17], "type": "signed", "factor": 1, "unit": null},
-      {"name": "input_3", "regs": [18], "type": "signed", "factor": 1, "unit": null},
-      {"name": "input_4", "regs": [19], "type": "signed", "factor": 1, "unit": null},
-      {"name": "input_type", "regs": [24], "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "firmware_code", "regs": [34], "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "errors", "regs": [35], "type": "unsigned", "factor": 1, "unit": null}
+      {"name": "analog_input_1", "regs": [16], "type": "signed", "factor": 1, "unit": null},
+      {"name": "analog_input_2", "regs": [17], "type": "signed", "factor": 1, "unit": null},
+      {"name": "analog_input_3", "regs": [18], "type": "signed", "factor": 1, "unit": null},
+      {"name": "analog_input_4", "regs": [19], "type": "signed", "factor": 1, "unit": null},
+      {"name": "x_input_type", "regs": [24], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_firmware_code", "regs": [34], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "error_code", "regs": [35], "type": "unsigned", "factor": 1, "unit": null}
     ]
   },
   "writes": [

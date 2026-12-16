@@ -17,16 +17,16 @@
     "fields": [
       {"name": "power_active", "regs": [172, 173], "type": "float_dcba", "factor": 1, "unit": "W"},
       {"name": "power_reactive", "regs": [174, 175], "type": "float_dcba", "factor": 1, "unit": "var"},
-      {"name": "meter_power", "regs": [252, 253], "type": "float_dcba", "factor": 1, "unit": "W"},
-      {"name": "current_dc_1", "regs": [258, 259], "type": "float_dcba", "factor": 1, "unit": "A"},
-      {"name": "power_dc_1", "regs": [260, 261], "type": "float_dcba", "factor": 1, "unit": "W"},
-      {"name": "voltage_dc_1", "regs": [266, 267], "type": "float_dcba", "factor": 1, "unit": "V"},
-      {"name": "current_dc_2", "regs": [268, 269], "type": "float_dcba", "factor": 1, "unit": "A"},
-      {"name": "power_dc_2", "regs": [270, 271], "type": "float_dcba", "factor": 1, "unit": "W"},
-      {"name": "voltage_dc_2", "regs": [276, 277], "type": "float_dcba", "factor": 1, "unit": "V"},
-      {"name": "current_dc_3", "regs": [278, 279], "type": "float_dcba", "factor": 1, "unit": "A"},
-      {"name": "power_dc_3", "regs": [280, 281], "type": "float_dcba", "factor": 1, "unit": "W"},
-      {"name": "energy_day", "regs": [322, 323], "type": "float_dcba", "factor": 0.001, "unit": "kWh"}
+      {"name": "power_grid", "regs": [252, 253], "type": "float_dcba", "factor": 1, "unit": "W"},
+      {"name": "current_dc_mppt_1", "regs": [258, 259], "type": "float_dcba", "factor": 1, "unit": "A"},
+      {"name": "power_dc_mppt_1", "regs": [260, 261], "type": "float_dcba", "factor": 1, "unit": "W"},
+      {"name": "voltage_dc_mppt_1", "regs": [266, 267], "type": "float_dcba", "factor": 1, "unit": "V"},
+      {"name": "current_dc_mppt_2", "regs": [268, 269], "type": "float_dcba", "factor": 1, "unit": "A"},
+      {"name": "power_dc_mppt_2", "regs": [270, 271], "type": "float_dcba", "factor": 1, "unit": "W"},
+      {"name": "voltage_dc_mppt_2", "regs": [276, 277], "type": "float_dcba", "factor": 1, "unit": "V"},
+      {"name": "current_dc_mppt_3", "regs": [278, 279], "type": "float_dcba", "factor": 1, "unit": "A"},
+      {"name": "power_dc_mppt_3", "regs": [280, 281], "type": "float_dcba", "factor": 1, "unit": "W"},
+      {"name": "energy_active_day", "regs": [322, 323], "type": "float_dcba", "factor": 1, "unit": "Wh"}
     ]
   },
   "writes": [

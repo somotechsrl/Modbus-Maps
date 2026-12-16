@@ -14,9 +14,9 @@
     "kind": "meter",
     "model": "HRI-R40",
     "fields": [
-      {"name": "insulation_resistance", "regs": [4608], "type": "unsigned", "factor": 1, "unit": "kOhm"},
-      {"name": "alarm_status", "regs": [4618], "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "network_frequency", "regs": [4622], "type": "unsigned", "factor": 1, "unit": "Hz"}
+      {"name": "insulation_resistance", "regs": [4608], "type": "unsigned", "factor": 1000, "unit": "Ω"},
+      {"name": "x_alarm_status", "regs": [4618], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "frequency", "regs": [4622], "type": "unsigned", "factor": 1, "unit": "Hz"}
     ]
   },
   "provenance": {

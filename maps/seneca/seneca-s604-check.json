@@ -14,10 +14,10 @@
     "kind": "meter",
     "model": "S604",
     "fields": [
-      {"name": "serial_number", "regs": [8192, 8193, 8194, 8195, 8196, 8197], "type": "string", "factor": 1, "unit": null},
-      {"name": "firmware_release", "regs": [8198, 8199], "type": "ulong", "factor": 0.01, "unit": null},
-      {"name": "hardware_version", "regs": [8200, 8201], "type": "ulong", "factor": 0.01, "unit": null},
-      {"name": "model_code", "regs": [8202, 8203], "type": "ulong", "factor": 1, "unit": null}
+      {"name": "device_serial", "regs": [8192, 8193, 8194, 8195, 8196, 8197], "type": "string", "factor": 1, "unit": null},
+      {"name": "x_firmware_release", "regs": [8198, 8199], "type": "ulong", "factor": 0.01, "unit": null},
+      {"name": "hardware_revision", "regs": [8200, 8201], "type": "ulong", "factor": 0.01, "unit": null},
+      {"name": "device_model_code", "regs": [8202, 8203], "type": "ulong", "factor": 1, "unit": null}
     ]
   },
   "provenance": {

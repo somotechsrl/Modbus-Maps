@@ -14,14 +14,14 @@
     "kind": "inverter",
     "model": "SUN2000/SUN5000 (profilo essenziale)",
     "fields": [
-      {"name": "active_power", "regs": [32080, 32081], "type": "long", "factor": 1, "unit": "W"},
-      {"name": "reactive_power", "regs": [32082, 32083], "type": "long", "factor": 1, "unit": "var"},
+      {"name": "power_active", "regs": [32080, 32081], "type": "long", "factor": 1, "unit": "W"},
+      {"name": "power_reactive", "regs": [32082, 32083], "type": "long", "factor": 1, "unit": "var"},
       {"name": "power_factor", "regs": [32084], "type": "signed", "factor": 0.001, "unit": null},
-      {"name": "grid_frequency", "regs": [32085], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+      {"name": "frequency", "regs": [32085], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
       {"name": "efficiency", "regs": [32086], "type": "unsigned", "factor": 0.01, "unit": "%"},
-      {"name": "internal_temperature", "regs": [32087], "type": "signed", "factor": 0.1, "unit": "°C"},
-      {"name": "insulation_resistance", "regs": [32088], "type": "unsigned", "factor": 0.001, "unit": "MΩ"},
-      {"name": "device_status", "regs": [32089], "type": "unsigned", "factor": 1, "unit": null}
+      {"name": "temperature_internal", "regs": [32087], "type": "signed", "factor": 0.1, "unit": "°C"},
+      {"name": "insulation_resistance", "regs": [32088], "type": "unsigned", "factor": 1000, "unit": "Ω"},
+      {"name": "status", "regs": [32089], "type": "unsigned", "factor": 1, "unit": null}
     ]
   },
   "provenance": {

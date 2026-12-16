@@ -10,6 +10,16 @@
   "reads": [
     {"function": 3, "registers": "4096:22 4119 4121 4123 4125 4127 4129 4131 4133:10 4144 4146 4148 4150 4152 4154 4156 4158:12 4174:12 4246:4"}
   ],
+  "writes": [
+    {"name": "reset_energy_counters", "function": 16, "regs": [4528, 4529], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 296768938, "label": "reset"}], "description": "Azzeramento di tutti i contatori di energia: parola alta 11B0h, parola bassa 55AAh (doc. pag. 11, COMANDI)"},
+    {"name": "reset_max_values", "function": 16, "regs": [4530, 4531], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 296900010, "label": "reset"}], "description": "Azzeramento valori massimi: 11B2h + 55AAh (doc. pag. 11)"},
+    {"name": "reset_max_demand", "function": 16, "regs": [4532, 4533], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 297031082, "label": "reset"}], "description": "Azzeramento max demand: 11B4h + 55AAh (doc. pag. 11)"},
+    {"name": "reset_all_values", "function": 16, "regs": [4534, 4535], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 297162154, "label": "reset"}], "description": "Azzeramento di tutti i valori: 11B6h + 55AAh (doc. pag. 11)"},
+    {"name": "ct_ratio", "function": 16, "regs": [4512, 4513], "type": "ulong", "factor": 1, "unit": null, "min": 1, "max": 2000, "description": "Rapporto TA, 1-2000, default 1 (doc. pag. 11, PARAMETRI SETUP)"},
+    {"name": "vt_ratio", "function": 16, "regs": [4514, 4515], "type": "ulong", "factor": 0.1, "unit": null, "min": 0.1, "max": 400, "description": "Rapporto TV: grezzo 1-4000 = 0,1-400,0, default 1 (doc. pag. 11)"},
+    {"name": "pulse_weight", "function": 16, "regs": [4516, 4517], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 1, "label": "0.01 kWh-kvarh/pulse"}, {"value": 2, "label": "0.1 kWh-kvarh/pulse"}, {"value": 3, "label": "1 kWh-kvarh/pulse"}, {"value": 4, "label": "10 kWh-kvarh/pulse"}], "description": "Uscita statica a impulsi: kWh-kvarh per impulso (doc. pag. 11)"},
+    {"name": "neutral_ct_ratio", "function": 16, "regs": [4518, 4519], "type": "ulong", "factor": 1, "unit": null, "min": 1, "max": 2000, "description": "Rapporto TA corrente di neutro, 1-2000, default 1 (doc. pag. 11)"}
+  ],
   "provenance": {
     "sources": [
       {
@@ -36,13 +46,16 @@
       }
     ],
     "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Mappa identica a contrel-emm salvo 13864/13872: da deprecare a favore di contrel-emm, conservando il nome per le configurazioni esistenti. Mappa legacy con letture singole a metà dei valori a 32 bit, come la vecchia contrel-emm. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «discrepanze». Mappa deprecata: blocchi completi corretti; letture parziali da eliminare o allineare a contrel-emm. Rimossa dal pacchetto (status draft) nel cross-check del 2026-12-16: mappa deprecata, duplicata di contrel-emm, con letture di metà valore e registri inesistenti sugli EMM-h; usare contrel-emm.",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Mappa identica a contrel-emm salvo 13864/13872: da deprecare a favore di contrel-emm, conservando il nome per le configurazioni esistenti. Mappa legacy con letture singole a metà dei valori a 32 bit, come la vecchia contrel-emm. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «discrepanze». Mappa deprecata: blocchi completi corretti; letture parziali da eliminare o allineare a contrel-emm. Rimossa dal pacchetto (status draft) nel cross-check del 2026-12-16: mappa deprecata, duplicata di contrel-emm, con letture di metà valore e registri inesistenti sugli EMM-h; usare contrel-emm. Scritture (2026-12-16, da «EMM-h IM150-IU v0.95 e EMM-h-M IM160-U v0.6 (solo scritture identiche nei due documenti)»): Indirizzi esadecimali = PDU a base zero (mappa: 4096 = 1000h). Solo funzione 10h (massimo 4 registri consecutivi); ogni voce è di 2 parole, ordine parole come le letture della mappa (ulong). Comandi di reset: valore a 32 bit = parola alta uguale all'indirizzo del comando + parola bassa 55AAh, come da tabella COMANDI. La mappa cita entrambi i documenti: riportate solo le scritture presenti con gli stessi indirizzi e valori in IM150 e IM160 (pag. 11 in entrambi). Il comando remoto delle uscite DO1/DO2 (11A8h/11AAh) esiste solo in IM150 ed è escluso.",
     "doubts": [
       "Decidere se eliminarla o allinearla a contrel-emm (nuova mappa da documento) dopo il collaudo.",
       "Le letture singole (4119…4156) violano la regola dei valori indivisibili; il collaudo su µD3 di contrel-emm-simplified le ha escluse, indizio che il dispositivo le rifiuta.",
       "Il blocco 4174:12 è documentato solo per la serie EMM-h-M (IM160) in modalità BI-DIR: il µD3 collaudato potrebbe essere una variante h-M.",
       "IM150 non indica il numero massimo di registri per richiesta (il gemello EMC IM154 limita a 32).",
-      "Proposta del cross-check, non applicata: Allineare a contrel-emm («4096:78 4240:4 4246:4», eventualmente divisa in blocchi ≤ 32 registri) oppure togliere le letture singole: «4096:22 4118:16 4134:8 4142:16 4158:12 4174:12 4246:4»."
+      "Proposta del cross-check, non applicata: Allineare a contrel-emm («4096:78 4240:4 4246:4», eventualmente divisa in blocchi ≤ 32 registri) oppure togliere le letture singole: «4096:22 4118:16 4134:8 4142:16 4158:12 4174:12 4246:4».",
+      "[scritture] Valori dei comandi espressi come intero a 32 bit ricavati dalle colonne MSB/LSB della tabella.",
+      "[scritture] Persistenza dei parametri di setup non indicata.",
+      "[scritture] Su EMM-h-M configurato TOT-PAR il comando 11B0h azzera solo i contatori parziali (IM160 pag. 11)."
     ]
   }
 }

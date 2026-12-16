@@ -14,13 +14,13 @@
     "kind": "inverter",
     "model": "Inverter di rete residenziali e commerciali",
     "fields": [
-      {"name": "serial", "regs": [4989, 4990, 4991, 4992, 4993, 4994, 4995, 4996, 4997, 4998], "type": "string", "factor": 1, "unit": null},
+      {"name": "device_serial", "regs": [4989, 4990, 4991, 4992, 4993, 4994, 4995, 4996, 4997, 4998], "type": "string", "factor": 1, "unit": null},
       {"name": "device_type_code", "regs": [4999], "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "nominal_power", "regs": [5000], "type": "unsigned", "factor": 0.1, "unit": "kW"},
-      {"name": "energy_day", "regs": [5002], "type": "unsigned", "factor": 0.1, "unit": "kWh"},
+      {"name": "power_installed", "regs": [5000], "type": "unsigned", "factor": 100, "unit": "W"},
+      {"name": "energy_active_day", "regs": [5002], "type": "unsigned", "factor": 100, "unit": "Wh"},
       {"name": "temperature", "regs": [5007], "type": "signed", "factor": 0.1, "unit": "°C"},
       {"name": "power_apparent", "regs": [5008, 5009], "type": "ulong_cdab", "factor": 1, "unit": "VA"},
-      {"name": "voltage_dc_1", "regs": [5010], "type": "unsigned", "factor": 0.1, "unit": "V"}
+      {"name": "voltage_dc_mppt_1", "regs": [5010], "type": "unsigned", "factor": 0.1, "unit": "V"}
     ]
   },
   "provenance": {

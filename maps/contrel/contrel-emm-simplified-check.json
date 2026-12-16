@@ -14,9 +14,9 @@
     "kind": "meter",
     "model": "EMM Semplificato",
     "fields": [
-      {"name": "voltage_system", "regs": [4096, 4097], "type": "ulong", "factor": 1, "unit": "V"},
-      {"name": "voltage_l1_n", "regs": [4098, 4099], "type": "ulong", "factor": 1, "unit": "V"},
-      {"name": "current_system", "regs": [4110, 4111], "type": "ulong", "factor": 0.001, "unit": "A"}
+      {"name": "voltage", "regs": [4096, 4097], "type": "ulong", "factor": 1, "unit": "V"},
+      {"name": "voltage_l1", "regs": [4098, 4099], "type": "ulong", "factor": 1, "unit": "V"},
+      {"name": "current", "regs": [4110, 4111], "type": "ulong", "factor": 0.001, "unit": "A"}
     ]
   },
   "provenance": {

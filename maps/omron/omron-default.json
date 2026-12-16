@@ -15,16 +15,16 @@
     "class_name": "Loader.ModBus.Omron",
     "model": "Inverter",
     "fields": [
-      {"name": "Pdc", "regs": [23045], "output": "Pdc", "type": "unsigned", "factor": 1.0, "unit": "W"},
-      {"name": "Pac", "regs": [23059], "output": "Pac", "type": "unsigned", "factor": 1.0, "unit": "W"},
-      {"name": "Udc_1", "regs": [23041], "output": "Udc_1", "type": "unsigned", "factor": 0.1, "unit": "V"},
-      {"name": "Pdc_1", "regs": [23045], "output": "Pdc_1", "type": "unsigned", "factor": 1.0, "unit": "W"},
-      {"name": "Idc_1", "regs": [23043], "output": "Idc_1", "type": "unsigned", "factor": 0.1, "unit": "A"},
-      {"name": "Fac", "regs": [23053], "output": "Fac", "type": "unsigned", "factor": 0.01, "unit": "Hz"},
-      {"name": "error_reg65531", "regs": [65531], "output": "error_reg65531", "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "error_reg65532", "regs": [65532], "output": "error_reg65532", "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "error_reg65533", "regs": [65533], "output": "error_reg65533", "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "error_reg65534", "regs": [65534], "output": "error_reg65534", "type": "unsigned", "factor": 1, "unit": null}
+      {"name": "power_dc", "regs": [23045], "type": "unsigned", "factor": 1.0, "unit": "W"},
+      {"name": "power_active", "regs": [23059], "type": "unsigned", "factor": 1.0, "unit": "W"},
+      {"name": "voltage_dc_mppt_1", "regs": [23041], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "power_dc_mppt_1", "regs": [23045], "type": "unsigned", "factor": 1.0, "unit": "W"},
+      {"name": "current_dc_mppt_1", "regs": [23043], "type": "unsigned", "factor": 0.1, "unit": "A"},
+      {"name": "frequency", "regs": [23053], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+      {"name": "x_error_reg65531", "regs": [65531], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_error_reg65532", "regs": [65532], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_error_reg65533", "regs": [65533], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_error_reg65534", "regs": [65534], "type": "unsigned", "factor": 1, "unit": null}
     ]
   },
   "provenance": {

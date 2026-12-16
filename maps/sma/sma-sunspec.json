@@ -15,18 +15,18 @@
     "kind": "inverter",
     "model": "SunSpec 101/103 (int+SF)",
     "fields": [
-      {"name": "current_ac", "regs": [40187], "type": "unsigned", "factor": 1, "unit": "A"},
-      {"name": "current_ac_sf", "regs": [40191], "type": "signed", "factor": 1, "unit": null},
-      {"name": "voltage_l1_n", "regs": [40195], "type": "unsigned", "factor": 1, "unit": "V"},
-      {"name": "voltage_l2_n", "regs": [40196], "type": "unsigned", "factor": 1, "unit": "V"},
-      {"name": "voltage_l3_n", "regs": [40197], "type": "unsigned", "factor": 1, "unit": "V"},
+      {"name": "current", "regs": [40187], "type": "unsigned", "factor": 1, "unit": "A"},
+      {"name": "current_sf", "regs": [40191], "type": "signed", "factor": 1, "unit": null},
+      {"name": "voltage_l1", "regs": [40195], "type": "unsigned", "factor": 1, "unit": "V"},
+      {"name": "voltage_l2", "regs": [40196], "type": "unsigned", "factor": 1, "unit": "V"},
+      {"name": "voltage_l3", "regs": [40197], "type": "unsigned", "factor": 1, "unit": "V"},
       {"name": "voltage_sf", "regs": [40198], "type": "signed", "factor": 1, "unit": null},
-      {"name": "power_ac", "regs": [40199], "type": "signed", "factor": 1, "unit": "W"},
-      {"name": "power_ac_sf", "regs": [40200], "type": "signed", "factor": 1, "unit": null},
+      {"name": "power_active", "regs": [40199], "type": "signed", "factor": 1, "unit": "W"},
+      {"name": "power_active_sf", "regs": [40200], "type": "signed", "factor": 1, "unit": null},
       {"name": "frequency", "regs": [40201], "type": "unsigned", "factor": 1, "unit": "Hz"},
       {"name": "frequency_sf", "regs": [40202], "type": "signed", "factor": 1, "unit": null},
-      {"name": "energy_total", "regs": [40209, 40210], "type": "ulong", "factor": 1, "unit": "Wh"},
-      {"name": "energy_total_sf", "regs": [40211], "type": "signed", "factor": 1, "unit": null},
+      {"name": "energy_active_total", "regs": [40209, 40210], "type": "ulong", "factor": 1, "unit": "Wh"},
+      {"name": "energy_active_total_sf", "regs": [40211], "type": "signed", "factor": 1, "unit": null},
       {"name": "current_dc", "regs": [40212], "type": "unsigned", "factor": 1, "unit": "A"},
       {"name": "current_dc_sf", "regs": [40213], "type": "signed", "factor": 1, "unit": null},
       {"name": "voltage_dc", "regs": [40214], "type": "unsigned", "factor": 1, "unit": "V"},
@@ -37,7 +37,7 @@
       {"name": "temperature_heatsink", "regs": [40219], "type": "signed", "factor": 1, "unit": "°C"},
       {"name": "temperature_sf", "regs": [40222], "type": "signed", "factor": 1, "unit": null},
       {"name": "status", "regs": [40223], "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "status_vendor", "regs": [40224], "type": "unsigned", "factor": 1, "unit": null}
+      {"name": "x_status_vendor", "regs": [40224], "type": "unsigned", "factor": 1, "unit": null}
     ]
   },
   "provenance": {

@@ -14,8 +14,8 @@
     "kind": "meter",
     "model": "EMU-3ea",
     "fields": [
-      {"name": "machine_id", "regs": [0], "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "hw_fw_version", "regs": [1], "type": "unsigned", "factor": 1, "unit": null}
+      {"name": "device_model_code", "regs": [0], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_hw_fw_version", "regs": [1], "type": "unsigned", "factor": 1, "unit": null}
     ]
   },
   "provenance": {

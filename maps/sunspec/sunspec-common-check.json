@@ -15,9 +15,9 @@
     "model": "SunSpec Common",
     "fields": [
       {"name": "sunspec_id", "regs": [40000, 40001], "type": "ulong", "factor": 1, "unit": null},
-      {"name": "common_model_id", "regs": [40002], "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "common_model_length", "regs": [40003], "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "manufacturer", "regs": [40004, 40005, 40006, 40007, 40008, 40009, 40010, 40011, 40012, 40013, 40014, 40015, 40016, 40017, 40018, 40019], "type": "string", "factor": 1, "unit": null}
+      {"name": "sunspec_model_id", "regs": [40002], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "sunspec_model_length", "regs": [40003], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "device_manufacturer", "regs": [40004, 40005, 40006, 40007, 40008, 40009, 40010, 40011, 40012, 40013, 40014, 40015, 40016, 40017, 40018, 40019], "type": "string", "factor": 1, "unit": null}
     ]
   },
   "provenance": {

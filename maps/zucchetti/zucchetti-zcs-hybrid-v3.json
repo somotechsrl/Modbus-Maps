@@ -15,18 +15,18 @@
     "kind": "inverter",
     "model": "ZCS Azzurro HYD V3 (mappa Sofar)",
     "fields": [
-      {"name": "serial_number", "regs": [1093, 1094, 1095, 1096, 1097, 1098, 1099], "type": "string", "factor": 1, "unit": null},
-      {"name": "pv1_voltage", "regs": [1412], "type": "unsigned", "factor": 0.1, "unit": "V"},
-      {"name": "pv1_current", "regs": [1413], "type": "unsigned", "factor": 0.01, "unit": "A"},
-      {"name": "pv1_power", "regs": [1414], "type": "unsigned", "factor": 10, "unit": "W"},
-      {"name": "pv2_voltage", "regs": [1415], "type": "unsigned", "factor": 0.1, "unit": "V"},
-      {"name": "pv2_current", "regs": [1416], "type": "unsigned", "factor": 0.01, "unit": "A"},
-      {"name": "pv2_power", "regs": [1417], "type": "unsigned", "factor": 10, "unit": "W"},
-      {"name": "load_active_power", "regs": [1284], "type": "signed", "factor": 10, "unit": "W"},
-      {"name": "output_frequency", "regs": [1287], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
-      {"name": "load_active_power_l1", "regs": [1292], "type": "signed", "factor": 10, "unit": "W"},
-      {"name": "load_active_power_l2", "regs": [1300], "type": "signed", "factor": 10, "unit": "W"},
-      {"name": "load_active_power_l3", "regs": [1308], "type": "signed", "factor": 10, "unit": "W"}
+      {"name": "device_serial", "regs": [1093, 1094, 1095, 1096, 1097, 1098, 1099], "type": "string", "factor": 1, "unit": null},
+      {"name": "voltage_dc_mppt_1", "regs": [1412], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "current_dc_mppt_1", "regs": [1413], "type": "unsigned", "factor": 0.01, "unit": "A"},
+      {"name": "power_dc_mppt_1", "regs": [1414], "type": "unsigned", "factor": 10, "unit": "W"},
+      {"name": "voltage_dc_mppt_2", "regs": [1415], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "current_dc_mppt_2", "regs": [1416], "type": "unsigned", "factor": 0.01, "unit": "A"},
+      {"name": "power_dc_mppt_2", "regs": [1417], "type": "unsigned", "factor": 10, "unit": "W"},
+      {"name": "power_load", "regs": [1284], "type": "signed", "factor": 10, "unit": "W"},
+      {"name": "frequency", "regs": [1287], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+      {"name": "power_load_l1", "regs": [1292], "type": "signed", "factor": 10, "unit": "W"},
+      {"name": "power_load_l2", "regs": [1300], "type": "signed", "factor": 10, "unit": "W"},
+      {"name": "power_load_l3", "regs": [1308], "type": "signed", "factor": 10, "unit": "W"}
     ]
   },
   "writes": [

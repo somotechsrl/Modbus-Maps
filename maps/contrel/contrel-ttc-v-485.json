@@ -15,13 +15,26 @@
     "kind": "meter",
     "model": "TTC-V-485",
     "fields": [
-      {"name": "device_model", "regs": [0], "output": "device_model", "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "current", "regs": [36, 37], "output": "current", "type": "float_badc", "factor": 1, "unit": "A"},
-      {"name": "diagnostic", "regs": [47], "output": "diagnostic", "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "current_x100", "regs": [49], "output": "current_x100", "type": "signed", "factor": 0.01, "unit": "A"},
-      {"name": "ampere_hour_counter", "regs": [52, 53], "output": "ampere_hour_counter", "type": "float_badc", "factor": 1, "unit": "Ah"}
+      {"name": "device_model", "regs": [0], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "current", "regs": [36, 37], "type": "float_badc", "factor": 1, "unit": "A"},
+      {"name": "x_diagnostic", "regs": [47], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_current_x100", "regs": [49], "type": "signed", "factor": 0.01, "unit": "A"},
+      {"name": "charge_ah_total", "regs": [52, 53], "type": "float_badc", "factor": 1, "unit": "Ah"}
     ]
   },
+  "writes": [
+    {"name": "modbus_address", "function": 6, "regs": [2], "type": "unsigned", "factor": 1, "unit": null, "min": 1, "max": 250, "description": "Indirizzo seriale nodo, 1-250, default 1 (doc. pag. 4, 40003)"},
+    {"name": "response_delay", "function": 6, "regs": [3], "type": "unsigned", "factor": 1, "unit": null, "min": 1, "max": 1000, "description": "Ritardo in cicli macchina, 1-1000 (doc. pag. 4, 40004)"},
+    {"name": "baud_rate", "function": 6, "regs": [4], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 0, "label": "1200"}, {"value": 1, "label": "2400"}, {"value": 2, "label": "4800"}, {"value": 3, "label": "9600"}, {"value": 4, "label": "19200"}, {"value": 5, "label": "38400"}, {"value": 6, "label": "57600"}, {"value": 7, "label": "115200"}], "description": "Velocità seriale, default 1 (doc. pag. 4, 40005)"},
+    {"name": "data_format", "function": 6, "regs": [5], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 0, "label": "8N1"}, {"value": 1, "label": "8O1"}, {"value": 2, "label": "8E1"}], "description": "Formato dati (doc. pag. 4, 40006)"},
+    {"name": "analog_output_start", "function": 6, "regs": [10], "type": "unsigned", "factor": 1, "unit": "mV", "min": 0, "max": 10000, "description": "Uscita analogica, valore di inizio scala 0-10000 mV (doc. pag. 4, 40011)"},
+    {"name": "analog_output_full_scale", "function": 6, "regs": [11], "type": "unsigned", "factor": 1, "unit": "mV", "min": 0, "max": 10000, "description": "Uscita analogica, valore di fondo scala 0-10000 mV, default 10000 (doc. pag. 4, 40012)"},
+    {"name": "integration_time", "function": 6, "regs": [12], "type": "unsigned", "factor": 100, "unit": "ms", "min": 100, "max": 3200, "description": "Tempo di integrazione corrente: 1 = 100 ms ... 32 = 3200 ms (doc. pag. 4, 40013)"},
+    {"name": "ac_ripple_filter", "function": 6, "regs": [13], "type": "unsigned", "factor": 1, "unit": null, "min": 1000, "max": 20000, "description": "Filtro per ondulazione della misura in CA, 1000-20000, default 4096 (doc. pag. 4, 40014)"},
+    {"name": "reset_ampere_hour_counter", "function": 16, "regs": [52, 53], "type": "float_badc", "factor": 1, "unit": null, "values": [{"value": 0, "label": "reset"}], "description": "Azzera il contatore ampere-ora scrivendo 0 (float, 2 parole) (doc. pag. 5, COMANDI, 40053)"},
+    {"name": "reset_max_current", "function": 6, "regs": [54], "type": "signed", "factor": 1, "unit": null, "values": [{"value": 0, "label": "reset"}], "description": "Azzera la corrente massima scrivendo 0 (doc. pag. 5, 40055)"},
+    {"name": "reset_min_current", "function": 6, "regs": [55], "type": "signed", "factor": 1, "unit": null, "values": [{"value": 0, "label": "reset"}], "description": "Azzera la corrente minima scrivendo 0 (doc. pag. 5, 40056)"}
+  ],
   "provenance": {
     "sources": [
       {
@@ -40,11 +53,14 @@
       }
     ],
     "verification": "documento",
-    "notes": "Modelli: TTC-V-485. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Tutti i 5 campi corretti. SHA-256 ricalcolato: coincide.",
+    "notes": "Modelli: TTC-V-485. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Tutti i 5 campi corretti. SHA-256 ricalcolato: coincide. Scritture (2026-12-16, da «TTC-V-485 series AC/DC current transformer - Modbus communication protocol IM-IU v0.1»): Il documento usa indirizzi 4xxxx con base 40001 (40037 = corrente al registro 36 letto dalla mappa). Setup con funzioni 03h/06h, comandi con 06h. Float come le letture della mappa (float_badc).",
     "doubts": [
       "Velocità predefinita codice 1 = 2400 bps secondo la tabella del documento: verificare.",
       "Velocità predefinita confermata dal documento: 40005 DEF 1 = 2400 bps, 8N1.",
-      "Esempio pag. 4: 24h = E422h, 25h = 3E05h → 0x3E05E422 ≈ 0,13 A: «Float» = parola bassa per prima, float_badc corretto («Float Swapped» a 40051)."
+      "Esempio pag. 4: 24h = E422h, 25h = 3E05h → 0x3E05E422 ≈ 0,13 A: «Float» = parola bassa per prima, float_badc corretto («Float Swapped» a 40051).",
+      "[scritture] Ingresso corrente: valori di inizio e fondo scala (40007 e 40009, 2 parole, -50..50 A) documentati ma senza formato (intero o float): non inclusi.",
+      "[scritture] Reset contatore Ah a 2 parole: il documento indica solo 06h; qui function 16 per il valore a 32 bit (0 in ogni ordine di parole).",
+      "[scritture] Persistenza non indicata."
     ]
   }
 }

@@ -16,8 +16,8 @@
     "fields": [
       {"name": "irradiance", "regs": [0], "type": "unsigned", "factor": 0.1, "unit": "W/m²"},
       {"name": "wind_speed", "regs": [3], "type": "unsigned", "factor": 0.1, "unit": "m/s"},
-      {"name": "cell_temperature", "regs": [7], "type": "signed", "factor": 0.1, "unit": "°C"},
-      {"name": "external_temperature_1", "regs": [8], "type": "signed", "factor": 0.1, "unit": "°C"}
+      {"name": "temperature_module", "regs": [7], "type": "signed", "factor": 0.1, "unit": "°C"},
+      {"name": "temperature_ambient", "regs": [8], "type": "signed", "factor": 0.1, "unit": "°C"}
     ]
   },
   "provenance": {

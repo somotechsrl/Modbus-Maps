@@ -14,11 +14,11 @@
     "kind": "inverter",
     "model": "Piko",
     "fields": [
-      {"name": "serial", "regs": [559, 560, 561, 562, 563, 564, 565, 566, 567, 568, 569, 570, 571, 572, 573, 574], "type": "string", "factor": 1, "unit": null},
-      {"name": "power_active_int", "regs": [575], "type": "signed", "factor": 1, "unit": "W"},
-      {"name": "power_scale_factor", "regs": [576], "type": "signed", "factor": 1, "unit": null},
-      {"name": "energy_active_int", "regs": [577, 578], "type": "ulong", "factor": 1, "unit": "Wh"},
-      {"name": "energy_scale_factor", "regs": [579], "type": "signed", "factor": 1, "unit": null}
+      {"name": "device_serial", "regs": [559, 560, 561, 562, 563, 564, 565, 566, 567, 568, 569, 570, 571, 572, 573, 574], "type": "string", "factor": 1, "unit": null},
+      {"name": "x_power_active_integer", "regs": [575], "type": "signed", "factor": 1, "unit": "W"},
+      {"name": "x_power_scale_factor", "regs": [576], "type": "signed", "factor": 1, "unit": null},
+      {"name": "x_energy_active_integer", "regs": [577, 578], "type": "ulong", "factor": 1, "unit": "Wh"},
+      {"name": "x_energy_scale_factor", "regs": [579], "type": "signed", "factor": 1, "unit": null}
     ]
   },
   "provenance": {

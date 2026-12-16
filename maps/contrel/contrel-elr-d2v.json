@@ -15,13 +15,34 @@
     "kind": "meter",
     "model": "ELR-D2V",
     "fields": [
-      {"name": "alarm_led_status", "regs": [4096, 4097], "output": "alarm_led_status", "type": "ulong", "factor": 1, "unit": null},
-      {"name": "trip_led_status", "regs": [4098, 4099], "output": "trip_led_status", "type": "ulong", "factor": 1, "unit": null},
-      {"name": "alarm_relay_status", "regs": [4100, 4101], "output": "alarm_relay_status", "type": "ulong", "factor": 1, "unit": null},
-      {"name": "trip_relay_status", "regs": [4102, 4103], "output": "trip_relay_status", "type": "ulong", "factor": 1, "unit": null},
-      {"name": "leakage_current", "regs": [4104, 4105], "output": "leakage_current", "type": "ulong", "factor": 0.001, "unit": "A"}
+      {"name": "x_alarm_led_status", "regs": [4096, 4097], "type": "ulong", "factor": 1, "unit": null},
+      {"name": "x_trip_led_status", "regs": [4098, 4099], "type": "ulong", "factor": 1, "unit": null},
+      {"name": "x_alarm_relay_status", "regs": [4100, 4101], "type": "ulong", "factor": 1, "unit": null},
+      {"name": "x_trip_relay_status", "regs": [4102, 4103], "type": "ulong", "factor": 1, "unit": null},
+      {"name": "current_leakage", "regs": [4104, 4105], "type": "ulong", "factor": 0.001, "unit": "A"}
     ]
   },
+  "writes": [
+    {"name": "remote_test", "function": 16, "regs": [4352, 4353], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 0, "label": "off"}, {"value": 1, "label": "on"}], "description": "Test a distanza (doc. pag. 6, COMANDI)"},
+    {"name": "remote_reset", "function": 16, "regs": [4354, 4355], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 0, "label": "off"}, {"value": 1, "label": "on"}], "description": "Ripristino a distanza (doc. pag. 6, COMANDI)"},
+    {"name": "reset_mode", "function": 16, "regs": [4370, 4371], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 0, "label": "automatic"}, {"value": 1, "label": "manual"}], "description": "Modalità di ripristino (doc. pag. 7)"},
+    {"name": "trip_delay_code", "function": 16, "regs": [4372, 4373], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 0, "label": "20 ms"}, {"value": 1, "label": "100 ms"}, {"value": 2, "label": "200 ms"}, {"value": 3, "label": "300 ms"}, {"value": 4, "label": "400 ms"}, {"value": 5, "label": "500 ms"}, {"value": 6, "label": "750 ms"}, {"value": 7, "label": "1000 ms"}, {"value": 8, "label": "2000 ms"}, {"value": 9, "label": "3000 ms"}, {"value": 10, "label": "4000 ms"}, {"value": 11, "label": "5000 ms"}, {"value": 12, "label": "10000 ms"}], "description": "Ritardo intervento, codice indice (doc. pag. 7)"},
+    {"name": "trip_current_code", "function": 16, "regs": [4374, 4375], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 0, "label": "30 mA"}, {"value": 1, "label": "50 mA"}, {"value": 2, "label": "75 mA"}, {"value": 3, "label": "100 mA"}, {"value": 4, "label": "200 mA"}, {"value": 5, "label": "300 mA"}, {"value": 6, "label": "400 mA"}, {"value": 7, "label": "500 mA"}, {"value": 8, "label": "600 mA"}, {"value": 9, "label": "700 mA"}, {"value": 10, "label": "800 mA"}, {"value": 11, "label": "900 mA"}, {"value": 12, "label": "1000 mA"}, {"value": 13, "label": "2000 mA"}, {"value": 14, "label": "3000 mA"}, {"value": 15, "label": "4000 mA"}, {"value": 16, "label": "5000 mA"}, {"value": 17, "label": "6000 mA"}, {"value": 18, "label": "7000 mA"}, {"value": 19, "label": "8000 mA"}, {"value": 20, "label": "9000 mA"}, {"value": 21, "label": "10000 mA"}, {"value": 22, "label": "15000 mA"}, {"value": 23, "label": "20000 mA"}, {"value": 24, "label": "25000 mA"}, {"value": 25, "label": "30000 mA"}], "description": "Corrente di guasto verso terra, codice indice (doc. pag. 7)"},
+    {"name": "relay_fail_safe", "function": 16, "regs": [4376, 4377], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 0, "label": "off"}, {"value": 1, "label": "on"}], "description": "Sicurezza positiva relè (doc. pag. 7)"},
+    {"name": "reclosure_attempts", "function": 16, "regs": [4378, 4379], "type": "ulong", "factor": 1, "unit": null, "min": 3, "max": 6, "description": "Numero tentativi di richiusura 3-6 (doc. pag. 7)"},
+    {"name": "alarm_setpoint", "function": 16, "regs": [4380, 4381], "type": "ulong", "factor": 1, "unit": "%", "description": "Set-point preallarme in % della corrente di trip: 0=OFF oppure 50 o più (doc. pag. 7)"},
+    {"name": "trip_setpoint", "function": 16, "regs": [4382, 4383], "type": "ulong", "factor": 1, "unit": "%", "description": "Set-point intervento, valore documentato 80 % (doc. pag. 7)"},
+    {"name": "hysteresis", "function": 16, "regs": [4384, 4385], "type": "ulong", "factor": 1, "unit": "%", "min": 0, "max": 25, "description": "Isteresi 0-25 % (doc. pag. 7)"},
+    {"name": "filter", "function": 16, "regs": [4386, 4387], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 0, "label": "off"}, {"value": 1, "label": "on"}], "description": "Filtro (doc. pag. 7)"},
+    {"name": "language", "function": 16, "regs": [4388, 4389], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 0, "label": "English"}, {"value": 1, "label": "Italiano"}, {"value": 2, "label": "Francais"}, {"value": 3, "label": "Espanol"}, {"value": 4, "label": "Deutsch"}], "description": "Lingua display (doc. pag. 7)"},
+    {"name": "low_backlight_delay_code", "function": 16, "regs": [4390, 4391], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 0, "label": "ON"}, {"value": 1, "label": "15 s"}, {"value": 2, "label": "30 s"}, {"value": 3, "label": "45 s"}, {"value": 4, "label": "60 s"}, {"value": 5, "label": "120 s"}, {"value": 6, "label": "180 s"}, {"value": 7, "label": "240 s"}, {"value": 8, "label": "300 s"}, {"value": 9, "label": "600 s"}, {"value": 10, "label": "900 s"}, {"value": 11, "label": "1800 s"}, {"value": 12, "label": "2700 s"}, {"value": 13, "label": "3600 s"}], "description": "Ritardo retroilluminazione bassa, codice indice (doc. pag. 7)"},
+    {"name": "default_page_return_code", "function": 16, "regs": [4392, 4393], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 0, "label": "ON"}, {"value": 1, "label": "15 s"}, {"value": 2, "label": "30 s"}, {"value": 3, "label": "45 s"}, {"value": 4, "label": "60 s"}, {"value": 5, "label": "120 s"}, {"value": 6, "label": "180 s"}, {"value": 7, "label": "240 s"}, {"value": 8, "label": "300 s"}, {"value": 9, "label": "600 s"}, {"value": 10, "label": "900 s"}, {"value": 11, "label": "1800 s"}, {"value": 12, "label": "2700 s"}, {"value": 13, "label": "3600 s"}], "description": "Ritorno alla pagina predefinita, codice indice (doc. pag. 7)"},
+    {"name": "modbus_address", "function": 16, "regs": [4400, 4401], "type": "ulong", "factor": 1, "unit": null, "min": 1, "max": 247, "description": "Indirizzo seriale 1-247 (doc. pag. 7)"},
+    {"name": "baud_rate", "function": 16, "regs": [4402, 4403], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 0, "label": "4800"}, {"value": 1, "label": "9600"}, {"value": 2, "label": "19200"}, {"value": 3, "label": "38400"}, {"value": 4, "label": "57600"}, {"value": 5, "label": "115200"}], "description": "Velocità seriale (doc. pag. 7)"},
+    {"name": "data_format", "function": 16, "regs": [4404, 4405], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 0, "label": "8 bit, no parity"}, {"value": 1, "label": "8 bit, even"}, {"value": 2, "label": "8 bit, odd"}], "description": "Formato dati (doc. pag. 7)"},
+    {"name": "stop_bits", "function": 16, "regs": [4406, 4407], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 0, "label": "1"}, {"value": 1, "label": "2"}], "description": "Bit di stop (doc. pag. 7)"},
+    {"name": "save_settings", "function": 16, "regs": [4408, 4409], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 1, "label": "save"}], "description": "Salvataggio parametri: scrivere 1 (doc. pag. 7)"}
+  ],
   "provenance": {
     "sources": [
       {
@@ -40,10 +61,14 @@
       }
     ],
     "verification": "documento",
-    "notes": "Modelli: ELR-D2V. Parametri seriali predefiniti non indicati dal documento. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Tutti i 5 campi corretti. SHA-256 ricalcolato: coincide.",
+    "notes": "Modelli: ELR-D2V. Parametri seriali predefiniti non indicati dal documento. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Tutti i 5 campi corretti. SHA-256 ricalcolato: coincide. Scritture (2026-12-16, da «ELR-D2 earth leakage relay - Modbus communication protocol IM190-IU v0.11»): Indirizzi esadecimali del documento = PDU a base zero (mappa: 4096 = 1000h). Solo funzione 10h (massimo 2 registri consecutivi), ogni parametro di 2 parole; ordine parole come nelle letture (ulong). Esclusa 'Ripristina setup' 1200h (ripristino di fabbrica). I parametri di setup in scrittura (1112h-1136h) sono a indirizzi diversi dalle copie di sola lettura (1010h-1036h); il registro 1138h 'Enable setting saving' sembra necessario per renderli permanenti.",
     "doubts": [
       "Corrispondenza ELR-D2 / ELR-D2V dedotta: le pagine prodotto che collegavano i documenti non esistono più.",
-      "Corrispondenza ELR-D2 / ELR-D2V non risolvibile dal documento."
+      "Corrispondenza ELR-D2 / ELR-D2V non risolvibile dal documento.",
+      "[scritture] Persistenza: il documento indica solo il comando di salvataggio 1138h, senza dire esplicitamente che senza di esso le modifiche siano volatili.",
+      "[scritture] In lettura (1034h/1036h) le etichette 'Stop bits' e 'Data format' sono invertite rispetto al setup (1134h formato dati, 1136h bit di stop): usato il setup.",
+      "[scritture] Set-point intervento: documentato solo il valore 80 %, senza intervallo.",
+      "[scritture] Ripristino/test a distanza: significato di 0=OFF non chiarito (comando a impulso o stato)."
     ]
   }
 }
