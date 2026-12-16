@@ -61,7 +61,15 @@ class RepositoryTest(unittest.TestCase):
         names = [item['name'] for item in document['maps']]
         self.assertEqual(names, sorted(names))
         self.assertTrue(all(set(build.PACKAGE_KEYS) <= set(item) <= set(build.PACKAGE_KEYS) | set(build.OPTIONAL_KEYS)
-                            for item in document['maps']))
+                            for item in document['maps'] if build.ALIAS_OF not in item))
+        # One definition per map: every alias is a compatibility entry naming its canonical map.
+        canonical = {item['name']: item for item in document['maps'] if build.ALIAS_OF not in item}
+        for item in document['maps']:
+            if build.ALIAS_OF in item:
+                target = canonical[item[build.ALIAS_OF]]
+                self.assertIn(item['name'], target['aliases'])
+                self.assertEqual(item['modbus'], target['modbus'])
+                self.assertNotIn('aliases', item)
         # Every check link of the bundle points at a map of the same bundle.
         names = {item['name'] for item in document['maps']}
         self.assertTrue(all(item['check'] in names for item in document['maps'] if 'check' in item))
@@ -180,6 +188,25 @@ class ValidationTest(unittest.TestCase):
         self.assertTrue(build.check_links([full, dict(quick, check='acme-meter')]))  # chained check
         self.assertTrue(build.check_links([full, dict(quick, status='draft')]))      # not published
         self.assertEqual(json.loads(build.bundle([full, quick]))['maps'][0]['check'], 'acme-meter-check')
+
+    def test_aliases_give_one_definition(self):
+        canon = sample(aliases=['acme-old', 'acme-older'])
+        self.check(canon)
+        for value in ([], ['acme-meter'], ['Acme'], ['acme-old', 'acme-old'], 'acme-old'):
+            with self.subTest(value=value), self.assertRaises(build.MapError):
+                self.check(sample(aliases=value))
+        other = sample(name='acme-other', directory='acme/other')
+        self.assertEqual(build.check_links([canon, other]), [])
+        self.assertTrue(build.check_links([canon, dict(other, name='acme-old')]))         # alias is a map name
+        self.assertTrue(build.check_links([canon, dict(other, aliases=['acme-old'])]))    # alias owned twice
+        quick = sample(name='acme-meter-check', aliases=['acme-legacy-check'])
+        self.assertTrue(build.check_links([dict(other, check='acme-legacy-check'), quick]))  # check via alias
+        maps = json.loads(build.bundle([canon]))['maps']
+        self.assertEqual([item['name'] for item in maps], ['acme-meter', 'acme-old', 'acme-older'])
+        self.assertEqual(maps[0]['aliases'], ['acme-old', 'acme-older'])
+        self.assertEqual((maps[1]['alias_of'], maps[1]['modbus'], maps[1]['directory']),
+                         ('acme-meter', canon['modbus'], 'acme/old'))
+        self.assertEqual(json.loads(build.bundle([dict(canon, status='draft')]))['maps'], [])
 
     def test_missing_private_list_is_refused_for_releases(self):
         with self.assertRaises(build.MapError):

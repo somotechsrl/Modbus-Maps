@@ -6,7 +6,7 @@
   "model": "TTC-V-485",
   "description": "Trasformatore di corrente AC/DC TTC-V-485: corrente float32 (parola bassa per prima, confermata dall’esempio) e contatore Ah.",
   "status": "active",
-  "check": "contrel-ttc-v-485-check",
+  "check": "contrel-id-check",
   "modbus": {
     "function": 3,
     "registers": "0 36:2 47 49 52:2",

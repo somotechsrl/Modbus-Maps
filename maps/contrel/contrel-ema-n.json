@@ -3,8 +3,8 @@
   "directory": "contrel/ema-n",
   "family": "contrel",
   "firm": "Contrel",
-  "model": "EMA serie N",
-  "description": "Analizzatori EMA serie N (IM145.1, Modbus RTU e TCP): stessa mappa degli EMS-D6/EMS-96.",
+  "model": "EMA/EMS serie N (EMA-N, EMS-D6, EMS-96)",
+  "description": "Analizzatori Contrel serie N: EMA-N, EMS-D6, EMS-96 (IM145.1, Modbus RTU e TCP): tensioni, correnti, potenze, THD ed energie.",
   "status": "active",
   "modbus": {
     "function": 3,
@@ -58,6 +58,16 @@
         "path": "proposals/contrel/contrel-maps.json",
         "commit": null,
         "sha256": "f55e955ffb2c8eb0e3fd1b51fe6db0841c4f91dba13e2a937ccb967714f08806"
+      },
+      {
+        "project": "NoWireOS-U",
+        "path": "shared/drivers/catalog.json",
+        "commit": "00d92944148de954e228d99d0bcd9f0c48059043"
+      },
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "fieldbus_toolkit/catalog.json",
+        "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
       }
     ],
     "documents": [
@@ -66,16 +76,36 @@
         "url": "https://web.archive.org/web/20240801145222id_/http://contrel.it/data/products/protocol/ModbusProtocolEMSD6IM145.1-Uv1.3.pdf",
         "original_url": "http://contrel.it/data/products/protocol/ModbusProtocolEMSD6IM145.1-Uv1.3.pdf",
         "sha256": "8646d5a1fe451b6368e6869f6b4dc15d8fcef8c3112eac080d1cfafc82187021"
+      },
+      {
+        "title": "Modbus-RTU communication protocol for EMS-96 IM166-U v1.3 (firmware 100 or higher)",
+        "url": "https://web.archive.org/web/20210305024632id_/http://contrel.it/data/products/protocol/ModbusProtocolEMS96IM166-Uv1.3.pdf",
+        "sha256": "3c5a964f26ddbf4b5c0f75bd793b49a62c1ce8b714c691125e15562e55e4f1a0"
+      },
+      {
+        "title": "EMA Electrical multifunction analyzer recorder - Communication protocol ASCII/Modbus-RTU IM145-U v6.6 (firmware X.11.25)",
+        "url": "https://web.archive.org/web/20240801140639id_/http://contrel.it/data/products/protocol/ModbusProtocolEMAIM145-Uv6.6.pdf",
+        "sha256": "5068688ceec958ce557e5f732de7762b109aac95cbc0fd352544abed3ce2ca00"
       }
     ],
     "verification": "documento",
-    "notes": "Modelli: EMA-D6, EMA-90N, EMA-11N. Parametri seriali predefiniti non indicati dal documento. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Campi a campione (system_voltage, line_current_l1, system_power_factor, system_active_power, temperature, system_active_energy_in) e poi tutti: corretti. SHA-256 ricalcolato: coincide.",
+    "notes": "Modelli: EMA-D6, EMA-90N, EMA-11N. Parametri seriali predefiniti non indicati dal documento. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Campi a campione (system_voltage, line_current_l1, system_power_factor, system_active_power, temperature, system_active_energy_in) e poi tutti: corretti. SHA-256 ricalcolato: coincide. Definizione unica (2026-12-16) della serie EMA/EMS N (IM145.1): contrel-ems era identica; contrel-ema ed eteco-ema leggevano lo stesso dispositivo con blocchi in parte non documentati o a metà valore, mai decodificati: restano come alias e leggono ora questa mappa.",
     "doubts": [
       "Come contrel-ems: unità con LMH=1, blocco float escluso.",
       "LMH=1 confermato come predefinito (50B0h, pag. 25: «1: MEDIUM … [Default]»): dubbio risolto.",
       "Incoerenza del documento: 50B0h descrive le energie con LMH=1 come «100k Wh», la tabella pag. 10 come 100·Wh; la nota sul riavvolgimento (1 000 000 000 × 100·Wh = 100 000 000 kWh) conferma la tabella e quindi factor 100 Wh.",
-      "Blocco float A00h: ordine delle parole ancora non indicato (dubbio non risolto)."
+      "Blocco float A00h: ordine delle parole ancora non indicato (dubbio non risolto).",
+      "[contrel-ems] Unità del blocco intero dipendenti dall’impostazione LMH: la mappa assume LMH=1 (predefinito).",
+      "[contrel-ems] Blocco float A00h escluso: ordine delle parole non indicato.",
+      "[contrel-ems] EMS-96 ha un proprio documento IM166-U v1.3 (firmware 100+): in esso non esistono 10D6h/10D8h (DO/DI STATE) e la corrente di neutro è «Signed». Su EMS-96 con quel firmware il blocco 4310:4 rischia l’eccezione 02.",
+      "[contrel-ems] Proposta del cross-check, non applicata: Per EMS-96 (IM166) togliere «4310:4» o creare una mappa dedicata.",
+      "Gli alias contrel-ema ed eteco-ema leggevano anche medie (13826+), stato delle uscite digitali (20672/20688) e numero di serie (16384), mai decodificati: non sono più letti; il numero di serie si legge con contrel-ema-n-check."
     ]
   },
-  "check": "contrel-ems-check"
+  "check": "contrel-ema-n-check",
+  "aliases": [
+    "contrel-ems",
+    "contrel-ema",
+    "eteco-ema"
+  ]
 }

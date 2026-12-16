@@ -6,7 +6,7 @@
   "model": "EMU-3ea",
   "description": "Analizzatore trifase EMU-3ea (IM192): energie int64 e misure float32.",
   "status": "active",
-  "check": "contrel-emu-3ea-check",
+  "check": "contrel-id-check",
   "modbus": {
     "function": 3,
     "registers": "0 2 256:4 272:4 288:4 304:4 320:4 336:4 352:4 358:6 366:6 374:8 384:8 398:2 406:10 424:2 484:2",

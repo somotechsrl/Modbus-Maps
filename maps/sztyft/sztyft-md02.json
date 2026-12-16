@@ -3,8 +3,8 @@
   "directory": "sztyft/md02",
   "family": "sztyft",
   "firm": "SZYFT",
-  "model": "MD02",
-  "description": "RS485 Temperature/Humidity Sensor",
+  "model": "XY-MD02 (SHT20)",
+  "description": "Trasmettitore RS485 di temperatura e umidità XY-MD02 (sensore SHT20)",
   "status": "active",
   "modbus": {
     "function": 4,
@@ -45,11 +45,15 @@
       }
     ],
     "verification": "documento",
-    "notes": "Testo «description» corretto: «RS485 Tempereture/Humidity Sensor» → «RS485 Temperature/Humidity Sensor». Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Sensore: la mini-mappa di check coincide con la mappa. Le due mappe md02 e sht20 descrivono con ogni probabilità lo stesso modulo.",
+    "notes": "Testo «description» corretto: «RS485 Tempereture/Humidity Sensor» → «RS485 Temperature/Humidity Sensor». Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Sensore: la mini-mappa di check coincide con la mappa. Le due mappe md02 e sht20 descrivono con ogni probabilità lo stesso modulo. Definizione unica: sztyft-sht20 era identica (il trasmettitore XY-MD02 usa il sensore SHT20).",
     "doubts": [
       "Il costruttore del modulo generico XY-MD02 non pubblica documenti propri: il manuale è una copia diffusa da terzi.",
       "Scala dell'umidità ×0,1 dedotta dalla risoluzione dichiarata (0,1 %RH); l'esempio della risposta di umidità è troncato.",
-      "Il marchio «SZYFT» non è stato trovato nei documenti; il modulo è identificato dal codice XY-MD02 con sensore SHT20."
+      "Il marchio «SZYFT» non è stato trovato nei documenti; il modulo è identificato dal codice XY-MD02 con sensore SHT20.",
+      "[sztyft-sht20] Per «sztyft-sht20» si presume lo stesso protocollo del trasmettitore XY-MD02 basato su SHT20 (stessa funzione e stessi registri): verificare il modello effettivo installato."
     ]
-  }
+  },
+  "aliases": [
+    "sztyft-sht20"
+  ]
 }

@@ -36,8 +36,11 @@ SCAN_SUFFIXES = {'.json', '.md', '.py', '.txt', '.yml', '.yaml', '.toml', '.cfg'
 
 SCHEMA_VERSION = 1
 PACKAGE_KEYS = ('name', 'directory', 'family', 'firm', 'model', 'description', 'modbus', 'status')
-# Optional link from a full map to its quick-check map (published as well).
-OPTIONAL_KEYS = ('check',)
+# Optional link from a full map to its quick-check map (published as well) and former
+# names of the same definition (aliases), so that one map has one definition only.
+OPTIONAL_KEYS = ('check', 'aliases')
+# Generated in the bundle only: compatibility entry of an alias -> canonical name.
+ALIAS_OF = 'alias_of'
 MAP_KEYS = set(PACKAGE_KEYS) | set(OPTIONAL_KEYS) | {'provenance'}
 MODBUS_KEYS = {'function', 'registers', 'source', 'extent', 'decoder'}
 DECODER_KEYS = {'kind', 'class_name', 'model', 'rated_power_w', 'fields'}
@@ -209,6 +212,11 @@ def validate_map(entry: dict, blocked: list[re.Pattern], path: Path | None = Non
     if 'check' in entry and (not isinstance(entry['check'], str) or not NAME.fullmatch(entry['check'])
                              or entry['check'] == name):
         raise MapError('check deve indicare il nome di un\'altra mappa')
+    if 'aliases' in entry:
+        aliases = entry['aliases']
+        if not isinstance(aliases, list) or not aliases or len(set(map(str, aliases))) != len(aliases) \
+                or not all(isinstance(alias, str) and NAME.fullmatch(alias) and alias != name for alias in aliases):
+            raise MapError('aliases deve essere una lista di nomi diversi dal nome della mappa')
 
     modbus = entry['modbus']
     _keys(modbus, MODBUS_KEYS, 'modbus')
@@ -343,7 +351,19 @@ def check_links(maps: list[dict]) -> list[str]:
     """``check`` names an existing quick-check map, published whenever the full map is."""
     by_name = {entry['name']: entry for entry in maps}
     errors = []
+    owners = {}
     for entry in maps:
+        for alias in entry.get('aliases', []):
+            if alias in by_name:
+                errors.append(f'{entry["name"]}: l\'alias {alias!r} è il nome di una mappa')
+            elif alias in owners:
+                errors.append(f'{entry["name"]}: l\'alias {alias!r} è già di {owners[alias]!r}')
+            owners[alias] = entry['name']
+    for entry in maps:
+        if entry.get('check') in owners:
+            errors.append(f'{entry["name"]}: check indica l\'alias {entry["check"]!r}, '
+                          f'usare il nome canonico {owners[entry["check"]]!r}')
+            continue
         target = by_name.get(entry.get('check'))
         if 'check' not in entry:
             continue
@@ -356,9 +376,24 @@ def check_links(maps: list[dict]) -> list[str]:
     return errors
 
 
+def alias_entry(entry: dict, alias: str) -> dict:
+    """Compatibility entry of an alias: the canonical definition under the former name.
+
+    Consumers that do not resolve ``aliases`` yet keep finding the configured name;
+    ``alias_of`` names the canonical map.
+    """
+    copy = {key: entry[key] for key in (*PACKAGE_KEYS, 'check') if key in entry}
+    family = entry['family']
+    copy.update(name=alias, directory=f'{family}/{alias.removeprefix(family + "-")}', **{ALIAS_OF: entry['name']})
+    return copy
+
+
 def bundle(maps: list[dict]) -> bytes:
-    published = [{key: entry[key] for key in (*PACKAGE_KEYS, *OPTIONAL_KEYS) if key in entry}
-                 for entry in maps if entry['status'] in PUBLISHED]
+    published = []
+    for entry in maps:
+        if entry['status'] in PUBLISHED:
+            published.append({key: entry[key] for key in (*PACKAGE_KEYS, *OPTIONAL_KEYS) if key in entry})
+            published += [alias_entry(entry, alias) for alias in entry.get('aliases', [])]
     published.sort(key=lambda item: item['name'])
     return canonical({'schema_version': SCHEMA_VERSION, 'maps': published})
 
@@ -412,8 +447,9 @@ def main() -> int:
             print(f'AVVISO: elenco privato delle parole vietate assente ({private_words_path()})', file=sys.stderr)
         maps = validate(require_words=args.release)
         if args.check:
-            published = sum(entry['status'] in PUBLISHED for entry in maps)
-            print(f'{len(maps)} mappe valide, {published} nel pacchetto')
+            published = [entry for entry in maps if entry['status'] in PUBLISHED]
+            aliases = sum(len(entry.get('aliases', [])) for entry in published)
+            print(f'{len(maps)} mappe valide, {len(published)} nel pacchetto (+{aliases} alias di compatibilità)')
             return 0
         manifest_path, _ = build(args.output, args.source_commit or git_commit(), args.release)
     except MapError as error:

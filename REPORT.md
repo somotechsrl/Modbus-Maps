@@ -477,3 +477,26 @@ di campi. Dettagli, blocco per blocco, nelle `notes` e nei `doubts` di ogni file
    `tools/build.py` nel pacchetto.
 3. Consumatori: con `class_name` valorizzato su più mappe, l'importazione PVPortal dei profili
    va adeguata (§6.10) prima di usare questi decoder lato server.
+
+## 8. Definizioni uniche e alias (2026-12-16)
+
+Una mappa, una definizione: i doppioni sono stati uniti e i nomi precedenti sono diventati
+`aliases` della definizione canonica (file sorgente rimossi, storia in Git). Nel pacchetto ogni
+alias è ancora presente come voce di compatibilità (`alias_of`), così le configurazioni dei
+datalogger e i profili di Fieldbus-Toolkit che usano il nome vecchio continuano a funzionare.
+
+| Definizione canonica | Alias | Motivo |
+|---|---|---|
+| `contrel-ema-n` | `contrel-ems`, `contrel-ema`, `eteco-ema` | stessa serie EMA/EMS N (IM145.1); `contrel-ems` identica; `contrel-ema` ed `eteco-ema` leggevano anche registri mai decodificati (medie, uscite digitali, seriale), ora non più letti |
+| `contrel-ema-n-check` | `contrel-ems-check`, `contrel-ema-check`, `eteco-ema-check` | stesso numero di serie (16384) |
+| `contrel-id-check` | `contrel-emu-3ea-check`, `contrel-ttc-v-485-check` | stessa richiesta `0:2` (identificativo e versione) |
+| `contrel-emm` | `contrel-emm-pv` | vecchia mappa EMM errata, prima `draft`: torna nel pacchetto come alias della mappa corretta |
+| `sztyft-md02` | `sztyft-sht20` | identiche (trasmettitore XY-MD02 con sensore SHT20) |
+
+Non sono doppioni, e restano distinte: mappe con blocchi inclusi in altre ma per dispositivi o
+profili diversi (`contrel-ctt4`/`ctt8`, `huawei-default`/`-2023`/`minimal-2023`, `contrel-emm`/
+`contrel-emm-simplified`, `siel-csp-12`/`siel-dsp-soleil`) e mappe di check con la stessa
+richiesta ma significato diverso (per esempio `4096:16` su EMM, EMC, EMM-dc, EMS-D3).
+
+Consumatori: quando sapranno risolvere `aliases`/`alias_of` (per esempio migrando i profili al
+nome canonico), le voci di compatibilità si potranno togliere dal pacchetto.
