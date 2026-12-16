@@ -562,3 +562,11 @@ con gli stessi nomi, unità e ordine; tradotte descrizioni, classi e regole. `bu
 verifica l'allineamento dei due set; asset di release `fields.en.json`.
 File rinominati: `config/fields_it.json` (italiano, `"language": "it"`) e `config/fields_en.json`
 (inglese); asset di release con gli stessi nomi.
+
+Confronto con i nomi standard di IOTGate (16 dicembre 2026): `battery_voltage` e
+`battery_current` → `voltage_battery` e `current_battery` (prima la grandezza; unica mappa:
+solis-hybrid); aggiunti `power_battery_charge` e `power_battery_discharge` (non negativi);
+descrizioni e regola che distinguono `energy_active_import/export` (contatore al proprio punto
+di misura) da `energy_grid_import/export` (punto di scambio visto da inverter o accumulo);
+regola sull'unità solo fisica (null per testi, codici e stati; istanti in secondi epoch Unix).
+`cos_phi` resta distinto da `power_factor` (sfasamento contro fattore di potenza vero).
