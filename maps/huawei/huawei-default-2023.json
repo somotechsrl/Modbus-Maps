@@ -1,0 +1,41 @@
+{
+  "name": "huawei-default-2023",
+  "directory": "huawei/default-2023",
+  "family": "huawei",
+  "firm": "HUAWEI",
+  "model": "SUN2000/SUN5000 (profilo essenziale)",
+  "description": "Profilo di telemetria essenziale verificato sulle definizioni Modbus Huawei",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "32000 32002 32003:2 32008 32009 32010 32016:16 32064:2 32080:2 32084:2 37113:2",
+    "source": "https://support.huawei.com/enterprise/en/doc/EDOC1100480329"
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "NoWireOS-U",
+        "path": "shared/drivers/catalog.json",
+        "commit": "00d92944148de954e228d99d0bcd9f0c48059043"
+      },
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "fieldbus_toolkit/catalog.json",
+        "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
+      },
+      {
+        "project": "PVPortal",
+        "path": "pvportal/native_drivers/modbus.py",
+        "commit": "b4aec03062a9202d859cc6ef6c67a2826f9467a6"
+      }
+    ],
+    "documents": [
+      {
+        "title": "Profilo di telemetria essenziale verificato sulle definizioni Modbus Huawei",
+        "url": "https://support.huawei.com/enterprise/en/doc/EDOC1100480329"
+      }
+    ],
+    "verification": "documento",
+    "notes": "PVPortal decodifica questa mappa con Loader.ModBus.Huawei (associazione: README PVPortal): 81 definizioni, 78 esprimibili come campi decoder, 19 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare)."
+  }
+}

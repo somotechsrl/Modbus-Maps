@@ -1,0 +1,35 @@
+{
+  "name": "huawei-default",
+  "directory": "huawei/default",
+  "family": "huawei",
+  "firm": "HUAWEI",
+  "model": "SUN2000/SUN5000",
+  "description": "Mappa unificata per inverter Huawei legacy, 2019 e 2023",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "30015:20 32000 32002 32003:2 32008 32009 32010 32016:16 32064:2 32080:2 32084:2 32153:10 32214:4 32262:12 32283:5 32290:2 32294:2 32298:10 37113:2",
+    "source": "https://support.huawei.com/enterprise/en/doc/EDOC1100480329"
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "NoWireOS-U",
+        "path": "shared/drivers/catalog.json",
+        "commit": "00d92944148de954e228d99d0bcd9f0c48059043"
+      },
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "fieldbus_toolkit/catalog.json",
+        "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
+      }
+    ],
+    "documents": [
+      {
+        "title": "Mappa unificata per inverter Huawei legacy, 2019 e 2023",
+        "url": "https://support.huawei.com/enterprise/en/doc/EDOC1100480329"
+      }
+    ],
+    "verification": "documento"
+  }
+}

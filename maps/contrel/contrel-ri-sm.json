@@ -1,0 +1,48 @@
+{
+  "name": "contrel-ri-sm",
+  "directory": "contrel/ri-sm",
+  "family": "contrel",
+  "firm": "Contrel",
+  "model": "RI-SM / RI-R44",
+  "description": "Controllori d’isolamento RI-SM e RI-R44 (IM173): resistenza d’isolamento e stato.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "4608:4 4616:2 4688:2 4696:2",
+    "source": "Modbus RTU communication protocol for RI-SM and RI-R44 series IM173-U v0.8, http://contrel.it/data/products/protocol/ModbusProtocolRISMIM173-Uv0.8.pdf",
+    "decoder": {
+      "kind": "meter",
+      "model": "RI-SM / RI-R44",
+      "fields": [
+        {"name": "insulation_resistance", "regs": [4608, 4609], "output": "insulation_resistance", "type": "ulong", "factor": 1, "unit": null},
+        {"name": "minimum_resistance", "regs": [4610, 4611], "output": "minimum_resistance", "type": "ulong", "factor": 1, "unit": null},
+        {"name": "state", "regs": [4616, 4617], "output": "state", "type": "ulong", "factor": 1, "unit": null},
+        {"name": "insulation_resistance_ri_r44h_v_ri_r44_v", "regs": [4688, 4689], "output": "insulation_resistance_ri_r44h_v_ri_r44_v", "type": "ulong", "factor": 1, "unit": "kOhm"},
+        {"name": "state_ri_r44_v", "regs": [4696, 4697], "output": "state_ri_r44_v", "type": "ulong", "factor": 1, "unit": null}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "proposals/contrel/contrel-maps.json",
+        "commit": null,
+        "sha256": "f55e955ffb2c8eb0e3fd1b51fe6db0841c4f91dba13e2a937ccb967714f08806"
+      }
+    ],
+    "documents": [
+      {
+        "title": "Modbus RTU communication protocol for RI-SM and RI-R44 series IM173-U v0.8",
+        "url": "https://web.archive.org/web/20240801182919id_/http://contrel.it/data/products/protocol/ModbusProtocolRISMIM173-Uv0.8.pdf",
+        "original_url": "http://contrel.it/data/products/protocol/ModbusProtocolRISMIM173-Uv0.8.pdf",
+        "sha256": "0fb321555fcdd6fb0188c219412dbebdc2aeadd5647d0523911f8668036a3aac"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Modelli: RI-SM485, RI-SM-V, RI-R44, RI-R44V.",
+    "doubts": [
+      "Il documento descrive entrambe le famiglie con registri diversi; ordine delle parole dedotto."
+    ]
+  }
+}

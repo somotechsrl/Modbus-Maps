@@ -1,0 +1,48 @@
+{
+  "name": "contrel-elr-d2v",
+  "directory": "contrel/elr-d2v",
+  "family": "contrel",
+  "firm": "Contrel",
+  "model": "ELR-D2V",
+  "description": "Relè differenziale ELR-D2V (IM190, documento intitolato ELR-D2): stati LED/relè e corrente di dispersione.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "4096:10",
+    "source": "ELR-D2 earth leakage relay - Modbus communication protocol IM190-IU v0.11, http://contrel.it/data/products/protocol/ModbusProtocolELRD2IM190-Uv0.11.pdf",
+    "decoder": {
+      "kind": "meter",
+      "model": "ELR-D2V",
+      "fields": [
+        {"name": "alarm_led_status", "regs": [4096, 4097], "output": "alarm_led_status", "type": "ulong", "factor": 1, "unit": null},
+        {"name": "trip_led_status", "regs": [4098, 4099], "output": "trip_led_status", "type": "ulong", "factor": 1, "unit": null},
+        {"name": "alarm_relay_status", "regs": [4100, 4101], "output": "alarm_relay_status", "type": "ulong", "factor": 1, "unit": null},
+        {"name": "trip_relay_status", "regs": [4102, 4103], "output": "trip_relay_status", "type": "ulong", "factor": 1, "unit": null},
+        {"name": "leakage_current", "regs": [4104, 4105], "output": "leakage_current", "type": "ulong", "factor": 0.001, "unit": "A"}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "proposals/contrel/contrel-maps.json",
+        "commit": null,
+        "sha256": "f55e955ffb2c8eb0e3fd1b51fe6db0841c4f91dba13e2a937ccb967714f08806"
+      }
+    ],
+    "documents": [
+      {
+        "title": "ELR-D2 earth leakage relay - Modbus communication protocol IM190-IU v0.11",
+        "url": "https://web.archive.org/web/20240801154056id_/http://contrel.it/data/products/protocol/ModbusProtocolELRD2IM190-Uv0.11.pdf",
+        "original_url": "http://contrel.it/data/products/protocol/ModbusProtocolELRD2IM190-Uv0.11.pdf",
+        "sha256": "daf385ac949868dce28a9729c613b0598e0c8dc197992dc55d36f9fbc67437ff"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Modelli: ELR-D2V. Parametri seriali predefiniti non indicati dal documento.",
+    "doubts": [
+      "Corrispondenza ELR-D2 / ELR-D2V dedotta: le pagine prodotto che collegavano i documenti non esistono più."
+    ]
+  }
+}

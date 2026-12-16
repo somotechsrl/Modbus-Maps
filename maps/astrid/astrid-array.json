@@ -1,0 +1,36 @@
+{
+  "name": "astrid-array",
+  "directory": "astrid/array",
+  "family": "astrid",
+  "firm": "Astrid",
+  "model": "Array Monitor",
+  "description": "Astrid Array Monitor Stringbox",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "21:15 41:4 46:4 121:20 191:6 201:6 211:13 221:10 241:20",
+    "source": "PVLogger legacy catalog"
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "NoWireOS-U",
+        "path": "shared/drivers/catalog.json",
+        "commit": "00d92944148de954e228d99d0bcd9f0c48059043"
+      },
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "fieldbus_toolkit/catalog.json",
+        "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
+      },
+      {
+        "project": "PVPortal",
+        "path": "pvportal/native_drivers/generated_modbus.json",
+        "commit": "b4aec03062a9202d859cc6ef6c67a2826f9467a6"
+      }
+    ],
+    "documents": [],
+    "verification": "non verificato",
+    "notes": "Testo «description» corretto: «Astrif Array Monitor Stringbox» → «Astrid Array Monitor Stringbox». Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.Astrid.ArrayMonitor (associazione: nome): 72 definizioni, 30 esprimibili come campi decoder, 30 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare)."
+  }
+}

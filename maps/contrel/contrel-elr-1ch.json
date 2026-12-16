@@ -1,0 +1,49 @@
+{
+  "name": "contrel-elr-1ch",
+  "directory": "contrel/elr-1ch",
+  "family": "contrel",
+  "firm": "Contrel",
+  "model": "ELR-3AN / ELR-51AS",
+  "description": "Relè differenziali ELR-3AN ed ELR-51AS (IM190.3 / IM190.4): corrente di dispersione, THD, fattore di cresta e stato.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "256:6 264:6",
+    "source": "ELR-3AN Modbus RTU communication protocol IM190.3-U v1.1 (firmware 070 or higher), http://contrel.it/data/products/protocol/ModbusProtocolELR3ANIM190.3-Uv1.1.pdf",
+    "decoder": {
+      "kind": "meter",
+      "model": "ELR-3AN / ELR-51AS",
+      "fields": [
+        {"name": "leakage_current", "regs": [256, 257], "output": "leakage_current", "type": "ulong", "factor": 0.001, "unit": "A"},
+        {"name": "leakage_current_filtered", "regs": [258, 259], "output": "leakage_current_filtered", "type": "ulong", "factor": 0.001, "unit": "A"},
+        {"name": "max_current", "regs": [260, 261], "output": "max_current", "type": "ulong", "factor": 0.001, "unit": "A"},
+        {"name": "thd", "regs": [264, 265], "output": "thd", "type": "ulong", "factor": 0.01, "unit": null},
+        {"name": "crest_factor", "regs": [266, 267], "output": "crest_factor", "type": "ulong", "factor": 0.001, "unit": null},
+        {"name": "status", "regs": [268, 269], "output": "status", "type": "ulong", "factor": 1, "unit": null}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "proposals/contrel/contrel-maps.json",
+        "commit": null,
+        "sha256": "f55e955ffb2c8eb0e3fd1b51fe6db0841c4f91dba13e2a937ccb967714f08806"
+      }
+    ],
+    "documents": [
+      {
+        "title": "ELR-3AN Modbus RTU communication protocol IM190.3-U v1.1 (firmware 070 or higher)",
+        "url": "https://web.archive.org/web/20240801144632id_/http://contrel.it/data/products/protocol/ModbusProtocolELR3ANIM190.3-Uv1.1.pdf",
+        "original_url": "http://contrel.it/data/products/protocol/ModbusProtocolELR3ANIM190.3-Uv1.1.pdf",
+        "sha256": "bddd00a3a6507d3a3b014b134aabdcf61a3b937b33e8ef17c06e93aad7bcbd53"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Modelli: ELR-3AN, ELR-51AS. Parametri seriali predefiniti non indicati dal documento.",
+    "doubts": [
+      "Blocco float 200h escluso: ordine delle parole non indicato."
+    ]
+  }
+}

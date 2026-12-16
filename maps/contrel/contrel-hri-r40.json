@@ -1,0 +1,47 @@
+{
+  "name": "contrel-hri-r40",
+  "directory": "contrel/hri-r40",
+  "family": "contrel",
+  "firm": "Contrel",
+  "model": "HRI-R40",
+  "description": "Controllore d’isolamento per locali medici HRI-R40 (IM155 v0.2): resistenza, impedenza, temperature e corrente del trasformatore.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "4608:5 4618",
+    "source": "HRI-R40 medical insulation monitoring device - Modbus communication protocol IM155-IU v0.2, http://contrel.it/data/products/protocol/ModbusProtocolHRIR40IM155-Uv0.2.pdf",
+    "decoder": {
+      "kind": "meter",
+      "model": "HRI-R40",
+      "fields": [
+        {"name": "insulation_resistance", "regs": [4608], "output": "insulation_resistance", "type": "unsigned", "factor": 1, "unit": "kOhm"},
+        {"name": "impedance", "regs": [4609], "output": "impedance", "type": "unsigned", "factor": 1, "unit": "kOhm"},
+        {"name": "transformer_temperature_t1", "regs": [4610], "output": "transformer_temperature_t1", "type": "unsigned", "factor": 1, "unit": "°C"},
+        {"name": "transformer_temperature_t2", "regs": [4611], "output": "transformer_temperature_t2", "type": "unsigned", "factor": 1, "unit": "°C"},
+        {"name": "transformer_load_current", "regs": [4612], "output": "transformer_load_current", "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "alarm_status", "regs": [4618], "output": "alarm_status", "type": "unsigned", "factor": 1, "unit": null}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "proposals/contrel/contrel-maps.json",
+        "commit": null,
+        "sha256": "f55e955ffb2c8eb0e3fd1b51fe6db0841c4f91dba13e2a937ccb967714f08806"
+      }
+    ],
+    "documents": [
+      {
+        "title": "HRI-R40 medical insulation monitoring device - Modbus communication protocol IM155-IU v0.2",
+        "url": "https://web.archive.org/web/20240801134212id_/http://contrel.it/data/products/protocol/ModbusProtocolHRIR40IM155-Uv0.2.pdf",
+        "original_url": "http://contrel.it/data/products/protocol/ModbusProtocolHRIR40IM155-Uv0.2.pdf",
+        "sha256": "557956fb741c39109e290ba48e00a9c5b5e2e048481d5ca7d0e7e0e623c6beed"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Modelli: HRI-R40. Parametri seriali predefiniti non indicati dal documento.",
+    "doubts": []
+  }
+}

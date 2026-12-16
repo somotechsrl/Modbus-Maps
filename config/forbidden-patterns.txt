@@ -1,0 +1,13 @@
+# Contenuti vietati in ogni file di questo repository pubblico (espressioni regolari Python).
+# I nomi di impianti, clienti e persone NON vanno qui: stanno nell'elenco privato fuori dal
+# repository (MODBUS_MAPS_PRIVATE_WORDS o ~/.config/modbus-maps/private-words.txt).
+# Indirizzi IPv4
+(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.])
+# Indirizzi e-mail
+[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}
+# Repository privati dell'organizzazione (solo Modbus-Maps è pubblico)
+(?i)github\.com[/:]somotechsrl/(?!Modbus-Maps\b)
+# Nomi host di reti interne
+(?i)\b[a-z0-9-]+\.(?:lan|internal|intranet)\b
+# Credenziali in chiaro
+(?i)\b(?:password|passwd|api[_-]?key|secret)\s*[=:]\s*\S

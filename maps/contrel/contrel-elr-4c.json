@@ -1,0 +1,50 @@
+{
+  "name": "contrel-elr-4c",
+  "directory": "contrel/elr-4c",
+  "family": "contrel",
+  "firm": "Contrel",
+  "model": "ELR-4C",
+  "description": "Relè differenziale a quattro canali ELR-4C (IM190.1 v1.2).",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "256:16 304:2",
+    "source": "ELR-4C Modbus RTU communication protocol IM190.1-U v1.2 (firmware 030 or higher), https://contrel.it/data/products/protocol/ModbusProtocolELR4CIM190.1-Uv1.2.pdf",
+    "decoder": {
+      "kind": "meter",
+      "model": "ELR-4C",
+      "fields": [
+        {"name": "leakage_current_channel_1", "regs": [256, 257], "output": "leakage_current_channel_1", "type": "ulong", "factor": 0.001, "unit": "A"},
+        {"name": "leakage_current_channel_2", "regs": [258, 259], "output": "leakage_current_channel_2", "type": "ulong", "factor": 0.001, "unit": "A"},
+        {"name": "leakage_current_channel_3", "regs": [260, 261], "output": "leakage_current_channel_3", "type": "ulong", "factor": 0.001, "unit": "A"},
+        {"name": "leakage_current_channel_4", "regs": [262, 263], "output": "leakage_current_channel_4", "type": "ulong", "factor": 0.001, "unit": "A"},
+        {"name": "leakage_current_filtered_channel_1", "regs": [264, 265], "output": "leakage_current_filtered_channel_1", "type": "ulong", "factor": 0.001, "unit": "A"},
+        {"name": "leakage_current_filtered_channel_2", "regs": [266, 267], "output": "leakage_current_filtered_channel_2", "type": "ulong", "factor": 0.001, "unit": "A"},
+        {"name": "leakage_current_filtered_channel_3", "regs": [268, 269], "output": "leakage_current_filtered_channel_3", "type": "ulong", "factor": 0.001, "unit": "A"},
+        {"name": "leakage_current_filtered_channel_4", "regs": [270, 271], "output": "leakage_current_filtered_channel_4", "type": "ulong", "factor": 0.001, "unit": "A"},
+        {"name": "status_channel_1", "regs": [304, 305], "output": "status_channel_1", "type": "ulong", "factor": 1, "unit": null}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "proposals/contrel/contrel-maps.json",
+        "commit": null,
+        "sha256": "f55e955ffb2c8eb0e3fd1b51fe6db0841c4f91dba13e2a937ccb967714f08806"
+      }
+    ],
+    "documents": [
+      {
+        "title": "ELR-4C Modbus RTU communication protocol IM190.1-U v1.2 (firmware 030 or higher)",
+        "url": "https://web.archive.org/web/20240330210915id_/https://contrel.it/data/products/protocol/ModbusProtocolELR4CIM190.1-Uv1.2.pdf",
+        "original_url": "https://contrel.it/data/products/protocol/ModbusProtocolELR4CIM190.1-Uv1.2.pdf",
+        "sha256": "985c1ee012ddefbcf5a4ac736d66e1cd5ef2ca1ffae753311246b68e9c2ba8f0"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Modelli: ELR-4C. Parametri seriali predefiniti non indicati dal documento.",
+    "doubts": []
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "sma-sunspec",
+  "directory": "sma/sunspec",
+  "family": "sma",
+  "firm": "SMA",
+  "model": "SunSpec",
+  "description": "Profilo SMA SunSpec ufficiale via Modbus TCP o RTU",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "40186:42",
+    "source": "https://files.sma.de/downloads/SMA-Modbus-general-TI-en-10.pdf"
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "NoWireOS-U",
+        "path": "shared/drivers/catalog.json",
+        "commit": "00d92944148de954e228d99d0bcd9f0c48059043"
+      },
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "fieldbus_toolkit/catalog.json",
+        "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
+      },
+      {
+        "project": "PVPortal",
+        "path": "pvportal/native_drivers/modbus.py",
+        "commit": "b4aec03062a9202d859cc6ef6c67a2826f9467a6"
+      }
+    ],
+    "documents": [
+      {
+        "title": "Profilo SMA SunSpec ufficiale via Modbus TCP o RTU",
+        "url": "https://files.sma.de/downloads/SMA-Modbus-general-TI-en-10.pdf"
+      }
+    ],
+    "verification": "documento",
+    "notes": "PVPortal decodifica questa mappa con Loader.ModBus.SMASunSpec (associazione: nome): 14 definizioni, 14 esprimibili come campi decoder, 0 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare).",
+    "doubts": [
+      "Tre definizioni incompatibili: NoWireOS-U legge 40186:42 (modello 1xx dopo i modelli 1/11/12), PVPortal decodifica 40072-40107 (modello 101 a 40070, come ABB PVS e SolarEdge), IOTGate genera una catena di 25 modelli. Verificare su un inverter SMA quale base usa."
+    ]
+  }
+}

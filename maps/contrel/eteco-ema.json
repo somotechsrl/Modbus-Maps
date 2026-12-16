@@ -1,0 +1,31 @@
+{
+  "name": "eteco-ema",
+  "directory": "contrel/eteco-ema",
+  "family": "contrel",
+  "firm": "Contrel",
+  "model": "EMA",
+  "description": "ELECTRICAL MULTIFUNCTION ANALYZER RECORDER",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "4098:6 4112:6 4120 4122 4124 4142 4144 4146 4148 4150 4152 4154 4156 4162 4170:6 4242:6 4308 4310:2 5120:8 5130:8 5140:8 5150:8 13826:6 13834:6 13842 13844 13846 13850 13852 13854 13864 13866 13868 13870 13872 13874 13876 13878 13882:2 13892:12 13914 13916 13918 13922 13924 13926 16384:13",
+    "source": "PVLogger legacy catalog"
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "NoWireOS-U",
+        "path": "shared/drivers/catalog.json",
+        "commit": "00d92944148de954e228d99d0bcd9f0c48059043"
+      },
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "fieldbus_toolkit/catalog.json",
+        "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
+      }
+    ],
+    "documents": [],
+    "verification": "non verificato",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Proposta Contrel: Variante legacy EMA con mappa propria: nessun documento corrispondente, mantenuta."
+  }
+}

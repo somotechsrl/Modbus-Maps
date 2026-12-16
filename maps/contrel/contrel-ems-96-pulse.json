@@ -1,0 +1,31 @@
+{
+  "name": "contrel-ems-96-pulse",
+  "directory": "contrel/ems-96-pulse",
+  "family": "contrel",
+  "firm": "Contrel",
+  "model": "EMS-96-PULSE",
+  "description": "ELECTRICAL MEASUREMENT SUPERVISOR EMS-96 PULSE ONLY",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "8192:16",
+    "source": "PVLogger legacy catalog"
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "NoWireOS-U",
+        "path": "shared/drivers/catalog.json",
+        "commit": "00d92944148de954e228d99d0bcd9f0c48059043"
+      },
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "fieldbus_toolkit/catalog.json",
+        "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
+      }
+    ],
+    "documents": [],
+    "verification": "non verificato",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Proposta Contrel: Lettura impulsi EMS-96 (8192:16) dal catalogo legacy: non trascritta da IM166, mantenuta."
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "name": "contrel-emm-dc",
+  "directory": "contrel/emm-dc",
+  "family": "contrel",
+  "firm": "Contrel",
+  "model": "EMM-dc",
+  "description": "Multimetri DC EMM-4dc/EMM-4d2c (IM174, fuori produzione): tensioni, correnti, potenze ed energie DC.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "4096:16 4128:12 4164:4",
+    "source": "EMM-dc series (EMM-4dc, EMM-4d2c) - Modbus RTU communication protocol IM174-U v0.3, http://contrel.it/data/products/protocol/ModbusProtocolEMMdcIM174-Uv0.3.pdf",
+    "decoder": {
+      "kind": "meter",
+      "model": "EMM-dc",
+      "fields": [
+        {"name": "voltage_vl", "regs": [4096, 4097], "output": "voltage_vl", "type": "slong", "factor": 0.1, "unit": "V"},
+        {"name": "voltage_vl_bis", "regs": [4098, 4099], "output": "voltage_vl_bis", "type": "slong", "factor": 0.1, "unit": "V"},
+        {"name": "line_current_l1", "regs": [4100, 4101], "output": "line_current_l1", "type": "slong", "factor": 0.001, "unit": "A"},
+        {"name": "line_current_l2", "regs": [4102, 4103], "output": "line_current_l2", "type": "slong", "factor": 0.001, "unit": "A"},
+        {"name": "line_power_l1", "regs": [4104, 4105], "output": "line_power_l1", "type": "slong", "factor": 0.1, "unit": "W"},
+        {"name": "line_power_l2", "regs": [4106, 4107], "output": "line_power_l2", "type": "slong", "factor": 0.1, "unit": "W"},
+        {"name": "current_sum_l1_l2", "regs": [4108, 4109], "output": "current_sum_l1_l2", "type": "slong", "factor": 0.001, "unit": "A"},
+        {"name": "power_sum_l1_l2", "regs": [4110, 4111], "output": "power_sum_l1_l2", "type": "slong", "factor": 0.1, "unit": "W"},
+        {"name": "imported_energy_l1", "regs": [4128, 4129], "output": "imported_energy_l1", "type": "ulong", "factor": 100, "unit": "Wh"},
+        {"name": "exported_energy_l1", "regs": [4130, 4131], "output": "exported_energy_l1", "type": "ulong", "factor": 100, "unit": "Wh"},
+        {"name": "imported_energy_l2", "regs": [4132, 4133], "output": "imported_energy_l2", "type": "ulong", "factor": 100, "unit": "Wh"},
+        {"name": "exported_energy_l2", "regs": [4134, 4135], "output": "exported_energy_l2", "type": "ulong", "factor": 100, "unit": "Wh"},
+        {"name": "imported_energy_sum_l1_l2", "regs": [4136, 4137], "output": "imported_energy_sum_l1_l2", "type": "ulong", "factor": 100, "unit": "Wh"},
+        {"name": "exported_energy_sum_l1_l2", "regs": [4138, 4139], "output": "exported_energy_sum_l1_l2", "type": "ulong", "factor": 100, "unit": "Wh"},
+        {"name": "temperature", "regs": [4164, 4165], "output": "temperature", "type": "ulong", "factor": 1, "unit": "°C"},
+        {"name": "hours_counter", "regs": [4166, 4167], "output": "hours_counter", "type": "ulong", "factor": 0.1, "unit": "h"}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "proposals/contrel/contrel-maps.json",
+        "commit": null,
+        "sha256": "f55e955ffb2c8eb0e3fd1b51fe6db0841c4f91dba13e2a937ccb967714f08806"
+      }
+    ],
+    "documents": [
+      {
+        "title": "EMM-dc series (EMM-4dc, EMM-4d2c) - Modbus RTU communication protocol IM174-U v0.3",
+        "url": "https://web.archive.org/web/20240801183532id_/http://contrel.it/data/products/protocol/ModbusProtocolEMMdcIM174-Uv0.3.pdf",
+        "original_url": "http://contrel.it/data/products/protocol/ModbusProtocolEMMdcIM174-Uv0.3.pdf",
+        "sha256": "b8673f071fb9136cb8271c2038c2d597322517223ebceb9044acecced441d359"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Modelli: EMM-4dc, EMM-4d2c. Prodotto fuori produzione. Parametri seriali predefiniti non indicati dal documento.",
+    "doubts": [
+      "La nota energia del documento (Value×10 kWh) contrasta con l’unità 100*Wh della tabella."
+    ]
+  }
+}

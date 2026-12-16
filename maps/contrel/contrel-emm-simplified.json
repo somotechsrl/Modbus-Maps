@@ -1,0 +1,31 @@
+{
+  "name": "contrel-emm-simplified",
+  "directory": "contrel/emm-simplified",
+  "family": "contrel",
+  "firm": "Contrel",
+  "model": "EMM Semplificato",
+  "description": "EMM µD3: soli blocchi Modbus verificati sul dispositivo fisico; escluse le richieste non supportate.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "4096:22 4133:10 4158:12 4174:12 4246:4",
+    "source": "Sottoinsieme della mappa EMM legacy verificato su EMM µD3, Modbus RTU 9600 8N1, 2026-12-02"
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "NoWireOS-U",
+        "path": "shared/drivers/catalog.json",
+        "commit": "00d92944148de954e228d99d0bcd9f0c48059043"
+      },
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "fieldbus_toolkit/catalog.json",
+        "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
+      }
+    ],
+    "documents": [],
+    "verification": "dispositivo",
+    "notes": "Proposta Contrel: Verificata sul µD3 fisico: resta finché la mappa corretta di contrel-emm non è collaudata sullo stesso dispositivo. Verificata il 2026-12-02 su EMM µD3, Modbus RTU 9600 8N1."
+  }
+}

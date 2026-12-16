@@ -1,0 +1,31 @@
+{
+  "name": "sunguard-sensor",
+  "directory": "sunguard/sensor",
+  "family": "sunguard",
+  "firm": "Sunguard",
+  "model": "Sensor",
+  "description": "Sunguard Sensor Box",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "3:18",
+    "source": "PVLogger legacy catalog"
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "NoWireOS-U",
+        "path": "shared/drivers/catalog.json",
+        "commit": "00d92944148de954e228d99d0bcd9f0c48059043"
+      },
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "fieldbus_toolkit/catalog.json",
+        "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
+      }
+    ],
+    "documents": [],
+    "verification": "non verificato",
+    "notes": "Registri normalizzati (spazi/zeri iniziali): «03:18» → «3:18». Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato."
+  }
+}

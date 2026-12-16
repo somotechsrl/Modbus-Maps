@@ -1,0 +1,49 @@
+{
+  "name": "contrel-elr-52as",
+  "directory": "contrel/elr-52as",
+  "family": "contrel",
+  "firm": "Contrel",
+  "model": "ELR-52AS",
+  "description": "Relè differenziale a due toroidi ELR-52AS (IM190.2).",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "256:8 280:4",
+    "source": "ELR-52AS earth leakage relay 2 toroidal inputs - Modbus RTU communication protocol IM190.2-U v0.1, https://contrel.it/data/products/protocol/ModbusProtocolELR52ASIM190.2-Uv0.1.pdf",
+    "decoder": {
+      "kind": "meter",
+      "model": "ELR-52AS",
+      "fields": [
+        {"name": "leakage_current_i1", "regs": [256, 257], "output": "leakage_current_i1", "type": "ulong", "factor": 0.001, "unit": "A"},
+        {"name": "leakage_current_i2", "regs": [258, 259], "output": "leakage_current_i2", "type": "ulong", "factor": 0.001, "unit": "A"},
+        {"name": "leakage_current_filtered_i1", "regs": [260, 261], "output": "leakage_current_filtered_i1", "type": "ulong", "factor": 0.001, "unit": "A"},
+        {"name": "leakage_current_filtered_i2", "regs": [262, 263], "output": "leakage_current_filtered_i2", "type": "ulong", "factor": 0.001, "unit": "A"},
+        {"name": "status_i1", "regs": [280, 281], "output": "status_i1", "type": "ulong", "factor": 1, "unit": null},
+        {"name": "status_i2", "regs": [282, 283], "output": "status_i2", "type": "ulong", "factor": 1, "unit": null}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "proposals/contrel/contrel-maps.json",
+        "commit": null,
+        "sha256": "f55e955ffb2c8eb0e3fd1b51fe6db0841c4f91dba13e2a937ccb967714f08806"
+      }
+    ],
+    "documents": [
+      {
+        "title": "ELR-52AS earth leakage relay 2 toroidal inputs - Modbus RTU communication protocol IM190.2-U v0.1",
+        "url": "https://web.archive.org/web/20240330161105id_/https://contrel.it/data/products/protocol/ModbusProtocolELR52ASIM190.2-Uv0.1.pdf",
+        "original_url": "https://contrel.it/data/products/protocol/ModbusProtocolELR52ASIM190.2-Uv0.1.pdf",
+        "sha256": "0bd232b90538ba5e5cc1573bd4c107063d62e4ada5b552293fdac6837ce24938"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Modelli: ELR-52AS. Parametri seriali predefiniti non indicati dal documento.",
+    "doubts": [
+      "Blocco float 200h escluso: ordine delle parole non indicato."
+    ]
+  }
+}

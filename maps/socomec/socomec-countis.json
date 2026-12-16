@@ -1,0 +1,35 @@
+{
+  "name": "socomec-countis",
+  "directory": "socomec/countis",
+  "family": "socomec",
+  "firm": "Socomec",
+  "model": "Countis",
+  "description": "Socomec Countis Energy Meter",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "50512:62 50768:65",
+    "source": "https://media.socomec.com/files/live/sites/extranet/files/openLibrary/llmlbo/Communication_table/Cross/COUNTIS-P-COM-tables_/COUNTIS-P34-COM-tables_COMMUNICATION-TABLE_2025-12-11-17-08-52_English_PLURI.html"
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "NoWireOS-U",
+        "path": "shared/drivers/catalog.json",
+        "commit": "00d92944148de954e228d99d0bcd9f0c48059043"
+      },
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "fieldbus_toolkit/catalog.json",
+        "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
+      }
+    ],
+    "documents": [
+      {
+        "title": "Socomec Countis Energy Meter",
+        "url": "https://media.socomec.com/files/live/sites/extranet/files/openLibrary/llmlbo/Communication_table/Cross/COUNTIS-P-COM-tables_/COUNTIS-P34-COM-tables_COMMUNICATION-TABLE_2025-12-11-17-08-52_English_PLURI.html"
+      }
+    ],
+    "verification": "documento"
+  }
+}

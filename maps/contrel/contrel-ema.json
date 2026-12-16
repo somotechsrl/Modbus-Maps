@@ -1,0 +1,31 @@
+{
+  "name": "contrel-ema",
+  "directory": "contrel/ema",
+  "family": "contrel",
+  "firm": "Contrel",
+  "model": "EMA",
+  "description": "ELECTRICAL MULTIFUNCTION ANALYZER RECORDER",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "4096:23 4120 4122 4124 4127 4129 4131 4133:10 4144 4146 4148 4150 4152 4154 4156 4164:12 5120:8 13864 13872 20672:2 20688:2",
+    "source": "PVLogger legacy catalog"
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "NoWireOS-U",
+        "path": "shared/drivers/catalog.json",
+        "commit": "00d92944148de954e228d99d0bcd9f0c48059043"
+      },
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "fieldbus_toolkit/catalog.json",
+        "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
+      }
+    ],
+    "documents": [],
+    "verification": "non verificato",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Proposta Contrel: EMA prima generazione (IM145 v6.6, valori a 4 registri): trascrizione parziale; mappa legacy da rivedere su dispositivo."
+  }
+}

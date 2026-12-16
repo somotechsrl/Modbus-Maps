@@ -1,0 +1,103 @@
+{
+  "name": "contrel-emm",
+  "directory": "contrel/emm",
+  "family": "contrel",
+  "firm": "Contrel",
+  "model": "EMM serie h",
+  "description": "Multimetri EMM serie h (IM150): misure istantanee, energie, contatori ingressi, temperatura e contaore.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "4096:78 4240:4 4246:4",
+    "source": "EMM-h series digital multimeters - Modbus communication protocol IM150-IU v0.95, http://contrel.it/data/products/protocol/ModbusProtocolEMMhIM150-Uv0.95.pdf",
+    "decoder": {
+      "kind": "meter",
+      "model": "EMM serie h",
+      "fields": [
+        {"name": "voltage_system", "regs": [4096, 4097], "output": "voltage_system", "type": "ulong", "factor": 1, "unit": "V"},
+        {"name": "voltage_l1_n", "regs": [4098, 4099], "output": "voltage_l1_n", "type": "ulong", "factor": 1, "unit": "V"},
+        {"name": "voltage_l2_n", "regs": [4100, 4101], "output": "voltage_l2_n", "type": "ulong", "factor": 1, "unit": "V"},
+        {"name": "voltage_l3_n", "regs": [4102, 4103], "output": "voltage_l3_n", "type": "ulong", "factor": 1, "unit": "V"},
+        {"name": "voltage_l1_l2", "regs": [4104, 4105], "output": "voltage_l1_l2", "type": "ulong", "factor": 1, "unit": "V"},
+        {"name": "voltage_l2_l3", "regs": [4106, 4107], "output": "voltage_l2_l3", "type": "ulong", "factor": 1, "unit": "V"},
+        {"name": "voltage_l3_l1", "regs": [4108, 4109], "output": "voltage_l3_l1", "type": "ulong", "factor": 1, "unit": "V"},
+        {"name": "current_system", "regs": [4110, 4111], "output": "current_system", "type": "ulong", "factor": 0.001, "unit": "A"},
+        {"name": "current_l1", "regs": [4112, 4113], "output": "current_l1", "type": "ulong", "factor": 0.001, "unit": "A"},
+        {"name": "current_l2", "regs": [4114, 4115], "output": "current_l2", "type": "ulong", "factor": 0.001, "unit": "A"},
+        {"name": "current_l3", "regs": [4116, 4117], "output": "current_l3", "type": "ulong", "factor": 0.001, "unit": "A"},
+        {"name": "power_factor_system", "regs": [4118, 4119], "output": "power_factor_system", "type": "slong", "factor": 1, "unit": null},
+        {"name": "power_factor_l1", "regs": [4120, 4121], "output": "power_factor_l1", "type": "slong", "factor": 1, "unit": null},
+        {"name": "power_factor_l2", "regs": [4122, 4123], "output": "power_factor_l2", "type": "slong", "factor": 1, "unit": null},
+        {"name": "power_factor_l3", "regs": [4124, 4125], "output": "power_factor_l3", "type": "slong", "factor": 1, "unit": null},
+        {"name": "cosphi_system", "regs": [4126, 4127], "output": "cosphi_system", "type": "slong", "factor": 1, "unit": null},
+        {"name": "cosphi_l1", "regs": [4128, 4129], "output": "cosphi_l1", "type": "slong", "factor": 1, "unit": null},
+        {"name": "cosphi_l2", "regs": [4130, 4131], "output": "cosphi_l2", "type": "slong", "factor": 1, "unit": null},
+        {"name": "cosphi_l3", "regs": [4132, 4133], "output": "cosphi_l3", "type": "slong", "factor": 1, "unit": null},
+        {"name": "apparent_power_system", "regs": [4134, 4135], "output": "apparent_power_system", "type": "ulong", "factor": 1, "unit": "VA"},
+        {"name": "apparent_power_l1", "regs": [4136, 4137], "output": "apparent_power_l1", "type": "ulong", "factor": 1, "unit": "VA"},
+        {"name": "apparent_power_l2", "regs": [4138, 4139], "output": "apparent_power_l2", "type": "ulong", "factor": 1, "unit": "VA"},
+        {"name": "apparent_power_l3", "regs": [4140, 4141], "output": "apparent_power_l3", "type": "ulong", "factor": 1, "unit": "VA"},
+        {"name": "active_power_system", "regs": [4142, 4143], "output": "active_power_system", "type": "ulong", "factor": 1, "unit": "W"},
+        {"name": "active_power_l1", "regs": [4144, 4145], "output": "active_power_l1", "type": "ulong", "factor": 1, "unit": "W"},
+        {"name": "active_power_l2", "regs": [4146, 4147], "output": "active_power_l2", "type": "ulong", "factor": 1, "unit": "W"},
+        {"name": "active_power_l3", "regs": [4148, 4149], "output": "active_power_l3", "type": "ulong", "factor": 1, "unit": "W"},
+        {"name": "reactive_power_system", "regs": [4150, 4151], "output": "reactive_power_system", "type": "ulong", "factor": 1, "unit": "var"},
+        {"name": "reactive_power_l1", "regs": [4152, 4153], "output": "reactive_power_l1", "type": "ulong", "factor": 1, "unit": "var"},
+        {"name": "reactive_power_l2", "regs": [4154, 4155], "output": "reactive_power_l2", "type": "ulong", "factor": 1, "unit": "var"},
+        {"name": "reactive_power_l3", "regs": [4156, 4157], "output": "reactive_power_l3", "type": "ulong", "factor": 1, "unit": "var"},
+        {"name": "active_energy_total", "regs": [4158, 4159], "output": "active_energy_total", "type": "ulong", "factor": 100, "unit": "Wh"},
+        {"name": "reactive_energy_total", "regs": [4160, 4161], "output": "reactive_energy_total", "type": "ulong", "factor": 100, "unit": "varh"},
+        {"name": "active_energy_partial", "regs": [4162, 4163], "output": "active_energy_partial", "type": "ulong", "factor": 100, "unit": "Wh"},
+        {"name": "reactive_energy_partial", "regs": [4164, 4165], "output": "reactive_energy_partial", "type": "ulong", "factor": 100, "unit": "varh"},
+        {"name": "frequency", "regs": [4166, 4167], "output": "frequency", "type": "ulong", "factor": 0.001, "unit": "Hz"},
+        {"name": "neutral_current", "regs": [4168, 4169], "output": "neutral_current", "type": "ulong", "factor": 0.001, "unit": "A"},
+        {"name": "apparent_energy_total", "regs": [4170, 4171], "output": "apparent_energy_total", "type": "ulong", "factor": 100, "unit": "VAh"},
+        {"name": "apparent_energy_partial", "regs": [4172, 4173], "output": "apparent_energy_partial", "type": "ulong", "factor": 100, "unit": "VAh"},
+        {"name": "digital_input_1_counter", "regs": [4240, 4241], "output": "digital_input_1_counter", "type": "ulong", "factor": 1, "unit": null},
+        {"name": "digital_input_2_counter", "regs": [4242, 4243], "output": "digital_input_2_counter", "type": "ulong", "factor": 1, "unit": null},
+        {"name": "temperature", "regs": [4246, 4247], "output": "temperature", "type": "ulong", "factor": 1, "unit": "°C"},
+        {"name": "hours_counter", "regs": [4248, 4249], "output": "hours_counter", "type": "ulong", "factor": 0.1, "unit": "h"}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "NoWireOS-U",
+        "path": "shared/drivers/catalog.json",
+        "commit": "00d92944148de954e228d99d0bcd9f0c48059043"
+      },
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "fieldbus_toolkit/catalog.json",
+        "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
+      },
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "proposals/contrel/contrel-maps.json",
+        "commit": null,
+        "sha256": "f55e955ffb2c8eb0e3fd1b51fe6db0841c4f91dba13e2a937ccb967714f08806"
+      },
+      {
+        "project": "PVPortal",
+        "path": "pvportal/native_drivers/generated_modbus.json",
+        "commit": "b4aec03062a9202d859cc6ef6c67a2826f9467a6"
+      }
+    ],
+    "documents": [
+      {
+        "title": "EMM-h series digital multimeters - Modbus communication protocol IM150-IU v0.95",
+        "url": "https://web.archive.org/web/20240801135844id_/http://contrel.it/data/products/protocol/ModbusProtocolEMMhIM150-Uv0.95.pdf",
+        "original_url": "http://contrel.it/data/products/protocol/ModbusProtocolEMMhIM150-Uv0.95.pdf",
+        "sha256": "9974d1971d0bcfa4a4fbddf4d78b97c1c78f8ef7022b40e194b21e08b920d9bc"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Modelli: EMM-4h, EMM-D4h, EMM-R4h, EMM-µ4h, EMM-µD3h. Sostituisce la mappa legacy NoWireOS-U (funzione 3, registri «4096:22 4119 4121 4123 4125 4127 4129 4131 4133:10 4144 4146 4148 4150 4152 4154 4156 4158:12 4174:12 4246:4 13864 13872», eseguibile). Parametri seriali predefiniti non indicati dal documento. PVPortal decodifica questa mappa con Loader.ModBus.ContrelEmm (associazione: nome): 2 definizioni, 2 esprimibili come campi decoder, 2 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare).",
+    "doubts": [
+      "Scala di fattore di potenza e cosφ non indicata: valori grezzi (IM145.1 della stessa casa usa ±1000).",
+      "Potenze dichiarate «Unsigned» nel documento; il decoder legacy PVLegacy le legge con segno: verificare con energia esportata.",
+      "Ordine delle parole a 32 bit dedotto (byte MSB per primo, nessuna regola esplicita)."
+    ]
+  }
+}

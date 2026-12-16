@@ -1,0 +1,54 @@
+{
+  "name": "contrel-emt-1c",
+  "directory": "contrel/emt-1c",
+  "family": "contrel",
+  "firm": "Contrel",
+  "model": "EMT-1C",
+  "description": "Analizzatori monofase EMT-1C (IM178): misure float32 con parola bassa per prima, confermata dall’esempio del documento.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "72:22",
+    "source": "EMT-1C series single-phase network analyzer - Modbus communication protocol IM178-IU v0.1, http://contrel.it/data/products/protocol/ModbusProtocolEMT1CIM178-Uv0.1.pdf",
+    "decoder": {
+      "kind": "meter",
+      "model": "EMT-1C",
+      "fields": [
+        {"name": "voltage", "regs": [72, 73], "output": "voltage", "type": "float_badc", "factor": 1, "unit": "V"},
+        {"name": "current", "regs": [74, 75], "output": "current", "type": "float_badc", "factor": 0.001, "unit": "A"},
+        {"name": "active_power", "regs": [76, 77], "output": "active_power", "type": "float_badc", "factor": 1, "unit": "W"},
+        {"name": "reactive_power", "regs": [78, 79], "output": "reactive_power", "type": "float_badc", "factor": 1, "unit": "var"},
+        {"name": "apparent_power", "regs": [80, 81], "output": "apparent_power", "type": "float_badc", "factor": 1, "unit": "VA"},
+        {"name": "cosphi", "regs": [82, 83], "output": "cosphi", "type": "float_badc", "factor": 1, "unit": null},
+        {"name": "frequency", "regs": [84, 85], "output": "frequency", "type": "float_badc", "factor": 1, "unit": "Hz"},
+        {"name": "thd", "regs": [86, 87], "output": "thd", "type": "float_badc", "factor": 1, "unit": null},
+        {"name": "active_energy_total", "regs": [88, 89], "output": "active_energy_total", "type": "float_badc", "factor": 1, "unit": "kWh"},
+        {"name": "active_energy_imported", "regs": [90, 91], "output": "active_energy_imported", "type": "float_badc", "factor": 1, "unit": "kWh"},
+        {"name": "active_energy_exported", "regs": [92, 93], "output": "active_energy_exported", "type": "float_badc", "factor": 1, "unit": "kWh"}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "proposals/contrel/contrel-maps.json",
+        "commit": null,
+        "sha256": "f55e955ffb2c8eb0e3fd1b51fe6db0841c4f91dba13e2a937ccb967714f08806"
+      }
+    ],
+    "documents": [
+      {
+        "title": "EMT-1C series single-phase network analyzer - Modbus communication protocol IM178-IU v0.1",
+        "url": "https://web.archive.org/web/20240801153547id_/http://contrel.it/data/products/protocol/ModbusProtocolEMT1CIM178-Uv0.1.pdf",
+        "original_url": "http://contrel.it/data/products/protocol/ModbusProtocolEMT1CIM178-Uv0.1.pdf",
+        "sha256": "9139032d8b87a5f4eef6a297cef2011519e37d3f7d847798f82ba0313b226f26"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Modelli: EMT-1C/50, EMT-1C/300.",
+    "doubts": [
+      "Velocità predefinita codice 1 = 2400 bps secondo la tabella del documento: verificare."
+    ]
+  }
+}

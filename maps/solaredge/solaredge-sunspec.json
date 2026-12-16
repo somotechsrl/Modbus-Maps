@@ -1,0 +1,41 @@
+{
+  "name": "solaredge-sunspec",
+  "directory": "solaredge/sunspec",
+  "family": "solaredge",
+  "firm": "Solardge",
+  "model": "Sunspec",
+  "description": "SolarEdge SunSpec Registers",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "40071 40075 40083:4 40093 40095:3 40100:2 40103 40106",
+    "source": "https://knowledge-center.solaredge.com/sites/kc/files/sunspec-implementation-technical-note.pdf"
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "NoWireOS-U",
+        "path": "shared/drivers/catalog.json",
+        "commit": "00d92944148de954e228d99d0bcd9f0c48059043"
+      },
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "fieldbus_toolkit/catalog.json",
+        "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
+      },
+      {
+        "project": "PVPortal",
+        "path": "pvportal/native_drivers/generated_modbus.json",
+        "commit": "b4aec03062a9202d859cc6ef6c67a2826f9467a6"
+      }
+    ],
+    "documents": [
+      {
+        "title": "SolarEdge SunSpec Registers",
+        "url": "https://knowledge-center.solaredge.com/sites/kc/files/sunspec-implementation-technical-note.pdf"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Testo «description» corretto: «Solaredge Suspec Registers» → «SolarEdge SunSpec Registers». PVPortal decodifica questa mappa con Loader.ModBus.Solaredge (associazione: nome): 14 definizioni, 14 esprimibili come campi decoder, 13 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare)."
+  }
+}

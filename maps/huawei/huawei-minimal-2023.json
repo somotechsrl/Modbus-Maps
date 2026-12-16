@@ -1,0 +1,36 @@
+{
+  "name": "huawei-minimal-2023",
+  "directory": "huawei/minimal-2023",
+  "family": "huawei",
+  "firm": "HUAWEI",
+  "model": "Huawei Minimal 2023",
+  "description": "Profilo minimo Huawei 2023: potenza DC in ingresso e potenza AC attiva",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "32064:2 32080:2 37100:23",
+    "source": "https://support.huawei.com/enterprise/en/doc/EDOC1100480329"
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "NoWireOS-U",
+        "path": "shared/drivers/catalog.json",
+        "commit": "00d92944148de954e228d99d0bcd9f0c48059043"
+      },
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "fieldbus_toolkit/catalog.json",
+        "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
+      }
+    ],
+    "documents": [
+      {
+        "title": "Profilo minimo Huawei 2023: potenza DC in ingresso e potenza AC attiva",
+        "url": "https://support.huawei.com/enterprise/en/doc/EDOC1100480329"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Chiavi del catalogo NoWireOS-U non previste dal pacchetto e non riportate: publish_as='huawei-default-2023'."
+  }
+}

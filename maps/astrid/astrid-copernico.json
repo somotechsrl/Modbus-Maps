@@ -1,0 +1,36 @@
+{
+  "name": "astrid-copernico",
+  "directory": "astrid/copernico",
+  "family": "astrid",
+  "firm": "Astrid",
+  "model": "Copernico",
+  "description": "Astrid Copernico Inverters",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "1:7 20:13 39 42:2 70:4 92:8 120:19 141:6",
+    "source": "PVLogger legacy catalog"
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "NoWireOS-U",
+        "path": "shared/drivers/catalog.json",
+        "commit": "00d92944148de954e228d99d0bcd9f0c48059043"
+      },
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "fieldbus_toolkit/catalog.json",
+        "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
+      },
+      {
+        "project": "PVPortal",
+        "path": "pvportal/native_drivers/generated_modbus.json",
+        "commit": "b4aec03062a9202d859cc6ef6c67a2826f9467a6"
+      }
+    ],
+    "documents": [],
+    "verification": "non verificato",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.Astrid.Copernico (associazione: nome): 46 definizioni, 6 esprimibili come campi decoder, 4 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare)."
+  }
+}

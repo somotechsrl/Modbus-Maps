@@ -1,0 +1,34 @@
+{
+  "name": "contrel-emm-pv",
+  "directory": "contrel/emm-pv",
+  "family": "contrel",
+  "firm": "Contrel",
+  "model": "EMM",
+  "description": "Multimetro EMM (mappa legacy, duplicato di contrel-emm): deprecata, mantenuta per le configurazioni esistenti.",
+  "status": "deprecated",
+  "modbus": {
+    "function": 3,
+    "registers": "4096:22 4119 4121 4123 4125 4127 4129 4131 4133:10 4144 4146 4148 4150 4152 4154 4156 4158:12 4174:12 4246:4",
+    "source": "PVLogger legacy catalog"
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "NoWireOS-U",
+        "path": "shared/drivers/catalog.json",
+        "commit": "00d92944148de954e228d99d0bcd9f0c48059043"
+      },
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "fieldbus_toolkit/catalog.json",
+        "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
+      }
+    ],
+    "documents": [],
+    "verification": "non verificato",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Mappa identica a contrel-emm salvo 13864/13872: da deprecare a favore di contrel-emm, conservando il nome per le configurazioni esistenti. Mappa legacy con letture singole a metà dei valori a 32 bit, come la vecchia contrel-emm.",
+    "doubts": [
+      "Decidere se eliminarla o allinearla a contrel-emm (nuova mappa da documento) dopo il collaudo."
+    ]
+  }
+}

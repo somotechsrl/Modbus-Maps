@@ -1,0 +1,83 @@
+{
+  "name": "solis-default",
+  "directory": "solis/default",
+  "family": "solis",
+  "firm": "Solis",
+  "model": "Default Modbus",
+  "description": "Solis grid inverters (input registers 3000)",
+  "status": "active",
+  "modbus": {
+    "function": 4,
+    "registers": "3000:50",
+    "source": "Solis Modbus map verified on device",
+    "decoder": {
+      "kind": "inverter",
+      "model": "Solis (rete)",
+      "fields": [
+        {"name": "dsp_version", "regs": [3000], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "ac_output_type", "regs": [3002], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "dc_input_type", "regs": [3003], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "power_active", "regs": [3004, 3005], "output": "Pac", "type": "long", "factor": 1, "unit": "W"},
+        {"name": "power_dc", "regs": [3006, 3007], "output": "Pdc", "type": "ulong", "factor": 1, "unit": "W"},
+        {"name": "energy_active", "regs": [3008, 3009], "output": "invCumEac", "type": "ulong", "factor": 1, "unit": "kWh"},
+        {"name": "energy_month", "regs": [3010, 3011], "type": "ulong", "factor": 1, "unit": "kWh"},
+        {"name": "energy_last_month", "regs": [3012, 3013], "type": "ulong", "factor": 1, "unit": "kWh"},
+        {"name": "energy_day", "regs": [3014], "output": "Eac", "type": "unsigned", "factor": 0.1, "unit": "kWh"},
+        {"name": "energy_year", "regs": [3016, 3017], "type": "ulong", "factor": 1, "unit": "kWh"},
+        {"name": "energy_last_year", "regs": [3018, 3019], "type": "ulong", "factor": 1, "unit": "kWh"},
+        {"name": "hmi_version", "regs": [3020], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "voltage_dc_1", "regs": [3021], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "current_dc_1", "regs": [3022], "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "voltage_dc_2", "regs": [3023], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "current_dc_2", "regs": [3024], "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "voltage_dc_3", "regs": [3025], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "current_dc_3", "regs": [3026], "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "voltage_dc_4", "regs": [3027], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "current_dc_4", "regs": [3028], "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "alarm_code", "regs": [3029], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "voltage_bus", "regs": [3031], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "voltage_ac_1", "regs": [3033], "output": "Uac_A", "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "voltage_ac_2", "regs": [3034], "output": "Uac_B", "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "voltage_ac_3", "regs": [3035], "output": "Uac_C", "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "current_ac_1", "regs": [3036], "output": "Iac_A", "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "current_ac_2", "regs": [3037], "output": "Iac_B", "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "current_ac_3", "regs": [3038], "output": "Iac_C", "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "temperature", "regs": [3041], "output": "Temp", "type": "signed", "factor": 0.1, "unit": "°C"},
+        {"name": "frequency", "regs": [3042], "output": "Fac", "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+        {"name": "status", "regs": [3043], "output": "status", "type": "unsigned", "factor": 1, "unit": null}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "NoWireOS-U",
+        "path": "shared/drivers/catalog.json",
+        "commit": "00d92944148de954e228d99d0bcd9f0c48059043"
+      },
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "fieldbus_toolkit/catalog.json",
+        "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
+      },
+      {
+        "project": "IOTGate",
+        "path": "workers/import_solis_modbus_maps.py",
+        "commit": "f1f6f71bcd03ff03c3322dc536ed607eddc47545"
+      },
+      {
+        "project": "PVPortal",
+        "path": "pvportal/native_drivers/generated_modbus.json",
+        "commit": "b4aec03062a9202d859cc6ef6c67a2826f9467a6"
+      }
+    ],
+    "documents": [],
+    "verification": "dispositivo",
+    "notes": "Testo «description» corretto: «Inverters» → «Solis grid inverters (input registers 3000)». Decoder dai GRID_REGISTERS IOTGate con indirizzi diminuiti di 1: IOTGate usa la numerazione del documento, mentre sul filo (PDU) gli stessi valori sono un registro prima, come li decodifica PVPortal (Loader.ModBus.Solis, in produzione). Coincidenze verificate con PVPortal: power_active=Pac@3004, power_dc=Pdc@3006, energy_active=invCumEac@3008, energy_day=Eac@3014, voltage_ac_1=Uac_A@3033, voltage_ac_2=Uac_B@3034, voltage_ac_3=Uac_C@3035, current_ac_1=Iac_A@3036, current_ac_2=Iac_B@3037, current_ac_3=Iac_C@3038, temperature=Temp@3041, frequency=Fac@3042, status=status@3043; codici guasto 3095–3099 in entrambi. Output = nomi standard PVPortal. Registri letti invariati (3000:50, verificati sul dispositivo); campi fuori dalla lettura esclusi: product_model (2999), power_reactive (3055), power_apparent (3057), power_factor (3059), ct_current (3082), ct_power (3083), leakage_current (3085), insulation_resistance (3086), fault_code_01 (3095), fault_code_02 (3096), fault_code_03 (3097), fault_code_04 (3098), fault_code_05 (3099). PVPortal decodifica inoltre stato a bit 3071, seriale 3060–3063 e stringhe 3288–3334 quando un datalogger li legge: non esprimibili o non letti da questa mappa.",
+    "doubts": [
+      "Scostamento di 1 tra IOTGate e PVPortal risolto a favore di PVPortal (decodifica in produzione): le definizioni Solis già importate nel database IOTGate risultano spostate di un registro.",
+      "Estendere la lettura (per esempio 3000:100) per i campi oltre 3049 solo dopo prova su inverter: oggi i datalogger leggono 3000:50.",
+      "I registri di identità (product_model IOTGate 3000 → 2999, dsp_version 3000, tipi AC/DC 3002–3003) non hanno riscontro in PVPortal: lo scostamento è confermato solo per misure, energie, stato e guasti."
+    ]
+  }
+}

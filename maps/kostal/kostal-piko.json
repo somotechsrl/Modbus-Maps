@@ -1,0 +1,36 @@
+{
+  "name": "kostal-piko",
+  "directory": "kostal/piko",
+  "family": "kostal",
+  "firm": "Kostal",
+  "model": "Piko",
+  "description": "Kostal Piko Inverters",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "172:6 252:2 258:24 322:2",
+    "source": "https://cdn-production.kostal.com/-/media/document-library-folder---kse/2023/11/20/15/12/ba_kostal-interface-description-modbus_piko-ci.pdf"
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "NoWireOS-U",
+        "path": "shared/drivers/catalog.json",
+        "commit": "00d92944148de954e228d99d0bcd9f0c48059043"
+      },
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "fieldbus_toolkit/catalog.json",
+        "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
+      }
+    ],
+    "documents": [
+      {
+        "title": "Kostal Piko Inverters",
+        "url": "https://cdn-production.kostal.com/-/media/document-library-folder---kse/2023/11/20/15/12/ba_kostal-interface-description-modbus_piko-ci.pdf"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Testo «description» corretto: «Kosta Pico Inverters» → «Kostal Piko Inverters». Testo «model» corretto: «Pico» → «Piko»."
+  }
+}
