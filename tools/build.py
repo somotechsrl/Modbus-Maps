@@ -36,7 +36,9 @@ SCAN_SUFFIXES = {'.json', '.md', '.py', '.txt', '.yml', '.yaml', '.toml', '.cfg'
 
 SCHEMA_VERSION = 1
 PACKAGE_KEYS = ('name', 'directory', 'family', 'firm', 'model', 'description', 'modbus', 'status')
-MAP_KEYS = set(PACKAGE_KEYS) | {'provenance'}
+# Optional link from a full map to its quick-check map (published as well).
+OPTIONAL_KEYS = ('check',)
+MAP_KEYS = set(PACKAGE_KEYS) | set(OPTIONAL_KEYS) | {'provenance'}
 MODBUS_KEYS = {'function', 'registers', 'source', 'extent', 'decoder'}
 DECODER_KEYS = {'kind', 'class_name', 'model', 'rated_power_w', 'fields'}
 FIELD_KEYS = {'name', 'regs', 'output', 'type', 'factor', 'unit'}
@@ -124,6 +126,14 @@ def _keys(value, allowed, what):
         raise MapError(f'{what}: chiavi non ammesse {unknown}')
 
 
+PRIVATE_PREFIX = r'(?<![0-9A-Za-z])'
+
+
+def describe(pattern: re.Pattern) -> str:
+    """Pattern shown in errors; a private word is never printed (CI logs are public)."""
+    return "parola dell'elenco privato" if pattern.pattern.startswith(PRIVATE_PREFIX) else repr(pattern.pattern)
+
+
 def private_words_path() -> Path:
     configured = os.environ.get(PRIVATE_WORDS_VARIABLE)
     return Path(configured) if configured else Path.home() / '.config/modbus-maps/private-words.txt'
@@ -138,7 +148,7 @@ def load_forbidden(patterns: Path = FORBIDDEN_PATTERNS, words: Path | None = Non
     result = [re.compile(line) for line in lines(patterns)]
     words = words or private_words_path()
     if words.is_file():
-        result += [re.compile(r'(?<![0-9A-Za-z])' + re.escape(word) + r'(?![0-9A-Za-z])', re.IGNORECASE)
+        result += [re.compile(PRIVATE_PREFIX + re.escape(word) + r'(?![0-9A-Za-z])', re.IGNORECASE)
                    for word in lines(words)]
     elif require_words:
         raise MapError(f'elenco privato delle parole vietate non trovato: {words} '
@@ -162,7 +172,7 @@ def scan_repository(root: Path, forbidden: list[re.Pattern]) -> list[str]:
         for number, line in enumerate(text.splitlines(), 1):
             for pattern in forbidden:
                 if pattern.search(line):
-                    errors.append(f'{relative}:{number}: contenuto vietato ({pattern.pattern!r})')
+                    errors.append(f'{relative}:{number}: contenuto vietato ({describe(pattern)})')
     return errors
 
 
@@ -180,7 +190,7 @@ def _strings(value):
 
 def validate_map(entry: dict, blocked: list[re.Pattern], path: Path | None = None) -> None:
     _keys(entry, MAP_KEYS, 'mappa')
-    missing = sorted(MAP_KEYS - set(entry))
+    missing = sorted(MAP_KEYS - set(OPTIONAL_KEYS) - set(entry))
     if missing:
         raise MapError(f'campi mancanti {missing}')
     name = entry['name']
@@ -196,6 +206,9 @@ def validate_map(entry: dict, blocked: list[re.Pattern], path: Path | None = Non
         raise MapError(f'percorso atteso maps/{entry["family"]}/{name}.json')
     if entry['status'] not in STATUS:
         raise MapError(f'status non valido: {entry["status"]!r}')
+    if 'check' in entry and (not isinstance(entry['check'], str) or not NAME.fullmatch(entry['check'])
+                             or entry['check'] == name):
+        raise MapError('check deve indicare il nome di un\'altra mappa')
 
     modbus = entry['modbus']
     _keys(modbus, MODBUS_KEYS, 'modbus')
@@ -282,7 +295,8 @@ def validate_map(entry: dict, blocked: list[re.Pattern], path: Path | None = Non
     for text in _strings(entry):
         for pattern in blocked:
             if pattern.search(text):
-                raise MapError(f'testo con parola bloccata ({pattern.pattern!r}): {text[:80]!r}')
+                raise MapError(f'testo con parola bloccata ({describe(pattern)})'
+                               + ('' if pattern.pattern.startswith(PRIVATE_PREFIX) else f': {text[:80]!r}'))
 
 
 def load_maps(root: Path = MAPS) -> list[tuple[Path, dict]]:
@@ -315,6 +329,7 @@ def validate(root: Path = MAPS, forbidden: list[re.Pattern] | None = None, check
             continue
         names.add(entry['name'])
         maps.append(entry)
+    errors += check_links(maps)
     if root == MAPS:
         errors += scan_repository(ROOT, blocked)
     if errors:
@@ -324,8 +339,25 @@ def validate(root: Path = MAPS, forbidden: list[re.Pattern] | None = None, check
     return maps
 
 
+def check_links(maps: list[dict]) -> list[str]:
+    """``check`` names an existing quick-check map, published whenever the full map is."""
+    by_name = {entry['name']: entry for entry in maps}
+    errors = []
+    for entry in maps:
+        target = by_name.get(entry.get('check'))
+        if 'check' not in entry:
+            continue
+        if target is None:
+            errors.append(f'{entry["name"]}: mappa di check {entry["check"]!r} inesistente')
+        elif 'check' in target:
+            errors.append(f'{entry["name"]}: la mappa di check {target["name"]!r} ha a sua volta un check')
+        elif entry['status'] in PUBLISHED and target['status'] not in PUBLISHED:
+            errors.append(f'{entry["name"]}: la mappa di check {target["name"]!r} non è nel pacchetto')
+    return errors
+
+
 def bundle(maps: list[dict]) -> bytes:
-    published = [{key: entry[key] for key in PACKAGE_KEYS}
+    published = [{key: entry[key] for key in (*PACKAGE_KEYS, *OPTIONAL_KEYS) if key in entry}
                  for entry in maps if entry['status'] in PUBLISHED]
     published.sort(key=lambda item: item['name'])
     return canonical({'schema_version': SCHEMA_VERSION, 'maps': published})

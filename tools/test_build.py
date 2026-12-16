@@ -60,7 +60,11 @@ class RepositoryTest(unittest.TestCase):
         self.assertEqual(document['schema_version'], 1)
         names = [item['name'] for item in document['maps']]
         self.assertEqual(names, sorted(names))
-        self.assertTrue(all(set(item) == set(build.PACKAGE_KEYS) for item in document['maps']))
+        self.assertTrue(all(set(build.PACKAGE_KEYS) <= set(item) <= set(build.PACKAGE_KEYS) | set(build.OPTIONAL_KEYS)
+                            for item in document['maps']))
+        # Every check link of the bundle points at a map of the same bundle.
+        names = {item['name'] for item in document['maps']}
+        self.assertTrue(all(item['check'] in names for item in document['maps'] if 'check' in item))
         self.assertTrue(all(item['status'] in {'active', 'deprecated'} for item in document['maps']))
         drafts = {entry['name'] for entry in maps if entry['status'] == 'draft'}
         self.assertFalse(drafts & set(names))
@@ -151,6 +155,31 @@ class ValidationTest(unittest.TestCase):
                     self.check(sample(**{path: f'Rilievo {value} 2026'}))
         # Whole words only, and the public repository itself may be named.
         self.check(sample(description='Esempio di impianti e clienti: https://github.com/somotechsrl/Modbus-Maps'))
+
+    def test_private_words_are_never_printed(self):
+        # CI logs of this public repository are public too.
+        for word in PRIVATE:
+            with self.assertRaises(build.MapError) as raised:
+                self.check(sample(description=f'Rilievo {word.lower()} 2026'))
+            self.assertNotIn(word.lower(), str(raised.exception).lower())
+            with tempfile.TemporaryDirectory() as root:
+                (Path(root) / 'note.md').write_text(f'Impianto {word}\n', encoding='utf-8')
+                errors = build.scan_repository(Path(root), self.blocked)
+            self.assertTrue(errors)
+            self.assertNotIn(word.lower(), '\n'.join(errors).lower())
+
+    def test_check_links_are_validated(self):
+        quick = sample(name='acme-meter-check')
+        self.check(sample(check='acme-meter-check'))
+        for value in ('', 'Acme', 'acme-meter', 7):
+            with self.subTest(value=value), self.assertRaises(build.MapError):
+                self.check(sample(check=value))
+        full = sample(check='acme-meter-check')
+        self.assertEqual(build.check_links([full, quick]), [])
+        self.assertTrue(build.check_links([full]))                                   # missing target
+        self.assertTrue(build.check_links([full, dict(quick, check='acme-meter')]))  # chained check
+        self.assertTrue(build.check_links([full, dict(quick, status='draft')]))      # not published
+        self.assertEqual(json.loads(build.bundle([full, quick]))['maps'][0]['check'], 'acme-meter-check')
 
     def test_missing_private_list_is_refused_for_releases(self):
         with self.assertRaises(build.MapError):
