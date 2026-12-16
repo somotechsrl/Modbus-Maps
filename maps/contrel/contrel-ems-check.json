@@ -6,6 +6,7 @@
   "model": "EMA/EMS serie N (verifica)",
   "description": "Mappa di verifica del funzionamento (EMA/EMS serie N): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
+  "role": "check",
   "source": "Modbus RTU & TCP/IP communication protocol for EMA/EMS series (EMA-N) IM145.1-U v1.3 (firmware 726 or higher), http://contrel.it/data/products/protocol/ModbusProtocolEMSD6IM145.1-Uv1.3.pdf",
   "reads": [
     {"function": 3, "registers": "16384:9"}

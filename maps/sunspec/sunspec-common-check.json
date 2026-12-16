@@ -6,6 +6,7 @@
   "model": "SunSpec Common (verifica)",
   "description": "Mappa di verifica per qualsiasi dispositivo SunSpec: legge l’intestazione «SunS» a 40000, il modello Common (ID 1, lunghezza 65 o 66) e il costruttore. Solo collaudo, non telemetria.",
   "status": "active",
+  "role": "check",
   "source": "SunSpec Information Model 1 (Common), https://github.com/sunspec/models",
   "reads": [
     {"function": 3, "registers": "40000:20"}

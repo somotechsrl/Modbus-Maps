@@ -6,6 +6,7 @@
   "model": "ELR-4C (verifica)",
   "description": "Mappa di verifica del funzionamento (ELR-4C): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
+  "role": "check",
   "source": "ELR-4C Modbus RTU communication protocol IM190.1-U v1.2 (firmware 030 or higher), https://contrel.it/data/products/protocol/ModbusProtocolELR4CIM190.1-Uv1.2.pdf",
   "reads": [
     {"function": 3, "registers": "256:8"}

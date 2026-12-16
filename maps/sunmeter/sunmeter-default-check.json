@@ -6,6 +6,7 @@
   "model": "Sunmeter (verifica)",
   "description": "Mappa di verifica del funzionamento del solarimetro Sunmeter SM1-485: irraggiamento, temperatura del modulo e stato in una sola lettura. Solo collaudo, non telemetria.",
   "status": "active",
+  "role": "check",
   "source": "PVLogger legacy catalog",
   "reads": [
     {"function": 3, "registers": "256:3"}

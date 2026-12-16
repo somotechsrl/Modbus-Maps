@@ -6,6 +6,7 @@
   "model": "EMC (verifica)",
   "description": "Mappa di verifica del funzionamento (EMC): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
+  "role": "check",
   "source": "EMC series electrical multifunction meter - Modbus RTU communication protocol IM154-U v0.94, http://contrel.it/data/products/protocol/ModbusProtocolEMCIM154-Uv0.94.pdf",
   "reads": [
     {"function": 3, "registers": "4096:16"}

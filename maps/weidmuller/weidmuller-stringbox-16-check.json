@@ -6,6 +6,7 @@
   "model": "Stringbox (verifica)",
   "description": "Mappa di verifica del funzionamento (Stringbox): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
+  "role": "check",
   "source": "PVLogger legacy catalog",
   "reads": [
     {"function": 4, "registers": "1000:5"}

@@ -6,6 +6,7 @@
   "model": "Datamanager (Modbus) (verifica)",
   "description": "Mappa di verifica del funzionamento (Datamanager (Modbus)): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
+  "role": "check",
   "source": "https://manuals.fronius.com/html/4204102649/en-US.html",
   "reads": [
     {"function": 3, "registers": "40069:40"}

@@ -6,6 +6,7 @@
   "model": "SunSpec (verifica)",
   "description": "Mappa di verifica del funzionamento (SunSpec): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
+  "role": "check",
   "source": "https://files.sma.de/downloads/SMA-Modbus-general-TI-en-10.pdf",
   "reads": [
     {"function": 3, "registers": "40185:40"}

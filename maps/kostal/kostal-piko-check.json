@@ -6,6 +6,7 @@
   "model": "Piko (verifica)",
   "description": "Mappa di verifica del funzionamento (Piko): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
+  "role": "check",
   "source": "https://cdn-production.kostal.com/-/media/document-library-folder---kse/2023/11/20/15/12/ba_kostal-interface-description-modbus_piko-ci.pdf",
   "reads": [
     {"function": 3, "registers": "559:21"}

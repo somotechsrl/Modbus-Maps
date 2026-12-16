@@ -42,14 +42,16 @@ SCAN_SUFFIXES = {'.json', '.md', '.py', '.txt', '.yml', '.yaml', '.toml', '.cfg'
 SCHEMA_VERSION = 1
 SCHEMA_V2 = 2
 PACKAGE_KEYS = ('name', 'directory', 'family', 'firm', 'model', 'description', 'modbus', 'status')
-V2_PACKAGE_KEYS = ('name', 'directory', 'family', 'firm', 'model', 'description', 'status', 'check',
+V2_PACKAGE_KEYS = ('name', 'directory', 'family', 'firm', 'model', 'description', 'status', 'role', 'check',
                    'aliases', 'source', 'reads', 'decoder', 'writes')
 # Optional link from a full map to its quick-check map (published as well) and former
 # names of the same definition (aliases), so that one map has one definition only:
 # consumers resolve a former name through ``aliases`` (no duplicate entries in the bundle).
 # ``writes``: writable registers and coils (setpoints, commands), kept apart from ``modbus``,
 # which stays read-only (function 1-4) for the polling engines.
-OPTIONAL_KEYS = ('check', 'aliases', 'source', 'decoder', 'writes')
+# ``role: "check"`` marks a quick-check map explicitly (v2 only), independent of its name.
+OPTIONAL_KEYS = ('role', 'check', 'aliases', 'source', 'decoder', 'writes')
+ROLES = {'check'}
 V1_OPTIONAL_KEYS = ('check', 'aliases')
 MAP_KEYS = set(V2_PACKAGE_KEYS) | {'provenance'}
 READ_KEYS = {'function', 'registers', 'extent'}
@@ -476,6 +478,10 @@ def validate_map(entry: dict, blocked: list[re.Pattern], path: Path | None = Non
         raise MapError(f'percorso atteso maps/{entry["family"]}/{name}.json')
     if entry['status'] not in STATUS:
         raise MapError(f'status non valido: {entry["status"]!r}')
+    if 'role' in entry and entry['role'] not in ROLES:
+        raise MapError(f'role ammesso solo {sorted(ROLES)}')
+    if entry.get('role') == 'check' and 'check' in entry:
+        raise MapError('una mappa con role «check» non indica a sua volta un check')
     if 'check' in entry and (not isinstance(entry['check'], str) or not NAME.fullmatch(entry['check'])
                              or entry['check'] == name):
         raise MapError('check deve indicare il nome di un\'altra mappa')
@@ -621,8 +627,14 @@ def check_links(maps: list[dict]) -> list[str]:
             errors.append(f'{entry["name"]}: mappa di check {entry["check"]!r} inesistente')
         elif 'check' in target:
             errors.append(f'{entry["name"]}: la mappa di check {target["name"]!r} ha a sua volta un check')
+        elif target.get('role') != 'check':
+            errors.append(f'{entry["name"]}: la mappa di check {target["name"]!r} non ha role «check»')
         elif entry['status'] in PUBLISHED and target['status'] not in PUBLISHED:
             errors.append(f'{entry["name"]}: la mappa di check {target["name"]!r} non è nel pacchetto')
+    referenced = {entry.get('check') for entry in maps}
+    for entry in maps:
+        if entry.get('role') == 'check' and entry['name'] not in referenced:
+            errors.append(f'{entry["name"]}: role «check» ma nessuna mappa la indica in check')
     return errors
 
 

@@ -6,6 +6,7 @@
   "model": "ELR-3AN / ELR-51AS (verifica)",
   "description": "Mappa di verifica del funzionamento (ELR-3AN / ELR-51AS): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
+  "role": "check",
   "source": "ELR-3AN Modbus RTU communication protocol IM190.3-U v1.1 (firmware 070 or higher), http://contrel.it/data/products/protocol/ModbusProtocolELR3ANIM190.3-Uv1.1.pdf",
   "reads": [
     {"function": 3, "registers": "256:14"}

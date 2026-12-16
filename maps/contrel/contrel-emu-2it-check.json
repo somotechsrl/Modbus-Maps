@@ -6,6 +6,7 @@
   "model": "EMU-2it (verifica)",
   "description": "Mappa di verifica del funzionamento (EMU-2it): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
+  "role": "check",
   "source": "EMU-2it series AC/DC current analyzer - Modbus communication protocol IM186-IU v0.1, http://contrel.it/data/products/protocol/ModbusProtocolEMU2itIM186-Uv0.1.pdf",
   "reads": [
     {"function": 3, "registers": "148:12"}

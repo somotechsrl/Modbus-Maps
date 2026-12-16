@@ -6,6 +6,7 @@
   "model": "EMU-3ea (verifica)",
   "description": "Mappa di verifica del funzionamento (EMU-3ea): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
+  "role": "check",
   "source": "EMU-3ea registers list IM192-U v0.1 (per file name; document itself is an untitled register list), http://contrel.it/data/products/protocol/ModbusProtocolEMU3eaIM192-Uv0.1.pdf",
   "reads": [
     {"function": 3, "registers": "0:2"}

@@ -6,6 +6,7 @@
   "model": "Inverter di rete residenziali e commerciali (verifica)",
   "description": "Mappa di verifica del funzionamento (Inverter di rete residenziali e commerciali): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
+  "role": "check",
   "source": "https://support.sungrowpower.com/storage-assets/general-materials/431023ec-e5b5-42cb-b3db-254c2864bc39.pdf",
   "reads": [
     {"function": 4, "registers": "4989:22"}

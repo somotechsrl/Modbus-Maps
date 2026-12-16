@@ -6,6 +6,7 @@
   "model": "Inverters (verifica)",
   "description": "Mappa di verifica del funzionamento (Inverters): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
+  "role": "check",
   "source": "PVLogger legacy catalog",
   "reads": [
     {"function": 3, "registers": "10:25"}

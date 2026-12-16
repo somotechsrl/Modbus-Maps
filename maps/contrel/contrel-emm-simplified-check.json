@@ -6,6 +6,7 @@
   "model": "EMM Semplificato (verifica)",
   "description": "Mappa di verifica del funzionamento (EMM Semplificato): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
+  "role": "check",
   "source": "Sottoinsieme della mappa EMM legacy verificato su EMM µD3, Modbus RTU 9600 8N1, 2026-12-02",
   "reads": [
     {"function": 3, "registers": "4096:16"}

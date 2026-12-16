@@ -580,3 +580,10 @@ float a 2 registri con word alta per prima. Il formato 2 ammette ora `decoder.la
 `decoder.blocks` (regs relativi al blocco, firma del blocco di ancoraggio), validati da
 `build.py`; la mappa è solo nel pacchetto v2. Regola di riconoscimento come nel decoder condiviso
 di NoWireOS-U. Dubbi nella provenance: unità di M005, ore di funzionamento, gradi indicati °C.
+
+## 13. Marcatore esplicito delle mappe di verifica (16 dicembre 2026)
+
+Su richiesta di NoWireOS-U, le 45 mappe di check rapido hanno `"role": "check"` (solo nel
+pacchetto v2; il v1 non cambia). `build.py` verifica che ogni mappa indicata da `check` abbia il
+ruolo e che ogni mappa con il ruolo sia indicata da almeno una mappa, anche in bozza (per esempio
+solis-hybrid-check, indicata da solis-hybrid).

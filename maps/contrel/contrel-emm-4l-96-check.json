@@ -6,6 +6,7 @@
   "model": "EMM-4L-96 (verifica)",
   "description": "Mappa di verifica del funzionamento (EMM-4L-96): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
+  "role": "check",
   "source": "EMM-4L-96 operating manual (Italian) incl. Modbus register tables IM458-I v0.1 / PDF title 'EMM-4L-96 IM136-I v0.1' (file name IM180.1-U v0.1), http://contrel.it/data/products/protocol/ModbusProtocolEMM4L96IM180.1-Uv0.1.pdf",
   "reads": [
     {"function": 4, "registers": "0:16"}

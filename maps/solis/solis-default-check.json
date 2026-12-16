@@ -6,6 +6,7 @@
   "model": "Default Modbus (verifica)",
   "description": "Mappa di verifica del funzionamento (Default Modbus): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
+  "role": "check",
   "source": "Solis Modbus map verified on device",
   "reads": [
     {"function": 4, "registers": "3043:21"}

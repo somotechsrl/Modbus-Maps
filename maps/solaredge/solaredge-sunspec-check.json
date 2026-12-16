@@ -6,6 +6,7 @@
   "model": "Sunspec (verifica)",
   "description": "Mappa di verifica del funzionamento (Sunspec): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
+  "role": "check",
   "source": "https://knowledge-center.solaredge.com/sites/kc/files/sunspec-implementation-technical-note.pdf",
   "reads": [
     {"function": 3, "registers": "40069:40"}

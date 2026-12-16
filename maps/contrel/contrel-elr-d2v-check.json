@@ -6,6 +6,7 @@
   "model": "ELR-D2V (verifica)",
   "description": "Mappa di verifica del funzionamento (ELR-D2V): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
+  "role": "check",
   "source": "ELR-D2 earth leakage relay - Modbus communication protocol IM190-IU v0.11, http://contrel.it/data/products/protocol/ModbusProtocolELRD2IM190-Uv0.11.pdf",
   "reads": [
     {"function": 3, "registers": "4096:10"}

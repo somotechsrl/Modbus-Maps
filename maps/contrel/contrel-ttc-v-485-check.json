@@ -6,6 +6,7 @@
   "model": "TTC-V-485 (verifica)",
   "description": "Mappa di verifica del funzionamento (TTC-V-485): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
+  "role": "check",
   "source": "TTC-V-485 series AC/DC current transformer - Modbus communication protocol IM-IU v0.1, http://contrel.it/data/products/protocol/ModbusProtocolTTCV485IM-Uv0.1.pdf",
   "reads": [
     {"function": 3, "registers": "0:2"}

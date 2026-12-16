@@ -187,7 +187,11 @@ class ValidationTest(unittest.TestCase):
             self.assertNotIn(word.lower(), '\n'.join(errors).lower())
 
     def test_check_links_are_validated(self):
-        quick = sample(name='acme-meter-check')
+        quick = sample(name='acme-meter-check', role='check')
+        self.check(quick)
+        for bad in (dict(quick, role='quick'), dict(quick, check='acme-meter')):
+            with self.subTest(bad=bad), self.assertRaises(build.MapError):
+                self.check(bad)
         self.check(sample(check='acme-meter-check'))
         for value in ('', 'Acme', 'acme-meter', 7):
             with self.subTest(value=value), self.assertRaises(build.MapError):
@@ -197,7 +201,12 @@ class ValidationTest(unittest.TestCase):
         self.assertTrue(build.check_links([full]))                                   # missing target
         self.assertTrue(build.check_links([full, dict(quick, check='acme-meter')]))  # chained check
         self.assertTrue(build.check_links([full, dict(quick, status='draft')]))      # not published
+        unmarked = {key: value for key, value in quick.items() if key != 'role'}
+        self.assertTrue(build.check_links([full, unmarked]))                         # target without role
+        self.assertTrue(build.check_links([quick]))                                  # role without referrer
         self.assertEqual(json.loads(build.bundle([full, quick]))['maps'][0]['check'], 'acme-meter-check')
+        self.assertNotIn('role', json.loads(build.bundle([full, quick]))['maps'][1])  # v1 unchanged
+        self.assertEqual(json.loads(build.bundle_v2([full, quick]))['maps'][1]['role'], 'check')
 
     def test_aliases_give_one_definition(self):
         canon = sample(aliases=['acme-old', 'acme-older'])
@@ -209,7 +218,7 @@ class ValidationTest(unittest.TestCase):
         self.assertEqual(build.check_links([canon, other]), [])
         self.assertTrue(build.check_links([canon, dict(other, name='acme-old')]))         # alias is a map name
         self.assertTrue(build.check_links([canon, dict(other, aliases=['acme-old'])]))    # alias owned twice
-        quick = sample(name='acme-meter-check', aliases=['acme-legacy-check'])
+        quick = sample(name='acme-meter-check', role='check', aliases=['acme-legacy-check'])
         self.assertTrue(build.check_links([dict(other, check='acme-legacy-check'), quick]))  # check via alias
         maps = json.loads(build.bundle([canon]))['maps']
         self.assertEqual([(item['name'], item['aliases']) for item in maps], [('acme-meter', ['acme-old', 'acme-older'])])

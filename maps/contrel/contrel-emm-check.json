@@ -6,6 +6,7 @@
   "model": "EMM serie h (verifica)",
   "description": "Mappa di verifica del funzionamento (EMM serie h): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
+  "role": "check",
   "source": "EMM-h series digital multimeters - Modbus communication protocol IM150-IU v0.95, http://contrel.it/data/products/protocol/ModbusProtocolEMMhIM150-Uv0.95.pdf",
   "reads": [
     {"function": 3, "registers": "4096:16"}

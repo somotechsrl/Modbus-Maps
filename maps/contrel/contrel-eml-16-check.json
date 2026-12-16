@@ -6,6 +6,7 @@
   "model": "EML-16 (verifica)",
   "description": "Mappa di verifica del funzionamento (EML-16): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
+  "role": "check",
   "source": "Communication protocol for data concentrator EML16 (Modbus RTU) IM165-U v0.3 on cover (file name IM185), http://contrel.it/data/products/protocol/ModbusProtocolEML16IM185-Uv0.3.pdf",
   "reads": [
     {"function": 3, "registers": "256:16"}

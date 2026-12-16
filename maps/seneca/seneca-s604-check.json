@@ -6,6 +6,7 @@
   "model": "S604 (verifica)",
   "description": "Mappa di verifica del funzionamento (S604): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
+  "role": "check",
   "source": "PVLogger legacy catalog",
   "reads": [
     {"function": 4, "registers": "8192:12"}

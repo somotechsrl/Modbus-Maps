@@ -6,6 +6,7 @@
   "model": "Hybrid (verifica)",
   "description": "Mappa di verifica del funzionamento (Hybrid): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
+  "role": "check",
   "source": "Mappa pubblica Solis in sola lettura, importata da IOTGate",
   "reads": [
     {"function": 4, "registers": "33073:23"}

@@ -6,6 +6,7 @@
   "model": "EMM-dc (verifica)",
   "description": "Mappa di verifica del funzionamento (EMM-dc): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
+  "role": "check",
   "source": "EMM-dc series (EMM-4dc, EMM-4d2c) - Modbus RTU communication protocol IM174-U v0.3, http://contrel.it/data/products/protocol/ModbusProtocolEMMdcIM174-Uv0.3.pdf",
   "reads": [
     {"function": 3, "registers": "4096:16"}

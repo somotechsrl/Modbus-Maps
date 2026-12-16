@@ -6,6 +6,7 @@
   "model": "RI-SM / RI-R44 (verifica)",
   "description": "Mappa di verifica del funzionamento (RI-SM / RI-R44): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
+  "role": "check",
   "source": "Modbus RTU communication protocol for RI-SM and RI-R44 series IM173-U v0.8, http://contrel.it/data/products/protocol/ModbusProtocolRISMIM173-Uv0.8.pdf",
   "reads": [
     {"function": 3, "registers": "4608:10"}

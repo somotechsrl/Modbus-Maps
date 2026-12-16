@@ -6,6 +6,7 @@
   "model": "PRO-33.0-TL (mappa Data I/O di fabbrica) (verifica)",
   "description": "Mappa di verifica del funzionamento (PRO-33.0-TL (mappa Data I/O di fabbrica)): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
+  "role": "check",
   "source": "PVLogger legacy catalog",
   "reads": [
     {"function": 3, "registers": "3:16"}

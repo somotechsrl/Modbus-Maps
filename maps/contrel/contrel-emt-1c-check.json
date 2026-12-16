@@ -6,6 +6,7 @@
   "model": "EMT-1C (verifica)",
   "description": "Mappa di verifica del funzionamento (EMT-1C): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
+  "role": "check",
   "source": "EMT-1C series single-phase network analyzer - Modbus communication protocol IM178-IU v0.1, http://contrel.it/data/products/protocol/ModbusProtocolEMT1CIM178-Uv0.1.pdf",
   "reads": [
     {"function": 3, "registers": "72:10"}

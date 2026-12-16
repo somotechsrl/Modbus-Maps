@@ -6,6 +6,7 @@
   "model": "ELR-52AS (verifica)",
   "description": "Mappa di verifica del funzionamento (ELR-52AS): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
+  "role": "check",
   "source": "ELR-52AS earth leakage relay 2 toroidal inputs - Modbus RTU communication protocol IM190.2-U v0.1, https://contrel.it/data/products/protocol/ModbusProtocolELR52ASIM190.2-Uv0.1.pdf",
   "reads": [
     {"function": 3, "registers": "256:20"}

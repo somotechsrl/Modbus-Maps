@@ -6,6 +6,7 @@
   "model": "SUN2000 (verifica)",
   "description": "Mappa di verifica del funzionamento (SUN2000/SUN5000 (profilo essenziale)): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
+  "role": "check",
   "source": "https://support.huawei.com/enterprise/en/doc/EDOC1100480329",
   "reads": [
     {"function": 3, "registers": "32080:10"}

@@ -6,6 +6,7 @@
   "model": "EMS-D3 (verifica)",
   "description": "Mappa di verifica del funzionamento (EMS-D3): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
+  "role": "check",
   "source": "EMS-D3 power meter - Modbus communication protocol IM145.3-IU v0.1, http://contrel.it/data/products/protocol/ModbusProtocolEMSD3IM145.3-Uv0.1.pdf",
   "reads": [
     {"function": 3, "registers": "4096:16"}
