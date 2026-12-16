@@ -613,3 +613,11 @@ Dal confronto con la produzione IOTGate, verificati campo per campo sui document
 - Solis (default): potenza reattiva e apparente, fattore di potenza, parole di errore; Sungrow: +11
   campi; Ingburo SIRS485: seconda temperatura; ABB PVS e SolarEdge (modello 103): energia a 32 bit,
   potenze con segno.
+
+## 16. SMA SunSpec dalla specifica (16 dicembre 2026)
+
+`sma-sunspec` generata dalle definizioni JSON ufficiali SunSpec (modelli 1, 103, 120, 121, 122,
+123, 160 modulo 1): 166 campi, fattori di scala come campi `*_sf`. Indirizzi dalla catena dei
+modelli supportati elencati da SMA e dalle lunghezze fisse (1, 11, 12 portano il 103 a 40185,
+confermato dalla produzione); da 40237 in poi da confermare sul dispositivo. La catena della
+produzione IOTGate (101, 102, 103 consecutivi, serie 700) non è quella di un dispositivo.
