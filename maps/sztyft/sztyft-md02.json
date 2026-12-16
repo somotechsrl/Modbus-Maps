@@ -19,7 +19,7 @@
     ]
   },
   "writes": [
-    {"name": "modbus_address", "function": 6, "regs": [257], "type": "unsigned", "factor": 1, "unit": null, "min": 1, "max": 247, "description": "Indirizzo dispositivo 1-247, default 1 (manuale XY-MD02, tabella registri, reg. 0x0101)"},
+    {"name": "bus_address", "function": 6, "regs": [257], "type": "unsigned", "factor": 1, "unit": null, "min": 1, "max": 247, "description": "Indirizzo dispositivo 1-247, default 1 (manuale XY-MD02, tabella registri, reg. 0x0101)"},
     {"name": "baud_rate", "function": 6, "regs": [258], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 0, "label": "9600"}, {"value": 1, "label": "14400"}, {"value": 2, "label": "19200"}], "description": "Baud rate (manuale XY-MD02, tabella registri, reg. 0x0102)"},
     {"name": "temperature_offset", "function": 6, "regs": [259], "type": "signed", "factor": 0.1, "unit": "°C", "min": -10.0, "max": 10.0, "description": "Correzione temperatura /10, -10.0..10.0 (manuale XY-MD02, reg. 0x0103)"},
     {"name": "humidity_offset", "function": 6, "regs": [260], "type": "signed", "factor": 0.1, "unit": "%", "min": -10.0, "max": 10.0, "description": "Correzione umidità /10, -10.0..10.0 (manuale XY-MD02, reg. 0x0104)"}

@@ -128,6 +128,12 @@ specifica: `power_active_l1`, `energy_active_import_total`, `voltage_l1_l2`,
 - unità canoniche (W, var, VA, Wh, varh, VAh, V, A, Hz, °C, %, Ω, h…): le scale si portano con
   `factor` (kW → W, kWh → Wh), mai cambiando i registri letti.
 
+Le scritture hanno una sezione propria del vocabolario (`writes` e `write_patterns`: setpoint,
+comandi, configurazione, comunicazione, orologio, batteria), con le stesse regole: per esempio
+`power_active_limit_percent` (%), `power_grid_export_limit` (W), `power_reactive_setpoint` (var),
+`reset_energy`, `ct_primary` (A), `baud_rate_port_<n>`; tempi in secondi. Con le scale si
+convertono anche `min` e `max`.
+
 `tools/build.py` rifiuta nomi fuori vocabolario e unità diverse da quella canonica. Un nome
 nuovo si aggiunge prima al vocabolario, con descrizione e unità; il vocabolario è incluso nel
 pacchetto v2 (`vocabulary`).

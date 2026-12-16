@@ -536,3 +536,14 @@ Seneca Z4-AI sono analogici (`analog_input_<n>`); `Eac` di `xantrex-default` res
 
 Scritture Contrel aggiunte (1003 su 25 mappe, solo dai documenti Contrel); escluse quelle di
 `contrel-ema` ed `eteco-ema`, finché la generazione dell'apparecchio non è accertata.
+
+## 11. Vocabolario delle scritture (2026-12-16)
+
+`config/fields.json` contiene anche `writes` (98 nomi) e `write_patterns` (6 schemi) per
+setpoint, comandi e configurazione; `build.py` li impone come per i campi. Su 1320 scritture
+dei sorgenti: 206 rinominate, 134 già canoniche, 980 proprie dei costruttori con prefisso `x_`
+(soglie e bande per canale, contatori a impulsi, uscite programmabili, display e LED, codici di
+setup). Scale portate all'unità canonica con `factor`, `min` e `max` (kW → W, min e ms → s).
+Restano `x_`, per prudenza: rapporti TA/TV Contrel con unità non documentata, ritardi di
+risposta senza unità, e il secondo registro quando un apparecchio offre due registri per la
+stessa grandezza (per esempio Huawei limite in kW e in W).

@@ -32,18 +32,18 @@
     ]
   },
   "writes": [
-    {"name": "reset_max_temperatures", "function": 16, "regs": [639], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 42330, "label": "reset"}], "description": "Azzeramento temperature massime: scrivere A55Ah (doc. pag. 6, COMANDI, solo funzione 10h)"},
-    {"name": "alarm_threshold_channel_1", "function": 16, "regs": [768], "type": "signed", "factor": 1, "unit": "°C", "min": -25, "description": "Soglia ALARM canale 1, min -25 °C, max soglia TRIP-1, default 90 °C (doc. pag. 7, PARAMETRI SETUP)"},
-    {"name": "alarm_threshold_channel_2", "function": 16, "regs": [769], "type": "signed", "factor": 1, "unit": "°C", "min": -25, "description": "Soglia ALARM canale 2, min -25 °C, max soglia TRIP-1, default 90 °C (doc. pag. 7, PARAMETRI SETUP)"},
-    {"name": "alarm_threshold_channel_3", "function": 16, "regs": [770], "type": "signed", "factor": 1, "unit": "°C", "min": -25, "description": "Soglia ALARM canale 3, min -25 °C, max soglia TRIP-1, default 90 °C (doc. pag. 7, PARAMETRI SETUP)"},
-    {"name": "alarm_threshold_channel_4", "function": 16, "regs": [771], "type": "signed", "factor": 1, "unit": "°C", "min": -25, "description": "Soglia ALARM canale 4, min -25 °C, max soglia TRIP-1, default 90 °C (doc. pag. 7, PARAMETRI SETUP)"},
-    {"name": "trip_threshold_channel_1", "function": 16, "regs": [784], "type": "signed", "factor": 1, "unit": "°C", "max": 200, "description": "Soglia TRIP canale 1, min soglia ALARM+1, max 200 °C, default 110 °C (doc. pag. 7, PARAMETRI SETUP)"},
-    {"name": "trip_threshold_channel_2", "function": 16, "regs": [785], "type": "signed", "factor": 1, "unit": "°C", "max": 200, "description": "Soglia TRIP canale 2, min soglia ALARM+1, max 200 °C, default 110 °C (doc. pag. 7, PARAMETRI SETUP)"},
-    {"name": "trip_threshold_channel_3", "function": 16, "regs": [786], "type": "signed", "factor": 1, "unit": "°C", "max": 200, "description": "Soglia TRIP canale 3, min soglia ALARM+1, max 200 °C, default 110 °C (doc. pag. 7, PARAMETRI SETUP)"},
-    {"name": "trip_threshold_channel_4", "function": 16, "regs": [787], "type": "signed", "factor": 1, "unit": "°C", "max": 200, "description": "Soglia TRIP canale 4, min soglia ALARM+1, max 200 °C, default 110 °C (doc. pag. 7, PARAMETRI SETUP)"},
-    {"name": "fan_off_threshold", "function": 16, "regs": [626], "type": "signed", "factor": 1, "unit": "°C", "min": -25, "description": "Soglia FAN OFF, min -25 °C, max FAN ON-1, default 70 °C (doc. pag. 7)"},
-    {"name": "fan_on_threshold", "function": 16, "regs": [627], "type": "signed", "factor": 1, "unit": "°C", "max": 200, "description": "Soglia FAN ON, min FAN OFF+1, max 200 °C, default 90 °C (doc. pag. 7)"},
-    {"name": "cooling_fan_control", "function": 16, "regs": [628], "type": "unsigned", "factor": 1, "unit": null, "description": "Comando ventilatori: byte alto 0=sonde attive CH1-2-3, 1=tutte le sonde; byte basso 0=ventole da CH1-2-3, 1=disabilitato, 2=ventole da CH4 (doc. pag. 7). Valore = alto*256+basso"}
+    {"name": "x_reset_max_temperatures", "function": 16, "regs": [639], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 42330, "label": "reset"}], "description": "Azzeramento temperature massime: scrivere A55Ah (doc. pag. 6, COMANDI, solo funzione 10h)"},
+    {"name": "x_alarm_threshold_channel_1", "function": 16, "regs": [768], "type": "signed", "factor": 1, "unit": "°C", "min": -25, "description": "Soglia ALARM canale 1, min -25 °C, max soglia TRIP-1, default 90 °C (doc. pag. 7, PARAMETRI SETUP)"},
+    {"name": "x_alarm_threshold_channel_2", "function": 16, "regs": [769], "type": "signed", "factor": 1, "unit": "°C", "min": -25, "description": "Soglia ALARM canale 2, min -25 °C, max soglia TRIP-1, default 90 °C (doc. pag. 7, PARAMETRI SETUP)"},
+    {"name": "x_alarm_threshold_channel_3", "function": 16, "regs": [770], "type": "signed", "factor": 1, "unit": "°C", "min": -25, "description": "Soglia ALARM canale 3, min -25 °C, max soglia TRIP-1, default 90 °C (doc. pag. 7, PARAMETRI SETUP)"},
+    {"name": "x_alarm_threshold_channel_4", "function": 16, "regs": [771], "type": "signed", "factor": 1, "unit": "°C", "min": -25, "description": "Soglia ALARM canale 4, min -25 °C, max soglia TRIP-1, default 90 °C (doc. pag. 7, PARAMETRI SETUP)"},
+    {"name": "x_trip_threshold_channel_1", "function": 16, "regs": [784], "type": "signed", "factor": 1, "unit": "°C", "max": 200, "description": "Soglia TRIP canale 1, min soglia ALARM+1, max 200 °C, default 110 °C (doc. pag. 7, PARAMETRI SETUP)"},
+    {"name": "x_trip_threshold_channel_2", "function": 16, "regs": [785], "type": "signed", "factor": 1, "unit": "°C", "max": 200, "description": "Soglia TRIP canale 2, min soglia ALARM+1, max 200 °C, default 110 °C (doc. pag. 7, PARAMETRI SETUP)"},
+    {"name": "x_trip_threshold_channel_3", "function": 16, "regs": [786], "type": "signed", "factor": 1, "unit": "°C", "max": 200, "description": "Soglia TRIP canale 3, min soglia ALARM+1, max 200 °C, default 110 °C (doc. pag. 7, PARAMETRI SETUP)"},
+    {"name": "x_trip_threshold_channel_4", "function": 16, "regs": [787], "type": "signed", "factor": 1, "unit": "°C", "max": 200, "description": "Soglia TRIP canale 4, min soglia ALARM+1, max 200 °C, default 110 °C (doc. pag. 7, PARAMETRI SETUP)"},
+    {"name": "x_fan_off_threshold", "function": 16, "regs": [626], "type": "signed", "factor": 1, "unit": "°C", "min": -25, "description": "Soglia FAN OFF, min -25 °C, max FAN ON-1, default 70 °C (doc. pag. 7)"},
+    {"name": "x_fan_on_threshold", "function": 16, "regs": [627], "type": "signed", "factor": 1, "unit": "°C", "max": 200, "description": "Soglia FAN ON, min FAN OFF+1, max 200 °C, default 90 °C (doc. pag. 7)"},
+    {"name": "x_cooling_fan_control", "function": 16, "regs": [628], "type": "unsigned", "factor": 1, "unit": null, "description": "Comando ventilatori: byte alto 0=sonde attive CH1-2-3, 1=tutte le sonde; byte basso 0=ventole da CH1-2-3, 1=disabilitato, 2=ventole da CH4 (doc. pag. 7). Valore = alto*256+basso"}
   ],
   "provenance": {
     "sources": [

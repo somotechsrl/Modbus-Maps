@@ -23,13 +23,13 @@
     ]
   },
   "writes": [
-    {"name": "remote_test", "function": 16, "regs": [4864, 4865], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 21845, "label": "test trip led"}, {"value": 43690, "label": "test trip relay and led"}], "description": "Test remoto: 5555h solo LED trip, AAAAh relè e LED trip; in recovery automatico dura 5 s, in manuale serve il reset (doc. pag. 4, Remote Test/Reset)"},
-    {"name": "remote_reset", "function": 16, "regs": [4866, 4867], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 23130, "label": "reset trip/alarm"}, {"value": 57568, "label": "reset minimum resistance"}], "description": "Reset: 5A5Ah azzera trip/allarme (se la resistenza è tornata sopra soglia); E0E0h azzera la resistenza minima memorizzata (doc. pag. 4)"},
-    {"name": "modbus_address", "function": 16, "regs": [5120, 5121], "type": "ulong", "factor": 1, "unit": null, "min": 1, "max": 247, "description": "Indirizzo nodo 1-247, applicato dopo la risposta (doc. pag. 5, COM setup)"},
+    {"name": "test", "function": 16, "regs": [4864, 4865], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 21845, "label": "test trip led"}, {"value": 43690, "label": "test trip relay and led"}], "description": "Test remoto: 5555h solo LED trip, AAAAh relè e LED trip; in recovery automatico dura 5 s, in manuale serve il reset (doc. pag. 4, Remote Test/Reset)"},
+    {"name": "x_remote_reset", "function": 16, "regs": [4866, 4867], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 23130, "label": "reset trip/alarm"}, {"value": 57568, "label": "reset minimum resistance"}], "description": "Reset: 5A5Ah azzera trip/allarme (se la resistenza è tornata sopra soglia); E0E0h azzera la resistenza minima memorizzata (doc. pag. 4)"},
+    {"name": "bus_address", "function": 16, "regs": [5120, 5121], "type": "ulong", "factor": 1, "unit": null, "min": 1, "max": 247, "description": "Indirizzo nodo 1-247, applicato dopo la risposta (doc. pag. 5, COM setup)"},
     {"name": "baud_rate", "function": 16, "regs": [5122, 5123], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 0, "label": "4800"}, {"value": 1, "label": "9600"}, {"value": 2, "label": "19200"}, {"value": 3, "label": "38400"}, {"value": 4, "label": "57600"}, {"value": 5, "label": "115200"}], "description": "Velocità, default 3 (doc. pag. 5)"},
     {"name": "stop_bits", "function": 16, "regs": [5124, 5125], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 0, "label": "1"}, {"value": 1, "label": "2"}], "description": "Bit di stop (doc. pag. 5)"},
     {"name": "parity", "function": 16, "regs": [5126, 5127], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 0, "label": "none"}, {"value": 1, "label": "odd"}, {"value": 2, "label": "even"}], "description": "Parità (doc. pag. 5)"},
-    {"name": "min_response_delay", "function": 16, "regs": [5128, 5129], "type": "ulong", "factor": 1, "unit": "ms", "min": 5, "max": 100, "description": "Ritardo minimo di risposta, 5-100 ms, default 10 (doc. pag. 5)"}
+    {"name": "response_delay", "function": 16, "regs": [5128, 5129], "type": "ulong", "factor": 0.001, "unit": "s", "min": 0.005, "max": 0.1, "description": "Ritardo minimo di risposta, 5-100 ms, default 10 (doc. pag. 5)"}
   ],
   "provenance": {
     "sources": [

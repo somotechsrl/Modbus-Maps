@@ -218,21 +218,24 @@ class Vocabulary:
             raise MapError('vocabolario: schema_version non supportato')
         self.document = document
         self.units, self.patterns = {}, []
-        for key in ('fields', 'patterns'):
+        self.write_units, self.write_patterns = {}, []
+        for key in ('fields', 'patterns', 'writes', 'write_patterns'):
             for item in document.get(key) or []:
                 if not isinstance(item, dict) or set(item) != VOCABULARY_KEYS:
                     raise MapError(f'vocabolario: voce non valida {item!r}')
                 _text(item['description'], 500, 'vocabolario.description')
                 name = item['name']
-                if key == 'fields':
-                    if not re.fullmatch(r'[a-z][a-z0-9_]*', name) or name in self.units:
+                units = self.units if key in ('fields', 'patterns') else self.write_units
+                patterns = self.patterns if key in ('fields', 'patterns') else self.write_patterns
+                if key in ('fields', 'writes'):
+                    if not re.fullmatch(r'[a-z][a-z0-9_]*', name) or name in units:
                         raise MapError(f'vocabolario: nome non valido o ripetuto {name!r}')
-                    self.units[name] = item['unit']
+                    units[name] = item['unit']
                 else:
                     if name.count('{n}') != 1 or not re.fullmatch(r'[a-z][a-z0-9_]*', name.replace('{n}', 'n')):
                         raise MapError(f'vocabolario: schema non valido {name!r}')
                     regex = re.escape(name).replace(r'\{n\}', '([1-9][0-9]*)')
-                    self.patterns.append((re.compile(regex), item['unit']))
+                    patterns.append((re.compile(regex), item['unit']))
 
     def unit(self, name: str):
         """Canonical unit of a field name; ``...`` for vendor fields (any unit); KeyError if unknown."""
@@ -253,6 +256,18 @@ class Vocabulary:
         raise KeyError(name)
 
 
+    def write_unit(self, name: str):
+        """Canonical unit of a write name; ``...`` for vendor writes; KeyError if unknown."""
+        if re.fullmatch(r'x_[A-Za-z0-9_]+', name):
+            return ...
+        if name in self.write_units:
+            return self.write_units[name]
+        for pattern, unit in self.write_patterns:
+            if pattern.fullmatch(name):
+                return unit
+        raise KeyError(name)
+
+
 def load_vocabulary(path: Path = VOCABULARY) -> Vocabulary:
     try:
         return Vocabulary(json.loads(path.read_text(encoding='utf-8')))
@@ -263,7 +278,7 @@ def _number(value) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool) and value == value
 
 
-def validate_writes(writes) -> None:
+def validate_writes(writes, vocabulary: Vocabulary | None = None) -> None:
     """Writable points: value_raw = value / factor, written with the given function."""
     if not isinstance(writes, list) or not writes:
         raise MapError('writes deve essere una lista non vuota')
@@ -282,6 +297,13 @@ def validate_writes(writes) -> None:
             raise MapError(f'{label}: campi mancanti {missing}')
         _text(write['description'], 500, f'{label}.description')
         _text(write['unit'], 32, f'{label}.unit', required=False)
+        if vocabulary is not None:
+            try:
+                unit = vocabulary.write_unit(label)
+            except KeyError:
+                raise MapError(f'{label}: scrittura fuori vocabolario (config/fields.json «writes»; proprie: x_…)') from None
+            if unit is not ... and write['unit'] != unit:
+                raise MapError(f'{label}: unità {write["unit"]!r}, attesa {unit!r} (riportare la scala con factor)')
         function, kind, regs = write['function'], write['type'], write['regs']
         if isinstance(function, bool) or function not in WRITE_FUNCTIONS:
             raise MapError(f'{label}: function di scrittura ammesse 5, 6, 16')
@@ -423,7 +445,7 @@ def validate_map(entry: dict, blocked: list[re.Pattern], path: Path | None = Non
                 raise MapError(f'{label}: registri {uncovered} non letti dai blocchi della funzione {function}')
 
     if 'writes' in entry:
-        validate_writes(entry['writes'])
+        validate_writes(entry['writes'], vocabulary)
 
     provenance = entry['provenance']
     _keys(provenance, PROVENANCE_KEYS, 'provenance')

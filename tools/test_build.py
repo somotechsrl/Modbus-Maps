@@ -239,6 +239,17 @@ class ValidationTest(unittest.TestCase):
         build.validate_map(vendor, self.blocked, vocabulary=vocabulary)
         self.assertEqual(json.loads(build.bundle_v2([good]))['vocabulary'], vocabulary.document)
         self.assertNotIn('vocabulary', json.loads(build.bundle([good])))
+        self.assertEqual(vocabulary.write_unit('power_active_limit_percent'), '%')
+        self.assertIsNone(vocabulary.write_unit('baud_rate_port_2'))
+        self.assertIs(vocabulary.write_unit('x_led_mode'), ...)
+        with self.assertRaises(KeyError):
+            vocabulary.write_unit('active_power_limit')
+        limit = {'name': 'power_active_limit_percent', 'function': 6, 'regs': [40], 'type': 'unsigned', 'factor': 0.1,
+                 'unit': '%', 'description': 'Limite'}
+        build.validate_writes([limit], vocabulary)
+        for change in ({'name': 'active_power_limit'}, {'unit': 'W'}):
+            with self.subTest(change=change), self.assertRaises(build.MapError):
+                build.validate_writes([dict(limit, **change)], vocabulary)
 
     def test_several_reads(self):
         entry = sample(reads=[{'function': 3, 'registers': '4096:4'}, {'function': 1, 'registers': '0:8'}])

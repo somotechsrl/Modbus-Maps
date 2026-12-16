@@ -41,9 +41,9 @@
     ]
   },
   "writes": [
-    {"name": "undervoltage_threshold", "function": 6, "regs": [1037], "type": "unsigned", "factor": 1, "unit": "V", "min": 100, "max": 1000, "description": "Soglia di sottotensione utente THR_UV; imposta il flag FLG_EV b1 (Annex B pag. 166-167, reg. 1038)"},
-    {"name": "undercurrent_threshold", "function": 6, "regs": [1038], "type": "unsigned", "factor": 0.001, "unit": "A", "min": 0, "max": 15, "description": "Soglia di sottocorrente utente THR_UC 0-15000 mA; imposta FLG_UC (Annex B pag. 166-167, reg. 1039)"},
-    {"name": "input_enable_mask", "function": 6, "regs": [1039], "type": "unsigned", "factor": 1, "unit": null, "min": 0, "max": 65535, "description": "MSK_INPUT_EN: maschera a bit degli ingressi di corrente abilitati (b0 = ingresso 1 ... b15 = ingresso 16), evita falsi eventi di fusibile e sottocorrente (Annex B pag. 166-167, reg. 1040)"}
+    {"name": "x_undervoltage_threshold", "function": 6, "regs": [1037], "type": "unsigned", "factor": 1, "unit": "V", "min": 100, "max": 1000, "description": "Soglia di sottotensione utente THR_UV; imposta il flag FLG_EV b1 (Annex B pag. 166-167, reg. 1038)"},
+    {"name": "x_undercurrent_threshold", "function": 6, "regs": [1038], "type": "unsigned", "factor": 0.001, "unit": "A", "min": 0, "max": 15, "description": "Soglia di sottocorrente utente THR_UC 0-15000 mA; imposta FLG_UC (Annex B pag. 166-167, reg. 1039)"},
+    {"name": "x_input_enable_mask", "function": 6, "regs": [1039], "type": "unsigned", "factor": 1, "unit": null, "min": 0, "max": 65535, "description": "MSK_INPUT_EN: maschera a bit degli ingressi di corrente abilitati (b0 = ingresso 1 ... b15 = ingresso 16), evita falsi eventi di fusibile e sottocorrente (Annex B pag. 166-167, reg. 1040)"}
   ],
   "provenance": {
     "sources": [
