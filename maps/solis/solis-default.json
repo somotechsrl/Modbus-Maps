@@ -9,13 +9,14 @@
   "check": "solis-default-check",
   "source": "Solis Modbus map verified on device",
   "reads": [
-    {"function": 4, "registers": "3000:50"}
+    {"function": 4, "registers": "3000:50 3055:5 3095:5"}
   ],
   "decoder": {
     "kind": "inverter",
     "model": "Solis (rete)",
     "fields": [
       {"name": "x_dsp_version", "regs": [3000], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_hmi_version_major", "regs": [3001], "type": "unsigned", "factor": 1, "unit": null},
       {"name": "x_ac_output_type", "regs": [3002], "type": "unsigned", "factor": 1, "unit": null},
       {"name": "x_dc_input_type", "regs": [3003], "type": "unsigned", "factor": 1, "unit": null},
       {"name": "power_active", "regs": [3004, 3005], "type": "long", "factor": 1, "unit": "W"},
@@ -24,6 +25,7 @@
       {"name": "energy_active_month", "regs": [3010, 3011], "type": "ulong", "factor": 1000, "unit": "Wh"},
       {"name": "energy_active_last_month", "regs": [3012, 3013], "type": "ulong", "factor": 1000, "unit": "Wh"},
       {"name": "energy_active_day", "regs": [3014], "type": "unsigned", "factor": 100, "unit": "Wh"},
+      {"name": "energy_active_yesterday", "regs": [3015], "type": "unsigned", "factor": 100, "unit": "Wh"},
       {"name": "energy_active_year", "regs": [3016, 3017], "type": "ulong", "factor": 1000, "unit": "Wh"},
       {"name": "energy_active_last_year", "regs": [3018, 3019], "type": "ulong", "factor": 1000, "unit": "Wh"},
       {"name": "x_hmi_version", "regs": [3020], "type": "unsigned", "factor": 1, "unit": null},
@@ -43,13 +45,19 @@
       {"name": "current_l1", "regs": [3036], "type": "unsigned", "factor": 0.1, "unit": "A"},
       {"name": "current_l2", "regs": [3037], "type": "unsigned", "factor": 0.1, "unit": "A"},
       {"name": "current_l3", "regs": [3038], "type": "unsigned", "factor": 0.1, "unit": "A"},
+      {"name": "operating_mode", "regs": [3040], "type": "unsigned", "factor": 1, "unit": null},
       {"name": "temperature", "regs": [3041], "type": "signed", "factor": 0.1, "unit": "°C"},
       {"name": "frequency", "regs": [3042], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
       {"name": "status", "regs": [3043], "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "x_hmi_version_major", "regs": [3001], "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "energy_active_yesterday", "regs": [3015], "type": "unsigned", "factor": 100, "unit": "Wh"},
-      {"name": "operating_mode", "regs": [3040], "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "power_active_percent", "regs": [3049], "type": "unsigned", "factor": 0.01, "unit": "%"}
+      {"name": "power_active_percent", "regs": [3049], "type": "unsigned", "factor": 0.01, "unit": "%"},
+      {"name": "power_reactive", "regs": [3055, 3056], "type": "slong", "factor": 1, "unit": "var"},
+      {"name": "power_apparent", "regs": [3057, 3058], "type": "slong", "factor": 1, "unit": "VA"},
+      {"name": "power_factor", "regs": [3059], "type": "signed", "factor": 0.001, "unit": null},
+      {"name": "error_1", "regs": [3095], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "error_2", "regs": [3096], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "error_3", "regs": [3097], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "error_4", "regs": [3098], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "error_5", "regs": [3099], "type": "unsigned", "factor": 1, "unit": null}
     ]
   },
   "writes": [
@@ -96,7 +104,7 @@
       }
     ],
     "verification": "dispositivo",
-    "notes": "Testo «description» corretto: «Inverters» → «Solis grid inverters (input registers 3000)». Decoder dai GRID_REGISTERS IOTGate con indirizzi diminuiti di 1: IOTGate usa la numerazione del documento, mentre sul filo (PDU) gli stessi valori sono un registro prima, come li decodifica PVPortal (Loader.ModBus.Solis, in produzione). Coincidenze verificate con PVPortal: power_active=Pac@3004, power_dc=Pdc@3006, energy_active=invCumEac@3008, energy_day=Eac@3014, voltage_ac_1=Uac_A@3033, voltage_ac_2=Uac_B@3034, voltage_ac_3=Uac_C@3035, current_ac_1=Iac_A@3036, current_ac_2=Iac_B@3037, current_ac_3=Iac_C@3038, temperature=Temp@3041, frequency=Fac@3042, status=status@3043; codici guasto 3095–3099 in entrambi. Output = nomi standard PVPortal. Registri letti invariati (3000:50, verificati sul dispositivo); campi fuori dalla lettura esclusi: product_model (2999), power_reactive (3055), power_apparent (3057), power_factor (3059), ct_current (3082), ct_power (3083), leakage_current (3085), insulation_resistance (3086), fault_code_01 (3095), fault_code_02 (3096), fault_code_03 (3097), fault_code_04 (3098), fault_code_05 (3099). PVPortal decodifica inoltre stato a bit 3071, seriale 3060–3063 e stringhe 3288–3334 quando un datalogger li legge: non esprimibili o non letti da questa mappa. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». Il dubbio sullo scostamento è risolto dal documento ufficiale: gli indirizzi della Ver3.7 sono già PDU e coincidono con la mappa e con PVPortal (Pac 3004–3005, energia totale 3008–3009, Uac 3033–3035, temperatura 3041, frequenza 3042, stato 3043). Il decoder esistente è confermato su tutti i campi documentati; tipi e scale corretti (Pac S32, energia U32 kWh, energia giornaliera 0,1 kWh, temperatura S16 0,1 °C). Si può aggiungere energy_yesterday (3015) e working_mode (3040). Scritture (2026-12-16, da «Solis, RS485_MODBUS Communication Protocol, Solis PV Grid-Connected Inverter, Ver3.7 (revisione 2026-06-16)»): Tabella §5.2 «Inverter Parameter Address Definition for 0x03, 0x06 and 0x10» (pag. 12-13) e Appendice 4. Indirizzi già PDU (es. §6.9: 0x0BED = 3053), coerenti con la mappa: nessuna conversione. Il documento consente una sola scrittura per frame e raccomanda 0x06 (§3.4); intervallo minimo 700 ms tra comandi di controllo (§3.2). 3069/3070 sono WS (salvati in Flash); la conservazione di 3050/3051/3053 dipende dai bit di 3068, quindi persistent omesso. Escluso l'orologio 2999-3004.",
+    "notes": "Testo «description» corretto: «Inverters» → «Solis grid inverters (input registers 3000)». Decoder dai GRID_REGISTERS IOTGate con indirizzi diminuiti di 1: IOTGate usa la numerazione del documento, mentre sul filo (PDU) gli stessi valori sono un registro prima, come li decodifica PVPortal (Loader.ModBus.Solis, in produzione). Coincidenze verificate con PVPortal: power_active=Pac@3004, power_dc=Pdc@3006, energy_active=invCumEac@3008, energy_day=Eac@3014, voltage_ac_1=Uac_A@3033, voltage_ac_2=Uac_B@3034, voltage_ac_3=Uac_C@3035, current_ac_1=Iac_A@3036, current_ac_2=Iac_B@3037, current_ac_3=Iac_C@3038, temperature=Temp@3041, frequency=Fac@3042, status=status@3043; codici guasto 3095–3099 in entrambi. Output = nomi standard PVPortal. Registri letti invariati (3000:50, verificati sul dispositivo); campi fuori dalla lettura esclusi: product_model (2999), power_reactive (3055), power_apparent (3057), power_factor (3059), ct_current (3082), ct_power (3083), leakage_current (3085), insulation_resistance (3086), fault_code_01 (3095), fault_code_02 (3096), fault_code_03 (3097), fault_code_04 (3098), fault_code_05 (3099). PVPortal decodifica inoltre stato a bit 3071, seriale 3060–3063 e stringhe 3288–3334 quando un datalogger li legge: non esprimibili o non letti da questa mappa. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». Il dubbio sullo scostamento è risolto dal documento ufficiale: gli indirizzi della Ver3.7 sono già PDU e coincidono con la mappa e con PVPortal (Pac 3004–3005, energia totale 3008–3009, Uac 3033–3035, temperatura 3041, frequenza 3042, stato 3043). Il decoder esistente è confermato su tutti i campi documentati; tipi e scale corretti (Pac S32, energia U32 kWh, energia giornaliera 0,1 kWh, temperatura S16 0,1 °C). Si può aggiungere energy_yesterday (3015) e working_mode (3040). Scritture (2026-12-16, da «Solis, RS485_MODBUS Communication Protocol, Solis PV Grid-Connected Inverter, Ver3.7 (revisione 2026-06-16)»): Tabella §5.2 «Inverter Parameter Address Definition for 0x03, 0x06 and 0x10» (pag. 12-13) e Appendice 4. Indirizzi già PDU (es. §6.9: 0x0BED = 3053), coerenti con la mappa: nessuna conversione. Il documento consente una sola scrittura per frame e raccomanda 0x06 (§3.4); intervallo minimo 700 ms tra comandi di controllo (§3.2). 3069/3070 sono WS (salvati in Flash); la conservazione di 3050/3051/3053 dipende dai bit di 3068, quindi persistent omesso. Escluso l'orologio 2999-3004. Aggiunti (2026-12-16, Ver3.7 §5.1 «Inverter Parameter Address Definition for 0x04», pag. 9): potenza reattiva 3055-3056 S32 1 var, potenza apparente 3057-3058 S32 1 VA, fattore di potenza istantaneo 3059 S16, codici guasto 01-05 3095-3099 U16 (parole a bit descritte in App. 3 «Fault info 1-5», pag. 30-31). Indirizzi del documento usati senza conversione (già PDU); le definizioni di produzione IOTGate corrispondenti sono spostate di +1. Letture estese con i soli intervalli documentati 3055:5 e 3095:5. Esclusi perché assenti dalla Ver3.7: corrente e potenza del CT/contatore, corrente di dispersione, resistenza di isolamento.",
     "doubts": [
       "Scostamento di 1 tra IOTGate e PVPortal risolto a favore di PVPortal (decodifica in produzione): le definizioni Solis già importate nel database IOTGate risultano spostate di un registro.",
       "Estendere la lettura (per esempio 3000:100) per i campi oltre 3049 solo dopo prova su inverter: oggi i datalogger leggono 3000:50.",
@@ -109,7 +117,13 @@
       "[scritture] Colonna unità in contraddizione con gli esempi: per 3050/3051 la tabella dice 0,10% ma «10000 <--> 100%» e gli esempi danno 0,01%; per 3053 la tabella dice 0,01 ma «800 <--> 0,800» dà 0,001. Usati i valori degli esempi.",
       "[scritture] L'App. 4 per il fattore di potenza dice di scrivere «3082» al passo 2 ma l'esempio scrive 3053: refuso del documento.",
       "[scritture] Intervallo del fattore di potenza 3053 non documentato.",
-      "[scritture] 3080 dichiarato S16 con intervallo «0..+32768» (fuori dal campo S16)."
+      "[scritture] 3080 dichiarato S16 con intervallo «0..+32768» (fuori dal campo S16).",
+      "Fattore del fattore di potenza 3059: la colonna unità dice «0.010», ma per i registri analoghi 3051/3053 la stessa colonna è smentita dagli esempi (800 = 0,8, §6.8-6.9 pag. 16-17) e la produzione usa ×0,001: scelto 0,001, da confermare su inverter (a cos φ 1 il grezzo deve valere 1000).",
+      "Le nuove letture 3055:5 e 3095:5 non sono mai state provate sul dispositivo (oggi i datalogger leggono solo 3000:50): verificarle prima della pubblicazione.",
+      "Potenza apparente 3057-3058 dichiarata S32 nel documento: mantenuto slong anche se la grandezza non dovrebbe essere negativa.",
+      "Il documento prevede anche Fault Code 06-08 (3100-3102) e avvisi DSP/HMI (3103-3104), non presenti in produzione: si potrebbe estendere a 3095:10.",
+      "error_{n} contiene parole a bit (App. 3), non codici numerici: il significato dei bit non è riportato nel pacchetto.",
+      "Tipo «slong» per coerenza con le istruzioni; il campo esistente power_active usa l'alias «long» (stesso ordine di parole)."
     ]
   }
 }

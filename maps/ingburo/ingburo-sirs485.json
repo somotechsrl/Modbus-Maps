@@ -8,7 +8,7 @@
   "status": "active",
   "source": "PVLogger legacy catalog",
   "reads": [
-    {"function": 4, "registers": "0 3 7 8"}
+    {"function": 4, "registers": "0 3 7 8 9"}
   ],
   "decoder": {
     "kind": "meter",
@@ -17,7 +17,8 @@
       {"name": "irradiance", "regs": [0], "type": "unsigned", "factor": 0.1, "unit": "W/m²"},
       {"name": "wind_speed", "regs": [3], "type": "unsigned", "factor": 0.1, "unit": "m/s"},
       {"name": "temperature_module", "regs": [7], "type": "signed", "factor": 0.1, "unit": "°C"},
-      {"name": "temperature_ambient", "regs": [8], "type": "signed", "factor": 0.1, "unit": "°C"}
+      {"name": "temperature_ambient", "regs": [8], "type": "signed", "factor": 0.1, "unit": "°C"},
+      {"name": "temperature_2", "regs": [9], "type": "signed", "factor": 0.1, "unit": "°C"}
     ]
   },
   "provenance": {
@@ -51,13 +52,15 @@
       }
     ],
     "verification": "documento",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.IngBuroSi (associazione: nome): 3 definizioni, 3 esprimibili come campi decoder, 3 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Sensore: la mini-mappa di check coincide con la mappa (un solo blocco 0:9). Seriale e versione si leggono solo con la funzione proprietaria 0x46, non con le letture standard. Scritture (2026-12-16): nessuna documentata. Il sensore supporta solo le funzioni 0x03/0x04 per i registri; indirizzo, baud e parità si impostano con la funzione proprietaria 0x46 (sottofunzioni 04 e 06, attive dopo riavvio o 0x08/01), non esprimibile con le funzioni 5/6/16: nessuna scrittura di registro.",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.IngBuroSi (associazione: nome): 3 definizioni, 3 esprimibili come campi decoder, 3 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Sensore: la mini-mappa di check coincide con la mappa (un solo blocco 0:9). Seriale e versione si leggono solo con la funzione proprietaria 0x46, non con le letture standard. Scritture (2026-12-16): nessuna documentata. Il sensore supporta solo le funzioni 0x03/0x04 per i registri; indirizzo, baud e parità si impostano con la funzione proprietaria 0x46 (sottofunzioni 04 e 06, attive dopo riavvio o 0x08/01), non esprimibile con le funzioni 5/6/16: nessuna scrittura di registro. Aggiunta (2026-12-16, «Modbus Specification for Irradiance Sensors Si-RS485…-MB», tabella registri pag. 1): temperatura esterna n. 2 al registro 9, INT16, guadagno 0,1, offset 0, -40…+90 °C, disponibile dal firmware 2.01 (nota 3). Lettura singola separata, per non far fallire i blocchi esistenti su firmware precedenti.",
     "doubts": [
       "Su firmware anteriori a 1.53 i registri 7 e 8 non esistono (possibile eccezione 02).",
       "Base dell'indirizzo dedotta dalla numerazione 0…9 del documento e dal decoder PVPortal, senza trama d'esempio.",
       "Il produttore è oggi IMT Technology GmbH (ex Ingenieurbüro Mencke & Tegtmeyer).",
       "Proposta del cross-check, non applicata: Facoltativo: «0:9» in un'unica richiesta al posto di quattro letture singole (registri 1-6 documentati, compatibilità con firmware vecchi).",
-      "[scritture] Se in futuro lo schema ammettesse funzioni proprietarie: 0x46/04 scrive l'indirizzo (1 byte, 1-247), 0x46/06 baud (0-5: 1200, 2400, 9600, 19200, 38400, 57600) e parità/stop (0-3: 8N1, 8N2, 8E1, 8O1) (pag. 3-4)."
+      "[scritture] Se in futuro lo schema ammettesse funzioni proprietarie: 0x46/04 scrive l'indirizzo (1 byte, 1-247), 0x46/06 baud (0-5: 1200, 2400, 9600, 19200, 38400, 57600) e parità/stop (0-3: 8N1, 8N2, 8E1, 8O1) (pag. 3-4).",
+      "Registro 9 solo da firmware 2.01; secondo il documento i registri opzionali non supportati restituiscono 0, ma su firmware anteriori il registro potrebbe non esistere (eccezione 02): per questo non è accorpato al blocco 7-8.",
+      "Nome temperature_2 (pattern temperature_{n}) perché la temperatura esterna n. 1 al registro 8 è già temperature_ambient."
     ]
   }
 }

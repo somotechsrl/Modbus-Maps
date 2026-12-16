@@ -9,7 +9,7 @@
   "check": "contrel-ctt8-check",
   "source": "CTT temperature monitor device - Modbus communication protocol IM149-IU v0.94, http://contrel.it/data/products/protocol/ModbusProtocolCTTIM149-Uv0.94.pdf",
   "reads": [
-    {"function": 3, "registers": "600:8 624:2 640:8 656:8 768:8 784:8"}
+    {"function": 3, "registers": "600:8 624:5 640:16 656:8 768:8 784:8"}
   ],
   "decoder": {
     "kind": "meter",
@@ -25,6 +25,9 @@
       {"name": "x_instantaneous_temperature_channel_8", "regs": [607], "type": "unsigned", "factor": 1, "unit": null},
       {"name": "x_trip_alarm_led_status_bit_n_channel_n_1", "regs": [624], "type": "unsigned", "factor": 1, "unit": null},
       {"name": "x_output_relays_bit1_fan_bit2_alarm_bit3_trip", "regs": [625], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_fan_off_threshold", "regs": [626], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_fan_on_threshold", "regs": [627], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_fan_control", "regs": [628], "type": "unsigned", "factor": 1, "unit": null},
       {"name": "x_absolute_instantaneous_temperature_channel_1", "regs": [640], "type": "signed", "factor": 1, "unit": "°C"},
       {"name": "x_absolute_instantaneous_temperature_channel_2", "regs": [641], "type": "signed", "factor": 1, "unit": "°C"},
       {"name": "x_absolute_instantaneous_temperature_channel_3", "regs": [642], "type": "signed", "factor": 1, "unit": "°C"},
@@ -33,6 +36,14 @@
       {"name": "x_absolute_instantaneous_temperature_channel_6", "regs": [645], "type": "signed", "factor": 1, "unit": "°C"},
       {"name": "x_absolute_instantaneous_temperature_channel_7", "regs": [646], "type": "signed", "factor": 1, "unit": "°C"},
       {"name": "x_absolute_instantaneous_temperature_channel_8", "regs": [647], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_maximum_absolute_temperature_channel_1", "regs": [648], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_maximum_absolute_temperature_channel_2", "regs": [649], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_maximum_absolute_temperature_channel_3", "regs": [650], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_maximum_absolute_temperature_channel_4", "regs": [651], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_maximum_absolute_temperature_channel_5", "regs": [652], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_maximum_absolute_temperature_channel_6", "regs": [653], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_maximum_absolute_temperature_channel_7", "regs": [654], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_maximum_absolute_temperature_channel_8", "regs": [655], "type": "signed", "factor": 1, "unit": "°C"},
       {"name": "x_probe_diagnostic_channel_1", "regs": [656], "type": "unsigned", "factor": 1, "unit": null},
       {"name": "x_probe_diagnostic_channel_2", "regs": [657], "type": "unsigned", "factor": 1, "unit": null},
       {"name": "x_probe_diagnostic_channel_3", "regs": [658], "type": "unsigned", "factor": 1, "unit": null},
@@ -40,7 +51,23 @@
       {"name": "x_probe_diagnostic_channel_5", "regs": [660], "type": "unsigned", "factor": 1, "unit": null},
       {"name": "x_probe_diagnostic_channel_6", "regs": [661], "type": "unsigned", "factor": 1, "unit": null},
       {"name": "x_probe_diagnostic_channel_7", "regs": [662], "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "x_probe_diagnostic_channel_8", "regs": [663], "type": "unsigned", "factor": 1, "unit": null}
+      {"name": "x_probe_diagnostic_channel_8", "regs": [663], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_temperature_alarm_threshold_1", "regs": [768], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_temperature_alarm_threshold_2", "regs": [769], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_temperature_alarm_threshold_3", "regs": [770], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_temperature_alarm_threshold_4", "regs": [771], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_temperature_alarm_threshold_5", "regs": [772], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_temperature_alarm_threshold_6", "regs": [773], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_temperature_alarm_threshold_7", "regs": [774], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_temperature_alarm_threshold_8", "regs": [775], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_temperature_trip_threshold_1", "regs": [784], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_temperature_trip_threshold_2", "regs": [785], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_temperature_trip_threshold_3", "regs": [786], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_temperature_trip_threshold_4", "regs": [787], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_temperature_trip_threshold_5", "regs": [788], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_temperature_trip_threshold_6", "regs": [789], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_temperature_trip_threshold_7", "regs": [790], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_temperature_trip_threshold_8", "regs": [791], "type": "signed", "factor": 1, "unit": "°C"}
     ]
   },
   "writes": [
@@ -93,14 +120,19 @@
       }
     ],
     "verification": "documento",
-    "notes": "Modelli: CTT-8. Sostituisce la mappa legacy NoWireOS-U (funzione 3, registri «624:5 640:16 768:8 784:8», eseguibile). Parametri seriali predefiniti non indicati dal documento. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Campi a campione (temperature istantanee, LED, relè, temperature assolute, diagnostica) corretti negli indirizzi. SHA-256 ricalcolato: coincide. Scritture (2026-12-16, da «CTT temperature monitor device - Modbus communication protocol IM149-IU v0.94»): Indirizzi esadecimali del documento = indirizzi PDU a base zero (la mappa legge 624 = 0270h). Solo funzione 10h (massimo 2 registri consecutivi), quindi function 16 anche per registri singoli.",
+    "notes": "Modelli: CTT-8. Sostituisce la mappa legacy NoWireOS-U (funzione 3, registri «624:5 640:16 768:8 784:8», eseguibile). Parametri seriali predefiniti non indicati dal documento. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Campi a campione (temperature istantanee, LED, relè, temperature assolute, diagnostica) corretti negli indirizzi. SHA-256 ricalcolato: coincide. Scritture (2026-12-16, da «CTT temperature monitor device - Modbus communication protocol IM149-IU v0.94»): Indirizzi esadecimali del documento = indirizzi PDU a base zero (la mappa legge 624 = 0270h). Solo funzione 10h (massimo 2 registri consecutivi), quindi function 16 anche per registri singoli. Campi aggiunti dal confronto con IOTGate (2026-12-16), verificati su IM149-IU v0.94: massime temperature assolute 0288h–028Fh (pag. 6, «Misure fornite dal protocollo», funzione 03h, °C, Signed int); soglie ALARM 0300h–0307h e TRIP 0310h–0317h, soglie FAN OFF/FAN ON 0272h/0273h e comando ventilatori 0274h (pag. 7, «Parametri setup», funzioni 03h e 10h): parametri di configurazione leggibili, esposti come campi x_ di sola lettura accanto alle scritture già presenti. Lettura 624:2 estesa a 624:5 (0270h–0274h, tutti documentati). Blocchi 640–663 letti come 640:16 656:8, come la mappa legacy collaudata (640:16).",
     "doubts": [
       "Come CTT-4.",
       "Dubbio sui blocchi 768/784 risolto: sono le soglie ALARM (0300h) e TRIP (0310h) documentate a pag. 7, °C.",
       "Offset delle temperature istantanee confermato dal documento: +0019h (25).",
       "Temperature istantanee (0258h): valore grezzo con offset +25 (0 = sonda in corto, 1 = interrotta, 25 = 0 °C), non esprimibile come fattore: unità null; usare le temperature assolute (0280h). Relè di uscita: bit nel byte alto, bit0 FAULT e bit5 HOLD attivi a 0.",
       "[scritture] Il formato delle soglie non è indicato nella tabella setup: indicato signed perché il minimo è -25 °C.",
-      "[scritture] Limiti incrociati (ALARM < TRIP, FAN OFF < FAN ON) dipendono dal valore corrente dell'altra soglia."
+      "[scritture] Limiti incrociati (ALARM < TRIP, FAN OFF < FAN ON) dipendono dal valore corrente dell'altra soglia.",
+      "Le soglie ALARM/TRIP/FAN e il comando ventilatori sono parametri di setup (pag. 7, leggibili con 03h): inclusi come x_ di sola lettura su richiesta del confronto; escluderli se il decoder deve contenere solo misure.",
+      "Formato delle soglie non indicato dalla tabella setup: signed dedotto dal minimo −25 °C (coerente con le scritture già presenti).",
+      "0274h «Comando ventilatori» è una configurazione (byte alto: sonde attive; byte basso: sorgente comando ventole), non lo stato della ventola: il nome di produzione «Temp.fan.status» è fuorviante; lo stato del relè FAN è il bit 1 del byte alto di 0271h.",
+      "Il documento non indica il numero massimo di registri per richiesta: blocchi mantenuti come nella mappa legacy.",
+      "Le temperature massime codificate 0260h–0267h (Unsigned con offset +25, come 0258h) non sono richieste dalla produzione e non sono state aggiunte."
     ]
   }
 }

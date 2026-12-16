@@ -9,7 +9,7 @@
   "check": "sunspec-common-check",
   "source": "PVLogger legacy catalog",
   "reads": [
-    {"function": 3, "registers": "40072 40076 40084:4 40094 40096:7 40104 40107"}
+    {"function": 3, "registers": "40072 40076 40084:4 40094:9 40104 40107"}
   ],
   "decoder": {
     "kind": "inverter",
@@ -17,17 +17,20 @@
     "model": "ABB PVS Sunspec",
     "fields": [
       {"name": "current", "regs": [40072], "type": "unsigned", "factor": 1, "unit": "A"},
-      {"name": "power_active", "regs": [40084], "type": "unsigned", "factor": 1, "unit": "W"},
-      {"name": "frequency", "regs": [40086], "type": "unsigned", "factor": 1, "unit": "Hz"},
-      {"name": "energy_active_total", "regs": [40094], "type": "unsigned", "factor": 1, "unit": "Wh"},
-      {"name": "current_dc", "regs": [40097], "type": "unsigned", "factor": 1, "unit": "A"},
-      {"name": "power_dc", "regs": [40101], "type": "unsigned", "factor": 1, "unit": "W"},
-      {"name": "temperature", "regs": [40104], "type": "signed", "factor": 1, "unit": "°C"},
       {"name": "current_sf", "regs": [40076], "type": "signed", "factor": 1, "unit": null},
+      {"name": "power_active", "regs": [40084], "type": "signed", "factor": 1, "unit": "W"},
       {"name": "power_active_sf", "regs": [40085], "type": "signed", "factor": 1, "unit": null},
+      {"name": "frequency", "regs": [40086], "type": "unsigned", "factor": 1, "unit": "Hz"},
       {"name": "frequency_sf", "regs": [40087], "type": "signed", "factor": 1, "unit": null},
+      {"name": "energy_active_total", "regs": [40094, 40095], "type": "ulong", "factor": 1, "unit": "Wh"},
+      {"name": "energy_active_total_sf", "regs": [40096], "type": "signed", "factor": 1, "unit": null},
+      {"name": "current_dc", "regs": [40097], "type": "unsigned", "factor": 1, "unit": "A"},
       {"name": "current_dc_sf", "regs": [40098], "type": "signed", "factor": 1, "unit": null},
+      {"name": "voltage_dc", "regs": [40099], "type": "unsigned", "factor": 1, "unit": "V"},
+      {"name": "voltage_dc_sf", "regs": [40100], "type": "signed", "factor": 1, "unit": null},
+      {"name": "power_dc", "regs": [40101], "type": "signed", "factor": 1, "unit": "W"},
       {"name": "power_dc_sf", "regs": [40102], "type": "signed", "factor": 1, "unit": null},
+      {"name": "temperature", "regs": [40104], "type": "signed", "factor": 1, "unit": "°C"},
       {"name": "temperature_sf", "regs": [40107], "type": "signed", "factor": 1, "unit": null}
     ]
   },
@@ -62,13 +65,15 @@
       }
     ],
     "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.ABBPvsXXX (associazione: test PVPortal): 14 definizioni, 14 esprimibili come campi decoder, 13 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». La mappa è lo schema SolarEdge spostato di +1, coerente con un Common di 66 registri. Energia letta a metà e stato assente. Scritture (2026-12-16): nessuna documentata. Il solo DA del modello SunSpec 1 (40068) risulterebbe scrivibile dalla specifica SunSpec, ma nessun documento del costruttore lo conferma: non incluso. Temperature lette con segno (2026-12-16, confronto con IOTGate): i punti di temperatura SunSpec (TmpCab, TmpSnk, TmpTrns, TmpOt) sono int16, valore non implementato 0x8000.",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.ABBPvsXXX (associazione: test PVPortal): 14 definizioni, 14 esprimibili come campi decoder, 13 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». La mappa è lo schema SolarEdge spostato di +1, coerente con un Common di 66 registri. Energia letta a metà e stato assente. Scritture (2026-12-16): nessuna documentata. Il solo DA del modello SunSpec 1 (40068) risulterebbe scrivibile dalla specifica SunSpec, ma nessun documento del costruttore lo conferma: non incluso. Temperature lette con segno (2026-12-16, confronto con IOTGate): i punti di temperatura SunSpec (TmpCab, TmpSnk, TmpTrns, TmpOt) sono int16, valore non implementato 0x8000. Completamento SunSpec (2026-12-16, definizione ufficiale model_103.json; ID modello a 40070): energia WH acc32 40094-40095 con WH_SF 40096, tensione DC DCV 40099 con DCV_SF 40100; letture accorpate in 40094:9. W e DCW sono int16 nel modello: tipi portati a signed. Fattori di scala SunSpec lasciati al consumatore (campi *_sf).",
     "doubts": [
       "Nessun documento ufficiale pubblico: la posizione del modello 103 (ID a 40070, modello 1 con L=66) è dedotta dalla mappa stessa (identica a SolarEdge con +1) e confermata solo da un'integrazione open source di terze parti per inverter di stringa ABB/FIMER (modello 103 all'offset 70 dalla base 40000), non specifica per PVS.",
       "Gli inverter PVS-50/60 e PVS-100/120 possono esporre SunSpec tramite scheda/logger diversi (VSN300/VSN700 con base 0 o 40000): la base va verificata leggendo «SunS».",
       "I decoder del pacchetto non applicano i fattori di scala SunSpec dinamici: le grandezze sono riportate grezze (factor 1) e i registri *_SF sono campi signed separati con unità null; il valore reale è grezzo × 10^SF e deve essere calcolato dal consumatore.",
       "Proposta del cross-check, non applicata: Dopo verifica della base: leggere 40070:40 (ID 103 → StVnd), che include WH completo (40094-40095) e St (40108).",
-      "Decoder ripreso il 2026-12-16 dalla classe lato server Loader.ModBus.ABBPvsXXX di PVPortal (stessa semantica: parole in ordine di significatività, adjust = factor), non da un documento del costruttore. Non riportati: soglie trigger/min/max (valori fuori scala non filtrati), descrizioni dei bit di allarme (le parole di allarme sono campi grezzi «<nome>_reg<registro>»), definizioni escluse (registri non letti dai blocchi: 1). Unità dedotte dai nomi PVPortal."
+      "Decoder ripreso il 2026-12-16 dalla classe lato server Loader.ModBus.ABBPvsXXX di PVPortal (stessa semantica: parole in ordine di significatività, adjust = factor), non da un documento del costruttore. Non riportati: soglie trigger/min/max (valori fuori scala non filtrati), descrizioni dei bit di allarme (le parole di allarme sono campi grezzi «<nome>_reg<registro>»), definizioni escluse (registri non letti dai blocchi: 1). Unità dedotte dai nomi PVPortal.",
+      "Nessun documento ABB/FIMER per PVS: posizione del modello 103 dedotta (vedi dubbi esistenti); la base va verificata leggendo «SunS».",
+      "Produzione IOTGate indica Udc con fattore ×0,01: nel modello SunSpec la scala è dinamica (DCV_SF), quindi factor 1 e campo voltage_dc_sf separato."
     ]
   }
 }

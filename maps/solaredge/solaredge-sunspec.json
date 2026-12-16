@@ -9,7 +9,7 @@
   "check": "solaredge-sunspec-check",
   "source": "https://knowledge-center.solaredge.com/sites/kc/files/sunspec-implementation-technical-note.pdf",
   "reads": [
-    {"function": 3, "registers": "40071 40075 40083:4 40093 40095:3 40100:2 40103 40106"}
+    {"function": 3, "registers": "40071 40075 40083:4 40093:5 40100:2 40103 40106"}
   ],
   "decoder": {
     "kind": "inverter",
@@ -18,13 +18,15 @@
     "fields": [
       {"name": "current", "regs": [40071], "type": "unsigned", "factor": 1.0, "unit": "A"},
       {"name": "current_sf", "regs": [40075], "type": "signed", "factor": 1.0, "unit": null},
-      {"name": "power_active", "regs": [40083], "type": "unsigned", "factor": 1.0, "unit": "W"},
+      {"name": "power_active", "regs": [40083], "type": "signed", "factor": 1.0, "unit": "W"},
       {"name": "power_active_sf", "regs": [40084], "type": "signed", "factor": 1.0, "unit": null},
       {"name": "frequency", "regs": [40085], "type": "unsigned", "factor": 1.0, "unit": "Hz"},
       {"name": "frequency_sf", "regs": [40086], "type": "signed", "factor": 1.0, "unit": null},
+      {"name": "energy_active_total", "regs": [40093, 40094], "type": "ulong", "factor": 1, "unit": "Wh"},
+      {"name": "energy_active_total_sf", "regs": [40095], "type": "signed", "factor": 1, "unit": null},
       {"name": "current_dc", "regs": [40096], "type": "unsigned", "factor": 1.0, "unit": "A"},
       {"name": "current_dc_sf", "regs": [40097], "type": "signed", "factor": 1.0, "unit": null},
-      {"name": "power_dc", "regs": [40100], "type": "unsigned", "factor": 1.0, "unit": "W"},
+      {"name": "power_dc", "regs": [40100], "type": "signed", "factor": 1.0, "unit": "W"},
       {"name": "power_dc_sf", "regs": [40101], "type": "signed", "factor": 1.0, "unit": null},
       {"name": "temperature", "regs": [40103], "type": "signed", "factor": 1.0, "unit": "°C"},
       {"name": "temperature_sf", "regs": [40106], "type": "signed", "factor": 1.0, "unit": null}
@@ -65,14 +67,17 @@
       }
     ],
     "verification": "documento",
-    "notes": "Testo «description» corretto: «Solaredge Suspec Registers» → «SolarEdge SunSpec Registers». PVPortal decodifica questa mappa con Loader.ModBus.Solaredge (associazione: nome): 14 definizioni, 14 esprimibili come campi decoder, 13 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «discrepanze». Il campo «firm» vale «Solardge» (refuso di «SolarEdge»). Gli indirizzi dei blocchi attuali sono corretti, ma l'energia è letta a metà e mancano stato e tensioni. Il decoder proposto include solo i campi coperti dai blocchi attuali (senza energia). Scritture (2026-12-16): nessuna documentata. Il solo DA del modello SunSpec 1 (40068) risulterebbe scrivibile dalla specifica SunSpec, ma nessun documento del costruttore lo conferma: non incluso. Temperature lette con segno (2026-12-16, confronto con IOTGate): i punti di temperatura SunSpec (TmpCab, TmpSnk, TmpTrns, TmpOt) sono int16, valore non implementato 0x8000.",
+    "notes": "Testo «description» corretto: «Solaredge Suspec Registers» → «SolarEdge SunSpec Registers». PVPortal decodifica questa mappa con Loader.ModBus.Solaredge (associazione: nome): 14 definizioni, 14 esprimibili come campi decoder, 13 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «discrepanze». Il campo «firm» vale «Solardge» (refuso di «SolarEdge»). Gli indirizzi dei blocchi attuali sono corretti, ma l'energia è letta a metà e mancano stato e tensioni. Il decoder proposto include solo i campi coperti dai blocchi attuali (senza energia). Scritture (2026-12-16): nessuna documentata. Il solo DA del modello SunSpec 1 (40068) risulterebbe scrivibile dalla specifica SunSpec, ma nessun documento del costruttore lo conferma: non incluso. Temperature lette con segno (2026-12-16, confronto con IOTGate): i punti di temperatura SunSpec (TmpCab, TmpSnk, TmpTrns, TmpOt) sono int16, valore non implementato 0x8000. Completamento SunSpec (2026-12-16, definizione ufficiale model_103.json; ID modello a 40069): energia WH acc32 40093-40094 e WH_SF 40095, letture accorpate in 40093:5. W e DCW sono int16 nel modello: tipi portati a signed. Fattori di scala lasciati al consumatore.",
     "doubts": [
       "Il PDF ufficiale non è scaricabile in modo automatico (HTTP 403 del CDN): impossibile calcolarne lo SHA-256. La numerazione è confermata dalle definizioni SunSpec ufficiali e da copie pubbliche di terze parti della nota (C_DeviceAddress 40069, ID del modello inverter 40070, 1-based); va ricontrollata sul PDF ufficiale.",
       "SolarEdge dichiara solo TmpSnk; TmpCab, TmpTrns e TmpOt non sono implementati.",
       "I decoder del pacchetto non applicano i fattori di scala SunSpec dinamici: le grandezze sono riportate grezze (factor 1) e i registri *_SF sono campi signed separati con unità null; il valore reale è grezzo × 10^SF e deve essere calcolato dal consumatore.",
       "Valori non implementati SunSpec: 0x8000 (int16), 0xFFFF (uint16), 0x00000000 (acc32) e 0x8000 negli SF; di notte molti inverter restituiscono questi valori.",
       "Proposta del cross-check, non applicata: Sostituire i blocchi con 40069:40 (ID modello → I_Status_Vendor): una sola richiesta che copre A, tensioni, W, Hz, WH completo (40093-40094, ulong), DC, TmpSnk, St; facoltativo 40000:69 per il Common (Mn 40004, Md 40020, Vr 40044, SN 40052).",
-      "Decoder ripreso il 2026-12-16 dalla classe lato server Loader.ModBus.Solaredge di PVPortal (stessa semantica: parole in ordine di significatività, adjust = factor), non da un documento del costruttore. Non riportati: soglie trigger/min/max (valori fuori scala non filtrati), descrizioni dei bit di allarme (le parole di allarme sono campi grezzi «<nome>_reg<registro>»), definizioni escluse (registri non letti dai blocchi: 1). Unità dedotte dai nomi PVPortal."
+      "Decoder ripreso il 2026-12-16 dalla classe lato server Loader.ModBus.Solaredge di PVPortal (stessa semantica: parole in ordine di significatività, adjust = factor), non da un documento del costruttore. Non riportati: soglie trigger/min/max (valori fuori scala non filtrati), descrizioni dei bit di allarme (le parole di allarme sono campi grezzi «<nome>_reg<registro>»), definizioni escluse (registri non letti dai blocchi: 1). Unità dedotte dai nomi PVPortal.",
+      "Il PDF SolarEdge non è scaricabile (pagina di verifica Cloudflare al posto del PDF): verifica fatta solo sul modello SunSpec 103 ufficiale.",
+      "La produzione IOTGate legge Eac come «dword len 1 ×10»: lunghezza e fattore incoerenti con il modello (acc32 su 2 registri, scala WH_SF); non ripresi.",
+      "acc32 a 0x00000000 indica valore non implementato."
     ]
   }
 }

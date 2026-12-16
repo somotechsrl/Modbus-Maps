@@ -15,7 +15,6 @@
     "class_name": "Loader.ModBus.KernelST21625",
     "model": "ST21625",
     "fields": [
-      {"name": "voltage_dc", "regs": [40], "type": "unsigned", "factor": 1.0, "unit": "V"},
       {"name": "current_dc_string_1", "regs": [1], "type": "unsigned", "factor": 0.001, "unit": "A"},
       {"name": "current_dc_string_2", "regs": [2], "type": "unsigned", "factor": 0.001, "unit": "A"},
       {"name": "current_dc_string_3", "regs": [3], "type": "unsigned", "factor": 0.001, "unit": "A"},
@@ -31,7 +30,8 @@
       {"name": "current_dc_string_13", "regs": [13], "type": "unsigned", "factor": 0.001, "unit": "A"},
       {"name": "current_dc_string_14", "regs": [14], "type": "unsigned", "factor": 0.001, "unit": "A"},
       {"name": "current_dc_string_15", "regs": [15], "type": "unsigned", "factor": 0.001, "unit": "A"},
-      {"name": "current_dc_string_16", "regs": [16], "type": "unsigned", "factor": 0.001, "unit": "A"}
+      {"name": "current_dc_string_16", "regs": [16], "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "voltage_dc", "regs": [40], "type": "unsigned", "factor": 1.0, "unit": "V"}
     ]
   },
   "provenance": {
@@ -60,11 +60,13 @@
       }
     ],
     "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.KernelST21625 (associazione: nome): 18 definizioni, 18 esprimibili come campi decoder, 17 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Documentazione pubblica disponibile solo per l'elenco modelli ST0HS/ST0N nel manuale Solar-Log, senza registri. Scritture (2026-12-16): nessuna documentata. Il documento collegato non contiene alcuna tabella di registri Modbus: nessuna scrittura documentata.",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.KernelST21625 (associazione: nome): 18 definizioni, 18 esprimibili come campi decoder, 17 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Documentazione pubblica disponibile solo per l'elenco modelli ST0HS/ST0N nel manuale Solar-Log, senza registri. Scritture (2026-12-16): nessuna documentata. Il documento collegato non contiene alcuna tabella di registri Modbus: nessuna scrittura documentata. Confronto con la produzione IOTGate (2026-12-16): la produzione legge anche una temperatura al registro 41 (PVPortal: 44) e usa un fattore diverso per Udc; nessun documento del costruttore disponibile per verificarli, mappa invariata.",
     "doubts": [
       "Nessuna tabella registri pubblica per Kernel ST2 1625 (forse affine alla serie ST0HS 1625, non verificabile).",
       "Incoerenza interna: PVPortal legge la temperatura dal registro 44, non coperto dal blocco 40:2.",
-      "Decoder ripreso il 2026-12-16 dalla classe lato server Loader.ModBus.KernelST21625 di PVPortal (stessa semantica: parole in ordine di significatività, adjust = factor), non da un documento del costruttore. Non riportati: soglie trigger/min/max (valori fuori scala non filtrati), descrizioni dei bit di allarme (le parole di allarme sono campi grezzi «<nome>_reg<registro>»), definizioni escluse (registri non letti dai blocchi: 1). Unità dedotte dai nomi PVPortal."
+      "Decoder ripreso il 2026-12-16 dalla classe lato server Loader.ModBus.KernelST21625 di PVPortal (stessa semantica: parole in ordine di significatività, adjust = factor), non da un documento del costruttore. Non riportati: soglie trigger/min/max (valori fuori scala non filtrati), descrizioni dei bit di allarme (le parole di allarme sono campi grezzi «<nome>_reg<registro>»), definizioni escluse (registri non letti dai blocchi: 1). Unità dedotte dai nomi PVPortal.",
+      "Temperatura: la produzione IOTGate la colloca a 41 (fattore 100, senza unità), PVPortal a 44: due sorgenti discordanti, nessun documento.",
+      "Fattore di Udc @40: ×1000 in produzione IOTGate contro ×1 V nella mappa; serve una lettura reale per decidere."
     ]
   }
 }

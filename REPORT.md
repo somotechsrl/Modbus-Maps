@@ -600,3 +600,16 @@ Verificate sui documenti dei costruttori, non copiate dalla produzione:
 - Solis (solis-default): la mappa coincide con il documento (3004 potenza, 3041 temperatura,
   3042 frequenza); la produzione IOTGate è spostata di +1 su tutta la mappa.
 - Le altre differenze di fattore erano solo di unità (produzione in kW/kWh, mappe in W/Wh).
+
+## 15. Campi mancanti delle mappe attive (16 dicembre 2026)
+
+Dal confronto con la produzione IOTGate, verificati campo per campo sui documenti dei costruttori
+(i campi non documentati restano esclusi e sono elencati nei dubbi delle mappe):
+- Huawei default e default-2023 (Issue 02 e Issue 05): +60 campi ciascuna (identità 30070-30082,
+  stringhe PV 9-24, misure AC 32066-32094, stato, energie); i «PVn» 1-8 sono stringhe, non MPPT.
+  I segnali presenti solo nel protocollo V3.0 restano fuori (eventuale mappa distinta).
+- Contrel CTT-4/CTT-8: massime, soglie di allarme e di sgancio, ventole (x_); Contrel EMA: fattore
+  di potenza, cosφ, potenze (IM145.1, generazione da confermare); Eteco EMA: +38 campi.
+- Solis (default): potenza reattiva e apparente, fattore di potenza, parole di errore; Sungrow: +11
+  campi; Ingburo SIRS485: seconda temperatura; ABB PVS e SolarEdge (modello 103): energia a 32 bit,
+  potenze con segno.
