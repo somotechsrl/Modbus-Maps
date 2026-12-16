@@ -7,25 +7,24 @@
   "description": "Relè differenziale a quattro canali ELR-4C (IM190.1 v1.2).",
   "status": "active",
   "check": "contrel-elr-4c-check",
-  "modbus": {
-    "function": 3,
-    "registers": "256:16 304:2",
-    "source": "ELR-4C Modbus RTU communication protocol IM190.1-U v1.2 (firmware 030 or higher), https://contrel.it/data/products/protocol/ModbusProtocolELR4CIM190.1-Uv1.2.pdf",
-    "decoder": {
-      "kind": "meter",
-      "model": "ELR-4C",
-      "fields": [
-        {"name": "leakage_current_channel_1", "regs": [256, 257], "output": "leakage_current_channel_1", "type": "ulong", "factor": 0.001, "unit": "A"},
-        {"name": "leakage_current_channel_2", "regs": [258, 259], "output": "leakage_current_channel_2", "type": "ulong", "factor": 0.001, "unit": "A"},
-        {"name": "leakage_current_channel_3", "regs": [260, 261], "output": "leakage_current_channel_3", "type": "ulong", "factor": 0.001, "unit": "A"},
-        {"name": "leakage_current_channel_4", "regs": [262, 263], "output": "leakage_current_channel_4", "type": "ulong", "factor": 0.001, "unit": "A"},
-        {"name": "leakage_current_filtered_channel_1", "regs": [264, 265], "output": "leakage_current_filtered_channel_1", "type": "ulong", "factor": 0.001, "unit": "A"},
-        {"name": "leakage_current_filtered_channel_2", "regs": [266, 267], "output": "leakage_current_filtered_channel_2", "type": "ulong", "factor": 0.001, "unit": "A"},
-        {"name": "leakage_current_filtered_channel_3", "regs": [268, 269], "output": "leakage_current_filtered_channel_3", "type": "ulong", "factor": 0.001, "unit": "A"},
-        {"name": "leakage_current_filtered_channel_4", "regs": [270, 271], "output": "leakage_current_filtered_channel_4", "type": "ulong", "factor": 0.001, "unit": "A"},
-        {"name": "status_channel_1", "regs": [304, 305], "output": "status_channel_1", "type": "ulong", "factor": 1, "unit": null}
-      ]
-    }
+  "source": "ELR-4C Modbus RTU communication protocol IM190.1-U v1.2 (firmware 030 or higher), https://contrel.it/data/products/protocol/ModbusProtocolELR4CIM190.1-Uv1.2.pdf",
+  "reads": [
+    {"function": 3, "registers": "256:16 304:2"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "ELR-4C",
+    "fields": [
+      {"name": "leakage_current_channel_1", "regs": [256, 257], "output": "leakage_current_channel_1", "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "leakage_current_channel_2", "regs": [258, 259], "output": "leakage_current_channel_2", "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "leakage_current_channel_3", "regs": [260, 261], "output": "leakage_current_channel_3", "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "leakage_current_channel_4", "regs": [262, 263], "output": "leakage_current_channel_4", "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "leakage_current_filtered_channel_1", "regs": [264, 265], "output": "leakage_current_filtered_channel_1", "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "leakage_current_filtered_channel_2", "regs": [266, 267], "output": "leakage_current_filtered_channel_2", "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "leakage_current_filtered_channel_3", "regs": [268, 269], "output": "leakage_current_filtered_channel_3", "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "leakage_current_filtered_channel_4", "regs": [270, 271], "output": "leakage_current_filtered_channel_4", "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "status_channel_1", "regs": [304, 305], "output": "status_channel_1", "type": "ulong", "factor": 1, "unit": null}
+    ]
   },
   "provenance": {
     "sources": [

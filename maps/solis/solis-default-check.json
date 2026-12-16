@@ -6,24 +6,23 @@
   "model": "Default Modbus (verifica)",
   "description": "Mappa di verifica del funzionamento (Default Modbus): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
-  "modbus": {
-    "function": 4,
-    "registers": "3043:21",
-    "source": "Solis Modbus map verified on device",
-    "decoder": {
-      "kind": "inverter",
-      "model": "Default Modbus",
-      "fields": [
-        {"name": "status", "regs": [3043], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "power_reactive", "regs": [3055, 3056], "type": "long", "factor": 1, "unit": "var"},
-        {"name": "power_apparent", "regs": [3057, 3058], "type": "long", "factor": 1, "unit": "VA"},
-        {"name": "power_factor", "regs": [3059], "type": "signed", "factor": 0.01, "unit": null},
-        {"name": "serial_1", "regs": [3060], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "serial_2", "regs": [3061], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "serial_3", "regs": [3062], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "serial_4", "regs": [3063], "type": "unsigned", "factor": 1, "unit": null}
-      ]
-    }
+  "source": "Solis Modbus map verified on device",
+  "reads": [
+    {"function": 4, "registers": "3043:21"}
+  ],
+  "decoder": {
+    "kind": "inverter",
+    "model": "Default Modbus",
+    "fields": [
+      {"name": "status", "regs": [3043], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "power_reactive", "regs": [3055, 3056], "type": "long", "factor": 1, "unit": "var"},
+      {"name": "power_apparent", "regs": [3057, 3058], "type": "long", "factor": 1, "unit": "VA"},
+      {"name": "power_factor", "regs": [3059], "type": "signed", "factor": 0.01, "unit": null},
+      {"name": "serial_1", "regs": [3060], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "serial_2", "regs": [3061], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "serial_3", "regs": [3062], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "serial_4", "regs": [3063], "type": "unsigned", "factor": 1, "unit": null}
+    ]
   },
   "provenance": {
     "sources": [

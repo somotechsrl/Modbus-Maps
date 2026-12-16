@@ -7,24 +7,23 @@
   "description": "Inverter ad accumulo Sofar ME3000-SP / HYD-ES: potenze di rete, carico, batteria e FV ed energie del giorno",
   "status": "active",
   "check": "sofar-default-check",
-  "modbus": {
-    "function": 3,
-    "registers": "530:4 536:4",
-    "source": "PVLogger legacy catalog",
-    "decoder": {
-      "kind": "inverter",
-      "model": "Sofar ME3000-SP / HYD 3…6K-ES",
-      "fields": [
-        {"name": "grid_port_power", "regs": [530], "type": "signed", "factor": 0.01, "unit": "kW"},
-        {"name": "load_power", "regs": [531], "type": "unsigned", "factor": 0.01, "unit": "kW"},
-        {"name": "io_power", "regs": [532], "type": "signed", "factor": 0.01, "unit": "kW"},
-        {"name": "power_active", "regs": [533], "type": "unsigned", "factor": 0.01, "unit": "kW"},
-        {"name": "energy_day", "regs": [536], "type": "unsigned", "factor": 0.01, "unit": "kWh"},
-        {"name": "grid_export_day", "regs": [537], "type": "unsigned", "factor": 0.01, "unit": "kWh"},
-        {"name": "grid_import_day", "regs": [538], "type": "unsigned", "factor": 0.01, "unit": "kWh"},
-        {"name": "load_energy_day", "regs": [539], "type": "unsigned", "factor": 0.01, "unit": "kWh"}
-      ]
-    }
+  "source": "PVLogger legacy catalog",
+  "reads": [
+    {"function": 3, "registers": "530:4 536:4"}
+  ],
+  "decoder": {
+    "kind": "inverter",
+    "model": "Sofar ME3000-SP / HYD 3…6K-ES",
+    "fields": [
+      {"name": "grid_port_power", "regs": [530], "type": "signed", "factor": 0.01, "unit": "kW"},
+      {"name": "load_power", "regs": [531], "type": "unsigned", "factor": 0.01, "unit": "kW"},
+      {"name": "io_power", "regs": [532], "type": "signed", "factor": 0.01, "unit": "kW"},
+      {"name": "power_active", "regs": [533], "type": "unsigned", "factor": 0.01, "unit": "kW"},
+      {"name": "energy_day", "regs": [536], "type": "unsigned", "factor": 0.01, "unit": "kWh"},
+      {"name": "grid_export_day", "regs": [537], "type": "unsigned", "factor": 0.01, "unit": "kWh"},
+      {"name": "grid_import_day", "regs": [538], "type": "unsigned", "factor": 0.01, "unit": "kWh"},
+      {"name": "load_energy_day", "regs": [539], "type": "unsigned", "factor": 0.01, "unit": "kWh"}
+    ]
   },
   "provenance": {
     "sources": [
@@ -52,12 +51,13 @@
       }
     ],
     "verification": "documento",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». La mappa legge 0x0212–0x0215 e 0x0218–0x021B del protocollo di accumulo ME3000-SP / HYD-ES: potenze di rete, carico, batteria/IO, generazione FV e energie del giorno. Va rinominata o descritta come mappa per ME3000-SP / HYD 3…6K-ES; per Sofar di rete servono mappe distinte (1…40KTL e G3).",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». La mappa legge 0x0212–0x0215 e 0x0218–0x021B del protocollo di accumulo ME3000-SP / HYD-ES: potenze di rete, carico, batteria/IO, generazione FV e energie del giorno. Va rinominata o descritta come mappa per ME3000-SP / HYD 3…6K-ES; per Sofar di rete servono mappe distinte (1…40KTL e G3). Scritture (2026-12-16): nessuna documentata. Nessuna scrittura esprimibile. Il protocollo ME3000SP 2017 documenta solo letture (0x03/0x04) e la sincronizzazione oraria broadcast (indirizzo 0x88, funzione 0x02 proprietaria su 0x5000). La User Guide 2023 (pag. 6) indica per «SOFAR HYD 3...6K-ES and ME3000-SP» i registri di controllo 0x1040 (modo attiva), 0x1041 (setpoint attiva), 0x1060 (modo reattiva), 0x1062 (setpoint reattiva), ma l'unico esempio (pag. 8-10, serie 1-40KTL) scrive con funzione proprietaria 0x13 un blocco di 16 registri da 0x1040/0x1060 dopo una lettura completa (lettura-modifica-scrittura, scala 0,1%): non rappresentabile con le funzioni 5/6/16. Le regole di scrittura a blocchi 0x10 e i registri 0x1104-0x110B della stessa guida riguardano HYD-3PH/G3, non questa serie.",
     "doubts": [
       "I blocchi appartengono al protocollo «SOFAR HYD 3…6K-ES and ME3000-SP» (accumulo), non ai Sofar fotovoltaici: la guida SofarSolar GmbH assegna agli inverter di rete KTL/KTLM/KTL-X il protocollo «SOFAR 1…40KTL» (dati da 0x0000, potenza attiva 0x000C) e ai G3 il protocollo 0x0400+ (potenza 0x0485). Su questi modelli 530/536 non sono documentati: rischio di eccezione 02 o di valori estranei.",
       "Documenti reperiti solo come copie su forum: la guida del 2023 è firmata SofarSolar GmbH, il protocollo 2017 è un documento SOFARSOLAR, ma nessuno è pubblicato sul sito del costruttore.",
       "Totali cumulativi (0x021C–0x0223, in coppie alta/bassa) non letti dalla mappa.",
-      "Proposta del cross-check, non applicata: Nessuna correzione degli offset. Facoltativo: 540:8 per i totali (generazione, venduta, acquistata, consumo; coppie alta/bassa in kWh). Rinominare la mappa o il modello (ME3000-SP / HYD 3…6K-ES)."
+      "Proposta del cross-check, non applicata: Nessuna correzione degli offset. Facoltativo: 540:8 per i totali (generazione, venduta, acquistata, consumo; coppie alta/bassa in kWh). Rinominare la mappa o il modello (ME3000-SP / HYD 3…6K-ES).",
+      "[scritture] Il documento 2023 non dice esplicitamente se ME3000-SP accetti la funzione 0x13 come i 1-40KTL; l'esempio è per un'altra serie."
     ]
   }
 }

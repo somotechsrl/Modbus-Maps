@@ -6,22 +6,21 @@
   "model": "Z4AI (verifica)",
   "description": "Mappa di verifica del funzionamento (Z4AI): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
-  "modbus": {
-    "function": 3,
-    "registers": "0:20",
-    "source": "PVLogger legacy catalog",
-    "decoder": {
-      "kind": "meter",
-      "model": "Z4AI",
-      "fields": [
-        {"name": "machine_id", "regs": [0], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "status", "regs": [15], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "input_1", "regs": [16], "type": "signed", "factor": 1, "unit": null},
-        {"name": "input_2", "regs": [17], "type": "signed", "factor": 1, "unit": null},
-        {"name": "input_3", "regs": [18], "type": "signed", "factor": 1, "unit": null},
-        {"name": "input_4", "regs": [19], "type": "signed", "factor": 1, "unit": null}
-      ]
-    }
+  "source": "PVLogger legacy catalog",
+  "reads": [
+    {"function": 3, "registers": "0:20"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "Z4AI",
+    "fields": [
+      {"name": "machine_id", "regs": [0], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "status", "regs": [15], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "input_1", "regs": [16], "type": "signed", "factor": 1, "unit": null},
+      {"name": "input_2", "regs": [17], "type": "signed", "factor": 1, "unit": null},
+      {"name": "input_3", "regs": [18], "type": "signed", "factor": 1, "unit": null},
+      {"name": "input_4", "regs": [19], "type": "signed", "factor": 1, "unit": null}
+    ]
   },
   "provenance": {
     "sources": [

@@ -6,18 +6,17 @@
   "model": "RI-SM / RI-R44 (verifica)",
   "description": "Mappa di verifica del funzionamento (RI-SM / RI-R44): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
-  "modbus": {
-    "function": 3,
-    "registers": "4608:10",
-    "source": "Modbus RTU communication protocol for RI-SM and RI-R44 series IM173-U v0.8, http://contrel.it/data/products/protocol/ModbusProtocolRISMIM173-Uv0.8.pdf",
-    "decoder": {
-      "kind": "meter",
-      "model": "RI-SM / RI-R44",
-      "fields": [
-        {"name": "insulation_resistance", "regs": [4608, 4609], "type": "ulong", "factor": 1, "unit": null},
-        {"name": "state", "regs": [4616, 4617], "type": "ulong", "factor": 1, "unit": null}
-      ]
-    }
+  "source": "Modbus RTU communication protocol for RI-SM and RI-R44 series IM173-U v0.8, http://contrel.it/data/products/protocol/ModbusProtocolRISMIM173-Uv0.8.pdf",
+  "reads": [
+    {"function": 3, "registers": "4608:10"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "RI-SM / RI-R44",
+    "fields": [
+      {"name": "insulation_resistance", "regs": [4608, 4609], "type": "ulong", "factor": 1, "unit": null},
+      {"name": "state", "regs": [4616, 4617], "type": "ulong", "factor": 1, "unit": null}
+    ]
   },
   "provenance": {
     "sources": [

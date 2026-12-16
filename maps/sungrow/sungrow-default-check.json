@@ -6,23 +6,22 @@
   "model": "Inverter di rete residenziali e commerciali (verifica)",
   "description": "Mappa di verifica del funzionamento (Inverter di rete residenziali e commerciali): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
-  "modbus": {
-    "function": 4,
-    "registers": "4989:22",
-    "source": "https://support.sungrowpower.com/storage-assets/general-materials/431023ec-e5b5-42cb-b3db-254c2864bc39.pdf",
-    "decoder": {
-      "kind": "inverter",
-      "model": "Inverter di rete residenziali e commerciali",
-      "fields": [
-        {"name": "serial", "regs": [4989, 4990, 4991, 4992, 4993, 4994, 4995, 4996, 4997, 4998], "type": "string", "factor": 1, "unit": null},
-        {"name": "device_type_code", "regs": [4999], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "nominal_power", "regs": [5000], "type": "unsigned", "factor": 0.1, "unit": "kW"},
-        {"name": "energy_day", "regs": [5002], "type": "unsigned", "factor": 0.1, "unit": "kWh"},
-        {"name": "temperature", "regs": [5007], "type": "signed", "factor": 0.1, "unit": "°C"},
-        {"name": "power_apparent", "regs": [5008, 5009], "type": "ulong_cdab", "factor": 1, "unit": "VA"},
-        {"name": "voltage_dc_1", "regs": [5010], "type": "unsigned", "factor": 0.1, "unit": "V"}
-      ]
-    }
+  "source": "https://support.sungrowpower.com/storage-assets/general-materials/431023ec-e5b5-42cb-b3db-254c2864bc39.pdf",
+  "reads": [
+    {"function": 4, "registers": "4989:22"}
+  ],
+  "decoder": {
+    "kind": "inverter",
+    "model": "Inverter di rete residenziali e commerciali",
+    "fields": [
+      {"name": "serial", "regs": [4989, 4990, 4991, 4992, 4993, 4994, 4995, 4996, 4997, 4998], "type": "string", "factor": 1, "unit": null},
+      {"name": "device_type_code", "regs": [4999], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "nominal_power", "regs": [5000], "type": "unsigned", "factor": 0.1, "unit": "kW"},
+      {"name": "energy_day", "regs": [5002], "type": "unsigned", "factor": 0.1, "unit": "kWh"},
+      {"name": "temperature", "regs": [5007], "type": "signed", "factor": 0.1, "unit": "°C"},
+      {"name": "power_apparent", "regs": [5008, 5009], "type": "ulong_cdab", "factor": 1, "unit": "VA"},
+      {"name": "voltage_dc_1", "regs": [5010], "type": "unsigned", "factor": 0.1, "unit": "V"}
+    ]
   },
   "provenance": {
     "sources": [

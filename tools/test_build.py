@@ -19,9 +19,10 @@ def sample(**changes):
     entry = {
         'name': 'acme-meter', 'directory': 'acme/meter', 'family': 'acme', 'firm': 'Acme', 'model': 'M1',
         'description': 'Contatore di prova', 'status': 'active',
-        'modbus': {'function': 3, 'registers': '4096:4', 'source': 'Manuale M1',
-                   'decoder': {'kind': 'meter', 'fields': [
-                       {'name': 'v', 'regs': [4096, 4097], 'type': 'ulong', 'factor': 0.1, 'unit': 'V'}]}},
+        'source': 'Manuale M1',
+        'reads': [{'function': 3, 'registers': '4096:4'}],
+        'decoder': {'kind': 'meter', 'fields': [
+            {'name': 'v', 'regs': [4096, 4097], 'type': 'ulong', 'factor': 0.1, 'unit': 'V'}]},
         'provenance': {'sources': [{'project': 'Test', 'path': 'x.json', 'commit': 'abcdef1'}],
                        'documents': [], 'verification': 'documento'},
     }
@@ -29,7 +30,7 @@ def sample(**changes):
         target = entry
         *parents, key = path.split('.')
         for parent in parents:
-            target = target[parent]
+            target = target[int(parent)] if parent.isdigit() else target[parent]
         target[key] = value
     return entry
 
@@ -45,7 +46,7 @@ class RepositoryTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as first, tempfile.TemporaryDirectory() as second:
             build.build(Path(first), 'abcdef1')
             build.build(Path(second), 'abcdef1')
-            for name in ('catalog.json', 'manifest.json'):
+            for name in ('catalog.json', 'manifest.json', 'catalog-v2.json', 'manifest-v2.json'):
                 self.assertEqual((Path(first) / name).read_bytes(), (Path(second) / name).read_bytes())
             payload = (Path(first) / 'catalog.json').read_bytes()
             manifest = json.loads((Path(first) / 'manifest.json').read_text())
@@ -60,7 +61,7 @@ class RepositoryTest(unittest.TestCase):
         self.assertEqual(document['schema_version'], 1)
         names = [item['name'] for item in document['maps']]
         self.assertEqual(names, sorted(names))
-        self.assertTrue(all(set(build.PACKAGE_KEYS) <= set(item) <= set(build.PACKAGE_KEYS) | set(build.OPTIONAL_KEYS)
+        self.assertTrue(all(set(build.PACKAGE_KEYS) <= set(item) <= set(build.PACKAGE_KEYS) | set(build.V1_OPTIONAL_KEYS)
                             for item in document['maps']))
         # One definition per map: former names only as aliases, never as entries.
         aliases = [alias for item in document['maps'] for alias in item.get('aliases', [])]
@@ -76,6 +77,16 @@ class RepositoryTest(unittest.TestCase):
         # Same bytes as NoWireOS-U export_modbus_bundle.canonical.
         self.assertEqual(build.bundle(maps), (json.dumps(document, ensure_ascii=False, sort_keys=True,
                                                          separators=(',', ':')) + '\n').encode())
+
+    def test_v2_bundle_has_every_published_map(self):
+        maps = build.validate()
+        document = json.loads(build.bundle_v2(maps))
+        self.assertEqual(document['schema_version'], 2)
+        published = sorted(entry['name'] for entry in maps if entry['status'] in build.PUBLISHED)
+        self.assertEqual([item['name'] for item in document['maps']], published)
+        self.assertTrue(all(set(item) <= set(build.V2_PACKAGE_KEYS) and item['reads'] for item in document['maps']))
+        v1 = {item['name'] for item in json.loads(build.bundle(maps))['maps']}
+        self.assertEqual(v1, set(published) - set(build.v1_excluded(maps)))
 
     def test_sources_are_canonically_formatted(self):
         for path, entry in build.load_maps():
@@ -108,16 +119,19 @@ class ValidationTest(unittest.TestCase):
     def test_invalid_maps_are_refused(self):
         cases = {
             'nome': sample(name='Acme Meter'),
-            'funzione di scrittura': sample(**{'modbus.function': 6}),
-            'blocco vuoto': sample(**{'modbus.registers': '4096:0'}),
-            'fuori intervallo': sample(**{'modbus.registers': '65535:2'}),
-            'sintassi': sample(**{'modbus.registers': '4096-4'}),
-            'spazi doppi': sample(**{'modbus.registers': '4096:4  4100'}),
-            'zero iniziale': sample(**{'modbus.registers': '04096:4'}),
-            'chiave sconosciuta': sample(**{'modbus.word_order': 'big'}),
-            'chiave decoder': sample(**{'modbus.decoder.layout': {}}),
-            'extent': sample(**{'modbus.extent': 'full'}),
+            'funzione di scrittura': sample(**{'reads.0.function': 6}),
+            'blocco vuoto': sample(**{'reads.0.registers': '4096:0'}),
+            'fuori intervallo': sample(**{'reads.0.registers': '65535:2'}),
+            'sintassi': sample(**{'reads.0.registers': '4096-4'}),
+            'spazi doppi': sample(**{'reads.0.registers': '4096:4  4100'}),
+            'zero iniziale': sample(**{'reads.0.registers': '04096:4'}),
+            'chiave sconosciuta': sample(**{'reads.0.word_order': 'big'}),
+            'chiave decoder': sample(**{'decoder.layout': {}}),
+            'extent': sample(**{'reads.0.extent': 'full'}),
             'status': sample(status='executable'),
+            'senza letture': sample(reads=[]),
+            'funzione ripetuta': sample(reads=[{'function': 3, 'registers': '4096:4'}, {'function': 3, 'registers': '0'}]),
+            'chiave modbus v1': sample(modbus={'function': 3, 'registers': '0'}),
             'verifica': sample(**{'provenance.verification': 'forse'}),
             'senza fonti': sample(**{'provenance.sources': []}),
         }
@@ -126,7 +140,7 @@ class ValidationTest(unittest.TestCase):
                 self.check(entry)
 
     def test_invalid_fields_are_refused(self):
-        good = sample()['modbus']['decoder']['fields'][0]
+        good = sample()['decoder']['fields'][0]
         cases = {
             'tipo': {**good, 'type': 'float'},
             'lunghezza': {**good, 'regs': [4096]},
@@ -138,13 +152,13 @@ class ValidationTest(unittest.TestCase):
         }
         for label, field in cases.items():
             entry = sample()
-            entry['modbus']['decoder']['fields'] = [field]
+            entry['decoder']['fields'] = [field]
             with self.subTest(label), self.assertRaises(build.MapError):
                 self.check(entry)
 
     def test_duplicate_field_names_are_refused(self):
         entry = sample()
-        fields = entry['modbus']['decoder']['fields']
+        fields = entry['decoder']['fields']
         fields.append(copy.deepcopy(fields[0]))
         with self.assertRaises(build.MapError):
             self.check(entry)
@@ -154,7 +168,7 @@ class ValidationTest(unittest.TestCase):
         values = [word.lower() for word in PRIVATE] + ['.'.join(['10', '20', '30', '40']), 'tecnico' + '@example.com',
                   'https://github.com/' + 'somotechsrl/altro-progetto', 'pass' + 'word = abc']
         for value in values:
-            for path in ('description', 'provenance.notes', 'modbus.source'):
+            for path in ('description', 'provenance.notes', 'source'):
                 with self.subTest(value=value, path=path), self.assertRaises(build.MapError):
                     self.check(sample(**{path: f'Rilievo {value} 2026'}))
         # Whole words only, and the public repository itself may be named.
@@ -200,6 +214,55 @@ class ValidationTest(unittest.TestCase):
         maps = json.loads(build.bundle([canon]))['maps']
         self.assertEqual([(item['name'], item['aliases']) for item in maps], [('acme-meter', ['acme-old', 'acme-older'])])
         self.assertEqual(json.loads(build.bundle([dict(canon, status='draft')]))['maps'], [])
+
+    def test_several_reads(self):
+        entry = sample(reads=[{'function': 3, 'registers': '4096:4'}, {'function': 1, 'registers': '0:8'}])
+        with self.assertRaises(build.MapError):            # field without function, several reads
+            self.check(entry)
+        entry['decoder']['fields'][0]['function'] = 3
+        entry['decoder']['fields'].append({'name': 'relay_1', 'function': 1, 'regs': [0], 'type': 'bool',
+                                           'factor': 1, 'unit': None})
+        self.check(entry)
+        for field in ({'name': 'x', 'function': 1, 'regs': [0], 'type': 'unsigned', 'factor': 1, 'unit': None},
+                      {'name': 'x', 'function': 1, 'regs': [9], 'type': 'bool', 'factor': 1, 'unit': None},
+                      {'name': 'x', 'function': 4, 'regs': [0], 'type': 'unsigned', 'factor': 1, 'unit': None},
+                      {'name': 'x', 'function': 3, 'regs': [4096], 'type': 'bool', 'factor': 1, 'unit': None}):
+            bad = copy.deepcopy(entry)
+            bad['decoder']['fields'].append(field)
+            with self.subTest(field=field), self.assertRaises(build.MapError):
+                self.check(bad)
+        self.assertEqual(json.loads(build.bundle([entry]))['maps'], [])     # not expressible in v1
+        self.assertEqual(build.v1_excluded([entry]), ['acme-meter'])
+        self.assertEqual(json.loads(build.bundle_v2([entry]))['maps'][0]['reads'], entry['reads'])
+        single = sample()
+        single['decoder']['fields'][0]['function'] = 3
+        self.check(single)
+        modbus = json.loads(build.bundle([single]))['maps'][0]['modbus']
+        self.assertEqual(modbus['decoder']['fields'][0], {'name': 'v', 'regs': [4096, 4097], 'type': 'ulong',
+                                                          'factor': 0.1, 'unit': 'V'})
+        self.assertEqual((modbus['function'], modbus['registers'], modbus['source']), (3, '4096:4', 'Manuale M1'))
+
+    def test_writes_are_validated_and_published(self):
+        limit = {'name': 'power_limit', 'function': 6, 'regs': [40], 'type': 'unsigned', 'factor': 0.1,
+                 'unit': '%', 'min': 0, 'max': 100, 'persistent': False, 'description': 'Limite di potenza attiva'}
+        mode = {'name': 'mode', 'function': 16, 'regs': [41, 42], 'type': 'ulong', 'factor': 1, 'unit': None,
+                'values': [{'value': 0, 'label': 'off'}, {'value': 1, 'label': 'on'}], 'description': 'Modo'}
+        reset = {'name': 'reset', 'function': 5, 'regs': [3], 'type': 'bool', 'factor': 1, 'unit': None,
+                 'description': 'Azzeramento contatori'}
+        entry = sample(writes=[limit, mode, reset])
+        self.check(entry)
+        bad = [[], [limit, limit], [dict(limit, function=3)], [dict(limit, regs=[40, 41])],
+               [dict(mode, regs=[41, 43])], [dict(mode, type='unsigned')], [dict(reset, type='unsigned')],
+               [dict(limit, min=5, max=1)], [dict(limit, factor=0)], [dict(limit, persistent='no')],
+               [dict(mode, values=[{'value': 0, 'label': 'a'}, {'value': 0, 'label': 'b'}])],
+               [{k: v for k, v in limit.items() if k != 'description'}], [dict(limit, extra=1)]]
+        for writes in bad:
+            with self.subTest(writes=writes), self.assertRaises(build.MapError):
+                self.check(sample(writes=writes))
+        maps = json.loads(build.bundle([entry]))['maps']
+        self.assertNotIn('writes', maps[0]['modbus'])
+        self.assertNotIn('writes', maps[0])
+        self.assertEqual(json.loads(build.bundle_v2([entry]))['maps'][0]['writes'], [limit, mode, reset])
 
     def test_missing_private_list_is_refused_for_releases(self):
         with self.assertRaises(build.MapError):

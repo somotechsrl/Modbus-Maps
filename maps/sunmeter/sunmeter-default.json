@@ -6,23 +6,35 @@
   "model": "Sunmeter",
   "description": "Sunmeter Solarimeter",
   "status": "active",
-  "modbus": {
-    "function": 3,
-    "registers": "256:3 32768:5",
-    "source": "PVLogger legacy catalog",
-    "decoder": {
-      "kind": "meter",
-      "model": "SM1-485 PRO",
-      "fields": [
-        {"name": "irradiance", "regs": [256], "type": "unsigned", "factor": 1, "unit": "W/m²"},
-        {"name": "module_temperature", "regs": [257], "type": "signed", "factor": 0.25, "unit": "°C"},
-        {"name": "status", "regs": [258], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "serial_number", "regs": [32768, 32769], "type": "ulong_cdab", "factor": 1, "unit": null},
-        {"name": "firmware_major", "regs": [32770], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "firmware_minor", "regs": [32771], "type": "unsigned", "factor": 1, "unit": null}
-      ]
-    }
+  "check": "sunmeter-default-check",
+  "source": "PVLogger legacy catalog",
+  "reads": [
+    {"function": 3, "registers": "256:3 32768:5"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "SM1-485 PRO",
+    "fields": [
+      {"name": "irradiance", "regs": [256], "type": "unsigned", "factor": 1, "unit": "W/m²"},
+      {"name": "module_temperature", "regs": [257], "type": "signed", "factor": 0.25, "unit": "°C"},
+      {"name": "status", "regs": [258], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "serial_number", "regs": [32768, 32769], "type": "ulong_cdab", "factor": 1, "unit": null},
+      {"name": "firmware_major", "regs": [32770], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "firmware_minor", "regs": [32771], "type": "unsigned", "factor": 1, "unit": null}
+    ]
   },
+  "writes": [
+    {"name": "modbus_address", "function": 6, "regs": [32772], "type": "unsigned", "factor": 1, "unit": null, "min": 1, "max": 247, "persistent": true, "description": "Indirizzo nodo 1-247, default 1 (Tab. 4, reg. 0x8005)"},
+    {"name": "baud_rate", "function": 6, "regs": [32773], "type": "unsigned", "factor": 1, "unit": null, "persistent": true, "values": [{"value": 0, "label": "9600 bps"}, {"value": 1, "label": "19200 bps"}, {"value": 2, "label": "38400 bps"}, {"value": 3, "label": "57600 bps"}, {"value": 4, "label": "115200 bps"}], "description": "Bitrate, default 1 (Tab. 4, reg. 0x8006)"},
+    {"name": "serial_format", "function": 6, "regs": [32774], "type": "unsigned", "factor": 1, "unit": null, "persistent": true, "values": [{"value": 0, "label": "8N1"}, {"value": 1, "label": "8E1"}, {"value": 2, "label": "8O1"}, {"value": 3, "label": "8N2"}], "description": "Configurazione seriale, default 0 (Tab. 4, reg. 0x8007)"},
+    {"name": "reply_delay", "function": 6, "regs": [32775], "type": "unsigned", "factor": 1, "unit": "ms", "min": 0, "max": 100, "persistent": true, "description": "Ritardo di risposta seriale, default 1 ms (Tab. 4, reg. 0x8008)"},
+    {"name": "analog_output_mode", "function": 6, "regs": [32776], "type": "unsigned", "factor": 1, "unit": null, "persistent": true, "values": [{"value": 0, "label": "disabilitata"}, {"value": 1, "label": "0-10 V"}, {"value": 2, "label": "0-5 V"}, {"value": 3, "label": "0-20 mA"}, {"value": 4, "label": "4-20 mA"}], "description": "Modo uscita analogica, default 2 (Tab. 4, reg. 0x8009)"},
+    {"name": "analog_output_source", "function": 6, "regs": [32777], "type": "unsigned", "factor": 1, "unit": null, "persistent": true, "values": [{"value": 0, "label": "irraggiamento"}, {"value": 1, "label": "temperatura PT100"}, {"value": 2, "label": "da ingresso digitale"}, {"value": 3, "label": "valore del registro 0x8201"}], "description": "Grandezza sull'uscita analogica, default 2 (Tab. 4, reg. 0x800A)"},
+    {"name": "pt100_enable", "function": 6, "regs": [32778], "type": "unsigned", "factor": 1, "unit": null, "persistent": true, "values": [{"value": 0, "label": "disabilitata"}, {"value": 1, "label": "abilitata"}], "description": "Abilitazione lettura PT100, default 1 (Tab. 4, reg. 0x800B)"},
+    {"name": "save_parameters", "function": 6, "regs": [33024], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 1, "label": "salva parametri non volatili"}], "description": "Comando di salvataggio parametri non volatili; attendere 1 s (Tab. 4, reg. 0x8101)"},
+    {"name": "software_reset", "function": 6, "regs": [33025], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 1, "label": "reset software"}], "description": "Comando di reset software; attendere 6 s (Tab. 4, reg. 0x8102)"},
+    {"name": "analog_output_level", "function": 6, "regs": [33280], "type": "unsigned", "factor": 1.52587890625e-05, "unit": null, "min": 0, "max": 0.9999847412109375, "description": "Livello uscita analogica, virgola fissa 0.16 (frazione del fondo scala), usato con sorgente 3 (Tab. 4, reg. 0x8201)"}
+  ],
   "provenance": {
     "sources": [
       {
@@ -49,12 +61,14 @@
       }
     ],
     "verification": "documento",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.SunMeter (associazione: nome): 2 definizioni, 2 esprimibili come campi decoder, 2 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Sensore: la mini-mappa di check coincide con la mappa. Entrambi i blocchi corrispondono a registri documentati.",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.SunMeter (associazione: nome): 2 definizioni, 2 esprimibili come campi decoder, 2 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Sensore: la mini-mappa di check coincide con la mappa. Entrambi i blocchi corrispondono a registri documentati. Scritture (2026-12-16, da «SunMeter SM1-485 PRO Certified – User manual (copia pubblicata da un distributore) (copia pubblica non ufficiale)»): Il documento elenca numeri di registro (base 1, nota sotto Tab. 4: indirizzo = numero - 1); la mappa legge 0x0101 a 256, quindi indirizzo = numero - 1 applicato a tutte le scritture (0x8005 -> 32772). Funzioni 0x06 e 0x10 supportate: usata 6 (registri singoli). persistent=true per i parametri con «NV save: Y».",
     "doubts": [
       "Il decoder PVPortal applica alla temperatura (registro 257) il fattore 0,01: secondo il manuale il formato 14.2 richiede ÷4 (fattore 0,25). In alternativa il registro 0x0202 (PDU 0x0201 = 513) fornisce la temperatura ×10.",
       "Documento pubblicato da un distributore, non dal costruttore (sito originale non trovato).",
-      "Il manuale cita il programma SMConfig scaricabile dal sito FIMER: possibile legame con la linea di prodotti ex ABB/FIMER, non verificato."
+      "Il manuale cita il programma SMConfig scaricabile dal sito FIMER: possibile legame con la linea di prodotti ex ABB/FIMER, non verificato.",
+      "[scritture] Non è esplicito se i parametri NV siano salvati automaticamente o solo dopo il comando 0x8101 (il bit 1 dello stato suggerisce di salvarli): eseguire save_parameters dopo la modifica.",
+      "[scritture] Copia non ufficiale del manuale pubblicata da un distributore.",
+      "[scritture] Il factor di analog_output_level (1/65536) deriva dal formato 0.16 dichiarato; il significato fisico (frazione del fondo scala dell'uscita) è una deduzione."
     ]
-  },
-  "check": "sunmeter-default-check"
+  }
 }

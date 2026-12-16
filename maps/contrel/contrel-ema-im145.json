@@ -1,0 +1,94 @@
+{
+  "name": "contrel-ema-im145",
+  "directory": "contrel/ema-im145",
+  "family": "contrel",
+  "firm": "Contrel",
+  "model": "EMA prima generazione (IM145)",
+  "description": "Analizzatore EMA di prima generazione (protocollo IM145 v6.6): misure intere a 4 registri da 1000h. Driver distinto dalla serie N (IM145.1).",
+  "status": "active",
+  "source": "EMA Electrical multifunction analyzer recorder - Communication protocol ASCII/Modbus-RTU IM145-U v6.6 (firmware X.11.25), http://contrel.it/data/products/protocol/ModbusProtocolEMAIM145-Uv6.6.pdf",
+  "reads": [
+    {"function": 3, "registers": "4096:88 4184:88"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "EMA prima generazione (IM145)",
+    "fields": [
+      {"name": "system_voltage", "regs": [4096, 4097, 4098, 4099], "output": "system_voltage", "type": "uint64", "factor": 0.001, "unit": "V"},
+      {"name": "phase_voltage_l1_n", "regs": [4100, 4101, 4102, 4103], "output": "phase_voltage_l1_n", "type": "uint64", "factor": 0.001, "unit": "V"},
+      {"name": "phase_voltage_l2_n", "regs": [4104, 4105, 4106, 4107], "output": "phase_voltage_l2_n", "type": "uint64", "factor": 0.001, "unit": "V"},
+      {"name": "phase_voltage_l3_n", "regs": [4108, 4109, 4110, 4111], "output": "phase_voltage_l3_n", "type": "uint64", "factor": 0.001, "unit": "V"},
+      {"name": "line_voltage_l1_l2", "regs": [4112, 4113, 4114, 4115], "output": "line_voltage_l1_l2", "type": "uint64", "factor": 0.001, "unit": "V"},
+      {"name": "line_voltage_l2_l3", "regs": [4116, 4117, 4118, 4119], "output": "line_voltage_l2_l3", "type": "uint64", "factor": 0.001, "unit": "V"},
+      {"name": "line_voltage_l3_l1", "regs": [4120, 4121, 4122, 4123], "output": "line_voltage_l3_l1", "type": "uint64", "factor": 0.001, "unit": "V"},
+      {"name": "system_current", "regs": [4124, 4125, 4126, 4127], "output": "system_current", "type": "int64", "factor": 0.001, "unit": "A"},
+      {"name": "line_current_l1", "regs": [4128, 4129, 4130, 4131], "output": "line_current_l1", "type": "int64", "factor": 0.001, "unit": "A"},
+      {"name": "line_current_l2", "regs": [4132, 4133, 4134, 4135], "output": "line_current_l2", "type": "int64", "factor": 0.001, "unit": "A"},
+      {"name": "line_current_l3", "regs": [4136, 4137, 4138, 4139], "output": "line_current_l3", "type": "int64", "factor": 0.001, "unit": "A"},
+      {"name": "system_power_factor", "regs": [4140, 4141, 4142, 4143], "output": "system_power_factor", "type": "int64", "factor": 0.001, "unit": null},
+      {"name": "power_factor_l1", "regs": [4144, 4145, 4146, 4147], "output": "power_factor_l1", "type": "int64", "factor": 0.001, "unit": null},
+      {"name": "power_factor_l2", "regs": [4148, 4149, 4150, 4151], "output": "power_factor_l2", "type": "int64", "factor": 0.001, "unit": null},
+      {"name": "power_factor_l3", "regs": [4152, 4153, 4154, 4155], "output": "power_factor_l3", "type": "int64", "factor": 0.001, "unit": null},
+      {"name": "system_cos_phi", "regs": [4156, 4157, 4158, 4159], "output": "system_cos_phi", "type": "int64", "factor": 0.001, "unit": null},
+      {"name": "cos_phi_l1", "regs": [4160, 4161, 4162, 4163], "output": "cos_phi_l1", "type": "int64", "factor": 0.001, "unit": null},
+      {"name": "cos_phi_l2", "regs": [4164, 4165, 4166, 4167], "output": "cos_phi_l2", "type": "int64", "factor": 0.001, "unit": null},
+      {"name": "cos_phi_l3", "regs": [4168, 4169, 4170, 4171], "output": "cos_phi_l3", "type": "int64", "factor": 0.001, "unit": null},
+      {"name": "system_apparent_power", "regs": [4172, 4173, 4174, 4175], "output": "system_apparent_power", "type": "int64", "factor": 0.001, "unit": "VA"},
+      {"name": "apparent_power_l1", "regs": [4176, 4177, 4178, 4179], "output": "apparent_power_l1", "type": "int64", "factor": 0.001, "unit": "VA"},
+      {"name": "apparent_power_l2", "regs": [4180, 4181, 4182, 4183], "output": "apparent_power_l2", "type": "int64", "factor": 0.001, "unit": "VA"},
+      {"name": "apparent_power_l3", "regs": [4184, 4185, 4186, 4187], "output": "apparent_power_l3", "type": "int64", "factor": 0.001, "unit": "VA"},
+      {"name": "system_active_power", "regs": [4188, 4189, 4190, 4191], "output": "system_active_power", "type": "int64", "factor": 0.001, "unit": "W"},
+      {"name": "active_power_l1", "regs": [4192, 4193, 4194, 4195], "output": "active_power_l1", "type": "int64", "factor": 0.001, "unit": "W"},
+      {"name": "active_power_l2", "regs": [4196, 4197, 4198, 4199], "output": "active_power_l2", "type": "int64", "factor": 0.001, "unit": "W"},
+      {"name": "active_power_l3", "regs": [4200, 4201, 4202, 4203], "output": "active_power_l3", "type": "int64", "factor": 0.001, "unit": "W"},
+      {"name": "system_reactive_power", "regs": [4204, 4205, 4206, 4207], "output": "system_reactive_power", "type": "int64", "factor": 0.001, "unit": "var"},
+      {"name": "reactive_power_l1", "regs": [4208, 4209, 4210, 4211], "output": "reactive_power_l1", "type": "int64", "factor": 0.001, "unit": "var"},
+      {"name": "reactive_power_l2", "regs": [4212, 4213, 4214, 4215], "output": "reactive_power_l2", "type": "int64", "factor": 0.001, "unit": "var"},
+      {"name": "reactive_power_l3", "regs": [4216, 4217, 4218, 4219], "output": "reactive_power_l3", "type": "int64", "factor": 0.001, "unit": "var"},
+      {"name": "system_active_energy_in", "regs": [4220, 4221, 4222, 4223], "output": "system_active_energy_in", "type": "uint64", "factor": 1, "unit": "Wh"},
+      {"name": "system_reactive_energy_in", "regs": [4224, 4225, 4226, 4227], "output": "system_reactive_energy_in", "type": "uint64", "factor": 1, "unit": "varh"},
+      {"name": "system_active_energy_out", "regs": [4228, 4229, 4230, 4231], "output": "system_active_energy_out", "type": "uint64", "factor": 1, "unit": "Wh"},
+      {"name": "system_reactive_energy_out", "regs": [4232, 4233, 4234, 4235], "output": "system_reactive_energy_out", "type": "uint64", "factor": 1, "unit": "varh"},
+      {"name": "frequency", "regs": [4236, 4237, 4238, 4239], "output": "frequency", "type": "uint64", "factor": 0.001, "unit": "Hz"},
+      {"name": "thd_voltage_l1", "regs": [4240, 4241, 4242, 4243], "output": "thd_voltage_l1", "type": "uint64", "factor": 0.001, "unit": "%"},
+      {"name": "thd_voltage_l2", "regs": [4244, 4245, 4246, 4247], "output": "thd_voltage_l2", "type": "uint64", "factor": 0.001, "unit": "%"},
+      {"name": "thd_voltage_l3", "regs": [4248, 4249, 4250, 4251], "output": "thd_voltage_l3", "type": "uint64", "factor": 0.001, "unit": "%"},
+      {"name": "thd_current_l1", "regs": [4252, 4253, 4254, 4255], "output": "thd_current_l1", "type": "uint64", "factor": 0.001, "unit": "%"},
+      {"name": "thd_current_l2", "regs": [4256, 4257, 4258, 4259], "output": "thd_current_l2", "type": "uint64", "factor": 0.001, "unit": "%"},
+      {"name": "thd_current_l3", "regs": [4260, 4261, 4262, 4263], "output": "thd_current_l3", "type": "uint64", "factor": 0.001, "unit": "%"}
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "PVPortal",
+        "path": "scratch/lib-php-v3/Classes/SCADA/v3/PV/Loader/ModBus/ContrelEma.class.php",
+        "commit": null,
+        "sha256": "e5df6d1ca552402bc548606459e406852bbdcd6063d9a296e83645648bba30a0"
+      },
+      {
+        "project": "PVPortal",
+        "path": "scratch/lib-php-v3/Classes/SCADA/v3/MS/Loader/ModBus/Contrel/EMA.class.php",
+        "commit": null,
+        "sha256": "edcb3cf0379fdccc934e7fbc7effddcd56eea4efdec0e094722e7e4baee87b80"
+      }
+    ],
+    "documents": [
+      {
+        "title": "EMA Electrical multifunction analyzer recorder - Communication protocol ASCII/Modbus-RTU IM145-U v6.6 (firmware X.11.25)",
+        "url": "https://web.archive.org/web/20240801140639id_/http://contrel.it/data/products/protocol/ModbusProtocolEMAIM145-Uv6.6.pdf",
+        "original_url": "http://contrel.it/data/products/protocol/ModbusProtocolEMAIM145-Uv6.6.pdf",
+        "sha256": "5068688ceec958ce557e5f732de7762b109aac95cbc0fd352544abed3ce2ca00"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa nuova (2026-12-16) per la prima generazione EMA, tenuta separata dalla serie N: indirizzi, unità e segno da IM145 v6.6 pag. 28 (tabella «MEASURED VALUES»), blocco intero 1000h–10A7h. Coincide con le letture dei decoder legacy ContrelEma (PV) e Contrel/EMA (MS): tensioni 1004h+4·l, correnti 1020h+4·l, cosφ 1040h+4·l, potenze attive 1060h+4·l e reattive 1070h+4·l, tutte con fattore 1/1000. Il documento ammette al massimo 126 registri per richiesta: due blocchi da 88.",
+    "doubts": [
+      "Valori «Signed» a 4 registri: il documento non dice se il segno è in complemento a due su 64 bit; la mappa assume int64. Il legacy applicava signedLong (complemento a due su 32 bit) agli stessi 4 registri: coincide solo per valori positivi.",
+      "Ordine delle parole a 4 registri dedotto dalla regola generale (primo byte = bit più significativi); da collaudare.",
+      "Esiste anche la copia IEEE float a 2 registri da 2000h (ordine delle parole non indicato): non usata.",
+      "Nessuna mappa di verifica: la prima generazione non ha il numero di serie in 4000h (presente solo in IM145.1).",
+      "Le mappe contrel-ema ed eteco-ema (ereditate da PVLogger) hanno indirizzi della serie N nonostante il titolo «EMA»: restano distinte, da attribuire sul dispositivo."
+    ]
+  }
+}

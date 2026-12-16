@@ -34,16 +34,30 @@ PRIVATE_WORDS_VARIABLE = 'MODBUS_MAPS_PRIVATE_WORDS'
 SCAN_SKIP_DIRS = {'.git', 'dist', '__pycache__'}
 SCAN_SUFFIXES = {'.json', '.md', '.py', '.txt', '.yml', '.yaml', '.toml', '.cfg', '.sh', ''}
 
+# Source maps use format 2 (``reads``/``decoder``/``writes``). Two bundles are built from them:
+# v1 (catalog.json, unchanged for the consumers of the first format: one read function per map,
+# no writes) and v2 (catalog-v2.json, complete).
 SCHEMA_VERSION = 1
+SCHEMA_V2 = 2
 PACKAGE_KEYS = ('name', 'directory', 'family', 'firm', 'model', 'description', 'modbus', 'status')
+V2_PACKAGE_KEYS = ('name', 'directory', 'family', 'firm', 'model', 'description', 'status', 'check',
+                   'aliases', 'source', 'reads', 'decoder', 'writes')
 # Optional link from a full map to its quick-check map (published as well) and former
 # names of the same definition (aliases), so that one map has one definition only:
 # consumers resolve a former name through ``aliases`` (no duplicate entries in the bundle).
-OPTIONAL_KEYS = ('check', 'aliases')
-MAP_KEYS = set(PACKAGE_KEYS) | set(OPTIONAL_KEYS) | {'provenance'}
+# ``writes``: writable registers and coils (setpoints, commands), kept apart from ``modbus``,
+# which stays read-only (function 1-4) for the polling engines.
+OPTIONAL_KEYS = ('check', 'aliases', 'source', 'decoder', 'writes')
+V1_OPTIONAL_KEYS = ('check', 'aliases')
+MAP_KEYS = set(V2_PACKAGE_KEYS) | {'provenance'}
+READ_KEYS = {'function', 'registers', 'extent'}
 MODBUS_KEYS = {'function', 'registers', 'source', 'extent', 'decoder'}
 DECODER_KEYS = {'kind', 'class_name', 'model', 'rated_power_w', 'fields'}
-FIELD_KEYS = {'name', 'regs', 'output', 'type', 'factor', 'unit'}
+FIELD_KEYS = {'name', 'function', 'regs', 'output', 'type', 'factor', 'unit'}
+WRITE_KEYS = {'name', 'function', 'regs', 'type', 'factor', 'unit', 'min', 'max', 'values',
+              'persistent', 'description'}
+# 5 = write single coil, 6 = write single register, 16 = write multiple registers.
+WRITE_FUNCTIONS = {5, 6, 16}
 PROVENANCE_KEYS = {'sources', 'documents', 'verification', 'notes', 'doubts'}
 SOURCE_KEYS = {'project', 'path', 'commit', 'url', 'sha256'}
 DOCUMENT_KEYS = {'title', 'url', 'original_url', 'sha256'}
@@ -85,7 +99,9 @@ def pretty(entry: dict) -> str:
             items = [f'{inner}{json.dumps(key, ensure_ascii=False)}: {dump(item, indent + 1)}'
                      for key, item in value.items()]
             return '{\n' + ',\n'.join(items) + f'\n{pad}}}'
-        if isinstance(value, list) and value and not all(isinstance(item, dict) and 'regs' in item for item in value):
+        compact = isinstance(value, list) and \
+            all(isinstance(item, dict) and ('regs' in item or 'registers' in item) for item in value)
+        if isinstance(value, list) and value and not compact:
             if all(not isinstance(item, (dict, list)) for item in value) and all(isinstance(i, int) for i in value):
                 return json.dumps(value)
             return '[\n' + ',\n'.join(f'{inner}{dump(item, indent + 1)}' for item in value) + f'\n{pad}]'
@@ -190,6 +206,67 @@ def _strings(value):
             yield from _strings(item)
 
 
+
+def _number(value) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and value == value
+
+
+def validate_writes(writes) -> None:
+    """Writable points: value_raw = value / factor, written with the given function."""
+    if not isinstance(writes, list) or not writes:
+        raise MapError('writes deve essere una lista non vuota')
+    names = set()
+    for write in writes:
+        if not isinstance(write, dict):
+            raise MapError('writes: voce non valida')
+        _keys(write, WRITE_KEYS, 'scrittura')
+        label = write.get('name')
+        _text(label, 120, 'nome scrittura')
+        if label in names:
+            raise MapError(f'scrittura duplicata: {label}')
+        names.add(label)
+        missing = sorted({'function', 'regs', 'type', 'factor', 'unit', 'description'} - set(write))
+        if missing:
+            raise MapError(f'{label}: campi mancanti {missing}')
+        _text(write['description'], 500, f'{label}.description')
+        _text(write['unit'], 32, f'{label}.unit', required=False)
+        function, kind, regs = write['function'], write['type'], write['regs']
+        if isinstance(function, bool) or function not in WRITE_FUNCTIONS:
+            raise MapError(f'{label}: function di scrittura ammesse 5, 6, 16')
+        if not isinstance(regs, list) or not 1 <= len(regs) <= 64 or \
+                not all(isinstance(r, int) and not isinstance(r, bool) and 0 <= r <= 65535 for r in regs) \
+                or regs != list(range(regs[0], regs[0] + len(regs))):
+            raise MapError(f'{label}: regs devono essere indirizzi contigui crescenti')
+        if function == 5:
+            if kind != 'bool' or len(regs) != 1:
+                raise MapError(f'{label}: la funzione 5 scrive una bobina «bool»')
+        elif kind not in TYPES:
+            raise MapError(f'{label}: tipo sconosciuto {kind!r}')
+        elif TYPES[kind] is not None and len(regs) != TYPES[kind]:
+            raise MapError(f'{label}: {kind} richiede {TYPES[kind]} registri, trovati {len(regs)}')
+        elif function == 6 and len(regs) != 1:
+            raise MapError(f'{label}: la funzione 6 scrive un solo registro (usare 16)')
+        if not _number(write['factor']) or write['factor'] == 0:
+            raise MapError(f'{label}: factor non numerico o nullo')
+        for key in ('min', 'max'):
+            if key in write and not _number(write[key]):
+                raise MapError(f'{label}: {key} non numerico')
+        if 'min' in write and 'max' in write and write['min'] > write['max']:
+            raise MapError(f'{label}: min maggiore di max')
+        if 'persistent' in write and not isinstance(write['persistent'], bool):
+            raise MapError(f'{label}: persistent deve essere true o false')
+        if 'values' in write:
+            values = write['values']
+            if not isinstance(values, list) or not values:
+                raise MapError(f'{label}: values deve essere una lista non vuota')
+            seen = set()
+            for item in values:
+                if not isinstance(item, dict) or set(item) != {'value', 'label'} or not _number(item['value']) \
+                        or item['value'] in seen:
+                    raise MapError(f'{label}: values richiede voci uniche {{"value", "label"}}')
+                _text(item['label'], 120, f'{label}.values.label')
+                seen.add(item['value'])
+
 def validate_map(entry: dict, blocked: list[re.Pattern], path: Path | None = None) -> None:
     _keys(entry, MAP_KEYS, 'mappa')
     missing = sorted(MAP_KEYS - set(OPTIONAL_KEYS) - set(entry))
@@ -217,17 +294,26 @@ def validate_map(entry: dict, blocked: list[re.Pattern], path: Path | None = Non
                 or not all(isinstance(alias, str) and NAME.fullmatch(alias) and alias != name for alias in aliases):
             raise MapError('aliases deve essere una lista di nomi diversi dal nome della mappa')
 
-    modbus = entry['modbus']
-    _keys(modbus, MODBUS_KEYS, 'modbus')
-    function = modbus.get('function')
-    if not isinstance(function, int) or isinstance(function, bool) or function not in (1, 2, 3, 4):
-        raise MapError('function deve essere 1–4 (sola lettura)')
-    windows = parse_registers(modbus.get('registers'))
-    _text(modbus.get('source'), 500, 'source', required=False)
-    if 'extent' in modbus and modbus['extent'] != 'auto':
-        raise MapError('extent ammesso solo «auto»')
-    if 'decoder' in modbus:
-        decoder = modbus['decoder']
+    _text(entry.get('source'), 500, 'source', required=False)
+    reads = entry['reads']
+    if not isinstance(reads, list) or not reads:
+        raise MapError('reads deve essere una lista non vuota')
+    read = {}
+    for item in reads:
+        if not isinstance(item, dict):
+            raise MapError('reads: voce non valida')
+        _keys(item, READ_KEYS, 'lettura')
+        function = item.get('function')
+        if not isinstance(function, int) or isinstance(function, bool) or function not in (1, 2, 3, 4):
+            raise MapError('function di lettura deve essere 1–4')
+        if function in read:
+            raise MapError(f'funzione {function} ripetuta in reads: riunire i blocchi')
+        if 'extent' in item and item['extent'] != 'auto':
+            raise MapError('extent ammesso solo «auto»')
+        read[function] = {address for first, count in parse_registers(item.get('registers'))
+                          for address in range(first, first + count)}
+    if 'decoder' in entry:
+        decoder = entry['decoder']
         _keys(decoder, DECODER_KEYS, 'decoder')
         for key in ('kind', 'class_name', 'model'):
             _text(decoder.get(key), 120, f'decoder.{key}', required=False)
@@ -237,9 +323,6 @@ def validate_map(entry: dict, blocked: list[re.Pattern], path: Path | None = Non
         fields = decoder.get('fields')
         if not isinstance(fields, list) or not fields:
             raise MapError('decoder.fields vuoto')
-        if function not in (3, 4):
-            raise MapError('decoder ammesso solo con funzioni 3 e 4 (registri)')
-        read = {address for first, count in windows for address in range(first, first + count)}
         names = set()
         for field in fields:
             _keys(field, FIELD_KEYS, 'campo decoder')
@@ -252,9 +335,15 @@ def validate_map(entry: dict, blocked: list[re.Pattern], path: Path | None = Non
             _text(field.get('unit'), 32, f'{label}.unit', required=False)
             if 'unit' not in field or 'factor' not in field:
                 raise MapError(f'{label}: factor e unit (anche null) obbligatori')
+            if 'function' in field:
+                function = field['function']
+                if isinstance(function, bool) or function not in read:
+                    raise MapError(f'{label}: function {function!r} non presente in reads')
+            elif len(read) == 1:
+                function = next(iter(read))
+            else:
+                raise MapError(f'{label}: con più letture indicare function')
             kind = field.get('type')
-            if kind not in TYPES:
-                raise MapError(f'{label}: tipo sconosciuto {kind!r}')
             factor = field['factor']
             if isinstance(factor, bool) or not isinstance(factor, (int, float)) or factor != factor:
                 raise MapError(f'{label}: factor non numerico')
@@ -263,12 +352,19 @@ def validate_map(entry: dict, blocked: list[re.Pattern], path: Path | None = Non
                     not all(isinstance(r, int) and not isinstance(r, bool) and 0 <= r <= 65535 for r in regs) \
                     or len(set(regs)) != len(regs):
                 raise MapError(f'{label}: regs non validi')
-            words = TYPES[kind]
-            if words is not None and len(regs) != words:
-                raise MapError(f'{label}: {kind} richiede {words} registri, trovati {len(regs)}')
-            uncovered = [r for r in regs if r not in read]
+            if function in (1, 2):
+                if kind != 'bool' or len(regs) != 1:
+                    raise MapError(f'{label}: bobine e ingressi (funzioni 1, 2) sono «bool» a un indirizzo')
+            elif kind not in TYPES:
+                raise MapError(f'{label}: tipo sconosciuto {kind!r}')
+            elif TYPES[kind] is not None and len(regs) != TYPES[kind]:
+                raise MapError(f'{label}: {kind} richiede {TYPES[kind]} registri, trovati {len(regs)}')
+            uncovered = [r for r in regs if r not in read[function]]
             if uncovered:
-                raise MapError(f'{label}: registri {uncovered} non letti dai blocchi')
+                raise MapError(f'{label}: registri {uncovered} non letti dai blocchi della funzione {function}')
+
+    if 'writes' in entry:
+        validate_writes(entry['writes'])
 
     provenance = entry['provenance']
     _keys(provenance, PROVENANCE_KEYS, 'provenance')
@@ -375,18 +471,56 @@ def check_links(maps: list[dict]) -> list[str]:
     return errors
 
 
+def to_v1(entry: dict) -> dict | None:
+    """Entry of the first package format, or None if it cannot be expressed (several read functions)."""
+    if len(entry['reads']) != 1:
+        return None
+    read = entry['reads'][0]
+    modbus = {'function': read['function'], 'registers': read['registers']}
+    for key in ('extent',):
+        if key in read:
+            modbus[key] = read[key]
+    if 'source' in entry:
+        modbus['source'] = entry['source']
+    if 'decoder' in entry and read['function'] in (3, 4):
+        decoder = dict(entry['decoder'])
+        decoder['fields'] = [{key: value for key, value in field.items() if key != 'function'}
+                             for field in decoder['fields']]
+        modbus['decoder'] = decoder
+    result = {key: entry[key] for key in PACKAGE_KEYS if key in entry}
+    result['modbus'] = modbus
+    result.update({key: entry[key] for key in V1_OPTIONAL_KEYS if key in entry})
+    return result
+
+
+def v1_excluded(maps: list[dict]) -> list[str]:
+    return sorted(entry['name'] for entry in maps if entry['status'] in PUBLISHED and to_v1(entry) is None)
+
+
 def bundle(maps: list[dict]) -> bytes:
-    published = [{key: entry[key] for key in (*PACKAGE_KEYS, *OPTIONAL_KEYS) if key in entry}
-                 for entry in maps if entry['status'] in PUBLISHED]
+    """Package v1 (catalog.json): format of the first consumers."""
+    published = [item for item in (to_v1(entry) for entry in maps if entry['status'] in PUBLISHED) if item]
+    names = {item['name'] for item in published}
+    for item in published:
+        if item.get('check') not in names:
+            item.pop('check', None)
     published.sort(key=lambda item: item['name'])
     return canonical({'schema_version': SCHEMA_VERSION, 'maps': published})
 
 
-def manifest(payload: bytes, source_commit: str | None = None) -> bytes:
+def bundle_v2(maps: list[dict]) -> bytes:
+    """Package v2 (catalog-v2.json): several reads, decoder and writes."""
+    published = [{key: entry[key] for key in V2_PACKAGE_KEYS if key in entry}
+                 for entry in maps if entry['status'] in PUBLISHED]
+    published.sort(key=lambda item: item['name'])
+    return canonical({'schema_version': SCHEMA_V2, 'maps': published})
+
+
+def manifest(payload: bytes, source_commit: str | None = None, name: str = 'catalog.json') -> bytes:
     digest = hashlib.sha256(payload).hexdigest()
-    document = {'schema_version': SCHEMA_VERSION, 'version': digest[:16], 'sha256': digest,
-                'size': len(payload), 'map_count': len(json.loads(payload)['maps']),
-                'bundle': 'catalog.json'}
+    document = json.loads(payload)
+    document = {'schema_version': document['schema_version'], 'version': digest[:16], 'sha256': digest,
+                'size': len(payload), 'map_count': len(document['maps']), 'bundle': name}
     if source_commit:
         if not COMMIT.fullmatch(source_commit):
             raise MapError('source_commit non valido')
@@ -407,10 +541,11 @@ def git_commit() -> str | None:
 
 def build(output: Path = DIST, source_commit: str | None = None,
           require_words: bool = False) -> tuple[Path, Path]:
-    payload = bundle(validate(require_words=require_words))
+    maps = validate(require_words=require_words)
     output.mkdir(parents=True, exist_ok=True)
-    (output / 'catalog.json').write_bytes(payload)
-    (output / 'manifest.json').write_bytes(manifest(payload, source_commit))
+    for suffix, payload in (('', bundle(maps)), ('-v2', bundle_v2(maps))):
+        (output / f'catalog{suffix}.json').write_bytes(payload)
+        (output / f'manifest{suffix}.json').write_bytes(manifest(payload, source_commit, f'catalog{suffix}.json'))
     return output / 'manifest.json', output / 'catalog.json'
 
 
@@ -433,14 +568,22 @@ def main() -> int:
         if args.check:
             published = [entry for entry in maps if entry['status'] in PUBLISHED]
             aliases = sum(len(entry.get('aliases', [])) for entry in published)
-            print(f'{len(maps)} mappe valide, {len(published)} nel pacchetto ({aliases} alias)')
+            writes = sum(len(entry.get('writes', [])) for entry in published)
+            excluded = v1_excluded(maps)
+            print(f'{len(maps)} mappe valide, {len(published)} nel pacchetto v2 ({aliases} alias, '
+                  f'{writes} scritture), {len(published) - len(excluded)} nel v1')
+            if excluded:
+                print(f'escluse dal v1 (più funzioni di lettura): {", ".join(excluded)}')
+            return 0
             return 0
         manifest_path, _ = build(args.output, args.source_commit or git_commit(), args.release)
     except MapError as error:
         print(f'ERRORE\n{error}', file=sys.stderr)
         return 1
-    info = json.loads(manifest_path.read_text())
-    print(f"{info['map_count']} mappe, versione {info['version']}, sha256 {info['sha256']}, {info['size']} byte")
+    for path in (manifest_path, manifest_path.with_name('manifest-v2.json')):
+        info = json.loads(path.read_text())
+        print(f"{info['bundle']}: {info['map_count']} mappe, versione {info['version']}, "
+              f"sha256 {info['sha256']}, {info['size']} byte")
     return 0
 
 

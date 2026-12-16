@@ -6,19 +6,18 @@
   "model": "ELR-52AS (verifica)",
   "description": "Mappa di verifica del funzionamento (ELR-52AS): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
-  "modbus": {
-    "function": 3,
-    "registers": "256:20",
-    "source": "ELR-52AS earth leakage relay 2 toroidal inputs - Modbus RTU communication protocol IM190.2-U v0.1, https://contrel.it/data/products/protocol/ModbusProtocolELR52ASIM190.2-Uv0.1.pdf",
-    "decoder": {
-      "kind": "meter",
-      "model": "ELR-52AS",
-      "fields": [
-        {"name": "leakage_current_i1", "regs": [256, 257], "type": "ulong", "factor": 0.001, "unit": "A"},
-        {"name": "leakage_current_i2", "regs": [258, 259], "type": "ulong", "factor": 0.001, "unit": "A"},
-        {"name": "thd_i1", "regs": [272, 273], "type": "ulong", "factor": 0.01, "unit": "%"}
-      ]
-    }
+  "source": "ELR-52AS earth leakage relay 2 toroidal inputs - Modbus RTU communication protocol IM190.2-U v0.1, https://contrel.it/data/products/protocol/ModbusProtocolELR52ASIM190.2-Uv0.1.pdf",
+  "reads": [
+    {"function": 3, "registers": "256:20"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "ELR-52AS",
+    "fields": [
+      {"name": "leakage_current_i1", "regs": [256, 257], "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "leakage_current_i2", "regs": [258, 259], "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "thd_i1", "regs": [272, 273], "type": "ulong", "factor": 0.01, "unit": "%"}
+    ]
   },
   "provenance": {
     "sources": [

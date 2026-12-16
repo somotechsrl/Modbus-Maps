@@ -6,20 +6,19 @@
   "model": "EMM-4L (verifica)",
   "description": "Mappa di verifica del funzionamento (EMM-4L): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
-  "modbus": {
-    "function": 3,
-    "registers": "304:9",
-    "source": "PVLogger legacy catalog",
-    "decoder": {
-      "kind": "meter",
-      "model": "EMM-4L",
-      "fields": [
-        {"name": "frequency", "regs": [304], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
-        {"name": "voltage_l1_n", "regs": [305, 306], "type": "ulong", "factor": 0.1, "unit": "V"},
-        {"name": "voltage_l2_n", "regs": [307, 308], "type": "ulong", "factor": 0.1, "unit": "V"},
-        {"name": "voltage_l3_n", "regs": [309, 310], "type": "ulong", "factor": 0.1, "unit": "V"}
-      ]
-    }
+  "source": "PVLogger legacy catalog",
+  "reads": [
+    {"function": 3, "registers": "304:9"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "EMM-4L",
+    "fields": [
+      {"name": "frequency", "regs": [304], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+      {"name": "voltage_l1_n", "regs": [305, 306], "type": "ulong", "factor": 0.1, "unit": "V"},
+      {"name": "voltage_l2_n", "regs": [307, 308], "type": "ulong", "factor": 0.1, "unit": "V"},
+      {"name": "voltage_l3_n", "regs": [309, 310], "type": "ulong", "factor": 0.1, "unit": "V"}
+    ]
   },
   "provenance": {
     "sources": [

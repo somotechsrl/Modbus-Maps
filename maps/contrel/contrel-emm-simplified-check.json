@@ -6,19 +6,18 @@
   "model": "EMM Semplificato (verifica)",
   "description": "Mappa di verifica del funzionamento (EMM Semplificato): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
-  "modbus": {
-    "function": 3,
-    "registers": "4096:16",
-    "source": "Sottoinsieme della mappa EMM legacy verificato su EMM µD3, Modbus RTU 9600 8N1, 2026-12-02",
-    "decoder": {
-      "kind": "meter",
-      "model": "EMM Semplificato",
-      "fields": [
-        {"name": "voltage_system", "regs": [4096, 4097], "type": "ulong", "factor": 1, "unit": "V"},
-        {"name": "voltage_l1_n", "regs": [4098, 4099], "type": "ulong", "factor": 1, "unit": "V"},
-        {"name": "current_system", "regs": [4110, 4111], "type": "ulong", "factor": 0.001, "unit": "A"}
-      ]
-    }
+  "source": "Sottoinsieme della mappa EMM legacy verificato su EMM µD3, Modbus RTU 9600 8N1, 2026-12-02",
+  "reads": [
+    {"function": 3, "registers": "4096:16"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "EMM Semplificato",
+    "fields": [
+      {"name": "voltage_system", "regs": [4096, 4097], "type": "ulong", "factor": 1, "unit": "V"},
+      {"name": "voltage_l1_n", "regs": [4098, 4099], "type": "ulong", "factor": 1, "unit": "V"},
+      {"name": "current_system", "regs": [4110, 4111], "type": "ulong", "factor": 0.001, "unit": "A"}
+    ]
   },
   "provenance": {
     "sources": [

@@ -7,22 +7,21 @@
   "description": "Controllore d’isolamento per locali medici HRI-R40 (IM155 v0.2): resistenza, impedenza, temperature e corrente del trasformatore.",
   "status": "active",
   "check": "contrel-hri-r40-check",
-  "modbus": {
-    "function": 3,
-    "registers": "4608:5 4618",
-    "source": "HRI-R40 medical insulation monitoring device - Modbus communication protocol IM155-IU v0.2, http://contrel.it/data/products/protocol/ModbusProtocolHRIR40IM155-Uv0.2.pdf",
-    "decoder": {
-      "kind": "meter",
-      "model": "HRI-R40",
-      "fields": [
-        {"name": "insulation_resistance", "regs": [4608], "output": "insulation_resistance", "type": "unsigned", "factor": 1, "unit": "kOhm"},
-        {"name": "impedance", "regs": [4609], "output": "impedance", "type": "unsigned", "factor": 1, "unit": "kOhm"},
-        {"name": "transformer_temperature_t1", "regs": [4610], "output": "transformer_temperature_t1", "type": "unsigned", "factor": 1, "unit": "°C"},
-        {"name": "transformer_temperature_t2", "regs": [4611], "output": "transformer_temperature_t2", "type": "unsigned", "factor": 1, "unit": "°C"},
-        {"name": "transformer_load_current", "regs": [4612], "output": "transformer_load_current", "type": "unsigned", "factor": 0.001, "unit": "A"},
-        {"name": "alarm_status", "regs": [4618], "output": "alarm_status", "type": "unsigned", "factor": 1, "unit": null}
-      ]
-    }
+  "source": "HRI-R40 medical insulation monitoring device - Modbus communication protocol IM155-IU v0.2, http://contrel.it/data/products/protocol/ModbusProtocolHRIR40IM155-Uv0.2.pdf",
+  "reads": [
+    {"function": 3, "registers": "4608:5 4618"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "HRI-R40",
+    "fields": [
+      {"name": "insulation_resistance", "regs": [4608], "output": "insulation_resistance", "type": "unsigned", "factor": 1, "unit": "kOhm"},
+      {"name": "impedance", "regs": [4609], "output": "impedance", "type": "unsigned", "factor": 1, "unit": "kOhm"},
+      {"name": "transformer_temperature_t1", "regs": [4610], "output": "transformer_temperature_t1", "type": "unsigned", "factor": 1, "unit": "°C"},
+      {"name": "transformer_temperature_t2", "regs": [4611], "output": "transformer_temperature_t2", "type": "unsigned", "factor": 1, "unit": "°C"},
+      {"name": "transformer_load_current", "regs": [4612], "output": "transformer_load_current", "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "alarm_status", "regs": [4618], "output": "alarm_status", "type": "unsigned", "factor": 1, "unit": null}
+    ]
   },
   "provenance": {
     "sources": [

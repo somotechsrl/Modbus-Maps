@@ -6,19 +6,18 @@
   "model": "ELR-3AN / ELR-51AS (verifica)",
   "description": "Mappa di verifica del funzionamento (ELR-3AN / ELR-51AS): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
-  "modbus": {
-    "function": 3,
-    "registers": "256:14",
-    "source": "ELR-3AN Modbus RTU communication protocol IM190.3-U v1.1 (firmware 070 or higher), http://contrel.it/data/products/protocol/ModbusProtocolELR3ANIM190.3-Uv1.1.pdf",
-    "decoder": {
-      "kind": "meter",
-      "model": "ELR-3AN / ELR-51AS",
-      "fields": [
-        {"name": "leakage_current", "regs": [256, 257], "type": "ulong", "factor": 0.001, "unit": "A"},
-        {"name": "thd", "regs": [264, 265], "type": "ulong", "factor": 0.01, "unit": "%"},
-        {"name": "status", "regs": [268, 269], "type": "ulong", "factor": 1, "unit": null}
-      ]
-    }
+  "source": "ELR-3AN Modbus RTU communication protocol IM190.3-U v1.1 (firmware 070 or higher), http://contrel.it/data/products/protocol/ModbusProtocolELR3ANIM190.3-Uv1.1.pdf",
+  "reads": [
+    {"function": 3, "registers": "256:14"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "ELR-3AN / ELR-51AS",
+    "fields": [
+      {"name": "leakage_current", "regs": [256, 257], "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "thd", "regs": [264, 265], "type": "ulong", "factor": 0.01, "unit": "%"},
+      {"name": "status", "regs": [268, 269], "type": "ulong", "factor": 1, "unit": null}
+    ]
   },
   "provenance": {
     "sources": [

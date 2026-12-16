@@ -7,52 +7,64 @@
   "description": "Solis grid inverters (input registers 3000)",
   "status": "active",
   "check": "solis-default-check",
-  "modbus": {
-    "function": 4,
-    "registers": "3000:50",
-    "source": "Solis Modbus map verified on device",
-    "decoder": {
-      "kind": "inverter",
-      "model": "Solis (rete)",
-      "fields": [
-        {"name": "dsp_version", "regs": [3000], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "ac_output_type", "regs": [3002], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "dc_input_type", "regs": [3003], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "power_active", "regs": [3004, 3005], "output": "Pac", "type": "long", "factor": 1, "unit": "W"},
-        {"name": "power_dc", "regs": [3006, 3007], "output": "Pdc", "type": "ulong", "factor": 1, "unit": "W"},
-        {"name": "energy_active", "regs": [3008, 3009], "output": "invCumEac", "type": "ulong", "factor": 1, "unit": "kWh"},
-        {"name": "energy_month", "regs": [3010, 3011], "type": "ulong", "factor": 1, "unit": "kWh"},
-        {"name": "energy_last_month", "regs": [3012, 3013], "type": "ulong", "factor": 1, "unit": "kWh"},
-        {"name": "energy_day", "regs": [3014], "output": "Eac", "type": "unsigned", "factor": 0.1, "unit": "kWh"},
-        {"name": "energy_year", "regs": [3016, 3017], "type": "ulong", "factor": 1, "unit": "kWh"},
-        {"name": "energy_last_year", "regs": [3018, 3019], "type": "ulong", "factor": 1, "unit": "kWh"},
-        {"name": "hmi_version", "regs": [3020], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "voltage_dc_1", "regs": [3021], "type": "unsigned", "factor": 0.1, "unit": "V"},
-        {"name": "current_dc_1", "regs": [3022], "type": "unsigned", "factor": 0.1, "unit": "A"},
-        {"name": "voltage_dc_2", "regs": [3023], "type": "unsigned", "factor": 0.1, "unit": "V"},
-        {"name": "current_dc_2", "regs": [3024], "type": "unsigned", "factor": 0.1, "unit": "A"},
-        {"name": "voltage_dc_3", "regs": [3025], "type": "unsigned", "factor": 0.1, "unit": "V"},
-        {"name": "current_dc_3", "regs": [3026], "type": "unsigned", "factor": 0.1, "unit": "A"},
-        {"name": "voltage_dc_4", "regs": [3027], "type": "unsigned", "factor": 0.1, "unit": "V"},
-        {"name": "current_dc_4", "regs": [3028], "type": "unsigned", "factor": 0.1, "unit": "A"},
-        {"name": "alarm_code", "regs": [3029], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "voltage_bus", "regs": [3031], "type": "unsigned", "factor": 0.1, "unit": "V"},
-        {"name": "voltage_ac_1", "regs": [3033], "output": "Uac_A", "type": "unsigned", "factor": 0.1, "unit": "V"},
-        {"name": "voltage_ac_2", "regs": [3034], "output": "Uac_B", "type": "unsigned", "factor": 0.1, "unit": "V"},
-        {"name": "voltage_ac_3", "regs": [3035], "output": "Uac_C", "type": "unsigned", "factor": 0.1, "unit": "V"},
-        {"name": "current_ac_1", "regs": [3036], "output": "Iac_A", "type": "unsigned", "factor": 0.1, "unit": "A"},
-        {"name": "current_ac_2", "regs": [3037], "output": "Iac_B", "type": "unsigned", "factor": 0.1, "unit": "A"},
-        {"name": "current_ac_3", "regs": [3038], "output": "Iac_C", "type": "unsigned", "factor": 0.1, "unit": "A"},
-        {"name": "temperature", "regs": [3041], "output": "Temp", "type": "signed", "factor": 0.1, "unit": "°C"},
-        {"name": "frequency", "regs": [3042], "output": "Fac", "type": "unsigned", "factor": 0.01, "unit": "Hz"},
-        {"name": "status", "regs": [3043], "output": "status", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "hmi_version_major", "regs": [3001], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "energy_yesterday", "regs": [3015], "type": "unsigned", "factor": 0.1, "unit": "kWh"},
-        {"name": "working_mode", "regs": [3040], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "active_power_percentage", "regs": [3049], "type": "unsigned", "factor": 0.01, "unit": "%"}
-      ]
-    }
+  "source": "Solis Modbus map verified on device",
+  "reads": [
+    {"function": 4, "registers": "3000:50"}
+  ],
+  "decoder": {
+    "kind": "inverter",
+    "model": "Solis (rete)",
+    "fields": [
+      {"name": "dsp_version", "regs": [3000], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "ac_output_type", "regs": [3002], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "dc_input_type", "regs": [3003], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "power_active", "regs": [3004, 3005], "output": "Pac", "type": "long", "factor": 1, "unit": "W"},
+      {"name": "power_dc", "regs": [3006, 3007], "output": "Pdc", "type": "ulong", "factor": 1, "unit": "W"},
+      {"name": "energy_active", "regs": [3008, 3009], "output": "invCumEac", "type": "ulong", "factor": 1, "unit": "kWh"},
+      {"name": "energy_month", "regs": [3010, 3011], "type": "ulong", "factor": 1, "unit": "kWh"},
+      {"name": "energy_last_month", "regs": [3012, 3013], "type": "ulong", "factor": 1, "unit": "kWh"},
+      {"name": "energy_day", "regs": [3014], "output": "Eac", "type": "unsigned", "factor": 0.1, "unit": "kWh"},
+      {"name": "energy_year", "regs": [3016, 3017], "type": "ulong", "factor": 1, "unit": "kWh"},
+      {"name": "energy_last_year", "regs": [3018, 3019], "type": "ulong", "factor": 1, "unit": "kWh"},
+      {"name": "hmi_version", "regs": [3020], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "voltage_dc_1", "regs": [3021], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "current_dc_1", "regs": [3022], "type": "unsigned", "factor": 0.1, "unit": "A"},
+      {"name": "voltage_dc_2", "regs": [3023], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "current_dc_2", "regs": [3024], "type": "unsigned", "factor": 0.1, "unit": "A"},
+      {"name": "voltage_dc_3", "regs": [3025], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "current_dc_3", "regs": [3026], "type": "unsigned", "factor": 0.1, "unit": "A"},
+      {"name": "voltage_dc_4", "regs": [3027], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "current_dc_4", "regs": [3028], "type": "unsigned", "factor": 0.1, "unit": "A"},
+      {"name": "alarm_code", "regs": [3029], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "voltage_bus", "regs": [3031], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "voltage_ac_1", "regs": [3033], "output": "Uac_A", "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "voltage_ac_2", "regs": [3034], "output": "Uac_B", "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "voltage_ac_3", "regs": [3035], "output": "Uac_C", "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "current_ac_1", "regs": [3036], "output": "Iac_A", "type": "unsigned", "factor": 0.1, "unit": "A"},
+      {"name": "current_ac_2", "regs": [3037], "output": "Iac_B", "type": "unsigned", "factor": 0.1, "unit": "A"},
+      {"name": "current_ac_3", "regs": [3038], "output": "Iac_C", "type": "unsigned", "factor": 0.1, "unit": "A"},
+      {"name": "temperature", "regs": [3041], "output": "Temp", "type": "signed", "factor": 0.1, "unit": "°C"},
+      {"name": "frequency", "regs": [3042], "output": "Fac", "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+      {"name": "status", "regs": [3043], "output": "status", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "hmi_version_major", "regs": [3001], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "energy_yesterday", "regs": [3015], "type": "unsigned", "factor": 0.1, "unit": "kWh"},
+      {"name": "working_mode", "regs": [3040], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "active_power_percentage", "regs": [3049], "type": "unsigned", "factor": 0.01, "unit": "%"}
+    ]
   },
+  "writes": [
+    {"name": "on_off", "function": 6, "regs": [3006], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 190, "label": "acceso (0xBE)"}, {"value": 222, "label": "spento (0xDE)"}], "description": "Accensione/spegnimento inverter (doc. §5.2 pag. 12)"},
+    {"name": "reactive_power_percent", "function": 6, "regs": [3050], "type": "signed", "factor": 0.01, "unit": "%", "min": -60, "max": 60, "description": "Limite potenza reattiva in %, 10000 = 100%, ammesso -60..+60%; attivo con 3070=0xA1 (doc. §5.2 pag. 12, es. §6.11, App. 4)"},
+    {"name": "active_power_percent", "function": 6, "regs": [3051], "type": "unsigned", "factor": 0.01, "unit": "%", "min": 0, "max": 110, "description": "Limite potenza attiva in %, 10000 = 100%, ammesso 0..110%; attivo con 3069=0xAA (doc. §5.2 pag. 12, es. §6.13, App. 4)"},
+    {"name": "power_factor_setpoint", "function": 6, "regs": [3053], "type": "signed", "factor": 0.001, "unit": null, "description": "Fattore di potenza, 800 = 0,800 e 1000 = 1; attivo con 3070=0xA2 (doc. §5.2 pag. 13, es. §6.9, App. 4)"},
+    {"name": "power_off_saving", "function": 6, "regs": [3068], "type": "unsigned", "factor": 1, "unit": null, "description": "Maschera di salvataggio allo spegnimento: bit0 per 3051, bit2 per 3050, bit3 per 3053 (1 = conserva) (doc. §5.2 pag. 13, App. 4)"},
+    {"name": "active_power_switch", "function": 6, "regs": [3069], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 170, "label": "abilitato (0xAA)"}, {"value": 85, "label": "spento (0x55)"}], "persistent": true, "description": "Abilita i registri 3051 e 3080; salvato in Flash, non scrivere frequentemente (doc. §5.2 pag. 13, predefinito 0xAA)"},
+    {"name": "reactive_power_switch", "function": 6, "regs": [3070], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 85, "label": "spento (0x55)"}, {"value": 161, "label": "percentuale/valore reattivo (0xA1)"}, {"value": 162, "label": "fattore di potenza (0xA2)"}], "persistent": true, "description": "Modo reattivo: 0xA1 abilita 3050/3082, 0xA2 abilita 3053; salvato in Flash (doc. §5.2 pag. 13, predefinito 0x55)"},
+    {"name": "active_power_setpoint", "function": 6, "regs": [3080], "type": "signed", "factor": 10, "unit": "W", "min": 0, "description": "Setpoint potenza attiva 1 (unità 10 W), inverter sotto 320 kW; attivo con 3069=0xAA (doc. §5.2 pag. 13, App. 4)"},
+    {"name": "reactive_power_setpoint", "function": 6, "regs": [3082], "type": "signed", "factor": 10, "unit": "var", "description": "Setpoint potenza reattiva 1 (unità 10 var), inverter sotto 320 kW; attivo con 3070=0xA1 (doc. §5.2 pag. 13, App. 4)"},
+    {"name": "active_power_setpoint_2", "function": 16, "regs": [3222, 3223], "type": "long", "factor": 10, "unit": "W", "description": "Setpoint potenza attiva 2 S32 (unità 10 W), solo serie 320K; scrittura con 0x10 (doc. §5.2 pag. 13, App. 4)"},
+    {"name": "reactive_power_setpoint_2", "function": 16, "regs": [3224, 3225], "type": "long", "factor": 10, "unit": "var", "description": "Setpoint potenza reattiva 2 S32 (unità 10 var), solo serie 320K; scrittura con 0x10 (doc. §5.2 pag. 13, App. 4)"}
+  ],
   "provenance": {
     "sources": [
       {
@@ -84,7 +96,7 @@
       }
     ],
     "verification": "dispositivo",
-    "notes": "Testo «description» corretto: «Inverters» → «Solis grid inverters (input registers 3000)». Decoder dai GRID_REGISTERS IOTGate con indirizzi diminuiti di 1: IOTGate usa la numerazione del documento, mentre sul filo (PDU) gli stessi valori sono un registro prima, come li decodifica PVPortal (Loader.ModBus.Solis, in produzione). Coincidenze verificate con PVPortal: power_active=Pac@3004, power_dc=Pdc@3006, energy_active=invCumEac@3008, energy_day=Eac@3014, voltage_ac_1=Uac_A@3033, voltage_ac_2=Uac_B@3034, voltage_ac_3=Uac_C@3035, current_ac_1=Iac_A@3036, current_ac_2=Iac_B@3037, current_ac_3=Iac_C@3038, temperature=Temp@3041, frequency=Fac@3042, status=status@3043; codici guasto 3095–3099 in entrambi. Output = nomi standard PVPortal. Registri letti invariati (3000:50, verificati sul dispositivo); campi fuori dalla lettura esclusi: product_model (2999), power_reactive (3055), power_apparent (3057), power_factor (3059), ct_current (3082), ct_power (3083), leakage_current (3085), insulation_resistance (3086), fault_code_01 (3095), fault_code_02 (3096), fault_code_03 (3097), fault_code_04 (3098), fault_code_05 (3099). PVPortal decodifica inoltre stato a bit 3071, seriale 3060–3063 e stringhe 3288–3334 quando un datalogger li legge: non esprimibili o non letti da questa mappa. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». Il dubbio sullo scostamento è risolto dal documento ufficiale: gli indirizzi della Ver3.7 sono già PDU e coincidono con la mappa e con PVPortal (Pac 3004–3005, energia totale 3008–3009, Uac 3033–3035, temperatura 3041, frequenza 3042, stato 3043). Il decoder esistente è confermato su tutti i campi documentati; tipi e scale corretti (Pac S32, energia U32 kWh, energia giornaliera 0,1 kWh, temperatura S16 0,1 °C). Si può aggiungere energy_yesterday (3015) e working_mode (3040).",
+    "notes": "Testo «description» corretto: «Inverters» → «Solis grid inverters (input registers 3000)». Decoder dai GRID_REGISTERS IOTGate con indirizzi diminuiti di 1: IOTGate usa la numerazione del documento, mentre sul filo (PDU) gli stessi valori sono un registro prima, come li decodifica PVPortal (Loader.ModBus.Solis, in produzione). Coincidenze verificate con PVPortal: power_active=Pac@3004, power_dc=Pdc@3006, energy_active=invCumEac@3008, energy_day=Eac@3014, voltage_ac_1=Uac_A@3033, voltage_ac_2=Uac_B@3034, voltage_ac_3=Uac_C@3035, current_ac_1=Iac_A@3036, current_ac_2=Iac_B@3037, current_ac_3=Iac_C@3038, temperature=Temp@3041, frequency=Fac@3042, status=status@3043; codici guasto 3095–3099 in entrambi. Output = nomi standard PVPortal. Registri letti invariati (3000:50, verificati sul dispositivo); campi fuori dalla lettura esclusi: product_model (2999), power_reactive (3055), power_apparent (3057), power_factor (3059), ct_current (3082), ct_power (3083), leakage_current (3085), insulation_resistance (3086), fault_code_01 (3095), fault_code_02 (3096), fault_code_03 (3097), fault_code_04 (3098), fault_code_05 (3099). PVPortal decodifica inoltre stato a bit 3071, seriale 3060–3063 e stringhe 3288–3334 quando un datalogger li legge: non esprimibili o non letti da questa mappa. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». Il dubbio sullo scostamento è risolto dal documento ufficiale: gli indirizzi della Ver3.7 sono già PDU e coincidono con la mappa e con PVPortal (Pac 3004–3005, energia totale 3008–3009, Uac 3033–3035, temperatura 3041, frequenza 3042, stato 3043). Il decoder esistente è confermato su tutti i campi documentati; tipi e scale corretti (Pac S32, energia U32 kWh, energia giornaliera 0,1 kWh, temperatura S16 0,1 °C). Si può aggiungere energy_yesterday (3015) e working_mode (3040). Scritture (2026-12-16, da «Solis, RS485_MODBUS Communication Protocol, Solis PV Grid-Connected Inverter, Ver3.7 (revisione 2026-06-16)»): Tabella §5.2 «Inverter Parameter Address Definition for 0x03, 0x06 and 0x10» (pag. 12-13) e Appendice 4. Indirizzi già PDU (es. §6.9: 0x0BED = 3053), coerenti con la mappa: nessuna conversione. Il documento consente una sola scrittura per frame e raccomanda 0x06 (§3.4); intervallo minimo 700 ms tra comandi di controllo (§3.2). 3069/3070 sono WS (salvati in Flash); la conservazione di 3050/3051/3053 dipende dai bit di 3068, quindi persistent omesso. Escluso l'orologio 2999-3004.",
     "doubts": [
       "Scostamento di 1 tra IOTGate e PVPortal risolto a favore di PVPortal (decodifica in produzione): le definizioni Solis già importate nel database IOTGate risultano spostate di un registro.",
       "Estendere la lettura (per esempio 3000:100) per i campi oltre 3049 solo dopo prova su inverter: oggi i datalogger leggono 3000:50.",
@@ -93,7 +105,11 @@
       "product_model è a 2999, fuori dalla lettura 3000:50; per includerlo servirebbe 2999:50 (perdendo 3049) da provare su inverter.",
       "Il documento dichiara di valere per macchine prodotte dopo la metà del 2023: per inverter più vecchi gli indirizzi di misura coincidono (confermato da PVPortal), ma l'identità può differire.",
       "Proposta del cross-check, non applicata: Nessuna correzione degli offset. Facoltativo, da provare su inverter: 2999:50 per leggere anche product_model (2999), rinunciando a 3049.",
-      "Cross-check Ver3.7: ac_output_type (3002), energy_year/energy_last_year (3016–3019) e voltage_bus (3031) non compaiono nel documento ufficiale; mantenuti perché la mappa è verificata sul dispositivo."
+      "Cross-check Ver3.7: ac_output_type (3002), energy_year/energy_last_year (3016–3019) e voltage_bus (3031) non compaiono nel documento ufficiale; mantenuti perché la mappa è verificata sul dispositivo.",
+      "[scritture] Colonna unità in contraddizione con gli esempi: per 3050/3051 la tabella dice 0,10% ma «10000 <--> 100%» e gli esempi danno 0,01%; per 3053 la tabella dice 0,01 ma «800 <--> 0,800» dà 0,001. Usati i valori degli esempi.",
+      "[scritture] L'App. 4 per il fattore di potenza dice di scrivere «3082» al passo 2 ma l'esempio scrive 3053: refuso del documento.",
+      "[scritture] Intervallo del fattore di potenza 3053 non documentato.",
+      "[scritture] 3080 dichiarato S16 con intervallo «0..+32768» (fuori dal campo S16)."
     ]
   }
 }

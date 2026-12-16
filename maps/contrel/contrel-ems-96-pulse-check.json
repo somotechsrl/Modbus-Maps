@@ -6,17 +6,16 @@
   "model": "EMS-96-PULSE (verifica)",
   "description": "Mappa di verifica del funzionamento (EMS-96-PULSE): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
-  "modbus": {
-    "function": 3,
-    "registers": "16384:5",
-    "source": "PVLogger legacy catalog",
-    "decoder": {
-      "kind": "meter",
-      "model": "EMS-96-PULSE",
-      "fields": [
-        {"name": "serial_number", "regs": [16384, 16385, 16386, 16387, 16388], "type": "string", "factor": 1, "unit": null}
-      ]
-    }
+  "source": "PVLogger legacy catalog",
+  "reads": [
+    {"function": 3, "registers": "16384:5"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "EMS-96-PULSE",
+    "fields": [
+      {"name": "serial_number", "regs": [16384, 16385, 16386, 16387, 16388], "type": "string", "factor": 1, "unit": null}
+    ]
   },
   "provenance": {
     "sources": [

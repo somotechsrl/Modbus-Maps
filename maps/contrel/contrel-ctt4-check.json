@@ -6,20 +6,19 @@
   "model": "CTT-4 (verifica)",
   "description": "Mappa di verifica del funzionamento (CTT-4): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
-  "modbus": {
-    "function": 3,
-    "registers": "640:4",
-    "source": "CTT temperature monitor device - Modbus communication protocol IM149-IU v0.94, http://contrel.it/data/products/protocol/ModbusProtocolCTTIM149-Uv0.94.pdf",
-    "decoder": {
-      "kind": "meter",
-      "model": "CTT-4",
-      "fields": [
-        {"name": "absolute_temperature_channel_1", "regs": [640], "type": "signed", "factor": 1, "unit": "°C"},
-        {"name": "absolute_temperature_channel_2", "regs": [641], "type": "signed", "factor": 1, "unit": "°C"},
-        {"name": "absolute_temperature_channel_3", "regs": [642], "type": "signed", "factor": 1, "unit": "°C"},
-        {"name": "absolute_temperature_channel_4", "regs": [643], "type": "signed", "factor": 1, "unit": "°C"}
-      ]
-    }
+  "source": "CTT temperature monitor device - Modbus communication protocol IM149-IU v0.94, http://contrel.it/data/products/protocol/ModbusProtocolCTTIM149-Uv0.94.pdf",
+  "reads": [
+    {"function": 3, "registers": "640:4"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "CTT-4",
+    "fields": [
+      {"name": "absolute_temperature_channel_1", "regs": [640], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "absolute_temperature_channel_2", "regs": [641], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "absolute_temperature_channel_3", "regs": [642], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "absolute_temperature_channel_4", "regs": [643], "type": "signed", "factor": 1, "unit": "°C"}
+    ]
   },
   "provenance": {
     "sources": [

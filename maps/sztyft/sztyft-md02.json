@@ -3,22 +3,27 @@
   "directory": "sztyft/md02",
   "family": "sztyft",
   "firm": "SZYFT",
-  "model": "XY-MD02 (SHT20)",
-  "description": "Trasmettitore RS485 di temperatura e umidità XY-MD02 (sensore SHT20)",
+  "model": "MD02",
+  "description": "RS485 Temperature/Humidity Sensor",
   "status": "active",
-  "modbus": {
-    "function": 4,
-    "registers": "1:2",
-    "source": "PVLogger legacy catalog",
-    "decoder": {
-      "kind": "meter",
-      "model": "MD02",
-      "fields": [
-        {"name": "temperature", "regs": [1], "type": "signed", "factor": 0.1, "unit": "°C"},
-        {"name": "humidity", "regs": [2], "type": "unsigned", "factor": 0.1, "unit": "%"}
-      ]
-    }
+  "source": "PVLogger legacy catalog",
+  "reads": [
+    {"function": 4, "registers": "1:2"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "MD02",
+    "fields": [
+      {"name": "temperature", "regs": [1], "type": "signed", "factor": 0.1, "unit": "°C"},
+      {"name": "humidity", "regs": [2], "type": "unsigned", "factor": 0.1, "unit": "%"}
+    ]
   },
+  "writes": [
+    {"name": "modbus_address", "function": 6, "regs": [257], "type": "unsigned", "factor": 1, "unit": null, "min": 1, "max": 247, "description": "Indirizzo dispositivo 1-247, default 1 (manuale XY-MD02, tabella registri, reg. 0x0101)"},
+    {"name": "baud_rate", "function": 6, "regs": [258], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 0, "label": "9600"}, {"value": 1, "label": "14400"}, {"value": 2, "label": "19200"}], "description": "Baud rate (manuale XY-MD02, tabella registri, reg. 0x0102)"},
+    {"name": "temperature_offset", "function": 6, "regs": [259], "type": "signed", "factor": 0.1, "unit": "°C", "min": -10.0, "max": 10.0, "description": "Correzione temperatura /10, -10.0..10.0 (manuale XY-MD02, reg. 0x0103)"},
+    {"name": "humidity_offset", "function": 6, "regs": [260], "type": "signed", "factor": 0.1, "unit": "%", "min": -10.0, "max": 10.0, "description": "Correzione umidità /10, -10.0..10.0 (manuale XY-MD02, reg. 0x0104)"}
+  ],
   "provenance": {
     "sources": [
       {
@@ -45,15 +50,15 @@
       }
     ],
     "verification": "documento",
-    "notes": "Testo «description» corretto: «RS485 Tempereture/Humidity Sensor» → «RS485 Temperature/Humidity Sensor». Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Sensore: la mini-mappa di check coincide con la mappa. Le due mappe md02 e sht20 descrivono con ogni probabilità lo stesso modulo. Definizione unica: sztyft-sht20 era identica (il trasmettitore XY-MD02 usa il sensore SHT20).",
+    "notes": "Testo «description» corretto: «RS485 Tempereture/Humidity Sensor» → «RS485 Temperature/Humidity Sensor». Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Sensore: la mini-mappa di check coincide con la mappa. Le due mappe md02 e sht20 descrivono con ogni probabilità lo stesso modulo. Scritture (2026-12-16, da «XY-MD02 Temperature and humidity transmitter SHT20 – Modbus RS485 manual (copia pubblicata da un sito universitario) (copia pubblica non ufficiale)»): Indirizzi del documento esadecimali già PDU (lettura di 0x0001 = temperatura, coincidente con il registro 1 della mappa): 0x0101 -> 257. Funzioni 0x06 e 0x10 supportate, esempio 0x06 sull'indirizzo. Il manuale grenton non contiene la tabella registri; usato il manuale kmutnb (copia universitaria).",
     "doubts": [
       "Il costruttore del modulo generico XY-MD02 non pubblica documenti propri: il manuale è una copia diffusa da terzi.",
       "Scala dell'umidità ×0,1 dedotta dalla risoluzione dichiarata (0,1 %RH); l'esempio della risposta di umidità è troncato.",
       "Il marchio «SZYFT» non è stato trovato nei documenti; il modulo è identificato dal codice XY-MD02 con sensore SHT20.",
-      "[sztyft-sht20] Per «sztyft-sht20» si presume lo stesso protocollo del trasmettitore XY-MD02 basato su SHT20 (stessa funzione e stessi registri): verificare il modello effettivo installato."
+      "[scritture] Contraddizione nel documento sul baud rate: la tabella indica codici 0/1/2, l'esempio con 0x10 scrive 0x2580 (=9600 letterale) nel registro 0x0102: verificare sul dispositivo quale codifica viene accettata.",
+      "[scritture] Segno delle correzioni (complemento a 2) dedotto dall'intervallo -10.0..10.0.",
+      "[scritture] Non documentato se le impostazioni siano non volatili né se l'indirizzo cambi subito o al riavvio.",
+      "[scritture] Manuale non ufficiale; costruttore del modulo generico non identificato."
     ]
-  },
-  "aliases": [
-    "sztyft-sht20"
-  ]
+  }
 }

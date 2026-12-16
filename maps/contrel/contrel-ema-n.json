@@ -3,53 +3,53 @@
   "directory": "contrel/ema-n",
   "family": "contrel",
   "firm": "Contrel",
-  "model": "EMA/EMS serie N (EMA-N, EMS-D6, EMS-96)",
-  "description": "Analizzatori Contrel serie N: EMA-N, EMS-D6, EMS-96 (IM145.1, Modbus RTU e TCP): tensioni, correnti, potenze, THD ed energie.",
+  "model": "EMA serie N",
+  "description": "Analizzatori EMA serie N (IM145.1, Modbus RTU e TCP): stessa mappa degli EMS-D6/EMS-96.",
   "status": "active",
-  "modbus": {
-    "function": 3,
-    "registers": "4096:32 4134:2 4142:10 4158:8 4170:2 4310:4 5120:10",
-    "source": "Modbus RTU & TCP/IP communication protocol for EMA/EMS series (EMA-N) IM145.1-U v1.3 (firmware 726 or higher), http://contrel.it/data/products/protocol/ModbusProtocolEMSD6IM145.1-Uv1.3.pdf",
-    "decoder": {
-      "kind": "meter",
-      "model": "EMA serie N",
-      "fields": [
-        {"name": "system_voltage", "regs": [4096, 4097], "output": "system_voltage", "type": "ulong", "factor": 0.001, "unit": "V"},
-        {"name": "phase_voltage_l1_n", "regs": [4098, 4099], "output": "phase_voltage_l1_n", "type": "ulong", "factor": 0.001, "unit": "V"},
-        {"name": "phase_voltage_l2_n", "regs": [4100, 4101], "output": "phase_voltage_l2_n", "type": "ulong", "factor": 0.001, "unit": "V"},
-        {"name": "phase_voltage_l3_n", "regs": [4102, 4103], "output": "phase_voltage_l3_n", "type": "ulong", "factor": 0.001, "unit": "V"},
-        {"name": "line_voltage_l1_l2", "regs": [4104, 4105], "output": "line_voltage_l1_l2", "type": "ulong", "factor": 0.001, "unit": "V"},
-        {"name": "line_voltage_l2_l3", "regs": [4106, 4107], "output": "line_voltage_l2_l3", "type": "ulong", "factor": 0.001, "unit": "V"},
-        {"name": "line_voltage_l3_l1", "regs": [4108, 4109], "output": "line_voltage_l3_l1", "type": "ulong", "factor": 0.001, "unit": "V"},
-        {"name": "system_current", "regs": [4110, 4111], "output": "system_current", "type": "ulong", "factor": 0.001, "unit": "A"},
-        {"name": "line_current_l1", "regs": [4112, 4113], "output": "line_current_l1", "type": "ulong", "factor": 0.001, "unit": "A"},
-        {"name": "line_current_l2", "regs": [4114, 4115], "output": "line_current_l2", "type": "ulong", "factor": 0.001, "unit": "A"},
-        {"name": "line_current_l3", "regs": [4116, 4117], "output": "line_current_l3", "type": "ulong", "factor": 0.001, "unit": "A"},
-        {"name": "system_power_factor", "regs": [4118, 4119], "output": "system_power_factor", "type": "slong", "factor": 0.001, "unit": null},
-        {"name": "power_factor_l1", "regs": [4120, 4121], "output": "power_factor_l1", "type": "slong", "factor": 0.001, "unit": null},
-        {"name": "power_factor_l2", "regs": [4122, 4123], "output": "power_factor_l2", "type": "slong", "factor": 0.001, "unit": null},
-        {"name": "power_factor_l3", "regs": [4124, 4125], "output": "power_factor_l3", "type": "slong", "factor": 0.001, "unit": null},
-        {"name": "system_cos_phi", "regs": [4126, 4127], "output": "system_cos_phi", "type": "slong", "factor": 0.001, "unit": null},
-        {"name": "system_apparent_power", "regs": [4134, 4135], "output": "system_apparent_power", "type": "ulong", "factor": 1, "unit": "VA"},
-        {"name": "system_active_power", "regs": [4142, 4143], "output": "system_active_power", "type": "slong", "factor": 1, "unit": "W"},
-        {"name": "active_power_l1", "regs": [4144, 4145], "output": "active_power_l1", "type": "slong", "factor": 1, "unit": "W"},
-        {"name": "active_power_l2", "regs": [4146, 4147], "output": "active_power_l2", "type": "slong", "factor": 1, "unit": "W"},
-        {"name": "active_power_l3", "regs": [4148, 4149], "output": "active_power_l3", "type": "slong", "factor": 1, "unit": "W"},
-        {"name": "system_reactive_power", "regs": [4150, 4151], "output": "system_reactive_power", "type": "slong", "factor": 1, "unit": "var"},
-        {"name": "neutral_current", "regs": [4158, 4159], "output": "neutral_current", "type": "ulong", "factor": 0.001, "unit": "A"},
-        {"name": "frequency", "regs": [4160, 4161], "output": "frequency", "type": "ulong", "factor": 0.001, "unit": "Hz"},
-        {"name": "temperature", "regs": [4162, 4163], "output": "temperature", "type": "slong", "factor": 0.1, "unit": "°C"},
-        {"name": "thd_voltage_l1", "regs": [4164, 4165], "output": "thd_voltage_l1", "type": "ulong", "factor": 0.01, "unit": null},
-        {"name": "thd_current_l1", "regs": [4170, 4171], "output": "thd_current_l1", "type": "ulong", "factor": 0.01, "unit": null},
-        {"name": "do_state", "regs": [4310, 4311], "output": "do_state", "type": "ulong", "factor": 1, "unit": null},
-        {"name": "di_state", "regs": [4312, 4313], "output": "di_state", "type": "ulong", "factor": 1, "unit": null},
-        {"name": "system_active_energy_in", "regs": [5120, 5121], "output": "system_active_energy_in", "type": "ulong", "factor": 100, "unit": "Wh"},
-        {"name": "system_active_energy_out", "regs": [5122, 5123], "output": "system_active_energy_out", "type": "ulong", "factor": 100, "unit": "Wh"},
-        {"name": "system_reactive_energy_in", "regs": [5124, 5125], "output": "system_reactive_energy_in", "type": "ulong", "factor": 100, "unit": "varh"},
-        {"name": "system_reactive_energy_out", "regs": [5126, 5127], "output": "system_reactive_energy_out", "type": "ulong", "factor": 100, "unit": "varh"},
-        {"name": "system_apparent_energy", "regs": [5128, 5129], "output": "system_apparent_energy", "type": "ulong", "factor": 100, "unit": "VAh"}
-      ]
-    }
+  "check": "contrel-ems-check",
+  "source": "Modbus RTU & TCP/IP communication protocol for EMA/EMS series (EMA-N) IM145.1-U v1.3 (firmware 726 or higher), http://contrel.it/data/products/protocol/ModbusProtocolEMSD6IM145.1-Uv1.3.pdf",
+  "reads": [
+    {"function": 3, "registers": "4096:32 4134:2 4142:10 4158:8 4170:2 4310:4 5120:10"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "EMA serie N",
+    "fields": [
+      {"name": "system_voltage", "regs": [4096, 4097], "output": "system_voltage", "type": "ulong", "factor": 0.001, "unit": "V"},
+      {"name": "phase_voltage_l1_n", "regs": [4098, 4099], "output": "phase_voltage_l1_n", "type": "ulong", "factor": 0.001, "unit": "V"},
+      {"name": "phase_voltage_l2_n", "regs": [4100, 4101], "output": "phase_voltage_l2_n", "type": "ulong", "factor": 0.001, "unit": "V"},
+      {"name": "phase_voltage_l3_n", "regs": [4102, 4103], "output": "phase_voltage_l3_n", "type": "ulong", "factor": 0.001, "unit": "V"},
+      {"name": "line_voltage_l1_l2", "regs": [4104, 4105], "output": "line_voltage_l1_l2", "type": "ulong", "factor": 0.001, "unit": "V"},
+      {"name": "line_voltage_l2_l3", "regs": [4106, 4107], "output": "line_voltage_l2_l3", "type": "ulong", "factor": 0.001, "unit": "V"},
+      {"name": "line_voltage_l3_l1", "regs": [4108, 4109], "output": "line_voltage_l3_l1", "type": "ulong", "factor": 0.001, "unit": "V"},
+      {"name": "system_current", "regs": [4110, 4111], "output": "system_current", "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "line_current_l1", "regs": [4112, 4113], "output": "line_current_l1", "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "line_current_l2", "regs": [4114, 4115], "output": "line_current_l2", "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "line_current_l3", "regs": [4116, 4117], "output": "line_current_l3", "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "system_power_factor", "regs": [4118, 4119], "output": "system_power_factor", "type": "slong", "factor": 0.001, "unit": null},
+      {"name": "power_factor_l1", "regs": [4120, 4121], "output": "power_factor_l1", "type": "slong", "factor": 0.001, "unit": null},
+      {"name": "power_factor_l2", "regs": [4122, 4123], "output": "power_factor_l2", "type": "slong", "factor": 0.001, "unit": null},
+      {"name": "power_factor_l3", "regs": [4124, 4125], "output": "power_factor_l3", "type": "slong", "factor": 0.001, "unit": null},
+      {"name": "system_cos_phi", "regs": [4126, 4127], "output": "system_cos_phi", "type": "slong", "factor": 0.001, "unit": null},
+      {"name": "system_apparent_power", "regs": [4134, 4135], "output": "system_apparent_power", "type": "ulong", "factor": 1, "unit": "VA"},
+      {"name": "system_active_power", "regs": [4142, 4143], "output": "system_active_power", "type": "slong", "factor": 1, "unit": "W"},
+      {"name": "active_power_l1", "regs": [4144, 4145], "output": "active_power_l1", "type": "slong", "factor": 1, "unit": "W"},
+      {"name": "active_power_l2", "regs": [4146, 4147], "output": "active_power_l2", "type": "slong", "factor": 1, "unit": "W"},
+      {"name": "active_power_l3", "regs": [4148, 4149], "output": "active_power_l3", "type": "slong", "factor": 1, "unit": "W"},
+      {"name": "system_reactive_power", "regs": [4150, 4151], "output": "system_reactive_power", "type": "slong", "factor": 1, "unit": "var"},
+      {"name": "neutral_current", "regs": [4158, 4159], "output": "neutral_current", "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "frequency", "regs": [4160, 4161], "output": "frequency", "type": "ulong", "factor": 0.001, "unit": "Hz"},
+      {"name": "temperature", "regs": [4162, 4163], "output": "temperature", "type": "slong", "factor": 0.1, "unit": "°C"},
+      {"name": "thd_voltage_l1", "regs": [4164, 4165], "output": "thd_voltage_l1", "type": "ulong", "factor": 0.01, "unit": null},
+      {"name": "thd_current_l1", "regs": [4170, 4171], "output": "thd_current_l1", "type": "ulong", "factor": 0.01, "unit": null},
+      {"name": "do_state", "regs": [4310, 4311], "output": "do_state", "type": "ulong", "factor": 1, "unit": null},
+      {"name": "di_state", "regs": [4312, 4313], "output": "di_state", "type": "ulong", "factor": 1, "unit": null},
+      {"name": "system_active_energy_in", "regs": [5120, 5121], "output": "system_active_energy_in", "type": "ulong", "factor": 100, "unit": "Wh"},
+      {"name": "system_active_energy_out", "regs": [5122, 5123], "output": "system_active_energy_out", "type": "ulong", "factor": 100, "unit": "Wh"},
+      {"name": "system_reactive_energy_in", "regs": [5124, 5125], "output": "system_reactive_energy_in", "type": "ulong", "factor": 100, "unit": "varh"},
+      {"name": "system_reactive_energy_out", "regs": [5126, 5127], "output": "system_reactive_energy_out", "type": "ulong", "factor": 100, "unit": "varh"},
+      {"name": "system_apparent_energy", "regs": [5128, 5129], "output": "system_apparent_energy", "type": "ulong", "factor": 100, "unit": "VAh"}
+    ]
   },
   "provenance": {
     "sources": [
@@ -58,16 +58,6 @@
         "path": "proposals/contrel/contrel-maps.json",
         "commit": null,
         "sha256": "f55e955ffb2c8eb0e3fd1b51fe6db0841c4f91dba13e2a937ccb967714f08806"
-      },
-      {
-        "project": "NoWireOS-U",
-        "path": "shared/drivers/catalog.json",
-        "commit": "00d92944148de954e228d99d0bcd9f0c48059043"
-      },
-      {
-        "project": "Fieldbus-Toolkit",
-        "path": "fieldbus_toolkit/catalog.json",
-        "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
       }
     ],
     "documents": [
@@ -76,36 +66,15 @@
         "url": "https://web.archive.org/web/20240801145222id_/http://contrel.it/data/products/protocol/ModbusProtocolEMSD6IM145.1-Uv1.3.pdf",
         "original_url": "http://contrel.it/data/products/protocol/ModbusProtocolEMSD6IM145.1-Uv1.3.pdf",
         "sha256": "8646d5a1fe451b6368e6869f6b4dc15d8fcef8c3112eac080d1cfafc82187021"
-      },
-      {
-        "title": "Modbus-RTU communication protocol for EMS-96 IM166-U v1.3 (firmware 100 or higher)",
-        "url": "https://web.archive.org/web/20210305024632id_/http://contrel.it/data/products/protocol/ModbusProtocolEMS96IM166-Uv1.3.pdf",
-        "sha256": "3c5a964f26ddbf4b5c0f75bd793b49a62c1ce8b714c691125e15562e55e4f1a0"
-      },
-      {
-        "title": "EMA Electrical multifunction analyzer recorder - Communication protocol ASCII/Modbus-RTU IM145-U v6.6 (firmware X.11.25)",
-        "url": "https://web.archive.org/web/20240801140639id_/http://contrel.it/data/products/protocol/ModbusProtocolEMAIM145-Uv6.6.pdf",
-        "sha256": "5068688ceec958ce557e5f732de7762b109aac95cbc0fd352544abed3ce2ca00"
       }
     ],
     "verification": "documento",
-    "notes": "Modelli: EMA-D6, EMA-90N, EMA-11N. Parametri seriali predefiniti non indicati dal documento. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Campi a campione (system_voltage, line_current_l1, system_power_factor, system_active_power, temperature, system_active_energy_in) e poi tutti: corretti. SHA-256 ricalcolato: coincide. Definizione unica (2026-12-16) della serie EMA/EMS N (IM145.1): contrel-ems era identica; contrel-ema ed eteco-ema leggevano lo stesso dispositivo con blocchi in parte non documentati o a metà valore, mai decodificati: restano come alias e leggono ora questa mappa.",
+    "notes": "Modelli: EMA-D6, EMA-90N, EMA-11N. Parametri seriali predefiniti non indicati dal documento. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Campi a campione (system_voltage, line_current_l1, system_power_factor, system_active_power, temperature, system_active_energy_in) e poi tutti: corretti. SHA-256 ricalcolato: coincide.",
     "doubts": [
       "Come contrel-ems: unità con LMH=1, blocco float escluso.",
       "LMH=1 confermato come predefinito (50B0h, pag. 25: «1: MEDIUM … [Default]»): dubbio risolto.",
       "Incoerenza del documento: 50B0h descrive le energie con LMH=1 come «100k Wh», la tabella pag. 10 come 100·Wh; la nota sul riavvolgimento (1 000 000 000 × 100·Wh = 100 000 000 kWh) conferma la tabella e quindi factor 100 Wh.",
-      "Blocco float A00h: ordine delle parole ancora non indicato (dubbio non risolto).",
-      "[contrel-ems] Unità del blocco intero dipendenti dall’impostazione LMH: la mappa assume LMH=1 (predefinito).",
-      "[contrel-ems] Blocco float A00h escluso: ordine delle parole non indicato.",
-      "[contrel-ems] EMS-96 ha un proprio documento IM166-U v1.3 (firmware 100+): in esso non esistono 10D6h/10D8h (DO/DI STATE) e la corrente di neutro è «Signed». Su EMS-96 con quel firmware il blocco 4310:4 rischia l’eccezione 02.",
-      "[contrel-ems] Proposta del cross-check, non applicata: Per EMS-96 (IM166) togliere «4310:4» o creare una mappa dedicata.",
-      "Gli alias contrel-ema ed eteco-ema leggevano anche medie (13826+), stato delle uscite digitali (20672/20688) e numero di serie (16384), mai decodificati: non sono più letti; il numero di serie si legge con contrel-ema-n-check."
+      "Blocco float A00h: ordine delle parole ancora non indicato (dubbio non risolto)."
     ]
-  },
-  "check": "contrel-ema-n-check",
-  "aliases": [
-    "contrel-ems",
-    "contrel-ema",
-    "eteco-ema"
-  ]
+  }
 }

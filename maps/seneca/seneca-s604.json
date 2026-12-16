@@ -7,33 +7,54 @@
   "description": "ELECTRICAL MEASUREMENT",
   "status": "active",
   "check": "seneca-s604-check",
-  "modbus": {
-    "function": 4,
-    "registers": "0:14 14:10 24:16 40:16 56:16 72:16 1048:12 1148:16 1232:12",
-    "source": "PVLogger legacy catalog",
-    "decoder": {
-      "kind": "meter",
-      "model": "S604",
-      "fields": [
-        {"name": "voltage_l1_n", "regs": [0, 1], "type": "ulong", "factor": 0.001, "unit": "V"},
-        {"name": "voltage_l2_n", "regs": [2, 3], "type": "ulong", "factor": 0.001, "unit": "V"},
-        {"name": "voltage_l3_n", "regs": [4, 5], "type": "ulong", "factor": 0.001, "unit": "V"},
-        {"name": "voltage_l1_l2", "regs": [6, 7], "type": "ulong", "factor": 0.001, "unit": "V"},
-        {"name": "current_l1", "regs": [14, 15], "type": "long", "factor": 0.001, "unit": "A"},
-        {"name": "current_l2", "regs": [16, 17], "type": "long", "factor": 0.001, "unit": "A"},
-        {"name": "current_l3", "regs": [18, 19], "type": "long", "factor": 0.001, "unit": "A"},
-        {"name": "active_power_l1", "regs": [24, 25, 26, 27], "type": "int64", "factor": 0.001, "unit": "W"},
-        {"name": "active_power_l2", "regs": [28, 29, 30, 31], "type": "int64", "factor": 0.001, "unit": "W"},
-        {"name": "active_power_l3", "regs": [32, 33, 34, 35], "type": "int64", "factor": 0.001, "unit": "W"},
-        {"name": "active_power", "regs": [36, 37, 38, 39], "type": "int64", "factor": 0.001, "unit": "W"},
-        {"name": "apparent_power", "regs": [52, 53, 54, 55], "type": "int64", "factor": 0.001, "unit": "VA"},
-        {"name": "reactive_power", "regs": [68, 69, 70, 71], "type": "int64", "factor": 0.001, "unit": "var"},
-        {"name": "power_factor", "regs": [78, 79], "type": "long", "factor": 0.001, "unit": null},
-        {"name": "active_energy_import", "regs": [1048, 1049, 1050, 1051], "type": "int64", "factor": 0.1, "unit": "Wh"},
-        {"name": "active_energy_export", "regs": [1052, 1053, 1054, 1055], "type": "int64", "factor": 0.1, "unit": "Wh"}
-      ]
-    }
+  "source": "PVLogger legacy catalog",
+  "reads": [
+    {"function": 4, "registers": "0:14 14:10 24:16 40:16 56:16 72:16 1048:12 1148:16 1232:12"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "S604",
+    "fields": [
+      {"name": "voltage_l1_n", "regs": [0, 1], "type": "ulong", "factor": 0.001, "unit": "V"},
+      {"name": "voltage_l2_n", "regs": [2, 3], "type": "ulong", "factor": 0.001, "unit": "V"},
+      {"name": "voltage_l3_n", "regs": [4, 5], "type": "ulong", "factor": 0.001, "unit": "V"},
+      {"name": "voltage_l1_l2", "regs": [6, 7], "type": "ulong", "factor": 0.001, "unit": "V"},
+      {"name": "current_l1", "regs": [14, 15], "type": "long", "factor": 0.001, "unit": "A"},
+      {"name": "current_l2", "regs": [16, 17], "type": "long", "factor": 0.001, "unit": "A"},
+      {"name": "current_l3", "regs": [18, 19], "type": "long", "factor": 0.001, "unit": "A"},
+      {"name": "active_power_l1", "regs": [24, 25, 26, 27], "type": "int64", "factor": 0.001, "unit": "W"},
+      {"name": "active_power_l2", "regs": [28, 29, 30, 31], "type": "int64", "factor": 0.001, "unit": "W"},
+      {"name": "active_power_l3", "regs": [32, 33, 34, 35], "type": "int64", "factor": 0.001, "unit": "W"},
+      {"name": "active_power", "regs": [36, 37, 38, 39], "type": "int64", "factor": 0.001, "unit": "W"},
+      {"name": "apparent_power", "regs": [52, 53, 54, 55], "type": "int64", "factor": 0.001, "unit": "VA"},
+      {"name": "reactive_power", "regs": [68, 69, 70, 71], "type": "int64", "factor": 0.001, "unit": "var"},
+      {"name": "power_factor", "regs": [78, 79], "type": "long", "factor": 0.001, "unit": null},
+      {"name": "active_energy_import", "regs": [1048, 1049, 1050, 1051], "type": "int64", "factor": 0.1, "unit": "Wh"},
+      {"name": "active_energy_export", "regs": [1052, 1053, 1054, 1055], "type": "int64", "factor": 0.1, "unit": "Wh"}
+    ]
   },
+  "writes": [
+    {"name": "modbus_address", "function": 16, "regs": [8230, 8231], "type": "ulong", "factor": 1, "unit": null, "min": 1, "max": 247, "description": "Indirizzo MODBUS 1-247 (doc. MODBUS pag. 70, reg. $2026)"},
+    {"name": "baud_rate", "function": 16, "regs": [8232, 8233], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 1, "label": "300 bps"}, {"value": 2, "label": "600 bps"}, {"value": 3, "label": "1200 bps"}, {"value": 4, "label": "2400 bps"}, {"value": 5, "label": "4800 bps"}, {"value": 6, "label": "9600 bps"}, {"value": 7, "label": "19200 bps"}, {"value": 8, "label": "38400 bps"}, {"value": 9, "label": "57600 bps"}], "description": "Velocità di comunicazione RS485 (doc. MODBUS pag. 70, reg. $2028)"},
+    {"name": "modbus_mode", "function": 16, "regs": [8234, 8235], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 0, "label": "7E2 (ASCII)"}, {"value": 1, "label": "8N1 (RTU)"}], "description": "Modo MODBUS ASCII/RTU (doc. MODBUS pag. 70, reg. $202A)"},
+    {"name": "ct1_primary", "function": 16, "regs": [8236, 8237], "type": "ulong", "factor": 1, "unit": "A", "min": 1, "max": 50000, "description": "Fase 1: primario TA (modello 1/5A) o fondo scala Rogowski FSA1 (500/4000/20000 A); riservato sul modello 80A (doc. MODBUS pag. 70, reg. $202C)"},
+    {"name": "ct1_secondary", "function": 16, "regs": [8238, 8239], "type": "ulong", "factor": 1, "unit": "A", "values": [{"value": 1, "label": "1 A"}, {"value": 5, "label": "5 A"}], "description": "Fase 1: secondario TA, solo modello 1/5A (doc. MODBUS pag. 70, reg. $202E)"},
+    {"name": "ct2_primary", "function": 16, "regs": [8240, 8241], "type": "ulong", "factor": 1, "unit": "A", "min": 1, "max": 50000, "description": "Fase 2: primario TA (modello 1/5A) o fondo scala Rogowski FSA2 (500/4000/20000 A); riservato sul modello 80A (doc. MODBUS pag. 70, reg. $2030)"},
+    {"name": "ct2_secondary", "function": 16, "regs": [8242, 8243], "type": "ulong", "factor": 1, "unit": "A", "values": [{"value": 1, "label": "1 A"}, {"value": 5, "label": "5 A"}], "description": "Fase 2: secondario TA, solo modello 1/5A (doc. MODBUS pag. 70, reg. $2032)"},
+    {"name": "ct3_primary", "function": 16, "regs": [8244, 8245], "type": "ulong", "factor": 1, "unit": "A", "min": 1, "max": 50000, "description": "Fase 3: primario TA (modello 1/5A) o fondo scala Rogowski FSA3 (500/4000/20000 A); riservato sul modello 80A (doc. MODBUS pag. 70, reg. $2034)"},
+    {"name": "ct3_secondary", "function": 16, "regs": [8246, 8247], "type": "ulong", "factor": 1, "unit": "A", "values": [{"value": 1, "label": "1 A"}, {"value": 5, "label": "5 A"}], "description": "Fase 3: secondario TA, solo modello 1/5A (doc. MODBUS pag. 70, reg. $2036)"},
+    {"name": "pt_primary", "function": 16, "regs": [8248, 8249], "type": "ulong", "factor": 1, "unit": "V", "min": 1, "max": 999999, "description": "Primario TV, solo modelli 1/5A e Rogowski; 1 = inserzione diretta (PTsec=1 automatico) (doc. MODBUS pag. 70, reg. $2038)"},
+    {"name": "pt_secondary", "function": 16, "regs": [8250, 8251], "type": "ulong", "factor": 1, "unit": "V", "min": 80, "max": 150, "description": "Secondario TV 80-150 V; non programmabile se PTpri=1 (doc. MODBUS pag. 70, reg. $203A)"},
+    {"name": "wiring_mode", "function": 16, "regs": [8252, 8253], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 1, "label": "3 fasi, 4 fili, 3 correnti"}, {"value": 2, "label": "3 fasi, 3 fili, 2 correnti"}, {"value": 3, "label": "monofase"}, {"value": 4, "label": "3 fasi, 3 fili, 3 correnti"}], "description": "Tipo di inserzione (doc. MODBUS pag. 70, reg. $203C)"},
+    {"name": "demand_mode", "function": 16, "regs": [8254, 8255], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 0, "label": "finestra fissa"}, {"value": 1, "label": "finestra mobile"}], "description": "Modo di calcolo DMD (doc. MODBUS pag. 70, reg. $203E)"},
+    {"name": "demand_integration_time", "function": 16, "regs": [8256, 8257], "type": "ulong", "factor": 1, "unit": "min", "values": [{"value": 5, "label": "5 min"}, {"value": 10, "label": "10 min"}, {"value": 15, "label": "15 min"}, {"value": 30, "label": "30 min"}, {"value": 45, "label": "45 min (non con finestra mobile)"}, {"value": 60, "label": "60 min (non con finestra mobile)"}], "description": "Tempo di integrazione DMD (doc. MODBUS pag. 70, reg. $2040)"},
+    {"name": "reset_max_values", "function": 16, "regs": [8258, 8259], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 1, "label": "V1, V2, V3, V12, V23, V31, VΣ"}, {"value": 2, "label": "A1, A2, A3, AN, AΣ"}, {"value": 3, "label": "+P"}, {"value": 4, "label": "-P"}, {"value": 5, "label": "+S"}, {"value": 6, "label": "-S"}, {"value": 7, "label": "+Q"}, {"value": 8, "label": "-Q"}, {"value": 9, "label": "+PF"}, {"value": 10, "label": "-PF"}, {"value": 11, "label": "+TAN"}, {"value": 12, "label": "-TAN"}, {"value": 13, "label": "THD tensioni"}, {"value": 14, "label": "THD correnti"}, {"value": 15, "label": "A DMD"}, {"value": 16, "label": "+P DMD"}, {"value": 17, "label": "-P DMD"}, {"value": 18, "label": "+S DMD"}, {"value": 19, "label": "-S DMD"}, {"value": 20, "label": "+Q DMD"}, {"value": 21, "label": "-Q DMD"}, {"value": 22, "label": "tutti"}], "description": "Azzeramento valori MAX e MAX DMD per gruppo; solo scrittura 0x10 (doc. MODBUS pag. 71, reg. $2042)"},
+    {"name": "reset_min_values", "function": 16, "regs": [8260, 8261], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 1, "label": "PΣ"}, {"value": 2, "label": "SΣ"}, {"value": 3, "label": "QΣ"}, {"value": 4, "label": "tutti"}], "description": "Azzeramento valori MIN di potenza; solo scrittura 0x10 (doc. MODBUS pag. 71, reg. $2044)"},
+    {"name": "reset_demand_values", "function": 16, "regs": [8262, 8263], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 1, "label": "A DMD"}, {"value": 2, "label": "+P DMD"}, {"value": 3, "label": "-P DMD"}, {"value": 4, "label": "+S DMD"}, {"value": 5, "label": "-S DMD"}, {"value": 6, "label": "+Q DMD"}, {"value": 7, "label": "-Q DMD"}, {"value": 8, "label": "+PF DMD"}, {"value": 9, "label": "-PF DMD"}, {"value": 10, "label": "tutti"}], "description": "Azzeramento valori DMD per gruppo; solo scrittura 0x10 (doc. MODBUS pag. 71, reg. $2046)"},
+    {"name": "reset_energy_counters", "function": 16, "regs": [8264, 8265], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 1, "label": "+kWh"}, {"value": 2, "label": "-kWh"}, {"value": 3, "label": "+kVAh (L&C)"}, {"value": 4, "label": "-kVAh (L&C)"}, {"value": 5, "label": "+kvarh (L&C)"}, {"value": 6, "label": "-kvarh (L&C)"}, {"value": 7, "label": "tutti"}], "description": "Azzeramento contatori di energia per gruppo; solo scrittura 0x10, irreversibile (doc. MODBUS pag. 71, reg. $2048)"},
+    {"name": "real_time_clock", "function": 16, "regs": [8266, 8267], "type": "ulong", "factor": 1, "unit": "s", "description": "Orologio in formato UnixTime, parola alta per prima; scrivibile anche in broadcast (indirizzo 0) (doc. MODBUS pag. 71, reg. $204A)"},
+    {"name": "digital_output_mode", "function": 16, "regs": [8268, 8269], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 0, "label": "disabilitata"}, {"value": 1, "label": "allarme alto / cambio segno P da + a -"}, {"value": 2, "label": "allarme basso / cambio segno P da - a +"}, {"value": 3, "label": "impulsi"}], "description": "Modo dell'uscita digitale, solo modelli con uscita (doc. MODBUS pag. 71, reg. $204C)"}
+  ],
   "provenance": {
     "sources": [
       {
@@ -55,12 +76,14 @@
       }
     ],
     "verification": "documento",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Tutti i blocchi corrispondono esattamente a gruppi interi del manuale. Esiste anche un'area IEEE float da $1000 non usata dalla mappa.",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Tutti i blocchi corrispondono esattamente a gruppi interi del manuale. Esiste anche un'area IEEE float da $1000 non usata dalla mappa. Scritture (2026-12-16, da «Seneca S604 UniversalPowerMeter – User manual, Use & Programming, MODBUS Protocol (MI00394-3-EN)»): Indirizzi del documento in esadecimale già a base zero (V1 = $0000, coincidente con il registro 0 della mappa): conversione solo hex->dec. Il documento ammette per la scrittura solo la funzione $10 (sez. 1, cap. 2 «Writing (Function code $10)»), quindi function 16 per tutti; ogni parametro occupa 2 word (parola alta per prima, come gli esempi $522E$5FD4). Massimo 29 registri per comando in RTU, 1 in TCP. Avvertenza doc. pag. 70: modificare rapporti TA/TV, inserzione o fondo scala azzera MIN/MAX, DMD, contatori di energia, reimposta l'uscita digitale e cancella le registrazioni. Esclusi: parametro e soglie dell'uscita digitale ($204E-$2054, codifica dipendente dal parametro scelto), configurazione delle registrazioni AVG/MIN-MAX ed energia ($2108-$214A), ripristino Ethernet ($2074) e rete IP.",
     "doubts": [
       "Il manuale indica che per i registri con segno «la conversione cambia secondo il modello» (bit di segno o complemento a 2): si propone complemento a 2 (signed/long/int64) da verificare sul dispositivo.",
       "Ordine delle parole per i valori a 4 parole dedotto dall'esempio a 2 parole (parola alta per prima).",
       "Alcuni registri dei blocchi 1148:16 dipendono dalla versione dello strumento (contatori apparenti totali o separati): se non disponibili possono restituire zero o eccezione.",
-      "La funzione 4 della mappa è documentata come equivalente alla 3."
+      "La funzione 4 della mappa è documentata come equivalente alla 3.",
+      "[scritture] Disponibilità dei registri variabile per modello (RS485/Ethernet, BASIC/ENH, 1/5A, 80A, Rogowski): il documento rimanda al modello installato.",
+      "[scritture] La mappa legge le misure con la funzione 4: il documento indica per la configurazione 03/04/10, compatibile."
     ]
   }
 }

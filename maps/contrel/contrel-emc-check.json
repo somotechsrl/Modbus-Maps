@@ -6,19 +6,18 @@
   "model": "EMC (verifica)",
   "description": "Mappa di verifica del funzionamento (EMC): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
-  "modbus": {
-    "function": 3,
-    "registers": "4096:16",
-    "source": "EMC series electrical multifunction meter - Modbus RTU communication protocol IM154-U v0.94, http://contrel.it/data/products/protocol/ModbusProtocolEMCIM154-Uv0.94.pdf",
-    "decoder": {
-      "kind": "meter",
-      "model": "EMC",
-      "fields": [
-        {"name": "voltage_system", "regs": [4096, 4097], "type": "ulong", "factor": 1, "unit": "V"},
-        {"name": "voltage_l1_n", "regs": [4098, 4099], "type": "ulong", "factor": 1, "unit": "V"},
-        {"name": "current_system", "regs": [4110, 4111], "type": "ulong", "factor": 0.001, "unit": "A"}
-      ]
-    }
+  "source": "EMC series electrical multifunction meter - Modbus RTU communication protocol IM154-U v0.94, http://contrel.it/data/products/protocol/ModbusProtocolEMCIM154-Uv0.94.pdf",
+  "reads": [
+    {"function": 3, "registers": "4096:16"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "EMC",
+    "fields": [
+      {"name": "voltage_system", "regs": [4096, 4097], "type": "ulong", "factor": 1, "unit": "V"},
+      {"name": "voltage_l1_n", "regs": [4098, 4099], "type": "ulong", "factor": 1, "unit": "V"},
+      {"name": "current_system", "regs": [4110, 4111], "type": "ulong", "factor": 0.001, "unit": "A"}
+    ]
   },
   "provenance": {
     "sources": [

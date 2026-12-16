@@ -6,20 +6,19 @@
   "model": "S604 (verifica)",
   "description": "Mappa di verifica del funzionamento (S604): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
-  "modbus": {
-    "function": 4,
-    "registers": "8192:12",
-    "source": "PVLogger legacy catalog",
-    "decoder": {
-      "kind": "meter",
-      "model": "S604",
-      "fields": [
-        {"name": "serial_number", "regs": [8192, 8193, 8194, 8195, 8196, 8197], "type": "string", "factor": 1, "unit": null},
-        {"name": "firmware_release", "regs": [8198, 8199], "type": "ulong", "factor": 0.01, "unit": null},
-        {"name": "hardware_version", "regs": [8200, 8201], "type": "ulong", "factor": 0.01, "unit": null},
-        {"name": "model_code", "regs": [8202, 8203], "type": "ulong", "factor": 1, "unit": null}
-      ]
-    }
+  "source": "PVLogger legacy catalog",
+  "reads": [
+    {"function": 4, "registers": "8192:12"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "S604",
+    "fields": [
+      {"name": "serial_number", "regs": [8192, 8193, 8194, 8195, 8196, 8197], "type": "string", "factor": 1, "unit": null},
+      {"name": "firmware_release", "regs": [8198, 8199], "type": "ulong", "factor": 0.01, "unit": null},
+      {"name": "hardware_version", "regs": [8200, 8201], "type": "ulong", "factor": 0.01, "unit": null},
+      {"name": "model_code", "regs": [8202, 8203], "type": "ulong", "factor": 1, "unit": null}
+    ]
   },
   "provenance": {
     "sources": [

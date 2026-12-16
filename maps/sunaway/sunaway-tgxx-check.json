@@ -6,21 +6,20 @@
   "model": "TGXX (verifica)",
   "description": "Mappa di verifica del funzionamento (TGXX): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
-  "modbus": {
-    "function": 3,
-    "registers": "1651:12",
-    "source": "PVLogger legacy catalog",
-    "decoder": {
-      "kind": "inverter",
-      "model": "TGXX",
-      "fields": [
-        {"name": "grid_frequency", "regs": [1651], "type": "signed", "factor": 0.01, "unit": "Hz"},
-        {"name": "active_power", "regs": [1653], "type": "signed", "factor": 100, "unit": "W"},
-        {"name": "grid_voltage", "regs": [1657], "type": "unsigned", "factor": 0.1, "unit": "V"},
-        {"name": "pv_voltage", "regs": [1660], "type": "unsigned", "factor": 0.1, "unit": "V"},
-        {"name": "pv_power", "regs": [1662], "type": "signed", "factor": 100, "unit": "W"}
-      ]
-    }
+  "source": "PVLogger legacy catalog",
+  "reads": [
+    {"function": 3, "registers": "1651:12"}
+  ],
+  "decoder": {
+    "kind": "inverter",
+    "model": "TGXX",
+    "fields": [
+      {"name": "grid_frequency", "regs": [1651], "type": "signed", "factor": 0.01, "unit": "Hz"},
+      {"name": "active_power", "regs": [1653], "type": "signed", "factor": 100, "unit": "W"},
+      {"name": "grid_voltage", "regs": [1657], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "pv_voltage", "regs": [1660], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "pv_power", "regs": [1662], "type": "signed", "factor": 100, "unit": "W"}
+    ]
   },
   "provenance": {
     "sources": [

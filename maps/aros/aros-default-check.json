@@ -6,22 +6,21 @@
   "model": "Inverters (verifica)",
   "description": "Mappa di verifica del funzionamento (Inverters): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
-  "modbus": {
-    "function": 3,
-    "registers": "10:25",
-    "source": "PVLogger legacy catalog",
-    "decoder": {
-      "kind": "inverter",
-      "model": "Inverters",
-      "fields": [
-        {"name": "temperature", "regs": [10], "type": "signed", "factor": 0.1, "unit": "°C"},
-        {"name": "pv1_voltage", "regs": [11], "type": "unsigned", "factor": 0.1, "unit": "V"},
-        {"name": "ac_voltage_l1", "regs": [20], "type": "unsigned", "factor": 0.1, "unit": "V"},
-        {"name": "grid_frequency", "regs": [23], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
-        {"name": "active_power_l1", "regs": [24], "type": "unsigned", "factor": 10, "unit": "W"},
-        {"name": "operating_mode", "regs": [34], "type": "unsigned", "factor": 1, "unit": null}
-      ]
-    }
+  "source": "PVLogger legacy catalog",
+  "reads": [
+    {"function": 3, "registers": "10:25"}
+  ],
+  "decoder": {
+    "kind": "inverter",
+    "model": "Inverters",
+    "fields": [
+      {"name": "temperature", "regs": [10], "type": "signed", "factor": 0.1, "unit": "°C"},
+      {"name": "pv1_voltage", "regs": [11], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "ac_voltage_l1", "regs": [20], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "grid_frequency", "regs": [23], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+      {"name": "active_power_l1", "regs": [24], "type": "unsigned", "factor": 10, "unit": "W"},
+      {"name": "operating_mode", "regs": [34], "type": "unsigned", "factor": 1, "unit": null}
+    ]
   },
   "provenance": {
     "sources": [

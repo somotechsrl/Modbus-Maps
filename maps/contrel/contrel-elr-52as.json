@@ -7,22 +7,21 @@
   "description": "Relè differenziale a due toroidi ELR-52AS (IM190.2).",
   "status": "active",
   "check": "contrel-elr-52as-check",
-  "modbus": {
-    "function": 3,
-    "registers": "256:8 280:4",
-    "source": "ELR-52AS earth leakage relay 2 toroidal inputs - Modbus RTU communication protocol IM190.2-U v0.1, https://contrel.it/data/products/protocol/ModbusProtocolELR52ASIM190.2-Uv0.1.pdf",
-    "decoder": {
-      "kind": "meter",
-      "model": "ELR-52AS",
-      "fields": [
-        {"name": "leakage_current_i1", "regs": [256, 257], "output": "leakage_current_i1", "type": "ulong", "factor": 0.001, "unit": "A"},
-        {"name": "leakage_current_i2", "regs": [258, 259], "output": "leakage_current_i2", "type": "ulong", "factor": 0.001, "unit": "A"},
-        {"name": "leakage_current_filtered_i1", "regs": [260, 261], "output": "leakage_current_filtered_i1", "type": "ulong", "factor": 0.001, "unit": "A"},
-        {"name": "leakage_current_filtered_i2", "regs": [262, 263], "output": "leakage_current_filtered_i2", "type": "ulong", "factor": 0.001, "unit": "A"},
-        {"name": "status_i1", "regs": [280, 281], "output": "status_i1", "type": "ulong", "factor": 1, "unit": null},
-        {"name": "status_i2", "regs": [282, 283], "output": "status_i2", "type": "ulong", "factor": 1, "unit": null}
-      ]
-    }
+  "source": "ELR-52AS earth leakage relay 2 toroidal inputs - Modbus RTU communication protocol IM190.2-U v0.1, https://contrel.it/data/products/protocol/ModbusProtocolELR52ASIM190.2-Uv0.1.pdf",
+  "reads": [
+    {"function": 3, "registers": "256:8 280:4"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "ELR-52AS",
+    "fields": [
+      {"name": "leakage_current_i1", "regs": [256, 257], "output": "leakage_current_i1", "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "leakage_current_i2", "regs": [258, 259], "output": "leakage_current_i2", "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "leakage_current_filtered_i1", "regs": [260, 261], "output": "leakage_current_filtered_i1", "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "leakage_current_filtered_i2", "regs": [262, 263], "output": "leakage_current_filtered_i2", "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "status_i1", "regs": [280, 281], "output": "status_i1", "type": "ulong", "factor": 1, "unit": null},
+      {"name": "status_i2", "regs": [282, 283], "output": "status_i2", "type": "ulong", "factor": 1, "unit": null}
+    ]
   },
   "provenance": {
     "sources": [

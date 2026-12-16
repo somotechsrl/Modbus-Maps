@@ -7,29 +7,28 @@
   "description": "SolarEdge SunSpec Registers",
   "status": "active",
   "check": "solaredge-sunspec-check",
-  "modbus": {
-    "function": 3,
-    "registers": "40071 40075 40083:4 40093 40095:3 40100:2 40103 40106",
-    "source": "https://knowledge-center.solaredge.com/sites/kc/files/sunspec-implementation-technical-note.pdf",
-    "decoder": {
-      "kind": "inverter",
-      "class_name": "Loader.ModBus.Solaredge",
-      "model": "Sunspec",
-      "fields": [
-        {"name": "Iac", "regs": [40071], "output": "Iac", "type": "unsigned", "factor": 1.0, "unit": "A"},
-        {"name": "Iac_SF", "regs": [40075], "output": "Iac_SF", "type": "signed", "factor": 1.0, "unit": "A"},
-        {"name": "Pac", "regs": [40083], "output": "Pac", "type": "unsigned", "factor": 1.0, "unit": "W"},
-        {"name": "Pac_SF", "regs": [40084], "output": "Pac_SF", "type": "signed", "factor": 1.0, "unit": "W"},
-        {"name": "Fac", "regs": [40085], "output": "Fac", "type": "unsigned", "factor": 1.0, "unit": "Hz"},
-        {"name": "Fac_SF", "regs": [40086], "output": "Fac_SF", "type": "signed", "factor": 1.0, "unit": "Hz"},
-        {"name": "Idc", "regs": [40096], "output": "Idc", "type": "unsigned", "factor": 1.0, "unit": "A"},
-        {"name": "Idc_SF", "regs": [40097], "output": "Idc_SF", "type": "signed", "factor": 1.0, "unit": "A"},
-        {"name": "Pdc", "regs": [40100], "output": "Pdc", "type": "unsigned", "factor": 1.0, "unit": "W"},
-        {"name": "Pdc_SF", "regs": [40101], "output": "Pdc_SF", "type": "signed", "factor": 1.0, "unit": "W"},
-        {"name": "Temp", "regs": [40103], "output": "Temp", "type": "unsigned", "factor": 1.0, "unit": "°C"},
-        {"name": "Temp_SF", "regs": [40106], "output": "Temp_SF", "type": "signed", "factor": 1.0, "unit": "°C"}
-      ]
-    }
+  "source": "https://knowledge-center.solaredge.com/sites/kc/files/sunspec-implementation-technical-note.pdf",
+  "reads": [
+    {"function": 3, "registers": "40071 40075 40083:4 40093 40095:3 40100:2 40103 40106"}
+  ],
+  "decoder": {
+    "kind": "inverter",
+    "class_name": "Loader.ModBus.Solaredge",
+    "model": "Sunspec",
+    "fields": [
+      {"name": "Iac", "regs": [40071], "output": "Iac", "type": "unsigned", "factor": 1.0, "unit": "A"},
+      {"name": "Iac_SF", "regs": [40075], "output": "Iac_SF", "type": "signed", "factor": 1.0, "unit": "A"},
+      {"name": "Pac", "regs": [40083], "output": "Pac", "type": "unsigned", "factor": 1.0, "unit": "W"},
+      {"name": "Pac_SF", "regs": [40084], "output": "Pac_SF", "type": "signed", "factor": 1.0, "unit": "W"},
+      {"name": "Fac", "regs": [40085], "output": "Fac", "type": "unsigned", "factor": 1.0, "unit": "Hz"},
+      {"name": "Fac_SF", "regs": [40086], "output": "Fac_SF", "type": "signed", "factor": 1.0, "unit": "Hz"},
+      {"name": "Idc", "regs": [40096], "output": "Idc", "type": "unsigned", "factor": 1.0, "unit": "A"},
+      {"name": "Idc_SF", "regs": [40097], "output": "Idc_SF", "type": "signed", "factor": 1.0, "unit": "A"},
+      {"name": "Pdc", "regs": [40100], "output": "Pdc", "type": "unsigned", "factor": 1.0, "unit": "W"},
+      {"name": "Pdc_SF", "regs": [40101], "output": "Pdc_SF", "type": "signed", "factor": 1.0, "unit": "W"},
+      {"name": "Temp", "regs": [40103], "output": "Temp", "type": "unsigned", "factor": 1.0, "unit": "°C"},
+      {"name": "Temp_SF", "regs": [40106], "output": "Temp_SF", "type": "signed", "factor": 1.0, "unit": "°C"}
+    ]
   },
   "provenance": {
     "sources": [
@@ -66,7 +65,7 @@
       }
     ],
     "verification": "documento",
-    "notes": "Testo «description» corretto: «Solaredge Suspec Registers» → «SolarEdge SunSpec Registers». PVPortal decodifica questa mappa con Loader.ModBus.Solaredge (associazione: nome): 14 definizioni, 14 esprimibili come campi decoder, 13 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «discrepanze». Il campo «firm» vale «Solardge» (refuso di «SolarEdge»). Gli indirizzi dei blocchi attuali sono corretti, ma l'energia è letta a metà e mancano stato e tensioni. Il decoder proposto include solo i campi coperti dai blocchi attuali (senza energia).",
+    "notes": "Testo «description» corretto: «Solaredge Suspec Registers» → «SolarEdge SunSpec Registers». PVPortal decodifica questa mappa con Loader.ModBus.Solaredge (associazione: nome): 14 definizioni, 14 esprimibili come campi decoder, 13 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «discrepanze». Il campo «firm» vale «Solardge» (refuso di «SolarEdge»). Gli indirizzi dei blocchi attuali sono corretti, ma l'energia è letta a metà e mancano stato e tensioni. Il decoder proposto include solo i campi coperti dai blocchi attuali (senza energia). Scritture (2026-12-16): nessuna documentata. Il solo DA del modello SunSpec 1 (40068) risulterebbe scrivibile dalla specifica SunSpec, ma nessun documento del costruttore lo conferma: non incluso.",
     "doubts": [
       "Il PDF ufficiale non è scaricabile in modo automatico (HTTP 403 del CDN): impossibile calcolarne lo SHA-256. La numerazione è confermata dalle definizioni SunSpec ufficiali e da copie pubbliche di terze parti della nota (C_DeviceAddress 40069, ID del modello inverter 40070, 1-based); va ricontrollata sul PDF ufficiale.",
       "SolarEdge dichiara solo TmpSnk; TmpCab, TmpTrns e TmpOt non sono implementati.",

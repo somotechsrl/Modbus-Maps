@@ -6,19 +6,18 @@
   "model": "HRI-R40 (verifica)",
   "description": "Mappa di verifica del funzionamento (HRI-R40): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
-  "modbus": {
-    "function": 3,
-    "registers": "4608:15",
-    "source": "HRI-R40 medical insulation monitoring device - Modbus communication protocol IM155-IU v0.2, http://contrel.it/data/products/protocol/ModbusProtocolHRIR40IM155-Uv0.2.pdf",
-    "decoder": {
-      "kind": "meter",
-      "model": "HRI-R40",
-      "fields": [
-        {"name": "insulation_resistance", "regs": [4608], "type": "unsigned", "factor": 1, "unit": "kOhm"},
-        {"name": "alarm_status", "regs": [4618], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "network_frequency", "regs": [4622], "type": "unsigned", "factor": 1, "unit": "Hz"}
-      ]
-    }
+  "source": "HRI-R40 medical insulation monitoring device - Modbus communication protocol IM155-IU v0.2, http://contrel.it/data/products/protocol/ModbusProtocolHRIR40IM155-Uv0.2.pdf",
+  "reads": [
+    {"function": 3, "registers": "4608:15"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "HRI-R40",
+    "fields": [
+      {"name": "insulation_resistance", "regs": [4608], "type": "unsigned", "factor": 1, "unit": "kOhm"},
+      {"name": "alarm_status", "regs": [4618], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "network_frequency", "regs": [4622], "type": "unsigned", "factor": 1, "unit": "Hz"}
+    ]
   },
   "provenance": {
     "sources": [

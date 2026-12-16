@@ -6,21 +6,20 @@
   "model": "Modbus TCP Free (area compact) (verifica)",
   "description": "Mappa di verifica del funzionamento (Modbus TCP Free (area compact)): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
-  "modbus": {
-    "function": 4,
-    "registers": "3500:8",
-    "source": "PVLogger legacy catalog",
-    "decoder": {
-      "kind": "inverter",
-      "model": "Modbus TCP Free (area compact)",
-      "fields": [
-        {"name": "last_update_time", "regs": [3500, 3501], "type": "ulong_cdab", "factor": 1, "unit": "s"},
-        {"name": "ac_power", "regs": [3502, 3503], "type": "ulong_cdab", "factor": 1, "unit": "W"},
-        {"name": "dc_power", "regs": [3504, 3505], "type": "ulong_cdab", "factor": 1, "unit": "W"},
-        {"name": "ac_voltage", "regs": [3506], "type": "unsigned", "factor": 1, "unit": "V"},
-        {"name": "dc_voltage", "regs": [3507], "type": "unsigned", "factor": 1, "unit": "V"}
-      ]
-    }
+  "source": "PVLogger legacy catalog",
+  "reads": [
+    {"function": 4, "registers": "3500:8"}
+  ],
+  "decoder": {
+    "kind": "inverter",
+    "model": "Modbus TCP Free (area compact)",
+    "fields": [
+      {"name": "last_update_time", "regs": [3500, 3501], "type": "ulong_cdab", "factor": 1, "unit": "s"},
+      {"name": "ac_power", "regs": [3502, 3503], "type": "ulong_cdab", "factor": 1, "unit": "W"},
+      {"name": "dc_power", "regs": [3504, 3505], "type": "ulong_cdab", "factor": 1, "unit": "W"},
+      {"name": "ac_voltage", "regs": [3506], "type": "unsigned", "factor": 1, "unit": "V"},
+      {"name": "dc_voltage", "regs": [3507], "type": "unsigned", "factor": 1, "unit": "V"}
+    ]
   },
   "provenance": {
     "sources": [

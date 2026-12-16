@@ -6,19 +6,18 @@
   "model": "EMM-4L-96 (verifica)",
   "description": "Mappa di verifica del funzionamento (EMM-4L-96): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
-  "modbus": {
-    "function": 4,
-    "registers": "0:16",
-    "source": "EMM-4L-96 operating manual (Italian) incl. Modbus register tables IM458-I v0.1 / PDF title 'EMM-4L-96 IM136-I v0.1' (file name IM180.1-U v0.1), http://contrel.it/data/products/protocol/ModbusProtocolEMM4L96IM180.1-Uv0.1.pdf",
-    "decoder": {
-      "kind": "meter",
-      "model": "EMM-4L-96",
-      "fields": [
-        {"name": "voltage_l1_n", "regs": [0, 1], "type": "float_badc", "factor": 1, "unit": "V"},
-        {"name": "voltage_l2_n", "regs": [2, 3], "type": "float_badc", "factor": 1, "unit": "V"},
-        {"name": "voltage_l3_n", "regs": [4, 5], "type": "float_badc", "factor": 1, "unit": "V"}
-      ]
-    }
+  "source": "EMM-4L-96 operating manual (Italian) incl. Modbus register tables IM458-I v0.1 / PDF title 'EMM-4L-96 IM136-I v0.1' (file name IM180.1-U v0.1), http://contrel.it/data/products/protocol/ModbusProtocolEMM4L96IM180.1-Uv0.1.pdf",
+  "reads": [
+    {"function": 4, "registers": "0:16"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "EMM-4L-96",
+    "fields": [
+      {"name": "voltage_l1_n", "regs": [0, 1], "type": "float_badc", "factor": 1, "unit": "V"},
+      {"name": "voltage_l2_n", "regs": [2, 3], "type": "float_badc", "factor": 1, "unit": "V"},
+      {"name": "voltage_l3_n", "regs": [4, 5], "type": "float_badc", "factor": 1, "unit": "V"}
+    ]
   },
   "provenance": {
     "sources": [

@@ -6,11 +6,10 @@
   "model": "EMU-8di",
   "description": "Transducer",
   "status": "draft",
-  "modbus": {
-    "function": 3,
-    "registers": "0:5 11 14:16",
-    "source": "PVLogger legacy catalog"
-  },
+  "source": "PVLogger legacy catalog",
+  "reads": [
+    {"function": 3, "registers": "0:5 11 14:16"}
+  ],
   "provenance": {
     "sources": [
       {

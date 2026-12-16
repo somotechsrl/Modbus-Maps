@@ -6,18 +6,17 @@
   "model": "ELR-D2V (verifica)",
   "description": "Mappa di verifica del funzionamento (ELR-D2V): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
-  "modbus": {
-    "function": 3,
-    "registers": "4096:10",
-    "source": "ELR-D2 earth leakage relay - Modbus communication protocol IM190-IU v0.11, http://contrel.it/data/products/protocol/ModbusProtocolELRD2IM190-Uv0.11.pdf",
-    "decoder": {
-      "kind": "meter",
-      "model": "ELR-D2V",
-      "fields": [
-        {"name": "alarm_led_status", "regs": [4096, 4097], "type": "ulong", "factor": 1, "unit": null},
-        {"name": "leakage_current", "regs": [4104, 4105], "type": "ulong", "factor": 0.001, "unit": "A"}
-      ]
-    }
+  "source": "ELR-D2 earth leakage relay - Modbus communication protocol IM190-IU v0.11, http://contrel.it/data/products/protocol/ModbusProtocolELRD2IM190-Uv0.11.pdf",
+  "reads": [
+    {"function": 3, "registers": "4096:10"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "ELR-D2V",
+    "fields": [
+      {"name": "alarm_led_status", "regs": [4096, 4097], "type": "ulong", "factor": 1, "unit": null},
+      {"name": "leakage_current", "regs": [4104, 4105], "type": "ulong", "factor": 0.001, "unit": "A"}
+    ]
   },
   "provenance": {
     "sources": [

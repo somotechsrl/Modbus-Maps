@@ -6,30 +6,29 @@
   "model": "Xantrex",
   "description": "Xantrex Inverters",
   "status": "active",
-  "modbus": {
-    "function": 3,
-    "registers": "1:33",
-    "source": "PVLogger legacy catalog",
-    "decoder": {
-      "kind": "inverter",
-      "class_name": "Loader.ModBus.Xantrex",
-      "model": "Xantrex",
-      "fields": [
-        {"name": "Pac", "regs": [18], "output": "Pac", "type": "unsigned", "factor": 100.0, "unit": "W"},
-        {"name": "Eac", "regs": [29, 30], "output": "Eac", "type": "ulong", "factor": 1.0, "unit": "Wh"},
-        {"name": "Temp", "regs": [19], "output": "Temp", "type": "unsigned", "factor": 1.0, "unit": "°C"},
-        {"name": "Fac", "regs": [24], "output": "Fac", "type": "unsigned", "factor": 0.1, "unit": "Hz"},
-        {"name": "invCumEac", "regs": [27, 28], "output": "invCumEac", "type": "ulong", "factor": 1.0, "unit": "Wh"},
-        {"name": "Udc_1", "regs": [21], "output": "Udc_1", "type": "unsigned", "factor": 1.0, "unit": "V"},
-        {"name": "Idc_1", "regs": [22], "output": "Idc_1", "type": "unsigned", "factor": 1.0, "unit": "A"},
-        {"name": "Udc", "regs": [21], "output": "Udc", "type": "unsigned", "factor": 1.0, "unit": "V"},
-        {"name": "Idc", "regs": [22], "output": "Idc", "type": "unsigned", "factor": 1.0, "unit": "A"},
-        {"name": "status_reg2", "regs": [2], "output": "status_reg2", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "status_reg4", "regs": [4], "output": "status_reg4", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "status_reg5", "regs": [5], "output": "status_reg5", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "error_reg3", "regs": [3], "output": "error_reg3", "type": "unsigned", "factor": 1, "unit": null}
-      ]
-    }
+  "source": "PVLogger legacy catalog",
+  "reads": [
+    {"function": 3, "registers": "1:33"}
+  ],
+  "decoder": {
+    "kind": "inverter",
+    "class_name": "Loader.ModBus.Xantrex",
+    "model": "Xantrex",
+    "fields": [
+      {"name": "Pac", "regs": [18], "output": "Pac", "type": "unsigned", "factor": 100.0, "unit": "W"},
+      {"name": "Eac", "regs": [29, 30], "output": "Eac", "type": "ulong", "factor": 1.0, "unit": "Wh"},
+      {"name": "Temp", "regs": [19], "output": "Temp", "type": "unsigned", "factor": 1.0, "unit": "°C"},
+      {"name": "Fac", "regs": [24], "output": "Fac", "type": "unsigned", "factor": 0.1, "unit": "Hz"},
+      {"name": "invCumEac", "regs": [27, 28], "output": "invCumEac", "type": "ulong", "factor": 1.0, "unit": "Wh"},
+      {"name": "Udc_1", "regs": [21], "output": "Udc_1", "type": "unsigned", "factor": 1.0, "unit": "V"},
+      {"name": "Idc_1", "regs": [22], "output": "Idc_1", "type": "unsigned", "factor": 1.0, "unit": "A"},
+      {"name": "Udc", "regs": [21], "output": "Udc", "type": "unsigned", "factor": 1.0, "unit": "V"},
+      {"name": "Idc", "regs": [22], "output": "Idc", "type": "unsigned", "factor": 1.0, "unit": "A"},
+      {"name": "status_reg2", "regs": [2], "output": "status_reg2", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "status_reg4", "regs": [4], "output": "status_reg4", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "status_reg5", "regs": [5], "output": "status_reg5", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "error_reg3", "regs": [3], "output": "error_reg3", "type": "unsigned", "factor": 1, "unit": null}
+    ]
   },
   "provenance": {
     "sources": [
@@ -51,7 +50,7 @@
     ],
     "documents": [],
     "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.Xantrex (associazione: nome): 28 definizioni, 9 esprimibili come campi decoder, 9 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Nessun documento ufficiale o copia affidabile della mappa Modbus Xantrex GT trovato; le fonti disponibili riguardano il protocollo ASCII/Xanbus o la successiva linea Conext.",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.Xantrex (associazione: nome): 28 definizioni, 9 esprimibili come campi decoder, 9 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Nessun documento ufficiale o copia affidabile della mappa Modbus Xantrex GT trovato; le fonti disponibili riguardano il protocollo ASCII/Xanbus o la successiva linea Conext. Scritture (2026-12-16): nessuna documentata. Nessun documento: provenance.documents è vuoto (mappa ereditata dal catalogo legacy PVLogger).",
     "doubts": [
       "I manuali Xantrex GT (serie commerciali GT30-GT500) citano la comunicazione Modbus RS485 ma la mappa dei registri non risulta pubblicata in rete.",
       "Il fattore 0,1 per la frequenza nel decoder legacy è insolito e non verificabile.",

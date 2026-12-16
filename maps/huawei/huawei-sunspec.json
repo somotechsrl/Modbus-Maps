@@ -7,11 +7,10 @@
   "description": "HUAWEI Inverters Sunspec",
   "status": "draft",
   "check": "sunspec-common-check",
-  "modbus": {
-    "function": 3,
-    "registers": "40070:48",
-    "source": "PVLogger legacy catalog"
-  },
+  "source": "PVLogger legacy catalog",
+  "reads": [
+    {"function": 3, "registers": "40070:48"}
+  ],
   "provenance": {
     "sources": [
       {
@@ -38,11 +37,12 @@
       }
     ],
     "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Mappa ereditata senza riscontri. Non si propone un decoder. Rimossa dal pacchetto (status draft) nel cross-check del 2026-12-16: il supporto SunSpec degli inverter Huawei non è documentato pubblicamente e nessun decoder interpreta questi registri; per una prova usare sunspec-common-check.",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Mappa ereditata senza riscontri. Non si propone un decoder. Rimossa dal pacchetto (status draft) nel cross-check del 2026-12-16: il supporto SunSpec degli inverter Huawei non è documentato pubblicamente e nessun decoder interpreta questi registri; per una prova usare sunspec-common-check. Scritture (2026-12-16): nessuna documentata. Nessuna scrittura: mappa draft senza documento del costruttore; non è documentato che i SUN2000 espongano SunSpec né a quale base. Il modello 103 è tutto in sola lettura; l'unico punto RW del modello 1 (DA, indirizzo Modbus) non ha indirizzo fissato da documento o mappa (la mappa legge 40070:48 senza catena verificata).",
     "doubts": [
       "Non è documentato pubblicamente quali SUN2000 (o SmartLogger) espongano SunSpec, su quale base e con quale lunghezza del Common.",
       "Se l'apparato non implementa SunSpec, la lettura 40070:48 genera eccezione 02.",
-      "Per i SUN2000 sono pubbliche le «Solar Inverter Modbus Interface Definitions» con registri proprietari: è preferibile una mappa dedicata basata su quel documento."
+      "Per i SUN2000 sono pubbliche le «Solar Inverter Modbus Interface Definitions» con registri proprietari: è preferibile una mappa dedicata basata su quel documento.",
+      "[scritture] Per controllare un SUN2000 usare i registri proprietari 40120-40201 delle mappe huawei-default*."
     ]
   }
 }

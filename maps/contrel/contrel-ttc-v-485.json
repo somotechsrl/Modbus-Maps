@@ -6,22 +6,21 @@
   "model": "TTC-V-485",
   "description": "Trasformatore di corrente AC/DC TTC-V-485: corrente float32 (parola bassa per prima, confermata dall’esempio) e contatore Ah.",
   "status": "active",
-  "check": "contrel-id-check",
-  "modbus": {
-    "function": 3,
-    "registers": "0 36:2 47 49 52:2",
-    "source": "TTC-V-485 series AC/DC current transformer - Modbus communication protocol IM-IU v0.1, http://contrel.it/data/products/protocol/ModbusProtocolTTCV485IM-Uv0.1.pdf",
-    "decoder": {
-      "kind": "meter",
-      "model": "TTC-V-485",
-      "fields": [
-        {"name": "device_model", "regs": [0], "output": "device_model", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "current", "regs": [36, 37], "output": "current", "type": "float_badc", "factor": 1, "unit": "A"},
-        {"name": "diagnostic", "regs": [47], "output": "diagnostic", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "current_x100", "regs": [49], "output": "current_x100", "type": "signed", "factor": 0.01, "unit": "A"},
-        {"name": "ampere_hour_counter", "regs": [52, 53], "output": "ampere_hour_counter", "type": "float_badc", "factor": 1, "unit": "Ah"}
-      ]
-    }
+  "check": "contrel-ttc-v-485-check",
+  "source": "TTC-V-485 series AC/DC current transformer - Modbus communication protocol IM-IU v0.1, http://contrel.it/data/products/protocol/ModbusProtocolTTCV485IM-Uv0.1.pdf",
+  "reads": [
+    {"function": 3, "registers": "0 36:2 47 49 52:2"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "TTC-V-485",
+    "fields": [
+      {"name": "device_model", "regs": [0], "output": "device_model", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "current", "regs": [36, 37], "output": "current", "type": "float_badc", "factor": 1, "unit": "A"},
+      {"name": "diagnostic", "regs": [47], "output": "diagnostic", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "current_x100", "regs": [49], "output": "current_x100", "type": "signed", "factor": 0.01, "unit": "A"},
+      {"name": "ampere_hour_counter", "regs": [52, 53], "output": "ampere_hour_counter", "type": "float_badc", "factor": 1, "unit": "Ah"}
+    ]
   },
   "provenance": {
     "sources": [

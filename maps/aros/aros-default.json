@@ -7,41 +7,51 @@
   "description": "AROS Inverters",
   "status": "active",
   "check": "aros-default-check",
-  "modbus": {
-    "function": 3,
-    "registers": "1:112",
-    "source": "PVLogger legacy catalog",
-    "decoder": {
-      "kind": "inverter",
-      "model": "AROS Sirio",
-      "fields": [
-        {"name": "temperature", "regs": [10], "type": "signed", "factor": 0.1, "unit": "°C"},
-        {"name": "pv1_voltage", "regs": [11], "type": "unsigned", "factor": 0.1, "unit": "V"},
-        {"name": "pv2_voltage", "regs": [12], "type": "unsigned", "factor": 0.1, "unit": "V"},
-        {"name": "pv3_voltage", "regs": [13], "type": "unsigned", "factor": 0.1, "unit": "V"},
-        {"name": "pv1_current", "regs": [14], "type": "unsigned", "factor": 0.1, "unit": "A"},
-        {"name": "pv2_current", "regs": [15], "type": "unsigned", "factor": 0.1, "unit": "A"},
-        {"name": "pv3_current", "regs": [16], "type": "unsigned", "factor": 0.1, "unit": "A"},
-        {"name": "ac_current_l1", "regs": [17], "type": "unsigned", "factor": 0.1, "unit": "A"},
-        {"name": "ac_current_l2", "regs": [18], "type": "unsigned", "factor": 0.1, "unit": "A"},
-        {"name": "ac_current_l3", "regs": [19], "type": "unsigned", "factor": 0.1, "unit": "A"},
-        {"name": "ac_voltage_l1", "regs": [20], "type": "unsigned", "factor": 0.1, "unit": "V"},
-        {"name": "ac_voltage_l2", "regs": [21], "type": "unsigned", "factor": 0.1, "unit": "V"},
-        {"name": "ac_voltage_l3", "regs": [22], "type": "unsigned", "factor": 0.1, "unit": "V"},
-        {"name": "grid_frequency", "regs": [23], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
-        {"name": "active_power_l1", "regs": [24], "type": "unsigned", "factor": 10, "unit": "W"},
-        {"name": "active_power_l2", "regs": [25], "type": "unsigned", "factor": 10, "unit": "W"},
-        {"name": "active_power_l3", "regs": [26], "type": "unsigned", "factor": 10, "unit": "W"},
-        {"name": "energy_total", "regs": [30, 31], "type": "ulong", "factor": 0.1, "unit": "kWh"},
-        {"name": "operating_hours", "regs": [32, 33], "type": "ulong", "factor": 1, "unit": "h"},
-        {"name": "operating_mode", "regs": [34], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "energy_daily", "regs": [48, 49], "type": "ulong", "factor": 0.1, "unit": "kWh"},
-        {"name": "serial_number", "regs": [88, 89, 90, 91, 92, 93, 94, 95], "type": "string", "factor": 1, "unit": null},
-        {"name": "model_name", "regs": [96, 97, 98, 99, 100, 101, 102, 103], "type": "string", "factor": 1, "unit": null},
-        {"name": "firmware_version", "regs": [85, 86, 87], "type": "string", "factor": 1, "unit": null}
-      ]
-    }
+  "source": "PVLogger legacy catalog",
+  "reads": [
+    {"function": 3, "registers": "1:112"}
+  ],
+  "decoder": {
+    "kind": "inverter",
+    "model": "AROS Sirio",
+    "fields": [
+      {"name": "temperature", "regs": [10], "type": "signed", "factor": 0.1, "unit": "°C"},
+      {"name": "pv1_voltage", "regs": [11], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "pv2_voltage", "regs": [12], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "pv3_voltage", "regs": [13], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "pv1_current", "regs": [14], "type": "unsigned", "factor": 0.1, "unit": "A"},
+      {"name": "pv2_current", "regs": [15], "type": "unsigned", "factor": 0.1, "unit": "A"},
+      {"name": "pv3_current", "regs": [16], "type": "unsigned", "factor": 0.1, "unit": "A"},
+      {"name": "ac_current_l1", "regs": [17], "type": "unsigned", "factor": 0.1, "unit": "A"},
+      {"name": "ac_current_l2", "regs": [18], "type": "unsigned", "factor": 0.1, "unit": "A"},
+      {"name": "ac_current_l3", "regs": [19], "type": "unsigned", "factor": 0.1, "unit": "A"},
+      {"name": "ac_voltage_l1", "regs": [20], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "ac_voltage_l2", "regs": [21], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "ac_voltage_l3", "regs": [22], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "grid_frequency", "regs": [23], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+      {"name": "active_power_l1", "regs": [24], "type": "unsigned", "factor": 10, "unit": "W"},
+      {"name": "active_power_l2", "regs": [25], "type": "unsigned", "factor": 10, "unit": "W"},
+      {"name": "active_power_l3", "regs": [26], "type": "unsigned", "factor": 10, "unit": "W"},
+      {"name": "energy_total", "regs": [30, 31], "type": "ulong", "factor": 0.1, "unit": "kWh"},
+      {"name": "operating_hours", "regs": [32, 33], "type": "ulong", "factor": 1, "unit": "h"},
+      {"name": "operating_mode", "regs": [34], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "energy_daily", "regs": [48, 49], "type": "ulong", "factor": 0.1, "unit": "kWh"},
+      {"name": "serial_number", "regs": [88, 89, 90, 91, 92, 93, 94, 95], "type": "string", "factor": 1, "unit": null},
+      {"name": "model_name", "regs": [96, 97, 98, 99, 100, 101, 102, 103], "type": "string", "factor": 1, "unit": null},
+      {"name": "firmware_version", "regs": [85, 86, 87], "type": "string", "factor": 1, "unit": null}
+    ]
   },
+  "writes": [
+    {"name": "command_code", "function": 6, "regs": [112], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 40, "label": "azzera energia totale e ore totali"}, {"value": 50, "label": "applica impostazioni riduttore di potenza"}], "description": "Registro comandi Cmd_code: 40 azzera E-total e h-Total, 50 applica i parametri del riduttore di potenza; esito in Cmd_res (doc. reg. 113, «Command register map» pag. 32)"},
+    {"name": "power_reducer_mask", "function": 6, "regs": [140], "type": "unsigned", "factor": 1, "unit": null, "description": "Maschera di validità M1/M0 dei parametri 142-157 (bit0 = reg. 142 … bit5 = reg. 147) (doc. reg. 141, «Power reducer register map» pag. 33)"},
+    {"name": "active_power_reduction", "function": 6, "regs": [141], "type": "unsigned", "factor": 1, "unit": "%", "min": 0, "max": 100, "description": "Riduzione potenza P, 0-100% (doc. reg. 142, pag. 33)"},
+    {"name": "reactive_power_raw", "function": 6, "regs": [142], "type": "unsigned", "factor": 1, "unit": null, "min": 0, "max": 200, "description": "Generazione reattiva Q, codifica grezza 0..200: 0 = -100%, 100 = 0%, 200 = +100% (doc. reg. 143, pag. 33, nota 7)"},
+    {"name": "cos_phi_raw", "function": 6, "regs": [143], "type": "unsigned", "factor": 1, "unit": null, "min": 1, "max": 200, "description": "cos φ CP, codifica grezza 1..200: 1 = -0,99 … 199 = 0,99, 200 = 1,00; valido in [-0,99;-0,7]∪[0,7;1] (doc. reg. 144, pag. 33, nota 8)"},
+    {"name": "on_off_command", "function": 6, "regs": [144], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 1, "label": "spegni inverter"}, {"value": 2, "label": "accendi inverter"}], "description": "Comando CO di spegnimento/accensione inverter (doc. reg. 145, pag. 33)"},
+    {"name": "ramp_up", "function": 6, "regs": [145], "type": "unsigned", "factor": 1, "unit": "%", "min": 0, "max": 100, "description": "Gradiente di salita della potenza RU, 0-100% (doc. reg. 146, pag. 33)"},
+    {"name": "ramp_down", "function": 6, "regs": [146], "type": "unsigned", "factor": 1, "unit": "%", "min": 0, "max": 100, "description": "Gradiente di discesa della potenza RD, 0-100% (doc. reg. 147, pag. 33)"},
+    {"name": "battery_power_raw", "function": 6, "regs": [147], "type": "unsigned", "factor": 1, "unit": null, "min": 0, "max": 200, "description": "Potenza batteria BP, codifica grezza 0..200 (0 = -100%, 100 = 0%, 200 = +100%); solo Centr. 1.4.1, non EVO/EASY (doc. reg. 148, pag. 33)"}
+  ],
   "provenance": {
     "sources": [
       {
@@ -68,14 +78,17 @@
       }
     ],
     "verification": "documento",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.AROS (associazione: nome): 17 definizioni, 14 esprimibili come campi decoder, 14 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». Campi del decoder legacy coerenti con il documento (con PDU = numero − 1). Valore 0xFFFF = misura non disponibile.",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.AROS (associazione: nome): 17 definizioni, 14 esprimibili come campi decoder, 14 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». Campi del decoder legacy coerenti con il documento (con PDU = numero − 1). Valore 0xFFFF = misura non disponibile. Scritture (2026-12-16, da «AROS Solar Technology / Riello - NetMan 204 Solar, manuale d'uso 0MNPVESA52LUA (capitolo Modbus TCP/IP, mappe registri inverter)»): NetMan 204 Solar: scrittura con 0x06/0x10 limitata ai comandi del riduttore di potenza (tabella «Supported functions», pag. 29). Il documento numera i registri da 1; la mappa legge con PDU = numero − 1 (energia totale doc. 31-32 → 30-31): indirizzi qui = documento − 1. Procedura (pag. 33): scrivere i parametri 141-147 (doc.), poi 50 nel registro comandi 113 (doc.) e leggere l'esito in 117 (doc.); la scrittura di 113 può essere inibita (bit0 del reg. 8, risposta 0x8032). Escluso l'orologio 161-166 (doc., solo 0x10, non rileggibile).",
     "doubts": [
       "Offset 1-based dedotto dal decoder legacy: il manuale non lo dichiara esplicitamente.",
       "Il documento è il manuale della scheda NetMan 204 Solar (Modbus TCP); per la seriale RS485 diretta degli inverter Sirio si assume la stessa mappa.",
       "Copia del manuale del costruttore pubblicata su CDN di un rivenditore, non sul sito AROS/Riello.",
       "Tipo con segno della temperatura dedotto (il documento indica solo l'unità 0,1 °C); 0xFFFF indica misura non in uso.",
       "Le colonne di versione (Centr./Evo-Easy) indicano che alcuni registri esistono solo su certi modelli.",
-      "Proposta del cross-check, non applicata: Nessuna modifica necessaria se il dispositivo accetta il blocco unico; in caso di eccezione 02 dividere in 1:53 e 79:33 (escludendo l'intervallo non descritto e il registro di comando)."
+      "Proposta del cross-check, non applicata: Nessuna modifica necessaria se il dispositivo accetta il blocco unico; in caso di eccezione 02 dividere in 1:53 e 79:33 (escludendo l'intervallo non descritto e il registro di comando).",
+      "[scritture] Q, CP e BP usano codifiche con offset/non lineari non esprimibili con il solo fattore: esposti come valori grezzi.",
+      "[scritture] Il documento è una copia non ufficiale del manuale NetMan 204 (interfaccia di rete), non un protocollo nativo dell'inverter.",
+      "[scritture] Il manuale non dice se i parametri del riduttore siano conservati dopo lo spegnimento."
     ]
   }
 }

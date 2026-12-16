@@ -11,6 +11,8 @@
   nel pacchetto (vedi README). Le estensioni (decoder a layout) restano escluse.
 - Prima di ogni commit: `python3 -I tools/test_build.py` e `python3 -I tools/build.py --check`.
   Per una release: `python3 -I tools/build.py --release`, tag `vAAAA.MM.GG[.N]`, asset
-  `dist/manifest.json` e `dist/catalog.json`.
+  `dist/manifest.json`, `dist/catalog.json` (formato 1) e `dist/manifest-v2.json`,
+  `dist/catalog-v2.json` (formato 2: `reads`, `decoder`, `writes`). Il v1 non deve cambiare per
+  effetto del solo formato: confrontarne lo SHA-256 quando si tocca `tools/build.py`.
 - Non modificare da qui i progetti consumatori: i loro adeguamenti si fanno nei rispettivi
   repository. PVPortal è in produzione: nessun intervento senza richiesta esplicita.

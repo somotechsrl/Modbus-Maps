@@ -6,22 +6,21 @@
   "model": "SunXXTL",
   "description": "Ingecon SunXXTL Inverters",
   "status": "active",
-  "modbus": {
-    "function": 4,
-    "registers": "0:52",
-    "source": "PVLogger legacy catalog",
-    "decoder": {
-      "kind": "inverter",
-      "class_name": "Loader.ModBus.IngeconSunXXTL",
-      "model": "SunXXTL",
-      "fields": [
-        {"name": "Idc", "regs": [32], "output": "Idc", "type": "unsigned", "factor": 0.01, "unit": "A"},
-        {"name": "Pdc", "regs": [34], "output": "Pdc", "type": "signed", "factor": 10.0, "unit": "W"},
-        {"name": "Udc", "regs": [33], "output": "Udc", "type": "unsigned", "factor": 1.0, "unit": "V"},
-        {"name": "Fac", "regs": [27], "output": "Fac", "type": "unsigned", "factor": 0.01, "unit": "Hz"},
-        {"name": "Pac", "regs": [29], "output": "Pac", "type": "signed", "factor": 10.0, "unit": "W"}
-      ]
-    }
+  "source": "PVLogger legacy catalog",
+  "reads": [
+    {"function": 4, "registers": "0:52"}
+  ],
+  "decoder": {
+    "kind": "inverter",
+    "class_name": "Loader.ModBus.IngeconSunXXTL",
+    "model": "SunXXTL",
+    "fields": [
+      {"name": "Idc", "regs": [32], "output": "Idc", "type": "unsigned", "factor": 0.01, "unit": "A"},
+      {"name": "Pdc", "regs": [34], "output": "Pdc", "type": "signed", "factor": 10.0, "unit": "W"},
+      {"name": "Udc", "regs": [33], "output": "Udc", "type": "unsigned", "factor": 1.0, "unit": "V"},
+      {"name": "Fac", "regs": [27], "output": "Fac", "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+      {"name": "Pac", "regs": [29], "output": "Pac", "type": "signed", "factor": 10.0, "unit": "W"}
+    ]
   },
   "provenance": {
     "sources": [
@@ -43,7 +42,7 @@
     ],
     "documents": [],
     "verification": "non verificato",
-    "notes": "Testo «description» corretto: «Ingecon SunXXTL Invereters» → «Ingecon SunXXTL Inverters». Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.IngeconSunXXTL (associazione: nome): 6 definizioni, 6 esprimibili come campi decoder, 5 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Il produttore è Ingeteam (marchio INGECON); nessun documento pubblico trovato.",
+    "notes": "Testo «description» corretto: «Ingecon SunXXTL Invereters» → «Ingecon SunXXTL Inverters». Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.IngeconSunXXTL (associazione: nome): 6 definizioni, 6 esprimibili come campi decoder, 5 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Il produttore è Ingeteam (marchio INGECON); nessun documento pubblico trovato. Scritture (2026-12-16): nessuna documentata. Nessun documento: provenance.documents è vuoto (mappa ereditata dal catalogo legacy PVLogger). Nella cartella dei documenti ci sono due testi Ingeteam (AAA0030IMB03 «Unit commands specification» e ABH2010IMB02 «Input registers INGECON SUN STORAGE 1PLAY») non collegati a questa mappa: non usati.",
     "doubts": [
       "Probabile serie INGECON SUN Smart TL / Lite: nessuna mappa pubblica trovata (esistono solo copie non verificabili su siti di condivisione).",
       "Il campo temperatura del decoder legacy (71) non è coperto dal blocco 0:52.",

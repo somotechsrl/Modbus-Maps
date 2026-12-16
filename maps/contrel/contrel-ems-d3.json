@@ -7,37 +7,36 @@
   "description": "Analizzatore EMS-D3 (IM145.3): tensioni in decimi di volt, correnti, potenze ed energie.",
   "status": "active",
   "check": "contrel-ems-d3-check",
-  "modbus": {
-    "function": 3,
-    "registers": "4096:24 4134:2 4142:10 4158:6",
-    "source": "EMS-D3 power meter - Modbus communication protocol IM145.3-IU v0.1, http://contrel.it/data/products/protocol/ModbusProtocolEMSD3IM145.3-Uv0.1.pdf",
-    "decoder": {
-      "kind": "meter",
-      "model": "EMS-D3",
-      "fields": [
-        {"name": "voltage_system", "regs": [4096, 4097], "output": "voltage_system", "type": "ulong", "factor": 0.1, "unit": "V"},
-        {"name": "voltage_l1_n", "regs": [4098, 4099], "output": "voltage_l1_n", "type": "ulong", "factor": 0.1, "unit": "V"},
-        {"name": "voltage_l2_n", "regs": [4100, 4101], "output": "voltage_l2_n", "type": "ulong", "factor": 0.1, "unit": "V"},
-        {"name": "voltage_l3_n", "regs": [4102, 4103], "output": "voltage_l3_n", "type": "ulong", "factor": 0.1, "unit": "V"},
-        {"name": "voltage_l1_l2", "regs": [4104, 4105], "output": "voltage_l1_l2", "type": "ulong", "factor": 0.1, "unit": "V"},
-        {"name": "voltage_l2_l3", "regs": [4106, 4107], "output": "voltage_l2_l3", "type": "ulong", "factor": 0.1, "unit": "V"},
-        {"name": "voltage_l3_l1", "regs": [4108, 4109], "output": "voltage_l3_l1", "type": "ulong", "factor": 0.1, "unit": "V"},
-        {"name": "current_system", "regs": [4110, 4111], "output": "current_system", "type": "ulong", "factor": 0.001, "unit": "A"},
-        {"name": "current_l1", "regs": [4112, 4113], "output": "current_l1", "type": "ulong", "factor": 0.001, "unit": "A"},
-        {"name": "current_l2", "regs": [4114, 4115], "output": "current_l2", "type": "ulong", "factor": 0.001, "unit": "A"},
-        {"name": "current_l3", "regs": [4116, 4117], "output": "current_l3", "type": "ulong", "factor": 0.001, "unit": "A"},
-        {"name": "power_factor_system", "regs": [4118, 4119], "output": "power_factor_system", "type": "slong", "factor": 1, "unit": null},
-        {"name": "apparent_power_system", "regs": [4134, 4135], "output": "apparent_power_system", "type": "ulong", "factor": 1, "unit": "VA"},
-        {"name": "active_power_system", "regs": [4142, 4143], "output": "active_power_system", "type": "slong", "factor": 1, "unit": "W"},
-        {"name": "active_power_l1", "regs": [4144, 4145], "output": "active_power_l1", "type": "slong", "factor": 1, "unit": "W"},
-        {"name": "active_power_l2", "regs": [4146, 4147], "output": "active_power_l2", "type": "slong", "factor": 1, "unit": "W"},
-        {"name": "active_power_l3", "regs": [4148, 4149], "output": "active_power_l3", "type": "slong", "factor": 1, "unit": "W"},
-        {"name": "reactive_power_system", "regs": [4150, 4151], "output": "reactive_power_system", "type": "slong", "factor": 1, "unit": "var"},
-        {"name": "frequency", "regs": [4158, 4159], "output": "frequency", "type": "ulong", "factor": 0.001, "unit": "Hz"},
-        {"name": "neutral_current", "regs": [4160, 4161], "output": "neutral_current", "type": "ulong", "factor": 0.001, "unit": "A"},
-        {"name": "temperature", "regs": [4162, 4163], "output": "temperature", "type": "ulong", "factor": 1, "unit": "°C"}
-      ]
-    }
+  "source": "EMS-D3 power meter - Modbus communication protocol IM145.3-IU v0.1, http://contrel.it/data/products/protocol/ModbusProtocolEMSD3IM145.3-Uv0.1.pdf",
+  "reads": [
+    {"function": 3, "registers": "4096:24 4134:2 4142:10 4158:6"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "EMS-D3",
+    "fields": [
+      {"name": "voltage_system", "regs": [4096, 4097], "output": "voltage_system", "type": "ulong", "factor": 0.1, "unit": "V"},
+      {"name": "voltage_l1_n", "regs": [4098, 4099], "output": "voltage_l1_n", "type": "ulong", "factor": 0.1, "unit": "V"},
+      {"name": "voltage_l2_n", "regs": [4100, 4101], "output": "voltage_l2_n", "type": "ulong", "factor": 0.1, "unit": "V"},
+      {"name": "voltage_l3_n", "regs": [4102, 4103], "output": "voltage_l3_n", "type": "ulong", "factor": 0.1, "unit": "V"},
+      {"name": "voltage_l1_l2", "regs": [4104, 4105], "output": "voltage_l1_l2", "type": "ulong", "factor": 0.1, "unit": "V"},
+      {"name": "voltage_l2_l3", "regs": [4106, 4107], "output": "voltage_l2_l3", "type": "ulong", "factor": 0.1, "unit": "V"},
+      {"name": "voltage_l3_l1", "regs": [4108, 4109], "output": "voltage_l3_l1", "type": "ulong", "factor": 0.1, "unit": "V"},
+      {"name": "current_system", "regs": [4110, 4111], "output": "current_system", "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "current_l1", "regs": [4112, 4113], "output": "current_l1", "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "current_l2", "regs": [4114, 4115], "output": "current_l2", "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "current_l3", "regs": [4116, 4117], "output": "current_l3", "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "power_factor_system", "regs": [4118, 4119], "output": "power_factor_system", "type": "slong", "factor": 1, "unit": null},
+      {"name": "apparent_power_system", "regs": [4134, 4135], "output": "apparent_power_system", "type": "ulong", "factor": 1, "unit": "VA"},
+      {"name": "active_power_system", "regs": [4142, 4143], "output": "active_power_system", "type": "slong", "factor": 1, "unit": "W"},
+      {"name": "active_power_l1", "regs": [4144, 4145], "output": "active_power_l1", "type": "slong", "factor": 1, "unit": "W"},
+      {"name": "active_power_l2", "regs": [4146, 4147], "output": "active_power_l2", "type": "slong", "factor": 1, "unit": "W"},
+      {"name": "active_power_l3", "regs": [4148, 4149], "output": "active_power_l3", "type": "slong", "factor": 1, "unit": "W"},
+      {"name": "reactive_power_system", "regs": [4150, 4151], "output": "reactive_power_system", "type": "slong", "factor": 1, "unit": "var"},
+      {"name": "frequency", "regs": [4158, 4159], "output": "frequency", "type": "ulong", "factor": 0.001, "unit": "Hz"},
+      {"name": "neutral_current", "regs": [4160, 4161], "output": "neutral_current", "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "temperature", "regs": [4162, 4163], "output": "temperature", "type": "ulong", "factor": 1, "unit": "°C"}
+    ]
   },
   "provenance": {
     "sources": [

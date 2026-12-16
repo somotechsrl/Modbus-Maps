@@ -6,32 +6,41 @@
   "model": "Countis",
   "description": "Socomec Countis Energy Meter",
   "status": "active",
-  "modbus": {
-    "function": 3,
-    "registers": "50512:62 50768:65",
-    "source": "https://media.socomec.com/files/live/sites/extranet/files/openLibrary/llmlbo/Communication_table/Cross/COUNTIS-P-COM-tables_/COUNTIS-P34-COM-tables_COMMUNICATION-TABLE_2025-12-11-17-08-52_English_PLURI.html",
-    "decoder": {
-      "kind": "meter",
-      "model": "Countis",
-      "fields": [
-        {"name": "hour_meter", "regs": [50512, 50513], "type": "ulong", "factor": 0.01, "unit": "h"},
-        {"name": "voltage_l1_l2", "regs": [50514, 50515], "type": "ulong", "factor": 0.01, "unit": "V"},
-        {"name": "voltage_l2_l3", "regs": [50516, 50517], "type": "ulong", "factor": 0.01, "unit": "V"},
-        {"name": "voltage_l3_l1", "regs": [50518, 50519], "type": "ulong", "factor": 0.01, "unit": "V"},
-        {"name": "voltage_l1_n", "regs": [50520, 50521], "type": "ulong", "factor": 0.01, "unit": "V"},
-        {"name": "voltage_l2_n", "regs": [50522, 50523], "type": "ulong", "factor": 0.01, "unit": "V"},
-        {"name": "voltage_l3_n", "regs": [50524, 50525], "type": "ulong", "factor": 0.01, "unit": "V"},
-        {"name": "frequency", "regs": [50526, 50527], "type": "ulong", "factor": 0.01, "unit": "Hz"},
-        {"name": "current_l1", "regs": [50528, 50529], "type": "ulong", "factor": 0.001, "unit": "A"},
-        {"name": "current_l2", "regs": [50530, 50531], "type": "ulong", "factor": 0.001, "unit": "A"},
-        {"name": "current_l3", "regs": [50532, 50533], "type": "ulong", "factor": 0.001, "unit": "A"},
-        {"name": "active_power", "regs": [50536, 50537], "type": "long", "factor": 10, "unit": "W"},
-        {"name": "reactive_power", "regs": [50538, 50539], "type": "long", "factor": 10, "unit": "var"},
-        {"name": "apparent_power", "regs": [50540, 50541], "type": "ulong", "factor": 10, "unit": "VA"},
-        {"name": "power_factor", "regs": [50542, 50543], "type": "long", "factor": 0.001, "unit": null}
-      ]
-    }
+  "source": "https://media.socomec.com/files/live/sites/extranet/files/openLibrary/llmlbo/Communication_table/Cross/COUNTIS-P-COM-tables_/COUNTIS-P34-COM-tables_COMMUNICATION-TABLE_2025-12-11-17-08-52_English_PLURI.html",
+  "reads": [
+    {"function": 3, "registers": "50512:62 50768:65"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "Countis",
+    "fields": [
+      {"name": "hour_meter", "regs": [50512, 50513], "type": "ulong", "factor": 0.01, "unit": "h"},
+      {"name": "voltage_l1_l2", "regs": [50514, 50515], "type": "ulong", "factor": 0.01, "unit": "V"},
+      {"name": "voltage_l2_l3", "regs": [50516, 50517], "type": "ulong", "factor": 0.01, "unit": "V"},
+      {"name": "voltage_l3_l1", "regs": [50518, 50519], "type": "ulong", "factor": 0.01, "unit": "V"},
+      {"name": "voltage_l1_n", "regs": [50520, 50521], "type": "ulong", "factor": 0.01, "unit": "V"},
+      {"name": "voltage_l2_n", "regs": [50522, 50523], "type": "ulong", "factor": 0.01, "unit": "V"},
+      {"name": "voltage_l3_n", "regs": [50524, 50525], "type": "ulong", "factor": 0.01, "unit": "V"},
+      {"name": "frequency", "regs": [50526, 50527], "type": "ulong", "factor": 0.01, "unit": "Hz"},
+      {"name": "current_l1", "regs": [50528, 50529], "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "current_l2", "regs": [50530, 50531], "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "current_l3", "regs": [50532, 50533], "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "active_power", "regs": [50536, 50537], "type": "long", "factor": 10, "unit": "W"},
+      {"name": "reactive_power", "regs": [50538, 50539], "type": "long", "factor": 10, "unit": "var"},
+      {"name": "apparent_power", "regs": [50540, 50541], "type": "ulong", "factor": 10, "unit": "VA"},
+      {"name": "power_factor", "regs": [50542, 50543], "type": "long", "factor": 0.001, "unit": null}
+    ]
   },
+  "writes": [
+    {"name": "reset_counters", "function": 6, "regs": [1024], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 1, "label": "Max 4I"}, {"value": 2, "label": "Max P+, Q+, S"}, {"value": 128, "label": "kWh+"}, {"value": 256, "label": "kvarh+"}, {"value": 4096, "label": "tutti i parametri"}], "description": "Azzeramento massimi/contatori; valori combinabili in OR (tabella OEM pag. 8/10, reg. 1024 = 0x400)"},
+    {"name": "current_average_period", "function": 6, "regs": [36356], "type": "unsigned", "factor": 1, "unit": "s", "values": [{"value": 2, "label": "2 s"}, {"value": 10, "label": "10 s"}, {"value": 300, "label": "5 min"}, {"value": 480, "label": "8 min"}, {"value": 600, "label": "10 min"}, {"value": 900, "label": "15 min"}, {"value": 1200, "label": "20 min"}, {"value": 1800, "label": "30 min"}, {"value": 3600, "label": "60 min"}], "description": "Sincronizzazione media/max correnti (tabella OEM pag. 8/10, reg. 0x8E04)"},
+    {"name": "power_average_period", "function": 6, "regs": [36357], "type": "unsigned", "factor": 1, "unit": "s", "values": [{"value": 10, "label": "10 s"}, {"value": 300, "label": "5 min"}, {"value": 480, "label": "8 min"}, {"value": 600, "label": "10 min"}, {"value": 900, "label": "15 min"}, {"value": 1200, "label": "20 min"}, {"value": 1800, "label": "30 min"}, {"value": 3600, "label": "60 min"}], "description": "Sincronizzazione media/max P/Q/S (tabella OEM pag. 8/10, reg. 0x8E05)"},
+    {"name": "relay_state", "function": 6, "regs": [36368], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 0, "label": "aperto"}, {"value": 1, "label": "chiuso"}], "description": "Stato relè/uscita (tabella OEM pag. 9/10, reg. 0x8E10)"},
+    {"name": "network_type", "function": 6, "regs": [57344], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 0, "label": "1BL"}, {"value": 1, "label": "2BL"}, {"value": 2, "label": "3BL"}, {"value": 3, "label": "3NBL"}, {"value": 4, "label": "4BL"}, {"value": 5, "label": "4NBL"}], "description": "Tipo di rete/inserzione; richiede conferma 0xA1 su 0xE200 (tabella OEM pag. 9/10, reg. 0xE000)"},
+    {"name": "ct_secondary", "function": 6, "regs": [57345], "type": "unsigned", "factor": 1, "unit": "A", "values": [{"value": 1, "label": "1 A"}, {"value": 5, "label": "5 A"}], "description": "Secondario TA; richiede conferma 0xA1 su 0xE200 (tabella OEM pag. 9/10, reg. 0xE001)"},
+    {"name": "ct_primary", "function": 6, "regs": [57346], "type": "unsigned", "factor": 1, "unit": "A", "description": "Primario TA; richiede conferma 0xA1 su 0xE200 (tabella OEM pag. 9/10, reg. 0xE002)"},
+    {"name": "system_action", "function": 6, "regs": [57856], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 161, "label": "0xA1 memorizza la configurazione"}, {"value": 178, "label": "0xB2 riavvio del prodotto"}], "description": "Azione di sistema: memorizzazione configurazione e riavvio (procedura NOTE 4, tabella OEM pag. 9-10/10, reg. 0xE200)"}
+  ],
   "provenance": {
     "sources": [
       {
@@ -68,8 +77,13 @@
       "Nella tabella OEM ΣS è indicata «signed long»; nelle tabelle Socomec di solito è U32: da verificare.",
       "Lunghezza del blocco 50768:65 non confermata dal documento.",
       "Proposta del cross-check, non applicata: Nessuna modifica certa. Verificare sulla tabella del modello installato la fine del blocco C650 (50768:65) ed eventualmente ridurlo alle sole energie documentate.",
-      "Decoder aggiunto il 2026-12-16 dalla tabella OEM BTicino con la stessa disposizione Socomec (copia non ufficiale), perché la tabella Socomec ufficiale non era scaricabile: confrontare con la tabella del modello installato."
+      "Decoder aggiunto il 2026-12-16 dalla tabella OEM BTicino con la stessa disposizione Socomec (copia non ufficiale), perché la tabella Socomec ufficiale non era scaricabile: confrontare con la tabella del modello installato.",
+      "[scritture] Tabella OEM non ufficiale di un prodotto derivato: le scritture vanno confermate sulla tabella COUNTIS del modello installato prima dell'uso.",
+      "[scritture] La famiglia Countis comprende modelli con tabelle diverse; reset e setup potrebbero non esistere o essere a indirizzi diversi.",
+      "[scritture] Esistono due gruppi con tipo rete e TA (0x8E00 «Table setup» e 0xE000 «Network Settings»): non è chiaro quale sia operativo.",
+      "[scritture] Range del primario TA non indicato.",
+      "[scritture] relay_state presumibilmente scrivibile solo se l'uscita è assegnata a «Command» (0x8E06 = 3): deduzione."
     ],
-    "notes": "Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». Il documento ufficiale indicato nella mappa non è leggibile da qui; i dati di verifica provengono da una tabella OEM con la stessa struttura e dagli estratti della tabella COUNTIS P44. Decoder proposto solo come bozza da confermare."
+    "notes": "Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». Il documento ufficiale indicato nella mappa non è leggibile da qui; i dati di verifica provengono da una tabella OEM con la stessa struttura e dagli estratti della tabella COUNTIS P44. Decoder proposto solo come bozza da confermare. Scritture (2026-12-16, da «BTicino F3N200 PM Multifunction meter – Modbus table v1.01 (tabella OEM con la stessa struttura Socomec C550/C650) (copia pubblica non ufficiale)»): Le tabelle Socomec ufficiali (COUNTIS P34/P44 HTML) non sono leggibili (pagina anti-bot): usata l'unica tabella in provenance leggibile, OEM BTicino F3N200. Indirizzi presi dalla colonna «Register Address (Dec)», a base zero, coerente con la mappa (C550 = 50512). Funzioni dichiarate 6,16 per i parametri e solo 6 per 0xE200. Procedura NOTE 4: scrivere la configurazione, confermare con 0xA1 in 0xE200, poi riavviare con 0xB2. Non inclusi: duplicati del blocco «Table setup» 0x8E00-0x8E02 (tipo rete, TA) a favore di «Network Settings» 0xE000-0xE002 collegati alla procedura di memorizzazione; uscita impulsi, contaore e allarmi 0x8E06-0x8E0F."
   }
 }

@@ -6,34 +6,33 @@
   "model": "ST21625",
   "description": "Kernel ST2 1625 Stringbox",
   "status": "active",
-  "modbus": {
-    "function": 3,
-    "registers": "1:16 40:2",
-    "source": "PVLogger legacy catalog",
-    "decoder": {
-      "kind": "meter",
-      "class_name": "Loader.ModBus.KernelST21625",
-      "model": "ST21625",
-      "fields": [
-        {"name": "Udc", "regs": [40], "output": "Udc", "type": "unsigned", "factor": 1.0, "unit": "V"},
-        {"name": "Idc_1", "regs": [1], "output": "Idc_1", "type": "unsigned", "factor": 0.001, "unit": "A"},
-        {"name": "Idc_2", "regs": [2], "output": "Idc_2", "type": "unsigned", "factor": 0.001, "unit": "A"},
-        {"name": "Idc_3", "regs": [3], "output": "Idc_3", "type": "unsigned", "factor": 0.001, "unit": "A"},
-        {"name": "Idc_4", "regs": [4], "output": "Idc_4", "type": "unsigned", "factor": 0.001, "unit": "A"},
-        {"name": "Idc_5", "regs": [5], "output": "Idc_5", "type": "unsigned", "factor": 0.001, "unit": "A"},
-        {"name": "Idc_6", "regs": [6], "output": "Idc_6", "type": "unsigned", "factor": 0.001, "unit": "A"},
-        {"name": "Idc_7", "regs": [7], "output": "Idc_7", "type": "unsigned", "factor": 0.001, "unit": "A"},
-        {"name": "Idc_8", "regs": [8], "output": "Idc_8", "type": "unsigned", "factor": 0.001, "unit": "A"},
-        {"name": "Idc_9", "regs": [9], "output": "Idc_9", "type": "unsigned", "factor": 0.001, "unit": "A"},
-        {"name": "Idc_10", "regs": [10], "output": "Idc_10", "type": "unsigned", "factor": 0.001, "unit": "A"},
-        {"name": "Idc_11", "regs": [11], "output": "Idc_11", "type": "unsigned", "factor": 0.001, "unit": "A"},
-        {"name": "Idc_12", "regs": [12], "output": "Idc_12", "type": "unsigned", "factor": 0.001, "unit": "A"},
-        {"name": "Idc_13", "regs": [13], "output": "Idc_13", "type": "unsigned", "factor": 0.001, "unit": "A"},
-        {"name": "Idc_14", "regs": [14], "output": "Idc_14", "type": "unsigned", "factor": 0.001, "unit": "A"},
-        {"name": "Idc_15", "regs": [15], "output": "Idc_15", "type": "unsigned", "factor": 0.001, "unit": "A"},
-        {"name": "Idc_16", "regs": [16], "output": "Idc_16", "type": "unsigned", "factor": 0.001, "unit": "A"}
-      ]
-    }
+  "source": "PVLogger legacy catalog",
+  "reads": [
+    {"function": 3, "registers": "1:16 40:2"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "class_name": "Loader.ModBus.KernelST21625",
+    "model": "ST21625",
+    "fields": [
+      {"name": "Udc", "regs": [40], "output": "Udc", "type": "unsigned", "factor": 1.0, "unit": "V"},
+      {"name": "Idc_1", "regs": [1], "output": "Idc_1", "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "Idc_2", "regs": [2], "output": "Idc_2", "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "Idc_3", "regs": [3], "output": "Idc_3", "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "Idc_4", "regs": [4], "output": "Idc_4", "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "Idc_5", "regs": [5], "output": "Idc_5", "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "Idc_6", "regs": [6], "output": "Idc_6", "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "Idc_7", "regs": [7], "output": "Idc_7", "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "Idc_8", "regs": [8], "output": "Idc_8", "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "Idc_9", "regs": [9], "output": "Idc_9", "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "Idc_10", "regs": [10], "output": "Idc_10", "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "Idc_11", "regs": [11], "output": "Idc_11", "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "Idc_12", "regs": [12], "output": "Idc_12", "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "Idc_13", "regs": [13], "output": "Idc_13", "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "Idc_14", "regs": [14], "output": "Idc_14", "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "Idc_15", "regs": [15], "output": "Idc_15", "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "Idc_16", "regs": [16], "output": "Idc_16", "type": "unsigned", "factor": 0.001, "unit": "A"}
+    ]
   },
   "provenance": {
     "sources": [
@@ -61,7 +60,7 @@
       }
     ],
     "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.KernelST21625 (associazione: nome): 18 definizioni, 18 esprimibili come campi decoder, 17 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Documentazione pubblica disponibile solo per l'elenco modelli ST0HS/ST0N nel manuale Solar-Log, senza registri.",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.KernelST21625 (associazione: nome): 18 definizioni, 18 esprimibili come campi decoder, 17 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Documentazione pubblica disponibile solo per l'elenco modelli ST0HS/ST0N nel manuale Solar-Log, senza registri. Scritture (2026-12-16): nessuna documentata. Il documento collegato non contiene alcuna tabella di registri Modbus: nessuna scrittura documentata.",
     "doubts": [
       "Nessuna tabella registri pubblica per Kernel ST2 1625 (forse affine alla serie ST0HS 1625, non verificabile).",
       "Incoerenza interna: PVPortal legge la temperatura dal registro 44, non coperto dal blocco 40:2.",

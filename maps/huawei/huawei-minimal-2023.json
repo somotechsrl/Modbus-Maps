@@ -7,32 +7,52 @@
   "description": "Profilo minimo Huawei 2023: potenza DC e AC dell'inverter e contatore collegato all'inverter (registri 37100–37122)",
   "status": "active",
   "check": "huawei-sun2000-check",
-  "modbus": {
-    "function": 3,
-    "registers": "32064:2 32080:2 37100:23",
-    "source": "https://support.huawei.com/enterprise/en/doc/EDOC1100480329",
-    "decoder": {
-      "kind": "inverter",
-      "model": "SUN2000",
-      "fields": [
-        {"name": "dc_input_power", "regs": [32064, 32065], "type": "long", "factor": 1, "unit": "W"},
-        {"name": "active_power", "regs": [32080, 32081], "type": "long", "factor": 1, "unit": "W"},
-        {"name": "meter_status", "regs": [37100], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "meter_voltage_a", "regs": [37101, 37102], "type": "long", "factor": 0.1, "unit": "V"},
-        {"name": "meter_voltage_b", "regs": [37103, 37104], "type": "long", "factor": 0.1, "unit": "V"},
-        {"name": "meter_voltage_c", "regs": [37105, 37106], "type": "long", "factor": 0.1, "unit": "V"},
-        {"name": "meter_current_a", "regs": [37107, 37108], "type": "long", "factor": 0.01, "unit": "A"},
-        {"name": "meter_current_b", "regs": [37109, 37110], "type": "long", "factor": 0.01, "unit": "A"},
-        {"name": "meter_current_c", "regs": [37111, 37112], "type": "long", "factor": 0.01, "unit": "A"},
-        {"name": "meter_active_power", "regs": [37113, 37114], "type": "long", "factor": 1, "unit": "W"},
-        {"name": "meter_reactive_power", "regs": [37115, 37116], "type": "long", "factor": 1, "unit": "var"},
-        {"name": "meter_power_factor", "regs": [37117], "type": "signed", "factor": 0.001, "unit": null},
-        {"name": "meter_frequency", "regs": [37118], "type": "signed", "factor": 0.01, "unit": "Hz"},
-        {"name": "meter_positive_active_energy", "regs": [37119, 37120], "type": "long", "factor": 0.01, "unit": "kWh"},
-        {"name": "meter_reverse_active_energy", "regs": [37121, 37122], "type": "long", "factor": 0.01, "unit": "kWh"}
-      ]
-    }
+  "source": "https://support.huawei.com/enterprise/en/doc/EDOC1100480329",
+  "reads": [
+    {"function": 3, "registers": "32064:2 32080:2 37100:23"}
+  ],
+  "decoder": {
+    "kind": "inverter",
+    "model": "SUN2000",
+    "fields": [
+      {"name": "dc_input_power", "regs": [32064, 32065], "type": "long", "factor": 1, "unit": "W"},
+      {"name": "active_power", "regs": [32080, 32081], "type": "long", "factor": 1, "unit": "W"},
+      {"name": "meter_status", "regs": [37100], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "meter_voltage_a", "regs": [37101, 37102], "type": "long", "factor": 0.1, "unit": "V"},
+      {"name": "meter_voltage_b", "regs": [37103, 37104], "type": "long", "factor": 0.1, "unit": "V"},
+      {"name": "meter_voltage_c", "regs": [37105, 37106], "type": "long", "factor": 0.1, "unit": "V"},
+      {"name": "meter_current_a", "regs": [37107, 37108], "type": "long", "factor": 0.01, "unit": "A"},
+      {"name": "meter_current_b", "regs": [37109, 37110], "type": "long", "factor": 0.01, "unit": "A"},
+      {"name": "meter_current_c", "regs": [37111, 37112], "type": "long", "factor": 0.01, "unit": "A"},
+      {"name": "meter_active_power", "regs": [37113, 37114], "type": "long", "factor": 1, "unit": "W"},
+      {"name": "meter_reactive_power", "regs": [37115, 37116], "type": "long", "factor": 1, "unit": "var"},
+      {"name": "meter_power_factor", "regs": [37117], "type": "signed", "factor": 0.001, "unit": null},
+      {"name": "meter_frequency", "regs": [37118], "type": "signed", "factor": 0.01, "unit": "Hz"},
+      {"name": "meter_positive_active_energy", "regs": [37119, 37120], "type": "long", "factor": 0.01, "unit": "kWh"},
+      {"name": "meter_reverse_active_energy", "regs": [37121, 37122], "type": "long", "factor": 0.01, "unit": "kWh"}
+    ]
   },
+  "writes": [
+    {"name": "system_time", "function": 16, "regs": [40000, 40001], "type": "ulong", "factor": 1, "unit": "s", "min": 946684800, "max": 3155759999, "description": "Ora di sistema in secondi epoch, ora locale (doc. Issue 05 pag. 24, tab. 3-1, n. 89)"},
+    {"name": "qu_curve_mode", "function": 6, "regs": [40037], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 0, "label": "senza isteresi"}, {"value": 1, "label": "con isteresi"}], "description": "Modo curva Q-U: isteresi sì/no; solo alcuni modelli/codici di rete (doc. Issue 05 pag. 24, tab. 3-1)"},
+    {"name": "qu_dispatch_trigger_power", "function": 6, "regs": [40038], "type": "unsigned", "factor": 1, "unit": "%", "min": 0, "max": 100, "description": "Potenza di attivazione della curva Q-U in %; solo alcuni modelli (doc. Issue 05 pag. 24, tab. 3-1)"},
+    {"name": "active_power_limit_fixed_kw", "function": 6, "regs": [40120], "type": "unsigned", "factor": 0.1, "unit": "kW", "min": 0, "description": "Limite fisso di potenza attiva, 0..Pmax (doc. Issue 05 pag. 24, tab. 3-1)"},
+    {"name": "power_factor_setpoint", "function": 6, "regs": [40122], "type": "signed", "factor": 0.001, "unit": null, "min": -1, "max": 1, "description": "Compensazione reattiva come fattore di potenza; ammessi (-1,-0,8] e [0,8,1] (doc. Issue 05 pag. 24, tab. 3-1)"},
+    {"name": "reactive_power_q_s", "function": 6, "regs": [40123], "type": "signed", "factor": 0.001, "unit": null, "min": -1, "max": 1, "description": "Compensazione reattiva come rapporto Q/Smax, convertito in Q fisso (doc. Issue 05 pag. 24, tab. 3-1)"},
+    {"name": "active_power_limit_pct", "function": 6, "regs": [40125], "type": "unsigned", "factor": 0.1, "unit": "%", "min": 0, "max": 100, "description": "Riduzione potenza attiva in % (risoluzione 0,1%) (doc. Issue 05 pag. 24, tab. 3-1)"},
+    {"name": "active_power_limit_fixed_w", "function": 16, "regs": [40126, 40127], "type": "ulong", "factor": 1, "unit": "W", "min": 0, "description": "Limite fisso di potenza attiva in W, 0..Pmax (doc. Issue 05 pag. 25, tab. 3-1)"},
+    {"name": "reactive_power_night_kvar", "function": 16, "regs": [40129, 40130], "type": "long", "factor": 0.001, "unit": "kvar", "description": "Compensazione reattiva notturna, -Qmax..Qmax (doc. Issue 05 pag. 25, tab. 3-1)"},
+    {"name": "reactive_power_adjust_time", "function": 6, "regs": [40196], "type": "unsigned", "factor": 1, "unit": "s", "min": 1, "max": 120, "description": "Tempo di regolazione della potenza reattiva, predefinito 10 s (doc. Issue 05 pag. 25, tab. 3-1)"},
+    {"name": "qu_exit_power_pct", "function": 6, "regs": [40198], "type": "unsigned", "factor": 1, "unit": "%", "min": 0, "max": 100, "description": "Potenza in % per uscita dalla regolazione Q-U; solo alcuni modelli (doc. Issue 05 pag. 25, tab. 3-1)"},
+    {"name": "startup", "function": 6, "regs": [40200], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 0, "label": "avvio (valore dell'esempio)"}], "description": "Comando di avvio (WO); l'esempio della sezione 6.3.4 (n. 4) scrive 0 con funzione 0x06 (doc. Issue 05 pag. 25, tab. 3-1, esempio pag. 112-113)"},
+    {"name": "shutdown", "function": 6, "regs": [40201], "type": "unsigned", "factor": 1, "unit": null, "description": "Comando di arresto (WO); valore da scrivere non specificato (doc. Issue 05 pag. 25, tab. 3-1)"},
+    {"name": "reactive_power_gradient", "function": 16, "regs": [42015, 42016], "type": "ulong", "factor": 0.001, "unit": "%/s", "min": 0.1, "max": 1000, "description": "Gradiente di variazione della potenza reattiva (doc. Issue 05 pag. 26, tab. 3-1)"},
+    {"name": "active_power_gradient", "function": 16, "regs": [42017, 42018], "type": "ulong", "factor": 0.001, "unit": "%/s", "min": 0.1, "max": 1000, "description": "Gradiente di variazione della potenza attiva (doc. Issue 05 pag. 26, tab. 3-1)"},
+    {"name": "schedule_valid_duration", "function": 16, "regs": [42019, 42020], "type": "ulong", "factor": 1, "unit": "s", "min": 0, "max": 86400, "description": "Durata di validità dei comandi di regolazione; 0 = permanente (doc. Issue 05 pag. 26, tab. 3-1)"},
+    {"name": "failsafe_active_power_limit", "function": 16, "regs": [42405, 42406], "type": "long", "factor": 0.001, "unit": "kW", "min": 0, "description": "Limite di potenza attiva in failsafe, alta precisione, 0..Pmax (doc. Issue 05 pag. 26, tab. 3-1)"},
+    {"name": "time_zone", "function": 6, "regs": [43006], "type": "signed", "factor": 1, "unit": "min", "min": -720, "max": 840, "description": "Fuso orario in minuti (doc. Issue 05 pag. 26, tab. 3-1)"},
+    {"name": "fast_power_scheduling", "function": 6, "regs": [45086], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 0, "label": "disabilitata"}, {"value": 1, "label": "abilitata"}], "description": "Abilitazione della regolazione rapida della potenza (doc. Issue 05 pag. 26, tab. 3-1)"}
+  ],
   "provenance": {
     "sources": [
       {
@@ -63,11 +83,14 @@
       }
     ],
     "verification": "documento",
-    "notes": "Chiavi del catalogo NoWireOS-U non previste dal pacchetto e non riportate: publish_as='huawei-default-2023'. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». La descrizione cita solo potenza DC e potenza AC, ma il blocco 37100:23 legge l'intero contatore collegato all'inverter (tensioni, correnti, potenze, frequenza, energie bidirezionali).",
+    "notes": "Chiavi del catalogo NoWireOS-U non previste dal pacchetto e non riportate: publish_as='huawei-default-2023'. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». La descrizione cita solo potenza DC e potenza AC, ma il blocco 37100:23 legge l'intero contatore collegato all'inverter (tensioni, correnti, potenze, frequenza, energie bidirezionali). Scritture (2026-12-16, da «Huawei Solar Inverter Modbus Interface Definitions, Issue 05 (2023-02-16) (copia pubblica non ufficiale)»): Indirizzi del documento = indirizzi PDU a base zero, come nella mappa (es. SN 30015, 32000 letti dalla mappa coincidono col documento). Funzioni ammesse dal documento: 0x06 e 0x10 (par. 6.3.1); i valori a 32 bit (U32/I32, big-endian, parola alta per prima) si scrivono con 0x10. factor = 1/gain del documento, unità del documento (kW, kvar). Esclusi deliberatamente: curve MLD 40133/40154/40175 (struttura di 21 registri descritta in 5.2, non esprimibile con un tipo semplice), codice di rete 42000 (parametro normativo di protezione), TLS 43098 e WLAN 45052 (rete/sicurezza), registri batteria/accumulo e controllo carica-scarica (47000-47755, 47589, 47674-47677, 47954-47956), EMMA 48020, Backup Box 48089-48090: la mappa è di sola telemetria inverter senza accumulo. Il documento non indica se i parametri vengano salvati in memoria non volatile: 'persistent' omesso. Stesso documento e stesse scritture di huawei-default-2023 (stessa generazione di inverter; la mappa elenca Issue 05 e Issue 02: scelto Issue 05, coerente col nome «2023»). I registri del contatore 37100-37122 sono di sola lettura.",
     "doubts": [
       "Documento ufficiale EDOC1100480329 non scaricabile automaticamente: verifica su copie pubbliche (forum) dei documenti Huawei Issue 05 e Issue 02, concordi.",
       "Segni ed energie: secondo il documento, la potenza positiva indica immissione in rete; «positive active electricity» (37119) è l'energia immessa dall'inverter in rete e «reverse» (37121) quella prelevata dalla rete. I nomi dei campi di output vanno scelti con attenzione.",
-      "Il documento non dice cosa restituiscano i registri 37100–37122 se nessun contatore è collegato (attesi stato 0 e valori nulli, da verificare)."
+      "Il documento non dice cosa restituiscano i registri 37100–37122 se nessun contatore è collegato (attesi stato 0 e valori nulli, da verificare).",
+      "[scritture] La mappa elenca anche Issue 02 (2021): le scritture comuni hanno gli stessi indirizzi, ma 42405 e 45086 esistono solo in Issue 05.",
+      "[scritture] Shutdown 40201: valore da scrivere non specificato.",
+      "[scritture] Segnali marcati * (40037, 40038, 40198) supportati solo da alcuni modelli."
     ]
   }
 }

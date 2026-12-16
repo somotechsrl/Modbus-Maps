@@ -6,20 +6,19 @@
   "model": "EML-16 (verifica)",
   "description": "Mappa di verifica del funzionamento (EML-16): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
-  "modbus": {
-    "function": 3,
-    "registers": "256:16",
-    "source": "Communication protocol for data concentrator EML16 (Modbus RTU) IM165-U v0.3 on cover (file name IM185), http://contrel.it/data/products/protocol/ModbusProtocolEML16IM185-Uv0.3.pdf",
-    "decoder": {
-      "kind": "meter",
-      "model": "EML-16",
-      "fields": [
-        {"name": "total_counter_1", "regs": [256, 257, 258, 259], "type": "uint64", "factor": 1, "unit": null},
-        {"name": "total_counter_2", "regs": [260, 261, 262, 263], "type": "uint64", "factor": 1, "unit": null},
-        {"name": "total_counter_3", "regs": [264, 265, 266, 267], "type": "uint64", "factor": 1, "unit": null},
-        {"name": "total_counter_4", "regs": [268, 269, 270, 271], "type": "uint64", "factor": 1, "unit": null}
-      ]
-    }
+  "source": "Communication protocol for data concentrator EML16 (Modbus RTU) IM165-U v0.3 on cover (file name IM185), http://contrel.it/data/products/protocol/ModbusProtocolEML16IM185-Uv0.3.pdf",
+  "reads": [
+    {"function": 3, "registers": "256:16"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "EML-16",
+    "fields": [
+      {"name": "total_counter_1", "regs": [256, 257, 258, 259], "type": "uint64", "factor": 1, "unit": null},
+      {"name": "total_counter_2", "regs": [260, 261, 262, 263], "type": "uint64", "factor": 1, "unit": null},
+      {"name": "total_counter_3", "regs": [264, 265, 266, 267], "type": "uint64", "factor": 1, "unit": null},
+      {"name": "total_counter_4", "regs": [268, 269, 270, 271], "type": "uint64", "factor": 1, "unit": null}
+    ]
   },
   "provenance": {
     "sources": [

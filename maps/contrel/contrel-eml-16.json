@@ -7,36 +7,35 @@
   "description": "Concentratore di impulsi EML-16 (IM165, fuori produzione): 16 contatori totali e parziali a 64 bit.",
   "status": "active",
   "check": "contrel-eml-16-check",
-  "modbus": {
-    "function": 3,
-    "registers": "256:80",
-    "source": "Communication protocol for data concentrator EML16 (Modbus RTU) IM165-U v0.3 on cover (file name IM185), http://contrel.it/data/products/protocol/ModbusProtocolEML16IM185-Uv0.3.pdf",
-    "decoder": {
-      "kind": "meter",
-      "model": "EML-16",
-      "fields": [
-        {"name": "total_counter_1", "regs": [256, 257, 258, 259], "output": "total_counter_1", "type": "uint64", "factor": 1, "unit": null},
-        {"name": "total_counter_2", "regs": [260, 261, 262, 263], "output": "total_counter_2", "type": "uint64", "factor": 1, "unit": null},
-        {"name": "total_counter_3", "regs": [264, 265, 266, 267], "output": "total_counter_3", "type": "uint64", "factor": 1, "unit": null},
-        {"name": "total_counter_4", "regs": [268, 269, 270, 271], "output": "total_counter_4", "type": "uint64", "factor": 1, "unit": null},
-        {"name": "total_counter_5", "regs": [272, 273, 274, 275], "output": "total_counter_5", "type": "uint64", "factor": 1, "unit": null},
-        {"name": "total_counter_6", "regs": [276, 277, 278, 279], "output": "total_counter_6", "type": "uint64", "factor": 1, "unit": null},
-        {"name": "total_counter_7", "regs": [280, 281, 282, 283], "output": "total_counter_7", "type": "uint64", "factor": 1, "unit": null},
-        {"name": "total_counter_8", "regs": [284, 285, 286, 287], "output": "total_counter_8", "type": "uint64", "factor": 1, "unit": null},
-        {"name": "total_counter_9", "regs": [288, 289, 290, 291], "output": "total_counter_9", "type": "uint64", "factor": 1, "unit": null},
-        {"name": "total_counter_10", "regs": [292, 293, 294, 295], "output": "total_counter_10", "type": "uint64", "factor": 1, "unit": null},
-        {"name": "total_counter_11", "regs": [296, 297, 298, 299], "output": "total_counter_11", "type": "uint64", "factor": 1, "unit": null},
-        {"name": "total_counter_12", "regs": [300, 301, 302, 303], "output": "total_counter_12", "type": "uint64", "factor": 1, "unit": null},
-        {"name": "total_counter_13", "regs": [304, 305, 306, 307], "output": "total_counter_13", "type": "uint64", "factor": 1, "unit": null},
-        {"name": "total_counter_14", "regs": [308, 309, 310, 311], "output": "total_counter_14", "type": "uint64", "factor": 1, "unit": null},
-        {"name": "total_counter_15", "regs": [312, 313, 314, 315], "output": "total_counter_15", "type": "uint64", "factor": 1, "unit": null},
-        {"name": "total_counter_16", "regs": [316, 317, 318, 319], "output": "total_counter_16", "type": "uint64", "factor": 1, "unit": null},
-        {"name": "partial_counter_1", "regs": [320, 321, 322, 323], "output": "partial_counter_1", "type": "uint64", "factor": 1, "unit": null},
-        {"name": "partial_counter_2", "regs": [324, 325, 326, 327], "output": "partial_counter_2", "type": "uint64", "factor": 1, "unit": null},
-        {"name": "partial_counter_3", "regs": [328, 329, 330, 331], "output": "partial_counter_3", "type": "uint64", "factor": 1, "unit": null},
-        {"name": "partial_counter_4", "regs": [332, 333, 334, 335], "output": "partial_counter_4", "type": "uint64", "factor": 1, "unit": null}
-      ]
-    }
+  "source": "Communication protocol for data concentrator EML16 (Modbus RTU) IM165-U v0.3 on cover (file name IM185), http://contrel.it/data/products/protocol/ModbusProtocolEML16IM185-Uv0.3.pdf",
+  "reads": [
+    {"function": 3, "registers": "256:80"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "EML-16",
+    "fields": [
+      {"name": "total_counter_1", "regs": [256, 257, 258, 259], "output": "total_counter_1", "type": "uint64", "factor": 1, "unit": null},
+      {"name": "total_counter_2", "regs": [260, 261, 262, 263], "output": "total_counter_2", "type": "uint64", "factor": 1, "unit": null},
+      {"name": "total_counter_3", "regs": [264, 265, 266, 267], "output": "total_counter_3", "type": "uint64", "factor": 1, "unit": null},
+      {"name": "total_counter_4", "regs": [268, 269, 270, 271], "output": "total_counter_4", "type": "uint64", "factor": 1, "unit": null},
+      {"name": "total_counter_5", "regs": [272, 273, 274, 275], "output": "total_counter_5", "type": "uint64", "factor": 1, "unit": null},
+      {"name": "total_counter_6", "regs": [276, 277, 278, 279], "output": "total_counter_6", "type": "uint64", "factor": 1, "unit": null},
+      {"name": "total_counter_7", "regs": [280, 281, 282, 283], "output": "total_counter_7", "type": "uint64", "factor": 1, "unit": null},
+      {"name": "total_counter_8", "regs": [284, 285, 286, 287], "output": "total_counter_8", "type": "uint64", "factor": 1, "unit": null},
+      {"name": "total_counter_9", "regs": [288, 289, 290, 291], "output": "total_counter_9", "type": "uint64", "factor": 1, "unit": null},
+      {"name": "total_counter_10", "regs": [292, 293, 294, 295], "output": "total_counter_10", "type": "uint64", "factor": 1, "unit": null},
+      {"name": "total_counter_11", "regs": [296, 297, 298, 299], "output": "total_counter_11", "type": "uint64", "factor": 1, "unit": null},
+      {"name": "total_counter_12", "regs": [300, 301, 302, 303], "output": "total_counter_12", "type": "uint64", "factor": 1, "unit": null},
+      {"name": "total_counter_13", "regs": [304, 305, 306, 307], "output": "total_counter_13", "type": "uint64", "factor": 1, "unit": null},
+      {"name": "total_counter_14", "regs": [308, 309, 310, 311], "output": "total_counter_14", "type": "uint64", "factor": 1, "unit": null},
+      {"name": "total_counter_15", "regs": [312, 313, 314, 315], "output": "total_counter_15", "type": "uint64", "factor": 1, "unit": null},
+      {"name": "total_counter_16", "regs": [316, 317, 318, 319], "output": "total_counter_16", "type": "uint64", "factor": 1, "unit": null},
+      {"name": "partial_counter_1", "regs": [320, 321, 322, 323], "output": "partial_counter_1", "type": "uint64", "factor": 1, "unit": null},
+      {"name": "partial_counter_2", "regs": [324, 325, 326, 327], "output": "partial_counter_2", "type": "uint64", "factor": 1, "unit": null},
+      {"name": "partial_counter_3", "regs": [328, 329, 330, 331], "output": "partial_counter_3", "type": "uint64", "factor": 1, "unit": null},
+      {"name": "partial_counter_4", "regs": [332, 333, 334, 335], "output": "partial_counter_4", "type": "uint64", "factor": 1, "unit": null}
+    ]
   },
   "provenance": {
     "sources": [

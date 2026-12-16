@@ -478,25 +478,44 @@ di campi. Dettagli, blocco per blocco, nelle `notes` e nei `doubts` di ogni file
 3. Consumatori: con `class_name` valorizzato su più mappe, l'importazione PVPortal dei profili
    va adeguata (§6.10) prima di usare questi decoder lato server.
 
-## 8. Definizioni uniche e alias (2026-12-16)
+## 8. Un driver per modello e versione: unione con alias revocata (2026-12-16)
 
-Una mappa, una definizione: i doppioni sono stati uniti e i nomi precedenti sono diventati
-`aliases` della definizione canonica (file sorgente rimossi, storia in Git). Dalla release
-`v2026.12.16.5` il pacchetto contiene solo le definizioni canoniche: le voci di compatibilità
-(`alias_of`) della `v2026.12.16.4` sono state tolte e i consumatori risolvono i nomi
-precedenti tramite `aliases` (Fieldbus-Toolkit dalla 0.1.12). NoWireOS-U e IOTGate non
-risolvono ancora gli alias: un datalogger configurato con un nome precedente non lo trova più.
+Le release `v2026.12.16.4` e `.5` avevano unito con `aliases` mappe di modelli o versioni
+diverse. Regola definitiva: **modelli diversi e versioni diverse dello stesso apparecchio sono
+driver distinti, mai alias**. Le mappe sono tornate allo stato precedente all'unione
+(`contrel-ems`, `contrel-ema`, `eteco-ema`, `contrel-emm-pv`, `sztyft-sht20` e i check
+`contrel-ems-check`, `contrel-ema-check`, `eteco-ema-check`, `contrel-emu-3ea-check`,
+`contrel-ttc-v-485-check`); `contrel-ema-n-check` e `contrel-id-check` sono state tolte.
+Nessuna mappa usa `aliases`.
 
-| Definizione canonica | Alias | Motivo |
-|---|---|---|
-| `contrel-ema-n` | `contrel-ems`, `contrel-ema`, `eteco-ema` | stessa serie EMA/EMS N (IM145.1); `contrel-ems` identica; `contrel-ema` ed `eteco-ema` leggevano anche registri mai decodificati (medie, uscite digitali, seriale), ora non più letti |
-| `contrel-ema-n-check` | `contrel-ems-check`, `contrel-ema-check`, `eteco-ema-check` | stesso numero di serie (16384) |
-| `contrel-id-check` | `contrel-emu-3ea-check`, `contrel-ttc-v-485-check` | stessa richiesta `0:2` (identificativo e versione) |
-| `contrel-emm` | `contrel-emm-pv` | vecchia mappa EMM errata, prima `draft`: torna nel pacchetto come alias della mappa corretta |
-| `sztyft-md02` | `sztyft-sht20` | identiche (trasmettitore XY-MD02 con sensore SHT20) |
+Nuovo driver distinto `contrel-ema-im145`: EMA di **prima generazione** (IM145 v6.6, valori
+interi a 4 registri da 1000h), finora decodificata solo dalle classi legacy `ContrelEma` (PV)
+e `Contrel/EMA` (MS), che leggono esattamente quegli indirizzi. Diverso dalla serie N
+(IM145.1, valori a 2 registri), cui corrispondono `contrel-ema-n`, `contrel-ems` e, per
+indirizzi, anche le mappe PVLogger `contrel-ema` ed `eteco-ema` (titolo «EMA», generazione da
+stabilire sul dispositivo).
 
-Non sono doppioni, e restano distinte: mappe con blocchi inclusi in altre ma per dispositivi o
-profili diversi (`contrel-ctt4`/`ctt8`, `huawei-default`/`-2023`/`minimal-2023`, `contrel-emm`/
-`contrel-emm-simplified`, `siel-csp-12`/`siel-dsp-soleil`) e mappe di check con la stessa
-richiesta ma significato diverso (per esempio `4096:16` su EMM, EMC, EMM-dc, EMS-D3).
+Restano distinte anche le altre famiglie con più versioni: `huawei-default`/`-2023`/
+`minimal-2023`, `zucchetti-zcs-hybrid`/`-v3`, `contrel-emm`/`contrel-emm-4l`/
+`contrel-emm-simplified`, `contrel-ctt4`/`ctt8`, `siel-csp-12`/`siel-dsp-soleil`.
 
+## 9. Formato 2: letture multiple e scritture (2026-12-16)
+
+I sorgenti hanno tre sezioni operative nello stesso file: `reads` (una lettura per funzione
+1–4), `decoder` (campi con `function` quando le letture sono più di una) e `writes` (punti
+scrivibili con funzione 5, 6 o 16, tipo, scala, limiti, codici ammessi e persistenza). Ogni
+release pubblica due pacchetti: v1 (`manifest.json`/`catalog.json`, formato originale, senza
+scritture, identico byte per byte a quello precedente alla migrazione) e v2
+(`manifest-v2.json`/`catalog-v2.json`, completo). I consumatori passano al v2 nei rispettivi
+repository.
+
+Scritture estratte solo dai documenti pubblici dei costruttori già collegati alle mappe
+(pagina o registro nella `description`, deduzioni nei `doubts` con prefisso «[scritture]»):
+contatori e sensori (Seneca S604 e Z4-AI, Socomec Countis, Sunmeter, XY-MD02, Weidmüller
+16i+), Huawei (Issue 02 e Issue 05 separati per versione), Fronius Datamanager (modello
+SunSpec 123), ABB PRO-33, Sungrow, Solis (grid e hybrid), Kostal Piko, AROS NetMan,
+Santerno/Sunaway, Zucchetti ZCS hybrid. Escluse: firmware, password, ripristino di fabbrica,
+rete IP, calibrazioni, soglie di protezione di rete, curve e programmazioni orarie; escluso
+anche l'indirizzo SunSpec (modello 1) di SolarEdge e ABB PVS, non confermato dai costruttori.
+Le mappe senza documento o con documenti di sola lettura non hanno scritture (motivo nelle
+note). Contrel: estrazione in corso, in una release successiva.

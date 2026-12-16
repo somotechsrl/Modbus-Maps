@@ -7,20 +7,19 @@
   "description": "ELECTRICAL MEASUREMENT SUPERVISOR EMS-96 PULSE ONLY",
   "status": "active",
   "check": "contrel-ems-96-pulse-check",
-  "modbus": {
-    "function": 3,
-    "registers": "8192:8",
-    "source": "PVLogger legacy catalog",
-    "decoder": {
-      "kind": "meter",
-      "model": "EMS-96",
-      "fields": [
-        {"name": "input_counter_1", "regs": [8192, 8193], "type": "ulong", "factor": 1, "unit": null},
-        {"name": "input_counter_2", "regs": [8194, 8195], "type": "ulong", "factor": 1, "unit": null},
-        {"name": "input_counter_3", "regs": [8196, 8197], "type": "ulong", "factor": 1, "unit": null},
-        {"name": "input_counter_4", "regs": [8198, 8199], "type": "ulong", "factor": 1, "unit": null}
-      ]
-    }
+  "source": "PVLogger legacy catalog",
+  "reads": [
+    {"function": 3, "registers": "8192:8"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "EMS-96",
+    "fields": [
+      {"name": "input_counter_1", "regs": [8192, 8193], "type": "ulong", "factor": 1, "unit": null},
+      {"name": "input_counter_2", "regs": [8194, 8195], "type": "ulong", "factor": 1, "unit": null},
+      {"name": "input_counter_3", "regs": [8196, 8197], "type": "ulong", "factor": 1, "unit": null},
+      {"name": "input_counter_4", "regs": [8198, 8199], "type": "ulong", "factor": 1, "unit": null}
+    ]
   },
   "provenance": {
     "sources": [

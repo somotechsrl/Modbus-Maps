@@ -6,20 +6,19 @@
   "model": "Stringbox (verifica)",
   "description": "Mappa di verifica del funzionamento (Stringbox): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
-  "modbus": {
-    "function": 4,
-    "registers": "32:5",
-    "source": "PVLogger legacy catalog",
-    "decoder": {
-      "kind": "meter",
-      "model": "Stringbox",
-      "fields": [
-        {"name": "voltage_dc", "regs": [32], "type": "unsigned", "factor": 1, "unit": "V"},
-        {"name": "temperature", "regs": [34], "type": "signed", "factor": 0.1, "unit": "°C"},
-        {"name": "hw_version", "regs": [35], "type": "unsigned", "factor": 0.01, "unit": null},
-        {"name": "fw_version", "regs": [36], "type": "unsigned", "factor": 0.01, "unit": null}
-      ]
-    }
+  "source": "PVLogger legacy catalog",
+  "reads": [
+    {"function": 4, "registers": "32:5"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "Stringbox",
+    "fields": [
+      {"name": "voltage_dc", "regs": [32], "type": "unsigned", "factor": 1, "unit": "V"},
+      {"name": "temperature", "regs": [34], "type": "signed", "factor": 0.1, "unit": "°C"},
+      {"name": "hw_version", "regs": [35], "type": "unsigned", "factor": 0.01, "unit": null},
+      {"name": "fw_version", "regs": [36], "type": "unsigned", "factor": 0.01, "unit": null}
+    ]
   },
   "provenance": {
     "sources": [

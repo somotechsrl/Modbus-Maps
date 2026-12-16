@@ -6,22 +6,21 @@
   "model": "Hybrid (verifica)",
   "description": "Mappa di verifica del funzionamento (Hybrid): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
-  "modbus": {
-    "function": 4,
-    "registers": "33073:23",
-    "source": "Mappa pubblica Solis in sola lettura, importata da IOTGate",
-    "decoder": {
-      "kind": "inverter",
-      "model": "Hybrid",
-      "fields": [
-        {"name": "voltage_ac_1", "regs": [33073], "type": "unsigned", "factor": 0.1, "unit": "V"},
-        {"name": "current_ac_1", "regs": [33076], "type": "unsigned", "factor": 0.1, "unit": "A"},
-        {"name": "power_active", "regs": [33079, 33080], "type": "long", "factor": 1, "unit": "W"},
-        {"name": "temperature", "regs": [33093], "type": "signed", "factor": 0.1, "unit": "°C"},
-        {"name": "frequency", "regs": [33094], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
-        {"name": "status", "regs": [33095], "type": "unsigned", "factor": 1, "unit": null}
-      ]
-    }
+  "source": "Mappa pubblica Solis in sola lettura, importata da IOTGate",
+  "reads": [
+    {"function": 4, "registers": "33073:23"}
+  ],
+  "decoder": {
+    "kind": "inverter",
+    "model": "Hybrid",
+    "fields": [
+      {"name": "voltage_ac_1", "regs": [33073], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "current_ac_1", "regs": [33076], "type": "unsigned", "factor": 0.1, "unit": "A"},
+      {"name": "power_active", "regs": [33079, 33080], "type": "long", "factor": 1, "unit": "W"},
+      {"name": "temperature", "regs": [33093], "type": "signed", "factor": 0.1, "unit": "°C"},
+      {"name": "frequency", "regs": [33094], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+      {"name": "status", "regs": [33095], "type": "unsigned", "factor": 1, "unit": null}
+    ]
   },
   "provenance": {
     "sources": [

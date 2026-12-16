@@ -6,18 +6,17 @@
   "model": "EMM serie h-M (verifica)",
   "description": "Mappa di verifica del funzionamento (EMM serie h-M): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
-  "modbus": {
-    "function": 3,
-    "registers": "4096:16",
-    "source": "EMM-h-M series digital multimeters - Modbus communication protocol IM160-U v0.6, http://contrel.it/data/products/protocol/ModbusProtocolEMMhmIM160-Uv0.6.pdf",
-    "decoder": {
-      "kind": "meter",
-      "model": "EMM serie h-M",
-      "fields": [
-        {"name": "voltage_system", "regs": [4096, 4097], "type": "ulong", "factor": 1, "unit": "V"},
-        {"name": "current_system", "regs": [4110, 4111], "type": "ulong", "factor": 0.001, "unit": "A"}
-      ]
-    }
+  "source": "EMM-h-M series digital multimeters - Modbus communication protocol IM160-U v0.6, http://contrel.it/data/products/protocol/ModbusProtocolEMMhmIM160-Uv0.6.pdf",
+  "reads": [
+    {"function": 3, "registers": "4096:16"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "EMM serie h-M",
+    "fields": [
+      {"name": "voltage_system", "regs": [4096, 4097], "type": "ulong", "factor": 1, "unit": "V"},
+      {"name": "current_system", "regs": [4110, 4111], "type": "ulong", "factor": 0.001, "unit": "A"}
+    ]
   },
   "provenance": {
     "sources": [

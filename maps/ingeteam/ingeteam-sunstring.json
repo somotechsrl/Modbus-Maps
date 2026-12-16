@@ -6,11 +6,10 @@
   "model": "IngeCon SunString",
   "description": "Ingeteam Ingecon SunString Control",
   "status": "active",
-  "modbus": {
-    "function": 3,
-    "registers": "1:16 19",
-    "source": "PVLogger legacy catalog"
-  },
+  "source": "PVLogger legacy catalog",
+  "reads": [
+    {"function": 3, "registers": "1:16 19"}
+  ],
   "provenance": {
     "sources": [
       {
@@ -31,7 +30,7 @@
     ],
     "documents": [],
     "verification": "non verificato",
-    "notes": "Registri normalizzati (spazi/zeri iniziali): «1:16  19» → «1:16 19». Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.IngeteamSunString (associazione: nome): 16 definizioni, 0 esprimibili come campi decoder, 0 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Nessun documento ufficiale o open source affidabile trovato.",
+    "notes": "Registri normalizzati (spazi/zeri iniziali): «1:16  19» → «1:16 19». Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.IngeteamSunString (associazione: nome): 16 definizioni, 0 esprimibili come campi decoder, 0 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Nessun documento ufficiale o open source affidabile trovato. Scritture (2026-12-16): nessuna documentata. Nessun documento: provenance.documents è vuoto (mappa ereditata dal catalogo legacy PVLogger). Nella cartella dei documenti ci sono due testi Ingeteam (AAA0030IMB03 «Unit commands specification» e ABH2010IMB02 «Input registers INGECON SUN STORAGE 1PLAY») non collegati a questa mappa: non usati.",
     "doubts": [
       "Nessuna mappa Modbus pubblica per INGECON SUN String Control / SunString.",
       "Le correnti codificate in singoli byte non sono esprimibili con i tipi decoder attuali."

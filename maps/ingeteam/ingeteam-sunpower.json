@@ -6,25 +6,24 @@
   "model": "Sunpower",
   "description": "Ingeteam Sunpower Inverters",
   "status": "active",
-  "modbus": {
-    "function": 3,
-    "registers": "6:4 18:2 59:1 71:3",
-    "source": "PVLogger legacy catalog",
-    "decoder": {
-      "kind": "inverter",
-      "class_name": "Loader.ModBus.IngeteamSunPower",
-      "model": "Sunpower",
-      "fields": [
-        {"name": "Udc", "regs": [8], "output": "Udc", "type": "unsigned", "factor": 1.0, "unit": "V"},
-        {"name": "Idc", "regs": [9], "output": "Idc", "type": "unsigned", "factor": 1.0, "unit": "A"},
-        {"name": "Pac", "regs": [18], "output": "Pac", "type": "signed", "factor": 10.0, "unit": "W"},
-        {"name": "Fac", "regs": [19], "output": "Fac", "type": "unsigned", "factor": 0.01, "unit": "Hz"},
-        {"name": "Temp", "regs": [71], "output": "Temp", "type": "unsigned", "factor": 1.0, "unit": "°C"},
-        {"name": "Udc_1", "regs": [8], "output": "Udc_1", "type": "unsigned", "factor": 1.0, "unit": "V"},
-        {"name": "Idc_1", "regs": [9], "output": "Idc_1", "type": "unsigned", "factor": 1.0, "unit": "A"},
-        {"name": "status_reg73", "regs": [73], "output": "status_reg73", "type": "unsigned", "factor": 1, "unit": null}
-      ]
-    }
+  "source": "PVLogger legacy catalog",
+  "reads": [
+    {"function": 3, "registers": "6:4 18:2 59:1 71:3"}
+  ],
+  "decoder": {
+    "kind": "inverter",
+    "class_name": "Loader.ModBus.IngeteamSunPower",
+    "model": "Sunpower",
+    "fields": [
+      {"name": "Udc", "regs": [8], "output": "Udc", "type": "unsigned", "factor": 1.0, "unit": "V"},
+      {"name": "Idc", "regs": [9], "output": "Idc", "type": "unsigned", "factor": 1.0, "unit": "A"},
+      {"name": "Pac", "regs": [18], "output": "Pac", "type": "signed", "factor": 10.0, "unit": "W"},
+      {"name": "Fac", "regs": [19], "output": "Fac", "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+      {"name": "Temp", "regs": [71], "output": "Temp", "type": "unsigned", "factor": 1.0, "unit": "°C"},
+      {"name": "Udc_1", "regs": [8], "output": "Udc_1", "type": "unsigned", "factor": 1.0, "unit": "V"},
+      {"name": "Idc_1", "regs": [9], "output": "Idc_1", "type": "unsigned", "factor": 1.0, "unit": "A"},
+      {"name": "status_reg73", "regs": [73], "output": "status_reg73", "type": "unsigned", "factor": 1, "unit": null}
+    ]
   },
   "provenance": {
     "sources": [
@@ -46,7 +45,7 @@
     ],
     "documents": [],
     "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.IngeteamSunPower (associazione: nome): 28 definizioni, 7 esprimibili come campi decoder, 7 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Cercati documenti Ingeteam per INGECON SUN Power: trovate solo mappe di serie più recenti con indirizzi diversi (es. 0x1001…, 30001…), non applicabili.",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.IngeteamSunPower (associazione: nome): 28 definizioni, 7 esprimibili come campi decoder, 7 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Cercati documenti Ingeteam per INGECON SUN Power: trovate solo mappe di serie più recenti con indirizzi diversi (es. 0x1001…, 30001…), non applicabili. Scritture (2026-12-16): nessuna documentata. Nessun documento: provenance.documents è vuoto (mappa ereditata dal catalogo legacy PVLogger). Nella cartella dei documenti ci sono due testi Ingeteam (AAA0030IMB03 «Unit commands specification» e ABH2010IMB02 «Input registers INGECON SUN STORAGE 1PLAY») non collegati a questa mappa: non usati.",
     "doubts": [
       "La mappa Modbus della serie storica INGECON SUN Power (nomi allarmi ALARMA_*) non risulta pubblicata: l'archivio documentale Ingeteam pubblico copre solo serie recenti (1Play/3Play, Storage, EMS).",
       "Il decoder legacy legge gli allarmi dal registro 67, non coperto dai blocchi attuali.",

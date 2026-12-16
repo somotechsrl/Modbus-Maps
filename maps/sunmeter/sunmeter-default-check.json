@@ -6,19 +6,18 @@
   "model": "Sunmeter (verifica)",
   "description": "Mappa di verifica del funzionamento del solarimetro Sunmeter SM1-485: irraggiamento, temperatura del modulo e stato in una sola lettura. Solo collaudo, non telemetria.",
   "status": "active",
-  "modbus": {
-    "function": 3,
-    "registers": "256:3",
-    "source": "PVLogger legacy catalog",
-    "decoder": {
-      "kind": "meter",
-      "model": "SM1-485",
-      "fields": [
-        {"name": "irradiance", "regs": [256], "type": "unsigned", "factor": 1, "unit": "W/m²"},
-        {"name": "module_temperature", "regs": [257], "type": "signed", "factor": 0.25, "unit": "°C"},
-        {"name": "status", "regs": [258], "type": "unsigned", "factor": 1, "unit": null}
-      ]
-    }
+  "source": "PVLogger legacy catalog",
+  "reads": [
+    {"function": 3, "registers": "256:3"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "SM1-485",
+    "fields": [
+      {"name": "irradiance", "regs": [256], "type": "unsigned", "factor": 1, "unit": "W/m²"},
+      {"name": "module_temperature", "regs": [257], "type": "signed", "factor": 0.25, "unit": "°C"},
+      {"name": "status", "regs": [258], "type": "unsigned", "factor": 1, "unit": null}
+    ]
   },
   "provenance": {
     "sources": [

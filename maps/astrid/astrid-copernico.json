@@ -6,22 +6,21 @@
   "model": "Copernico",
   "description": "Astrid Copernico Inverters",
   "status": "active",
-  "modbus": {
-    "function": 3,
-    "registers": "1:7 20:13 39 42:2 70:4 92:8 120:19 141:6",
-    "source": "PVLogger legacy catalog",
-    "decoder": {
-      "kind": "inverter",
-      "class_name": "Loader.ModBus.Astrid.Copernico",
-      "model": "Copernico",
-      "fields": [
-        {"name": "Fac", "regs": [6], "output": "Fac", "type": "unsigned", "factor": 0.01, "unit": "Hz"},
-        {"name": "Pac", "regs": [25], "output": "Pac", "type": "unsigned", "factor": 100.0, "unit": "W"},
-        {"name": "Pdc", "regs": [42], "output": "Pdc", "type": "unsigned", "factor": 100.0, "unit": "W"},
-        {"name": "nPac", "regs": [124], "output": "nPac", "type": "unsigned", "factor": 1.0, "unit": null},
-        {"name": "error_reg70", "regs": [70], "output": "error_reg70", "type": "unsigned", "factor": 1, "unit": null}
-      ]
-    }
+  "source": "PVLogger legacy catalog",
+  "reads": [
+    {"function": 3, "registers": "1:7 20:13 39 42:2 70:4 92:8 120:19 141:6"}
+  ],
+  "decoder": {
+    "kind": "inverter",
+    "class_name": "Loader.ModBus.Astrid.Copernico",
+    "model": "Copernico",
+    "fields": [
+      {"name": "Fac", "regs": [6], "output": "Fac", "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+      {"name": "Pac", "regs": [25], "output": "Pac", "type": "unsigned", "factor": 100.0, "unit": "W"},
+      {"name": "Pdc", "regs": [42], "output": "Pdc", "type": "unsigned", "factor": 100.0, "unit": "W"},
+      {"name": "nPac", "regs": [124], "output": "nPac", "type": "unsigned", "factor": 1.0, "unit": null},
+      {"name": "error_reg70", "regs": [70], "output": "error_reg70", "type": "unsigned", "factor": 1, "unit": null}
+    ]
   },
   "provenance": {
     "sources": [
@@ -43,7 +42,7 @@
     ],
     "documents": [],
     "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.Astrid.Copernico (associazione: nome): 46 definizioni, 6 esprimibili come campi decoder, 4 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Nessun documento ufficiale o open source trovato; solo una pagina di compatibilità di terze parti senza indirizzi.",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.Astrid.Copernico (associazione: nome): 46 definizioni, 6 esprimibili come campi decoder, 4 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Nessun documento ufficiale o open source trovato; solo una pagina di compatibilità di terze parti senza indirizzi. Scritture (2026-12-16): nessuna documentata. Mappa legacy senza documento del costruttore in provenance: nessuna scrittura.",
     "doubts": [
       "Nessun documento Modbus pubblico di Astrid Energy per Copernico TT/TL.",
       "Il decoder legacy legge registri (38, 41, 69, 74, 119) non coperti dai blocchi: possibile disallineamento di 1 tra mappa e decoder, non verificabile.",

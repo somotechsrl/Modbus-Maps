@@ -6,33 +6,32 @@
   "model": "ZCS string inverter (legacy map 0/8192)",
   "description": "ZCS Azzurro string inverter - legacy register map, exact product series not certified",
   "status": "active",
-  "modbus": {
-    "function": 3,
-    "registers": "0:32 8192:10",
-    "source": "PVLogger legacy catalog",
-    "decoder": {
-      "kind": "inverter",
-      "class_name": "Loader.ModBus.Zcs0140",
-      "model": "ZCS string inverter (legacy map 0/8192)",
-      "fields": [
-        {"name": "Pac", "regs": [12], "output": "Pac", "type": "unsigned", "factor": 10.0, "unit": "W"},
-        {"name": "Fac", "regs": [14], "output": "Fac", "type": "unsigned", "factor": 10.0, "unit": "Hz"},
-        {"name": "invCumEac", "regs": [21, 22], "output": "invCumEac", "type": "ulong", "factor": 1000.0, "unit": "Wh"},
-        {"name": "error_reg0", "regs": [0], "output": "error_reg0", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "error_reg1", "regs": [1], "output": "error_reg1", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "error_reg2", "regs": [2], "output": "error_reg2", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "error_reg3", "regs": [3], "output": "error_reg3", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "error_reg4", "regs": [4], "output": "error_reg4", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "error_reg5", "regs": [5], "output": "error_reg5", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "serial", "regs": [8192, 8193, 8195, 8196, 8197, 8198, 8199], "output": "serial", "type": "string", "factor": 1, "unit": null},
-        {"name": "Udc_1", "regs": [6], "output": "Udc_1", "type": "unsigned", "factor": 0.01, "unit": "V"},
-        {"name": "Idc_1", "regs": [7], "output": "Idc_1", "type": "unsigned", "factor": 0.01, "unit": "A"},
-        {"name": "Pdc_1", "regs": [10], "output": "Pdc_1", "type": "unsigned", "factor": 10.0, "unit": "W"},
-        {"name": "Udc_2", "regs": [8], "output": "Udc_2", "type": "unsigned", "factor": 0.01, "unit": "V"},
-        {"name": "Idc_2", "regs": [9], "output": "Idc_2", "type": "unsigned", "factor": 0.01, "unit": "A"},
-        {"name": "Pdc_2", "regs": [12], "output": "Pdc_2", "type": "unsigned", "factor": 10.0, "unit": "W"}
-      ]
-    }
+  "source": "PVLogger legacy catalog",
+  "reads": [
+    {"function": 3, "registers": "0:32 8192:10"}
+  ],
+  "decoder": {
+    "kind": "inverter",
+    "class_name": "Loader.ModBus.Zcs0140",
+    "model": "ZCS string inverter (legacy map 0/8192)",
+    "fields": [
+      {"name": "Pac", "regs": [12], "output": "Pac", "type": "unsigned", "factor": 10.0, "unit": "W"},
+      {"name": "Fac", "regs": [14], "output": "Fac", "type": "unsigned", "factor": 10.0, "unit": "Hz"},
+      {"name": "invCumEac", "regs": [21, 22], "output": "invCumEac", "type": "ulong", "factor": 1000.0, "unit": "Wh"},
+      {"name": "error_reg0", "regs": [0], "output": "error_reg0", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "error_reg1", "regs": [1], "output": "error_reg1", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "error_reg2", "regs": [2], "output": "error_reg2", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "error_reg3", "regs": [3], "output": "error_reg3", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "error_reg4", "regs": [4], "output": "error_reg4", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "error_reg5", "regs": [5], "output": "error_reg5", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "serial", "regs": [8192, 8193, 8195, 8196, 8197, 8198, 8199], "output": "serial", "type": "string", "factor": 1, "unit": null},
+      {"name": "Udc_1", "regs": [6], "output": "Udc_1", "type": "unsigned", "factor": 0.01, "unit": "V"},
+      {"name": "Idc_1", "regs": [7], "output": "Idc_1", "type": "unsigned", "factor": 0.01, "unit": "A"},
+      {"name": "Pdc_1", "regs": [10], "output": "Pdc_1", "type": "unsigned", "factor": 10.0, "unit": "W"},
+      {"name": "Udc_2", "regs": [8], "output": "Udc_2", "type": "unsigned", "factor": 0.01, "unit": "V"},
+      {"name": "Idc_2", "regs": [9], "output": "Idc_2", "type": "unsigned", "factor": 0.01, "unit": "A"},
+      {"name": "Pdc_2", "regs": [12], "output": "Pdc_2", "type": "unsigned", "factor": 10.0, "unit": "W"}
+    ]
   },
   "provenance": {
     "sources": [
@@ -70,7 +69,7 @@
       }
     ],
     "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.Zcs0140 (associazione: nome): 16 definizioni, 10 esprimibili come campi decoder, 10 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Nessun documento ufficiale. Le fonti non ufficiali (integrazioni Home Assistant) sono riportate con official:false come solo riferimento; non si propone un decoder certificato.",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.Zcs0140 (associazione: nome): 16 definizioni, 10 esprimibili come campi decoder, 10 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Nessun documento ufficiale. Le fonti non ufficiali (integrazioni Home Assistant) sono riportate con official:false come solo riferimento; non si propone un decoder certificato. Scritture (2026-12-16): nessuna documentata. Nessun documento del costruttore con la mappa: ZCS dichiara che la mappa Modbus si ottiene solo tramite ticket. Le altre fonti in provenance (sofar_lsw3.yaml, plugin_sofar_old.py) sono integrazioni open source non ufficiali e non sono state usate per le scritture.",
     "doubts": [
       "ZCS dichiara che la mappa Modbus si ottiene solo tramite ticket: nessun documento pubblico ufficiale per questa serie «legacy».",
       "Le due integrazioni open source consultate non concordano sul layout trifase dei registri 0x0006-0x0020.",

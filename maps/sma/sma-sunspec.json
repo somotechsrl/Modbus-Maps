@@ -7,39 +7,38 @@
   "description": "Profilo SMA SunSpec ufficiale via Modbus TCP o RTU",
   "status": "active",
   "check": "sma-sunspec-check",
-  "modbus": {
-    "function": 3,
-    "registers": "40186:42",
-    "source": "https://files.sma.de/downloads/SMA-Modbus-general-TI-en-10.pdf",
-    "decoder": {
-      "kind": "inverter",
-      "model": "SunSpec 101/103 (int+SF)",
-      "fields": [
-        {"name": "current_ac", "regs": [40187], "type": "unsigned", "factor": 1, "unit": "A"},
-        {"name": "current_ac_sf", "regs": [40191], "type": "signed", "factor": 1, "unit": null},
-        {"name": "voltage_l1_n", "regs": [40195], "type": "unsigned", "factor": 1, "unit": "V"},
-        {"name": "voltage_l2_n", "regs": [40196], "type": "unsigned", "factor": 1, "unit": "V"},
-        {"name": "voltage_l3_n", "regs": [40197], "type": "unsigned", "factor": 1, "unit": "V"},
-        {"name": "voltage_sf", "regs": [40198], "type": "signed", "factor": 1, "unit": null},
-        {"name": "power_ac", "regs": [40199], "type": "signed", "factor": 1, "unit": "W"},
-        {"name": "power_ac_sf", "regs": [40200], "type": "signed", "factor": 1, "unit": null},
-        {"name": "frequency", "regs": [40201], "type": "unsigned", "factor": 1, "unit": "Hz"},
-        {"name": "frequency_sf", "regs": [40202], "type": "signed", "factor": 1, "unit": null},
-        {"name": "energy_total", "regs": [40209, 40210], "type": "ulong", "factor": 1, "unit": "Wh"},
-        {"name": "energy_total_sf", "regs": [40211], "type": "signed", "factor": 1, "unit": null},
-        {"name": "current_dc", "regs": [40212], "type": "unsigned", "factor": 1, "unit": "A"},
-        {"name": "current_dc_sf", "regs": [40213], "type": "signed", "factor": 1, "unit": null},
-        {"name": "voltage_dc", "regs": [40214], "type": "unsigned", "factor": 1, "unit": "V"},
-        {"name": "voltage_dc_sf", "regs": [40215], "type": "signed", "factor": 1, "unit": null},
-        {"name": "power_dc", "regs": [40216], "type": "signed", "factor": 1, "unit": "W"},
-        {"name": "power_dc_sf", "regs": [40217], "type": "signed", "factor": 1, "unit": null},
-        {"name": "temperature_cabinet", "regs": [40218], "type": "signed", "factor": 1, "unit": "°C"},
-        {"name": "temperature_heatsink", "regs": [40219], "type": "signed", "factor": 1, "unit": "°C"},
-        {"name": "temperature_sf", "regs": [40222], "type": "signed", "factor": 1, "unit": null},
-        {"name": "status", "regs": [40223], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "status_vendor", "regs": [40224], "type": "unsigned", "factor": 1, "unit": null}
-      ]
-    }
+  "source": "https://files.sma.de/downloads/SMA-Modbus-general-TI-en-10.pdf",
+  "reads": [
+    {"function": 3, "registers": "40186:42"}
+  ],
+  "decoder": {
+    "kind": "inverter",
+    "model": "SunSpec 101/103 (int+SF)",
+    "fields": [
+      {"name": "current_ac", "regs": [40187], "type": "unsigned", "factor": 1, "unit": "A"},
+      {"name": "current_ac_sf", "regs": [40191], "type": "signed", "factor": 1, "unit": null},
+      {"name": "voltage_l1_n", "regs": [40195], "type": "unsigned", "factor": 1, "unit": "V"},
+      {"name": "voltage_l2_n", "regs": [40196], "type": "unsigned", "factor": 1, "unit": "V"},
+      {"name": "voltage_l3_n", "regs": [40197], "type": "unsigned", "factor": 1, "unit": "V"},
+      {"name": "voltage_sf", "regs": [40198], "type": "signed", "factor": 1, "unit": null},
+      {"name": "power_ac", "regs": [40199], "type": "signed", "factor": 1, "unit": "W"},
+      {"name": "power_ac_sf", "regs": [40200], "type": "signed", "factor": 1, "unit": null},
+      {"name": "frequency", "regs": [40201], "type": "unsigned", "factor": 1, "unit": "Hz"},
+      {"name": "frequency_sf", "regs": [40202], "type": "signed", "factor": 1, "unit": null},
+      {"name": "energy_total", "regs": [40209, 40210], "type": "ulong", "factor": 1, "unit": "Wh"},
+      {"name": "energy_total_sf", "regs": [40211], "type": "signed", "factor": 1, "unit": null},
+      {"name": "current_dc", "regs": [40212], "type": "unsigned", "factor": 1, "unit": "A"},
+      {"name": "current_dc_sf", "regs": [40213], "type": "signed", "factor": 1, "unit": null},
+      {"name": "voltage_dc", "regs": [40214], "type": "unsigned", "factor": 1, "unit": "V"},
+      {"name": "voltage_dc_sf", "regs": [40215], "type": "signed", "factor": 1, "unit": null},
+      {"name": "power_dc", "regs": [40216], "type": "signed", "factor": 1, "unit": "W"},
+      {"name": "power_dc_sf", "regs": [40217], "type": "signed", "factor": 1, "unit": null},
+      {"name": "temperature_cabinet", "regs": [40218], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "temperature_heatsink", "regs": [40219], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "temperature_sf", "regs": [40222], "type": "signed", "factor": 1, "unit": null},
+      {"name": "status", "regs": [40223], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "status_vendor", "regs": [40224], "type": "unsigned", "factor": 1, "unit": null}
+    ]
   },
   "provenance": {
     "sources": [
@@ -92,7 +91,7 @@
       }
     ],
     "verification": "non verificato",
-    "notes": "PVPortal decodifica questa mappa con Loader.ModBus.SMASunSpec (associazione: nome): 14 definizioni, 14 esprimibili come campi decoder, 0 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». Il blocco attuale 40186:42 è compatibile con il modello 103 a PDU 40185 (ipotesi L=66). Il decoder proposto copre solo i registri del blocco attuale; WH è un acc32 con parola alta per prima (ulong).",
+    "notes": "PVPortal decodifica questa mappa con Loader.ModBus.SMASunSpec (associazione: nome): 14 definizioni, 14 esprimibili come campi decoder, 0 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». Il blocco attuale 40186:42 è compatibile con il modello 103 a PDU 40185 (ipotesi L=66). Il decoder proposto copre solo i registri del blocco attuale; WH è un acc32 con parola alta per prima (ulong). Scritture (2026-12-16): nessuna documentata. Nessuna scrittura con indirizzo: SunSpecModbus-TI-en-11 (cap. 2.2 pag. 5 e cap. 5 pag. 9) documenta il modello 123 Immediate Controls e i punti scrivibili ciclicamente Conn, WMaxLimPct, OutPFSet, VArWMaxPct, VArMaxPct (e il modello 704 in profilo 2.0), ma l'indirizzo del modello 123 dipende dalla catena dinamica dei modelli (cap. 4 pag. 7: i modelli non supportati sono esclusi dinamicamente) e nessun documento SMA lo fissa; la definizione del modello 123 non è tra i documenti scaricati. DA del modello 1 (PDU 40068) non riportato: SMA documenta che lo Unit ID SunSpec deriva da quello del profilo SMA +123 e si imposta dall'assistente di installazione (TI-en-11 cap. 3 pag. 6; general-TI cap. 3.5.1 pag. 9). Parametri RW ordinari salvati in flash: non vanno scritti ciclicamente (general-TI cap. 2.2 pag. 7).",
     "doubts": [
       "Tre definizioni incompatibili: NoWireOS-U legge 40186:42 (modello 1xx dopo i modelli 1/11/12), PVPortal decodifica 40072-40107 (modello 101 a 40070, come ABB PVS e SolarEdge), IOTGate genera una catena di 25 modelli. Verificare su un inverter SMA quale base usa.",
       "I documenti SMA pubblici elencano i modelli supportati e la base 40001, ma non riportano gli indirizzi assoluti: l'ID del modello 103 a PDU 40185 è dedotto dalle lunghezze fisse SunSpec e dall'ipotesi L=66 del modello 1 (con Pad). Una segnalazione della comunità (W a 40200, energia a 40210, numerazione SMA) è coerente con questa ipotesi, ma non è un documento del costruttore.",
@@ -103,7 +102,9 @@
       "Valori non implementati SunSpec: 0x8000 (int16), 0xFFFF (uint16), 0x00000000 (acc32) e 0x8000 negli SF; di notte molti inverter restituiscono questi valori.",
       "SMA dichiara l'interfaccia SunSpec disponibile solo via Modbus TCP (per i prodotti della TI SunSpec); la descrizione della mappa «TCP o RTU» va verificata per il prodotto.",
       "Proposta del cross-check, non applicata: Leggere 40185:40 (ID 103 → StVnd) per includere il registro ID e verificare il modello; in alternativa lasciare 40186:42. Usare Unit ID 126.",
-      "Decoder del modello SunSpec 103 aggiunto il 2026-12-16 con l’indirizzo dedotto 40185 (catena 1, 11, 12, 103): valori grezzi, fattori *_SF come campi separati; confermare con sma-sunspec-check."
+      "Decoder del modello SunSpec 103 aggiunto il 2026-12-16 con l’indirizzo dedotto 40185 (catena 1, 11, 12, 103): valori grezzi, fattori *_SF come campi separati; confermare con sma-sunspec-check.",
+      "[scritture] Per scrivere il modello 123 occorre scorrere la catena da 40002 (ID/L) sul dispositivo e usare gli offset SunSpec del modello 123.",
+      "[scritture] Il modello 123 può richiedere l'abilitazione del controllo via Modbus; Grid Guard non serve più dal profilo 1.1 (TI-en-11 cap. 7 pag. 11)."
     ]
   }
 }

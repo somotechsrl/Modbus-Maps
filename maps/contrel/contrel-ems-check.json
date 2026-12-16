@@ -1,0 +1,45 @@
+{
+  "name": "contrel-ems-check",
+  "directory": "contrel/ems-check",
+  "family": "contrel",
+  "firm": "Contrel",
+  "model": "EMA/EMS serie N (verifica)",
+  "description": "Mappa di verifica del funzionamento (EMA/EMS serie N): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "status": "active",
+  "source": "Modbus RTU & TCP/IP communication protocol for EMA/EMS series (EMA-N) IM145.1-U v1.3 (firmware 726 or higher), http://contrel.it/data/products/protocol/ModbusProtocolEMSD6IM145.1-Uv1.3.pdf",
+  "reads": [
+    {"function": 3, "registers": "16384:9"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "EMA/EMS serie N",
+    "fields": [
+      {"name": "serial_number", "regs": [16384, 16385, 16386, 16387, 16388], "type": "string", "factor": 1, "unit": null},
+      {"name": "hw_revision", "regs": [16389, 16390, 16391, 16392], "type": "string", "factor": 1, "unit": null}
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/contrel/contrel-ems.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "Modbus RTU & TCP/IP communication protocol for EMA/EMS series (EMA-N) IM145.1-U v1.3 (firmware 726 or higher)",
+        "url": "https://web.archive.org/web/20240801145222id_/http://contrel.it/data/products/protocol/ModbusProtocolEMSD6IM145.1-Uv1.3.pdf",
+        "original_url": "http://contrel.it/data/products/protocol/ModbusProtocolEMSD6IM145.1-Uv1.3.pdf",
+        "sha256": "8646d5a1fe451b6368e6869f6b4dc15d8fcef8c3112eac080d1cfafc82187021"
+      },
+      {
+        "title": "Modbus-RTU communication protocol for EMS-96 IM166-U v1.3 (firmware 100 or higher)",
+        "url": "https://web.archive.org/web/20210305024632id_/http://contrel.it/data/products/protocol/ModbusProtocolEMS96IM166-Uv1.3.pdf",
+        "sha256": "3c5a964f26ddbf4b5c0f75bd793b49a62c1ce8b714c691125e15562e55e4f1a0"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. 4000h SERIAL NUMBER (modello nei primi 3 byte) e 4005h HW REVISION, presenti sia in IM145.1 sia in IM166. Misura viva non contigua: 4096:2."
+  }
+}

@@ -6,18 +6,17 @@
   "model": "EMS-D3 (verifica)",
   "description": "Mappa di verifica del funzionamento (EMS-D3): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
-  "modbus": {
-    "function": 3,
-    "registers": "4096:16",
-    "source": "EMS-D3 power meter - Modbus communication protocol IM145.3-IU v0.1, http://contrel.it/data/products/protocol/ModbusProtocolEMSD3IM145.3-Uv0.1.pdf",
-    "decoder": {
-      "kind": "meter",
-      "model": "EMS-D3",
-      "fields": [
-        {"name": "voltage_system", "regs": [4096, 4097], "type": "ulong", "factor": 0.1, "unit": "V"},
-        {"name": "current_system", "regs": [4110, 4111], "type": "ulong", "factor": 0.001, "unit": "A"}
-      ]
-    }
+  "source": "EMS-D3 power meter - Modbus communication protocol IM145.3-IU v0.1, http://contrel.it/data/products/protocol/ModbusProtocolEMSD3IM145.3-Uv0.1.pdf",
+  "reads": [
+    {"function": 3, "registers": "4096:16"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "EMS-D3",
+    "fields": [
+      {"name": "voltage_system", "regs": [4096, 4097], "type": "ulong", "factor": 0.1, "unit": "V"},
+      {"name": "current_system", "regs": [4110, 4111], "type": "ulong", "factor": 0.001, "unit": "A"}
+    ]
   },
   "provenance": {
     "sources": [

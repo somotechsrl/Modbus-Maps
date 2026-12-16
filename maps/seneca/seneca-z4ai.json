@@ -7,26 +7,51 @@
   "description": "Modulo Seneca Z-4AI a 4 ingressi analogici",
   "status": "active",
   "check": "seneca-z4ai-check",
-  "modbus": {
-    "function": 3,
-    "registers": "0:40",
-    "source": "PVLogger legacy catalog",
-    "decoder": {
-      "kind": "meter",
-      "model": "Z-4AI",
-      "fields": [
-        {"name": "machine_id", "regs": [0], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "status", "regs": [15], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "input_1", "regs": [16], "type": "signed", "factor": 1, "unit": null},
-        {"name": "input_2", "regs": [17], "type": "signed", "factor": 1, "unit": null},
-        {"name": "input_3", "regs": [18], "type": "signed", "factor": 1, "unit": null},
-        {"name": "input_4", "regs": [19], "type": "signed", "factor": 1, "unit": null},
-        {"name": "input_type", "regs": [24], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "firmware_code", "regs": [34], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "errors", "regs": [35], "type": "unsigned", "factor": 1, "unit": null}
-      ]
-    }
+  "source": "PVLogger legacy catalog",
+  "reads": [
+    {"function": 3, "registers": "0:40"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "Z-4AI",
+    "fields": [
+      {"name": "machine_id", "regs": [0], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "status", "regs": [15], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "input_1", "regs": [16], "type": "signed", "factor": 1, "unit": null},
+      {"name": "input_2", "regs": [17], "type": "signed", "factor": 1, "unit": null},
+      {"name": "input_3", "regs": [18], "type": "signed", "factor": 1, "unit": null},
+      {"name": "input_4", "regs": [19], "type": "signed", "factor": 1, "unit": null},
+      {"name": "input_type", "regs": [24], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "firmware_code", "regs": [34], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "errors", "regs": [35], "type": "unsigned", "factor": 1, "unit": null}
+    ]
   },
+  "writes": [
+    {"name": "baud_rate_address", "function": 6, "regs": [1], "type": "unsigned", "factor": 1, "unit": null, "description": "Byte alto: codice baud RS485 (0=4800, 1=9600, 2=19200, 3=38400, 4=57600, 5=115200, 6=1200, 7=2400); byte basso: indirizzo 1-255. Valido solo con DIP-switch in modalità memoria (EEPROM) (doc. pag. 10, reg. 40002)"},
+    {"name": "eprflag", "function": 6, "regs": [2], "type": "unsigned", "factor": 1, "unit": null, "description": "Parola a bit: bit4 parità pari/dispari, bit3 parità sì/no, bit2 ritardo risposta, bit1 tempo di campionamento 120/60 ms, bit0 compatibilità Z-4AI-0/Z-4AI-1 (doc. pag. 10-11, reg. 40003)"},
+    {"name": "input_1_filter", "function": 6, "regs": [3], "type": "unsigned", "factor": 1, "unit": null, "min": 0, "max": 6, "description": "Filtro ingresso 1: 0 disattivato, 1 minimo ... 6 massimo (doc. pag. 11, reg. 40004)"},
+    {"name": "input_2_filter", "function": 6, "regs": [4], "type": "unsigned", "factor": 1, "unit": null, "min": 0, "max": 6, "description": "Filtro ingresso 2: 0 disattivato, 1 minimo ... 6 massimo (doc. pag. 11, reg. 40005)"},
+    {"name": "input_3_filter", "function": 6, "regs": [5], "type": "unsigned", "factor": 1, "unit": null, "min": 0, "max": 6, "description": "Filtro ingresso 3: 0 disattivato, 1 minimo ... 6 massimo (doc. pag. 11, reg. 40006)"},
+    {"name": "input_4_filter", "function": 6, "regs": [6], "type": "unsigned", "factor": 1, "unit": null, "min": 0, "max": 6, "description": "Filtro ingresso 4: 0 disattivato, 1 minimo ... 6 massimo (doc. pag. 11, reg. 40007)"},
+    {"name": "input_1_electrical_end_scale", "function": 6, "regs": [7], "type": "signed", "factor": 1, "unit": null, "description": "Fondo scala elettrico ingresso 1: ±10000 mV (tensione) o ±20000 µA (corrente) (doc. pag. 11, reg. 40008)"},
+    {"name": "input_2_electrical_end_scale", "function": 6, "regs": [8], "type": "signed", "factor": 1, "unit": null, "description": "Fondo scala elettrico ingresso 2: ±10000 mV (tensione) o ±20000 µA (corrente) (doc. pag. 11, reg. 40009)"},
+    {"name": "input_3_electrical_end_scale", "function": 6, "regs": [9], "type": "signed", "factor": 1, "unit": null, "description": "Fondo scala elettrico ingresso 3: ±10000 mV (tensione) o ±20000 µA (corrente) (doc. pag. 11, reg. 40010)"},
+    {"name": "input_4_electrical_end_scale", "function": 6, "regs": [10], "type": "signed", "factor": 1, "unit": null, "description": "Fondo scala elettrico ingresso 4: ±10000 mV (tensione) o ±20000 µA (corrente) (doc. pag. 11, reg. 40011)"},
+    {"name": "input_1_electrical_start_scale", "function": 6, "regs": [11], "type": "signed", "factor": 1, "unit": null, "description": "Inizio scala elettrico ingresso 1: ±10000 mV o ±20000 µA (doc. pag. 11-12, reg. 40012)"},
+    {"name": "input_2_electrical_start_scale", "function": 6, "regs": [12], "type": "signed", "factor": 1, "unit": null, "description": "Inizio scala elettrico ingresso 2: ±10000 mV o ±20000 µA (doc. pag. 11-12, reg. 40013)"},
+    {"name": "input_3_electrical_start_scale", "function": 6, "regs": [13], "type": "signed", "factor": 1, "unit": null, "description": "Inizio scala elettrico ingresso 3: ±10000 mV o ±20000 µA (doc. pag. 11-12, reg. 40014)"},
+    {"name": "input_4_electrical_start_scale", "function": 6, "regs": [14], "type": "signed", "factor": 1, "unit": null, "description": "Inizio scala elettrico ingresso 4: ±10000 mV o ±20000 µA (doc. pag. 11-12, reg. 40015)"},
+    {"name": "command", "function": 6, "regs": [15], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 128, "label": "salva configurazione in EEPROM (bit 7)"}, {"value": 2, "label": "reset filtro (bit 1)"}, {"value": 1, "label": "reset del modulo (bit 0)"}], "description": "Registro Status: bit 7 salvataggio EEPROM, bit 1 reset filtro, bit 0 reset modulo; bit 8-15 sono flag di over/underflow (doc. pag. 12-13, reg. 40016)"},
+    {"name": "input_type", "function": 6, "regs": [24], "type": "unsigned", "factor": 1, "unit": null, "min": 0, "max": 15, "description": "Tipo ingresso a bit (bit0 IN1 ... bit3 IN4): 0 tensione, 1 corrente (doc. pag. 13-14, reg. 40025)"},
+    {"name": "input_1_normalized_end_scale", "function": 6, "regs": [25], "type": "signed", "factor": 1, "unit": null, "min": -32000, "max": 32000, "description": "Fondo scala normalizzato ingresso 1, default 10000 (doc. pag. 14, reg. 40026)"},
+    {"name": "input_2_normalized_end_scale", "function": 6, "regs": [26], "type": "signed", "factor": 1, "unit": null, "min": -32000, "max": 32000, "description": "Fondo scala normalizzato ingresso 2, default 10000 (doc. pag. 14, reg. 40027)"},
+    {"name": "input_3_normalized_end_scale", "function": 6, "regs": [27], "type": "signed", "factor": 1, "unit": null, "min": -32000, "max": 32000, "description": "Fondo scala normalizzato ingresso 3, default 10000 (doc. pag. 14, reg. 40028)"},
+    {"name": "input_4_normalized_end_scale", "function": 6, "regs": [28], "type": "signed", "factor": 1, "unit": null, "min": -32000, "max": 32000, "description": "Fondo scala normalizzato ingresso 4, default 10000 (doc. pag. 14, reg. 40029)"},
+    {"name": "input_1_normalized_start_scale", "function": 6, "regs": [29], "type": "signed", "factor": 1, "unit": null, "min": -32000, "max": 32000, "description": "Inizio scala normalizzato ingresso 1, default 0 (doc. pag. 14, reg. 40030)"},
+    {"name": "input_2_normalized_start_scale", "function": 6, "regs": [30], "type": "signed", "factor": 1, "unit": null, "min": -32000, "max": 32000, "description": "Inizio scala normalizzato ingresso 2, default 0 (doc. pag. 14, reg. 40031)"},
+    {"name": "input_3_normalized_start_scale", "function": 6, "regs": [31], "type": "signed", "factor": 1, "unit": null, "min": -32000, "max": 32000, "description": "Inizio scala normalizzato ingresso 3, default 0 (doc. pag. 14, reg. 40032)"},
+    {"name": "input_4_normalized_start_scale", "function": 6, "regs": [32], "type": "signed", "factor": 1, "unit": null, "min": -32000, "max": 32000, "description": "Inizio scala normalizzato ingresso 4, default 0 (doc. pag. 14, reg. 40033)"}
+  ],
   "provenance": {
     "sources": [
       {
@@ -48,13 +73,18 @@
       }
     ],
     "verification": "documento",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». Modulo I/O, non contatore: decoder di tipo meter solo come contenitore delle misure grezze.",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». Modulo I/O, non contatore: decoder di tipo meter solo come contenitore delle misure grezze. Scritture (2026-12-16, da «Seneca Z-4AI series – User manual (MI002572-E)»): Il documento riporta sia l'indirizzo 4x (40001) sia l'offset a base zero (0), coincidente con la mappa (machine_id = 0): usato l'offset. Registri R/W da tabella 7 (pag. 10-14). Le modifiche vanno rese permanenti con il bit 7 del registro Status (salvataggio EEPROM), per cui persistent non è indicato sui singoli parametri.",
     "doubts": [
       "Non è documentato se il modulo risponde sugli offset non elencati (20-23, 33, 36-39): se la mappa funziona sul campo, il modulo li tollera.",
       "Le misure IN1-IN4 sono normalizzate tra NSS e NES configurabili (default 0…10000): l'unità fisica dipende dalla configurazione, quindi il decoder non può assegnare un'unità certa.",
       "Tipo con segno dedotto dal campo ±32000 delle scale normalizzate.",
       "La descrizione della mappa («Gateway Interface») è impropria: il Z-4AI è un modulo con 4 ingressi analogici tensione/corrente.",
-      "Proposta del cross-check, non applicata: Sostituire «0:40» con «0:20 24:12» (offset documentati 0-19 e 24-35) per non leggere registri non documentati; in alternativa «0:36» se il dispositivo tollera i registri 20-23 e 33."
+      "Proposta del cross-check, non applicata: Sostituire «0:40» con «0:20 24:12» (offset documentati 0-19 e 24-35) per non leggere registri non documentati; in alternativa «0:36» se il dispositivo tollera i registri 20-23 e 33.",
+      "[scritture] Il documento non indica i codici funzione di scrittura: function 6 assunta per registri holding (4x) di una parola.",
+      "[scritture] Registri 1, 2, 15 e 24 sono parole a bit/byte composti: lo schema non descrive i singoli campi, la composizione del valore è a carico del chiamante (descritta in description).",
+      "[scritture] Registro 15 (comando): i valori 128/2/1 sono dedotti dalle posizioni dei bit; non è documentato se i bit 8-15 (flag di stato) debbano essere preservati in scrittura.",
+      "[scritture] Unità di EES/ESS dipendente dal tipo di ingresso (mV o µA): unit null.",
+      "[scritture] Indirizzo e baud via registro valgono solo con DIP-switch indirizzo tutti OFF (pag. 9)."
     ]
   }
 }

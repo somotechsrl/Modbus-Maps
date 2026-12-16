@@ -6,29 +6,53 @@
   "model": "ZCS Hybrid Inverter V3",
   "description": "ZCS Azzurro hybrid V3 - legacy register map, exact product series not certified",
   "status": "active",
-  "modbus": {
-    "function": 3,
-    "registers": "1093:7 1412:48 1284 1287 1292 1300 1308",
-    "source": "PVLogger legacy catalog",
-    "decoder": {
-      "kind": "inverter",
-      "model": "ZCS Azzurro HYD V3 (mappa Sofar)",
-      "fields": [
-        {"name": "serial_number", "regs": [1093, 1094, 1095, 1096, 1097, 1098, 1099], "type": "string", "factor": 1, "unit": null},
-        {"name": "pv1_voltage", "regs": [1412], "type": "unsigned", "factor": 0.1, "unit": "V"},
-        {"name": "pv1_current", "regs": [1413], "type": "unsigned", "factor": 0.01, "unit": "A"},
-        {"name": "pv1_power", "regs": [1414], "type": "unsigned", "factor": 10, "unit": "W"},
-        {"name": "pv2_voltage", "regs": [1415], "type": "unsigned", "factor": 0.1, "unit": "V"},
-        {"name": "pv2_current", "regs": [1416], "type": "unsigned", "factor": 0.01, "unit": "A"},
-        {"name": "pv2_power", "regs": [1417], "type": "unsigned", "factor": 10, "unit": "W"},
-        {"name": "load_active_power", "regs": [1284], "type": "signed", "factor": 10, "unit": "W"},
-        {"name": "output_frequency", "regs": [1287], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
-        {"name": "load_active_power_l1", "regs": [1292], "type": "signed", "factor": 10, "unit": "W"},
-        {"name": "load_active_power_l2", "regs": [1300], "type": "signed", "factor": 10, "unit": "W"},
-        {"name": "load_active_power_l3", "regs": [1308], "type": "signed", "factor": 10, "unit": "W"}
-      ]
-    }
+  "check": "zucchetti-zcs-hybrid-check",
+  "source": "PVLogger legacy catalog",
+  "reads": [
+    {"function": 3, "registers": "1093:7 1412:48 1284 1287 1292 1300 1308"}
+  ],
+  "decoder": {
+    "kind": "inverter",
+    "model": "ZCS Azzurro HYD V3 (mappa Sofar)",
+    "fields": [
+      {"name": "serial_number", "regs": [1093, 1094, 1095, 1096, 1097, 1098, 1099], "type": "string", "factor": 1, "unit": null},
+      {"name": "pv1_voltage", "regs": [1412], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "pv1_current", "regs": [1413], "type": "unsigned", "factor": 0.01, "unit": "A"},
+      {"name": "pv1_power", "regs": [1414], "type": "unsigned", "factor": 10, "unit": "W"},
+      {"name": "pv2_voltage", "regs": [1415], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "pv2_current", "regs": [1416], "type": "unsigned", "factor": 0.01, "unit": "A"},
+      {"name": "pv2_power", "regs": [1417], "type": "unsigned", "factor": 10, "unit": "W"},
+      {"name": "load_active_power", "regs": [1284], "type": "signed", "factor": 10, "unit": "W"},
+      {"name": "output_frequency", "regs": [1287], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+      {"name": "load_active_power_l1", "regs": [1292], "type": "signed", "factor": 10, "unit": "W"},
+      {"name": "load_active_power_l2", "regs": [1300], "type": "signed", "factor": 10, "unit": "W"},
+      {"name": "load_active_power_l3", "regs": [1308], "type": "signed", "factor": 10, "unit": "W"}
+    ]
   },
+  "writes": [
+    {"name": "remote_on_off", "function": 16, "regs": [4356], "type": "unsigned", "factor": 1, "unit": null, "min": 0, "max": 1, "description": "Remote_On_Off_Control 0x1104, accensione/spegnimento remoto, 0-1 (doc. foglio registri, 0x1104)"},
+    {"name": "power_control", "function": 16, "regs": [4357], "type": "unsigned", "factor": 1, "unit": null, "description": "Power_Control 0x1105: bit0 abilita 0x1106, bit1 abilita reattiva 0x1107-0x1108, bit2 modo reattivo (0 potenza reattiva, 1 fattore di potenza) (doc. 0x1105)"},
+    {"name": "active_power_export_limit", "function": 16, "regs": [4358], "type": "unsigned", "factor": 0.1, "unit": "%", "min": 0, "max": 100, "description": "Active_Power_Export_Limit 0x1106, potenza attiva massima in uscita 0-100% (doc. 0x1106)"},
+    {"name": "active_power_import_limit", "function": 16, "regs": [4359], "type": "unsigned", "factor": 0.1, "unit": "%", "min": 0, "max": 100, "description": "Active_Power_Import_Limit 0x1107, potenza attiva massima in ingresso 0-100% (doc. 0x1107)"},
+    {"name": "reactive_power_setting", "function": 16, "regs": [4360], "type": "unsigned", "factor": 0.1, "unit": "%", "min": 0, "max": 100, "description": "Reactive_Power_Setting 0x1108, potenza reattiva 0-100%; massimo limitato dal modello (doc. 0x1108)"},
+    {"name": "power_factor_setting", "function": 16, "regs": [4361], "type": "signed", "factor": 0.01, "unit": null, "min": -1, "max": 1, "description": "Power_Factor_Setting 0x1109, fattore di potenza -1..1; minimo limitato dal modello (doc. 0x1109)"},
+    {"name": "active_power_limit_speed", "function": 16, "regs": [4362], "type": "unsigned", "factor": 1, "unit": "%", "min": 1, "description": "Active_Power_Limit_Speed 0x110A, velocità di variazione del limite attivo, 1-65535 (doc. 0x110A)"},
+    {"name": "reactive_power_response_time", "function": 16, "regs": [4363], "type": "unsigned", "factor": 0.1, "unit": "s", "min": 0, "description": "Reactive_Power_Response_Time 0x110B, tempo di risposta della reattiva (doc. 0x110B)"},
+    {"name": "energy_storage_mode", "function": 16, "regs": [4368], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 0, "label": "autoconsumo"}, {"value": 1, "label": "fasce orarie (TOU)"}, {"value": 2, "label": "programmazione oraria"}, {"value": 3, "label": "passivo"}, {"value": 4, "label": "taglio dei picchi"}], "description": "Energy_Storage_Mode_Control 0x1110, modo di lavoro dell'accumulo (doc. 0x1110)"},
+    {"name": "passive_timeout", "function": 16, "regs": [4484], "type": "unsigned", "factor": 1, "unit": "s", "min": 0, "description": "Passive_Timeout 0x1184, timeout del modo passivo, 0 = disabilitato (doc. 0x1184)"},
+    {"name": "passive_timeout_action", "function": 16, "regs": [4485], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 0, "label": "standby"}, {"value": 1, "label": "ritorno al modo precedente"}], "description": "Passive_Timeout_Action 0x1185, azione allo scadere del timeout passivo (doc. 0x1185)"},
+    {"name": "rs485_address", "function": 16, "regs": [4107], "type": "unsigned", "factor": 1, "unit": null, "min": 1, "max": 247, "description": "RS485Config_Address 0x100B, indirizzo 1-247; applicare con 0x100F = 1 (doc. 0x100B)"},
+    {"name": "rs485_baud", "function": 16, "regs": [4108], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 0, "label": "4800 bps"}, {"value": 1, "label": "9600 bps (predefinito)"}, {"value": 2, "label": "19200 bps"}, {"value": 3, "label": "38400 bps"}, {"value": 4, "label": "57600 bps"}], "description": "RS485Config_Baud 0x100C (doc. 0x100C)"},
+    {"name": "rs485_stop_bits", "function": 16, "regs": [4109], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 0, "label": "1 bit (predefinito)"}, {"value": 1, "label": "1,5 bit"}, {"value": 2, "label": "2 bit"}], "description": "RS485Config_StopBit 0x100D (doc. 0x100D)"},
+    {"name": "rs485_parity", "function": 16, "regs": [4110], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 0, "label": "nessuna (predefinito)"}, {"value": 1, "label": "pari"}, {"value": 2, "label": "dispari"}, {"value": 3, "label": "mark"}, {"value": 4, "label": "space"}], "description": "RS485Config_ParityBit 0x100E (doc. 0x100E)"},
+    {"name": "rs485_config_apply", "function": 16, "regs": [4111], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 1, "label": "applica"}], "description": "RS485Config_Control 0x100F: scrivere 1 per applicare la configurazione RS485; in lettura l'esito (0 riuscito, 1 in corso, 0xFFFB-0xFFFF errori) (doc. 0x100F)"},
+    {"name": "anti_reflux_control", "function": 16, "regs": [4131], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 0, "label": "disabilitato"}, {"value": 1, "label": "abilitato sulla fase minima"}, {"value": 2, "label": "abilitato, variante 2 (testo parzialmente illeggibile)"}], "description": "AntiReflux_Control 0x1023, controllo della potenza immessa in rete (livello installatore) (doc. 0x1023)"},
+    {"name": "anti_reflux_power", "function": 16, "regs": [4132], "type": "unsigned", "factor": 10, "unit": "W", "min": 0, "description": "AntiReflux_Power 0x1024, potenza di immissione ammessa, unità 10 W (livello installatore) (doc. 0x1024)"},
+    {"name": "active_output_limit", "function": 16, "regs": [2305], "type": "unsigned", "factor": 0.1, "unit": "%", "min": 0, "max": 100, "description": "ActiveOutputLimit 0x0901, percentuale di potenza attiva in uscita 0-100% (livello installatore) (doc. 0x0901)"},
+    {"name": "reactive_config", "function": 16, "regs": [2432], "type": "unsigned", "factor": 1, "unit": null, "description": "ReactiveConfig 0x0980: bit0 abilita reattiva, bit1-3 modo reattivo, bit8 modo 3 in tensione (livello installatore) (doc. 0x0980)"},
+    {"name": "power_factor", "function": 16, "regs": [2433], "type": "signed", "factor": 0.0001, "unit": null, "min": -1, "max": 1, "description": "PowerFactor 0x0981, fattore di potenza per il modo reattivo 1, -1..1 (livello installatore) (doc. 0x0981)"},
+    {"name": "fixed_reactive_percentage", "function": 16, "regs": [2434], "type": "signed", "factor": 0.01, "unit": "%", "min": -100, "max": 100, "description": "FixedReactivePercentage 0x0982, reattiva fissa per il modo reattivo 2, -100..100% (livello installatore) (doc. 0x0982)"}
+  ],
   "provenance": {
     "sources": [
       {
@@ -60,13 +84,18 @@
       }
     ],
     "verification": "documento",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.ZcsHybridV3 (associazione: nome): 51 definizioni, 51 esprimibili come campi decoder, 48 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». Tutti i blocchi letti esistono e corrispondono a misure documentate; la mappa però non legge potenza e frequenza di uscita verso rete (1156:7), né stato (1028) ed energia (1670:2).",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.ZcsHybridV3 (associazione: nome): 51 definizioni, 51 esprimibili come campi decoder, 48 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». Tutti i blocchi letti esistono e corrispondono a misure documentate; la mappa però non legge potenza e frequenza di uscita verso rete (1156:7), né stato (1028) ed energia (1670:2). Scritture (2026-12-16, da «SofarSolar Modbus Communication Protocol (首航Modbus通讯协议) V1.2, 2020 - documento del costruttore OEM (Sofar) ripubblicato su un forum comunitario (copia pubblica non ufficiale)»): Protocollo Sofar V1.2 (foglio registri, colonna R/W = RW); il testo estratto non ha numeri di pagina, il riferimento è l'indirizzo esadecimale del documento. Indirizzi decimali del documento già PDU (es. 0x0484 = 1156 letto dalla mappa): nessuna conversione. Il formato di scrittura del documento usa solo la funzione 0x10 (sezione «Write Format»): function 16 anche per i registri singoli. Esclusi: orologio 0x1004-0x100A, parametri normativi di protezione e LVRT/HVRT (0x0800-0x0A05), programmazioni orarie/TOU/picchi e modo passivo a 32 bit (0x1111-0x11A9), test e scansioni IV, country code/ripristino di fabbrica (0x2004-0x200B), registri di fabbrica e calibrazione (0x8004-0x8089), maschere guasti e debug remoto (0xA004-0xA07F). Stesso documento della mappa zucchetti-zcs-hybrid (entrambe le mappe lo citano in provenance; nessun documento distinto per la «V3»): scritture identiche.",
     "doubts": [
       "Documento Sofar (OEM) ripubblicato su forum, non documento ZCS; l'equivalenza della serie ZCS «V3» con questa mappa è dedotta.",
       "Il decoder PVPortal associato legge frequenza e potenza a 1156/1157, che questa mappa non legge: quei campi oggi non sono coperti.",
       "Il decoder PVPortal usa per il seriale 1092-1098 (codice prodotto + 6 registri) mentre la mappa legge 1093:7, conforme al documento.",
-      "Proposta del cross-check, non applicata: Aggiungere 1156:7 (frequenza di rete e potenze di uscita/PCC), usato dal decoder legacy ma non letto; facoltativi 1028 (stato) e 1670:2 (energia totale)."
+      "Proposta del cross-check, non applicata: Aggiungere 1156:7 (frequenza di rete e potenze di uscita/PCC), usato dal decoder legacy ma non letto; facoltativi 1028 (stato) e 1670:2 (energia totale).",
+      "[scritture] Documento OEM Sofar, non ZCS; l'equivalenza ZCS HYD = protocollo Sofar G3 è dedotta (vedi provenance).",
+      "[scritture] 0x1104: il testo dice «0x0000:off;0x0000 ON» (refuso); assunto 1 = acceso secondo l'intervallo 0-1.",
+      "[scritture] La Sofar Modbus User Guide 2023 (altro documento, non usato) dichiara 0x1108 I16 -1000..1000 e regole di scrittura a blocchi a lunghezza fissa (es. 0x100B-0x100F scritti insieme con 0x100F = 1): il V1.2 non le riporta; verificare prima di scrivere singoli registri.",
+      "[scritture] Persistenza in memoria non volatile non indicata nel testo estratto.",
+      "[scritture] La colonna dopo il livello d'accesso (valori 0/1) non è interpretabile con certezza.",
+      "[scritture] Nessun documento specifico per la variante «V3»: la corrispondenza dei registri di scrittura con questa generazione non è dimostrata."
     ]
-  },
-  "check": "zucchetti-zcs-hybrid-check"
+  }
 }

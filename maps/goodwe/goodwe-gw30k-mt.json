@@ -6,42 +6,41 @@
   "model": "GW30K-MT (SMT, 0x0300)",
   "description": "GoodWe GW30K-MT, profilo MT/SMT con registri legacy 0x0300; RS485 9600 8N1, indirizzo predefinito 247. Verificare il protocollo del firmware installato.",
   "status": "active",
-  "modbus": {
-    "function": 3,
-    "registers": "768:90 512:8 528:5",
-    "source": "GoodWe Register Map v1.1 (2017-10-19), MT running data: https://pdfcoffee.com/modbus-protocol-grid-englishx-pdf-free.html",
-    "decoder": {
-      "kind": "inverter",
-      "class_name": "Loader.ModBus.GoodWeMT",
-      "model": "GW30K-MT",
-      "rated_power_w": 30000,
-      "fields": [
-        {"name": "serial", "regs": [512, 513, 514, 515, 516, 517, 518, 519], "output": "serial", "type": "string", "factor": 1, "unit": null},
-        {"name": "product_model", "regs": [528, 529, 530, 531, 532], "output": "model", "type": "string", "factor": 1, "unit": null},
-        {"name": "voltage_dc_1", "regs": [768], "output": "Udc_1", "type": "unsigned", "factor": 0.1, "unit": "V"},
-        {"name": "current_dc_1", "regs": [770], "output": "Idc_1", "type": "unsigned", "factor": 0.1, "unit": "A"},
-        {"name": "voltage_dc_2", "regs": [769], "output": "Udc_2", "type": "unsigned", "factor": 0.1, "unit": "V"},
-        {"name": "current_dc_2", "regs": [771], "output": "Idc_2", "type": "unsigned", "factor": 0.1, "unit": "A"},
-        {"name": "voltage_dc_3", "regs": [855], "output": "Udc_3", "type": "unsigned", "factor": 0.1, "unit": "V"},
-        {"name": "current_dc_3", "regs": [857], "output": "Idc_3", "type": "unsigned", "factor": 0.1, "unit": "A"},
-        {"name": "voltage_ac_1", "regs": [772], "output": "Uac_1", "type": "unsigned", "factor": 0.1, "unit": "V"},
-        {"name": "current_ac_1", "regs": [775], "output": "Iac_1", "type": "unsigned", "factor": 0.1, "unit": "A"},
-        {"name": "frequency_1", "regs": [778], "output": "Fac", "type": "unsigned", "factor": 0.01, "unit": "Hz"},
-        {"name": "voltage_ac_2", "regs": [773], "output": "Uac_2", "type": "unsigned", "factor": 0.1, "unit": "V"},
-        {"name": "current_ac_2", "regs": [776], "output": "Iac_2", "type": "unsigned", "factor": 0.1, "unit": "A"},
-        {"name": "frequency_2", "regs": [779], "output": "Fac_2", "type": "unsigned", "factor": 0.01, "unit": "Hz"},
-        {"name": "voltage_ac_3", "regs": [774], "output": "Uac_3", "type": "unsigned", "factor": 0.1, "unit": "V"},
-        {"name": "current_ac_3", "regs": [777], "output": "Iac_3", "type": "unsigned", "factor": 0.1, "unit": "A"},
-        {"name": "frequency_3", "regs": [780], "output": "Fac_3", "type": "unsigned", "factor": 0.01, "unit": "Hz"},
-        {"name": "power_active", "regs": [854, 781], "output": "Pac", "type": "ulong", "factor": 1, "unit": "W"},
-        {"name": "status", "regs": [782], "output": "status", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "temperature", "regs": [783], "output": "Temp", "type": "unsigned", "factor": 0.1, "unit": "°C"},
-        {"name": "error_code", "regs": [784, 785], "output": "error", "type": "ulong", "factor": 1, "unit": null},
-        {"name": "energy_active", "regs": [786, 787], "output": "invCumEac", "type": "ulong", "factor": 0.1, "unit": "kWh"},
-        {"name": "working_hours", "regs": [788, 789], "output": "operating_hours", "type": "ulong", "factor": 1, "unit": "h"},
-        {"name": "energy_day", "regs": [800], "output": "Eac", "type": "unsigned", "factor": 0.1, "unit": "kWh"}
-      ]
-    }
+  "source": "GoodWe Register Map v1.1 (2017-10-19), MT running data: https://pdfcoffee.com/modbus-protocol-grid-englishx-pdf-free.html",
+  "reads": [
+    {"function": 3, "registers": "768:90 512:8 528:5"}
+  ],
+  "decoder": {
+    "kind": "inverter",
+    "class_name": "Loader.ModBus.GoodWeMT",
+    "model": "GW30K-MT",
+    "rated_power_w": 30000,
+    "fields": [
+      {"name": "serial", "regs": [512, 513, 514, 515, 516, 517, 518, 519], "output": "serial", "type": "string", "factor": 1, "unit": null},
+      {"name": "product_model", "regs": [528, 529, 530, 531, 532], "output": "model", "type": "string", "factor": 1, "unit": null},
+      {"name": "voltage_dc_1", "regs": [768], "output": "Udc_1", "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "current_dc_1", "regs": [770], "output": "Idc_1", "type": "unsigned", "factor": 0.1, "unit": "A"},
+      {"name": "voltage_dc_2", "regs": [769], "output": "Udc_2", "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "current_dc_2", "regs": [771], "output": "Idc_2", "type": "unsigned", "factor": 0.1, "unit": "A"},
+      {"name": "voltage_dc_3", "regs": [855], "output": "Udc_3", "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "current_dc_3", "regs": [857], "output": "Idc_3", "type": "unsigned", "factor": 0.1, "unit": "A"},
+      {"name": "voltage_ac_1", "regs": [772], "output": "Uac_1", "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "current_ac_1", "regs": [775], "output": "Iac_1", "type": "unsigned", "factor": 0.1, "unit": "A"},
+      {"name": "frequency_1", "regs": [778], "output": "Fac", "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+      {"name": "voltage_ac_2", "regs": [773], "output": "Uac_2", "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "current_ac_2", "regs": [776], "output": "Iac_2", "type": "unsigned", "factor": 0.1, "unit": "A"},
+      {"name": "frequency_2", "regs": [779], "output": "Fac_2", "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+      {"name": "voltage_ac_3", "regs": [774], "output": "Uac_3", "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "current_ac_3", "regs": [777], "output": "Iac_3", "type": "unsigned", "factor": 0.1, "unit": "A"},
+      {"name": "frequency_3", "regs": [780], "output": "Fac_3", "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+      {"name": "power_active", "regs": [854, 781], "output": "Pac", "type": "ulong", "factor": 1, "unit": "W"},
+      {"name": "status", "regs": [782], "output": "status", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "temperature", "regs": [783], "output": "Temp", "type": "unsigned", "factor": 0.1, "unit": "°C"},
+      {"name": "error_code", "regs": [784, 785], "output": "error", "type": "ulong", "factor": 1, "unit": null},
+      {"name": "energy_active", "regs": [786, 787], "output": "invCumEac", "type": "ulong", "factor": 0.1, "unit": "kWh"},
+      {"name": "working_hours", "regs": [788, 789], "output": "operating_hours", "type": "ulong", "factor": 1, "unit": "h"},
+      {"name": "energy_day", "regs": [800], "output": "Eac", "type": "unsigned", "factor": 0.1, "unit": "kWh"}
+    ]
   },
   "provenance": {
     "sources": [
@@ -73,6 +72,6 @@
       "Esiste una copia pubblica non ufficiale «Modbus Protocol of Inverter Grid-tied MTG2/SMT/SDTG2/MS/DNS/XS series (Customer Version)» sulla libreria Loxone, che dovrebbe documentare i registri 768 e seguenti per MT/SMT; non è stato possibile scaricarla (host non risolvibile da questo ambiente): da verificare in seguito.",
       "La fonte attuale (pdfcoffee) non è ufficiale e non era raggiungibile da questo ambiente."
     ],
-    "notes": "Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Nessun documento ufficiale reperito. Il decoder esistente concorda con l'elenco secondario per tutti i campi 768–857 (Pac composto da 854 alta e 781 bassa). Identità (512–519, 528–532) non verificabile."
+    "notes": "Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Nessun documento ufficiale reperito. Il decoder esistente concorda con l'elenco secondario per tutti i campi 768–857 (Pac composto da 854 alta e 781 bassa). Identità (512–519, 528–532) non verificabile. Scritture (2026-12-16): nessuna documentata. Documento non disponibile: la copia citata (pdfcoffee) non è stata scaricata e nei documenti del gruppo non c'è un protocollo GoodWe (i file nella cartella goodwe sono protocolli di altri costruttori). Inoltre il titolo indica la sola sezione «running data» (letture)."
   }
 }

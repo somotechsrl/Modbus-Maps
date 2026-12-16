@@ -6,26 +6,25 @@
   "model": "CSP-12",
   "description": "Siel CSP-12 Stringbox",
   "status": "active",
-  "modbus": {
-    "function": 3,
-    "registers": "2000:6",
-    "source": "PVLogger legacy catalog",
-    "decoder": {
-      "kind": "meter",
-      "class_name": "Loader.ModBus.SielCSP12",
-      "model": "CSP-12",
-      "fields": [
-        {"name": "Idc_1", "regs": [2001], "output": "Idc_1", "type": "unsigned", "factor": 0.1, "unit": "A"},
-        {"name": "Pdc_1", "regs": [2002], "output": "Pdc_1", "type": "unsigned", "factor": 100.0, "unit": "W"},
-        {"name": "Udc_1", "regs": [2000], "output": "Udc_1", "type": "unsigned", "factor": 1.0, "unit": "V"},
-        {"name": "status_reg2003", "regs": [2003], "output": "status_reg2003", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "error_reg2003", "regs": [2003], "output": "error_reg2003", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "status_reg2004", "regs": [2004], "output": "status_reg2004", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "error_reg2004", "regs": [2004], "output": "error_reg2004", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "status_reg2005", "regs": [2005], "output": "status_reg2005", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "error_reg2005", "regs": [2005], "output": "error_reg2005", "type": "unsigned", "factor": 1, "unit": null}
-      ]
-    }
+  "source": "PVLogger legacy catalog",
+  "reads": [
+    {"function": 3, "registers": "2000:6"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "class_name": "Loader.ModBus.SielCSP12",
+    "model": "CSP-12",
+    "fields": [
+      {"name": "Idc_1", "regs": [2001], "output": "Idc_1", "type": "unsigned", "factor": 0.1, "unit": "A"},
+      {"name": "Pdc_1", "regs": [2002], "output": "Pdc_1", "type": "unsigned", "factor": 100.0, "unit": "W"},
+      {"name": "Udc_1", "regs": [2000], "output": "Udc_1", "type": "unsigned", "factor": 1.0, "unit": "V"},
+      {"name": "status_reg2003", "regs": [2003], "output": "status_reg2003", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "error_reg2003", "regs": [2003], "output": "error_reg2003", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "status_reg2004", "regs": [2004], "output": "status_reg2004", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "error_reg2004", "regs": [2004], "output": "error_reg2004", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "status_reg2005", "regs": [2005], "output": "status_reg2005", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "error_reg2005", "regs": [2005], "output": "error_reg2005", "type": "unsigned", "factor": 1, "unit": null}
+    ]
   },
   "provenance": {
     "sources": [
@@ -47,7 +46,7 @@
     ],
     "documents": [],
     "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.SielCSP12 (associazione: nome): 66 definizioni, 3 esprimibili come campi decoder, 3 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Siel S.p.A. (Soleil) non pubblica il protocollo Modbus della cassetta CSP-12. Non confondere con Sielco Sistemi, costruttore diverso.",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.SielCSP12 (associazione: nome): 66 definizioni, 3 esprimibili come campi decoder, 3 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Siel S.p.A. (Soleil) non pubblica il protocollo Modbus della cassetta CSP-12. Non confondere con Sielco Sistemi, costruttore diverso. Scritture (2026-12-16): nessuna documentata. Nessun documento: provenance.documents è vuoto (mappa ereditata dal catalogo legacy PVLogger).",
     "doubts": [
       "Esiste una scheda catalogo Siel CSP12 su DirectIndustry (accesso negato all'automazione), senza evidenza di tabella registri.",
       "PVPortal usa 2000 Udc, 2001 Idc ×0,1, 2002 Pdc ×100 e bitfield di stato/fusibili su 2003–2004 (maschere a due bit non esprimibili come campi semplici): non verificabile.",

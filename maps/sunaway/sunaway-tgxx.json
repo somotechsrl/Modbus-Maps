@@ -7,28 +7,48 @@
   "description": "Inverter Santerno Sunway TG (nome di mappa storico «sunaway»)",
   "status": "active",
   "check": "sunaway-tgxx-check",
-  "modbus": {
-    "function": 3,
-    "registers": "1651:5 1660:3 1714:1 1739:2 3295:2",
-    "source": "PVLogger legacy catalog",
-    "decoder": {
-      "kind": "inverter",
-      "model": "Santerno Sunway TG",
-      "fields": [
-        {"name": "grid_frequency", "regs": [1651], "type": "signed", "factor": 0.01, "unit": "Hz"},
-        {"name": "active_power", "regs": [1653], "type": "signed", "factor": 100, "unit": "W"},
-        {"name": "reactive_power", "regs": [1654], "type": "signed", "factor": 100, "unit": "var"},
-        {"name": "apparent_power", "regs": [1655], "type": "signed", "factor": 100, "unit": "VA"},
-        {"name": "pv_voltage", "regs": [1660], "type": "unsigned", "factor": 0.1, "unit": "V"},
-        {"name": "pv_current", "regs": [1661], "type": "unsigned", "factor": 0.1, "unit": "A"},
-        {"name": "pv_power", "regs": [1662], "type": "signed", "factor": 100, "unit": "W"},
-        {"name": "igbt_temperature", "regs": [1714], "type": "signed", "factor": 0.1, "unit": "°C"},
-        {"name": "inverter_state", "regs": [1739], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "active_alarm", "regs": [1740], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "energy_total", "regs": [3296, 3295], "type": "ulong", "factor": 0.1, "unit": "kWh"}
-      ]
-    }
+  "source": "PVLogger legacy catalog",
+  "reads": [
+    {"function": 3, "registers": "1651:5 1660:3 1714:1 1739:2 3295:2"}
+  ],
+  "decoder": {
+    "kind": "inverter",
+    "model": "Santerno Sunway TG",
+    "fields": [
+      {"name": "grid_frequency", "regs": [1651], "type": "signed", "factor": 0.01, "unit": "Hz"},
+      {"name": "active_power", "regs": [1653], "type": "signed", "factor": 100, "unit": "W"},
+      {"name": "reactive_power", "regs": [1654], "type": "signed", "factor": 100, "unit": "var"},
+      {"name": "apparent_power", "regs": [1655], "type": "signed", "factor": 100, "unit": "VA"},
+      {"name": "pv_voltage", "regs": [1660], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "pv_current", "regs": [1661], "type": "unsigned", "factor": 0.1, "unit": "A"},
+      {"name": "pv_power", "regs": [1662], "type": "signed", "factor": 100, "unit": "W"},
+      {"name": "igbt_temperature", "regs": [1714], "type": "signed", "factor": 0.1, "unit": "°C"},
+      {"name": "inverter_state", "regs": [1739], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "active_alarm", "regs": [1740], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "energy_total", "regs": [3296, 3295], "type": "ulong", "factor": 0.1, "unit": "kWh"}
+    ]
   },
+  "writes": [
+    {"name": "grid_power_control_mode", "function": 6, "regs": [900], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 0, "label": "non attivo"}, {"value": 1, "label": "voce di tabella scelta via Modbus (P317)"}, {"value": 2, "label": "P/cos φ via Modbus (P318/P319)"}, {"value": 3, "label": "P/Q via Modbus (P318/P320)"}, {"value": 4, "label": "ingresso analogico REF"}, {"value": 5, "label": "interfaccia digitale a 4 fili"}, {"value": 6, "label": "caratteristica cos φ(P)"}, {"value": 7, "label": "caratteristica Q(U)"}], "persistent": false, "description": "P300 Grid Power Control Enable: sorgente del setpoint (doc. pag. 78)"},
+    {"name": "gpc_entry_select", "function": 6, "regs": [917], "type": "unsigned", "factor": 1, "unit": null, "min": 0, "max": 15, "persistent": false, "description": "P317 selezione voce 0-15 della tabella GPC, valido con P300 = 1 (doc. pag. 79)"},
+    {"name": "active_power_limit", "function": 6, "regs": [918], "type": "unsigned", "factor": 0.01, "unit": "%", "min": 0, "max": 100, "persistent": false, "description": "P318 limite potenza attiva 0-100,00%, valido con P300 = 2 o 3 (doc. pag. 79)"},
+    {"name": "cos_phi_setpoint_raw", "function": 6, "regs": [919], "type": "unsigned", "factor": 0.001, "unit": null, "min": 0.9, "max": 1.1, "persistent": false, "description": "P319 cos φ, 900-1100: 900 = 0,90 anticipo, 1000 = 1, 1100 = 0,90 ritardo; valido con P300 = 2 (doc. pag. 80)"},
+    {"name": "reactive_power_setpoint", "function": 6, "regs": [920], "type": "signed", "factor": 0.01, "unit": "%", "min": -100, "max": 100, "persistent": false, "description": "P320 potenza reattiva -100,00..+100,00% (− induttivo, + capacitivo), valido con P300 = 3 (doc. pag. 80)"},
+    {"name": "ppc_safety_enable", "function": 6, "regs": [1226], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 0, "label": "disabilitata"}, {"value": 1, "label": "abilitata"}], "persistent": false, "description": "P398 funzione di sicurezza in caso di perdita comunicazione con il PPC (doc. pag. 87)"},
+    {"name": "ppc_safety_timeout", "function": 6, "regs": [1227], "type": "unsigned", "factor": 0.1, "unit": "min", "min": 1, "max": 1440, "persistent": false, "description": "P399 timeout comunicazione PPC 0,1-1440,0 min; allo scadere P300/P318-P320 sono sostituiti da P300s-P320s (doc. pag. 88)"},
+    {"name": "reset_grid_ko_counter", "function": 6, "regs": [1389], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 1, "label": "azzera"}], "description": "I002 azzeramento contatore eventi rete KO (doc. pag. 103)"},
+    {"name": "reset_active_energy_counter", "function": 6, "regs": [1391], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 1, "label": "azzera"}], "description": "I004 azzeramento contatore energia attiva (M013) e parziale U000 (doc. pag. 103)"},
+    {"name": "reset_external_energy_counter_2", "function": 6, "regs": [1392], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 1, "label": "azzera"}], "description": "I005 azzeramento contatore di energia esterno n. 2 (doc. pag. 103-104)"},
+    {"name": "reset_pv_energy_counter", "function": 6, "regs": [1393], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 1, "label": "azzera"}], "description": "I006 azzeramento contatore energia campo FV (doc. pag. 104)"},
+    {"name": "reset_partial_energy_counters", "function": 6, "regs": [1395], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 1, "label": "azzera"}], "description": "I008 azzeramento contatori parziali U000, U002, U004 (doc. pag. 104)"},
+    {"name": "modbus_address", "function": 6, "regs": [588], "type": "unsigned", "factor": 1, "unit": null, "min": 1, "max": 247, "description": "R001 indirizzo Modbus su linea seriale 0, 1-247; attivo al riavvio dopo salvataggio (doc. pag. 151)"},
+    {"name": "response_delay", "function": 6, "regs": [589], "type": "unsigned", "factor": 1, "unit": "ms", "min": 1, "max": 1000, "description": "R002 ritardo di risposta linea seriale 0, 1-1000 ms (doc. pag. 151)"},
+    {"name": "baud_rate", "function": 6, "regs": [590], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 1, "label": "1200 bps"}, {"value": 2, "label": "2400 bps"}, {"value": 3, "label": "4800 bps"}, {"value": 4, "label": "9600 bps"}, {"value": 5, "label": "19200 bps"}, {"value": 6, "label": "38400 bps"}, {"value": 7, "label": "57600 bps"}], "description": "R003 velocità linea seriale 0 (doc. pag. 152)"},
+    {"name": "end_of_message_time", "function": 6, "regs": [591], "type": "unsigned", "factor": 1, "unit": "ms", "min": 1, "max": 10000, "description": "R004 tempo aggiunto ai 4 caratteri per fine messaggio, 1-10000 ms (doc. pag. 152)"},
+    {"name": "serial_watchdog", "function": 6, "regs": [592], "type": "unsigned", "factor": 0.1, "unit": "s", "min": 0, "max": 6500, "description": "R005 watchdog linea seriale 0 (allarme A061), 0 = disabilitato, fino a 6500,0 s (doc. pag. 152)"},
+    {"name": "parity", "function": 6, "regs": [593], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 0, "label": "nessuna, 1 stop"}, {"value": 1, "label": "nessuna, 2 stop"}, {"value": 2, "label": "pari, 1 stop"}, {"value": 3, "label": "dispari, 1 stop"}], "description": "R006 parità e bit di stop linea seriale 0 (doc. pag. 152)"},
+    {"name": "eeprom_control", "function": 6, "regs": [1399], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 5, "label": "salva Work (RAM → Work)"}, {"value": 4, "label": "salva Backup (Work → Backup)"}], "description": "I012 comando EEPROM: 5 salva i parametri RAM nella zona Work (non volatile), 4 copia Work nel Backup; torna a 0 dopo l'esecuzione (doc. pag. 156)"}
+  ],
   "provenance": {
     "sources": [
       {
@@ -55,14 +75,18 @@
       }
     ],
     "verification": "documento",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.TgXX (associazione: nome): 63 definizioni, 7 esprimibili come campi decoder, 7 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». Manuale ufficiale Santerno, versione software 1.72. Il nome commerciale corretto è «Sunway TG» di Elettronica Santerno (oggi Enertronica Santerno); il nome tecnico della mappa non va cambiato, ma firm/description potrebbero essere corretti.",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.TgXX (associazione: nome): 63 definizioni, 7 esprimibili come campi decoder, 7 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». Manuale ufficiale Santerno, versione software 1.72. Il nome commerciale corretto è «Sunway TG» di Elettronica Santerno (oggi Enertronica Santerno); il nome tecnico della mappa non va cambiato, ma firm/description potrebbero essere corretti. Scritture (2026-12-16, da «Elettronica Santerno - 15R0710B300 SUNWAY TG and TG TE Programming R05 EN (Software Version 1.72)»): Manuale di programmazione Santerno Sunway TG, colonne «Modbus Address» delle tabelle P/R/I (§2.5, §4.x, §5.7.3). La mappa usa gli indirizzi del manuale senza conversione (1651 frequenza M001, 1660 tensione FV M010, 1739 stato M089): stessa convenzione qui. Memoria (§5.8, pag. 153): le scritture vanno in RAM e sono applicate subito ma si perdono al riavvio se non salvate con I012 = 5 (persistent=false); i parametri «R» (seriale) richiedono salvataggio e riavvio; i «C» solo a inverter fermo. Scrittura da seriale sempre abilitata (P000, pag. 63). Esclusi: soglie di protezione di rete, curve e tabelle GPC P301-P315/P321-P335, valori di ripristino P300s-P320s, preset contatori, ripristino backup/fabbrica (I012 = 2/11), password P267.",
     "doubts": [
       "«Sunaway TGXX» corrisponde con ogni probabilità a Elettronica Santerno Sunway TG / TG TE (stesse misure Mxxx agli stessi indirizzi): identificazione dedotta.",
       "Base dell'indirizzo (0 o 1) non dichiarata nel manuale di programmazione; la mappa legacy presuppone PDU = indirizzo.",
       "Funzione Modbus non indicata nel manuale di programmazione: si mantiene la funzione 3 della mappa legacy.",
       "Ordine delle parole di M113_LS dedotto da U004 (documentata come LSWord, MSWord): parola bassa a 3295.",
       "M002 ha intervallo «0÷1» con visualizzazione 0÷1,00: la scala intera non è chiara e il campo non è proposto.",
-      "Proposta del cross-check, non applicata: Facoltativo: 3295:3 per includere M113_H. Valutare firm «Santerno» e descrizione «Santerno Sunway TG» senza cambiare name."
+      "Proposta del cross-check, non applicata: Facoltativo: 3295:3 per includere M113_H. Valutare firm «Santerno» e descrizione «Santerno Sunway TG» senza cambiare name.",
+      "[scritture] P319 usa una codifica a «V» (900 → 0,90 anticipo, 1100 → 0,90 ritardo): il fattore 0,001 dà 0,9-1,1 e non il cos φ reale; trattare come valore grezzo.",
+      "[scritture] Nel riepilogo di pag. 21 P341-P348 hanno indirizzi diversi da quelli di pag. 76: non usati.",
+      "[scritture] Pagine ricavate dal piè di pagina del testo estratto; possibile scarto di una pagina.",
+      "[scritture] Non verificato se P318-P320 restino in RAM o vadano salvati: il §5.8 vale per tutti i parametri."
     ]
   }
 }

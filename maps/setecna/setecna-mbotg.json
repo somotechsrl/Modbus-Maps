@@ -6,11 +6,10 @@
   "model": "MBOTG",
   "description": "Setecna Opentherm to Modbus Gateway",
   "status": "active",
-  "modbus": {
-    "function": 1,
-    "registers": "0:4",
-    "source": "PVLogger legacy catalog"
-  },
+  "source": "PVLogger legacy catalog",
+  "reads": [
+    {"function": 1, "registers": "0:4"}
+  ],
   "provenance": {
     "sources": [
       {
@@ -31,11 +30,12 @@
       }
     ],
     "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». La mappa legge i 4 coil di stato principali della caldaia.",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». La mappa legge i 4 coil di stato principali della caldaia. Scritture (2026-12-16): nessuna documentata. Documento non scaricato/non disponibile localmente (copia su sito terzo non scaricabile, senza SHA-256): nessuna scrittura verificabile.",
     "doubts": [
       "Documento ufficiale Setecna non trovato; la copia su manualshive non è scaricabile da qui e non ha SHA-256.",
       "Numerazione dei coil (0 o 1) non confermata da esempi di trama.",
-      "I registri holding (funzione 3) del gateway, per esempio temperature di mandata, non sono letti dalla mappa: la funzione 1 limita la mappa ai soli bit di stato."
+      "I registri holding (funzione 3) del gateway, per esempio temperature di mandata, non sono letti dalla mappa: la funzione 1 limita la mappa ai soli bit di stato.",
+      "[scritture] Il gateway probabilmente espone setpoint OpenTherm scrivibili (es. temperatura di mandata), ma senza testo del documento non sono stati riportati."
     ]
   }
 }

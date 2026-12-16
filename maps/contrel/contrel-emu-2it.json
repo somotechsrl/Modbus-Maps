@@ -7,29 +7,28 @@
   "description": "Analizzatore di corrente AC/DC EMU-2it (IM186): float32, parola bassa per prima (predefinito, selezionabile).",
   "status": "active",
   "check": "contrel-emu-2it-check",
-  "modbus": {
-    "function": 3,
-    "registers": "146 148:12 288:4 316:6 324:2",
-    "source": "EMU-2it series AC/DC current analyzer - Modbus communication protocol IM186-IU v0.1, http://contrel.it/data/products/protocol/ModbusProtocolEMU2itIM186-Uv0.1.pdf",
-    "decoder": {
-      "kind": "meter",
-      "model": "EMU-2it",
-      "fields": [
-        {"name": "device_status", "regs": [146], "output": "device_status", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "current_rms", "regs": [148, 149], "output": "current_rms", "type": "float_badc", "factor": 1, "unit": "A"},
-        {"name": "current_dc", "regs": [150, 151], "output": "current_dc", "type": "float_badc", "factor": 1, "unit": "A"},
-        {"name": "current_ac", "regs": [152, 153], "output": "current_ac", "type": "float_badc", "factor": 1, "unit": "A"},
-        {"name": "frequency", "regs": [154, 155], "output": "frequency", "type": "float_badc", "factor": 1, "unit": "Hz"},
-        {"name": "crest_factor", "regs": [156, 157], "output": "crest_factor", "type": "float_badc", "factor": 1, "unit": null},
-        {"name": "current_thd", "regs": [158, 159], "output": "current_thd", "type": "float_badc", "factor": 1, "unit": "%"},
-        {"name": "internal_temperature", "regs": [288, 289], "output": "internal_temperature", "type": "float_badc", "factor": 1, "unit": "°C"},
-        {"name": "rtd_temperature", "regs": [290, 291], "output": "rtd_temperature", "type": "float_badc", "factor": 1, "unit": "°C"},
-        {"name": "ah_rms", "regs": [316, 317], "output": "ah", "type": "float_badc", "factor": 1, "unit": "Ah"},
-        {"name": "ah_dc", "regs": [318, 319], "output": "ah_bis", "type": "float_badc", "factor": 1, "unit": "Ah"},
-        {"name": "ah_ac", "regs": [320, 321], "output": "ah_bis_bis", "type": "float_badc", "factor": 1, "unit": "Ah"},
-        {"name": "current_peak", "regs": [324, 325], "output": "current_peak", "type": "float_badc", "factor": 1, "unit": "A"}
-      ]
-    }
+  "source": "EMU-2it series AC/DC current analyzer - Modbus communication protocol IM186-IU v0.1, http://contrel.it/data/products/protocol/ModbusProtocolEMU2itIM186-Uv0.1.pdf",
+  "reads": [
+    {"function": 3, "registers": "146 148:12 288:4 316:6 324:2"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "EMU-2it",
+    "fields": [
+      {"name": "device_status", "regs": [146], "output": "device_status", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "current_rms", "regs": [148, 149], "output": "current_rms", "type": "float_badc", "factor": 1, "unit": "A"},
+      {"name": "current_dc", "regs": [150, 151], "output": "current_dc", "type": "float_badc", "factor": 1, "unit": "A"},
+      {"name": "current_ac", "regs": [152, 153], "output": "current_ac", "type": "float_badc", "factor": 1, "unit": "A"},
+      {"name": "frequency", "regs": [154, 155], "output": "frequency", "type": "float_badc", "factor": 1, "unit": "Hz"},
+      {"name": "crest_factor", "regs": [156, 157], "output": "crest_factor", "type": "float_badc", "factor": 1, "unit": null},
+      {"name": "current_thd", "regs": [158, 159], "output": "current_thd", "type": "float_badc", "factor": 1, "unit": "%"},
+      {"name": "internal_temperature", "regs": [288, 289], "output": "internal_temperature", "type": "float_badc", "factor": 1, "unit": "°C"},
+      {"name": "rtd_temperature", "regs": [290, 291], "output": "rtd_temperature", "type": "float_badc", "factor": 1, "unit": "°C"},
+      {"name": "ah_rms", "regs": [316, 317], "output": "ah", "type": "float_badc", "factor": 1, "unit": "Ah"},
+      {"name": "ah_dc", "regs": [318, 319], "output": "ah_bis", "type": "float_badc", "factor": 1, "unit": "Ah"},
+      {"name": "ah_ac", "regs": [320, 321], "output": "ah_bis_bis", "type": "float_badc", "factor": 1, "unit": "Ah"},
+      {"name": "current_peak", "regs": [324, 325], "output": "current_peak", "type": "float_badc", "factor": 1, "unit": "A"}
+    ]
   },
   "provenance": {
     "sources": [

@@ -7,29 +7,40 @@
   "description": "Inverter ABB/FIMER PRO-33.0-TL: mappa Fieldbus «Data I/O» di fabbrica (tensione DC, corrente, potenza, temperatura e correnti di stringa)",
   "status": "active",
   "check": "abb-pro33-check",
-  "modbus": {
-    "function": 3,
-    "registers": "3:2 7 34 38:9",
-    "source": "PVLogger legacy catalog",
-    "decoder": {
-      "kind": "inverter",
-      "model": "PRO-33.0-TL",
-      "fields": [
-        {"name": "dc_voltage", "regs": [3], "type": "unsigned", "factor": 0.1, "unit": "V"},
-        {"name": "current_ac", "regs": [4], "type": "unsigned", "factor": 0.1, "unit": "A"},
-        {"name": "power_ac", "regs": [7], "type": "signed", "factor": 0.1, "unit": "kW"},
-        {"name": "temperature_control_board", "regs": [34], "type": "signed", "factor": 1, "unit": "°C"},
-        {"name": "string_current_1", "regs": [38], "type": "signed", "factor": 0.01, "unit": "A"},
-        {"name": "string_current_2", "regs": [39], "type": "signed", "factor": 0.01, "unit": "A"},
-        {"name": "string_current_3", "regs": [40], "type": "signed", "factor": 0.01, "unit": "A"},
-        {"name": "string_current_4", "regs": [41], "type": "signed", "factor": 0.01, "unit": "A"},
-        {"name": "string_current_5", "regs": [42], "type": "signed", "factor": 0.01, "unit": "A"},
-        {"name": "string_current_6", "regs": [43], "type": "signed", "factor": 0.01, "unit": "A"},
-        {"name": "string_current_7", "regs": [44], "type": "signed", "factor": 0.01, "unit": "A"},
-        {"name": "string_current_8", "regs": [45], "type": "signed", "factor": 0.01, "unit": "A"}
-      ]
-    }
+  "source": "PVLogger legacy catalog",
+  "reads": [
+    {"function": 3, "registers": "3:2 7 34 38:9"}
+  ],
+  "decoder": {
+    "kind": "inverter",
+    "model": "PRO-33.0-TL",
+    "fields": [
+      {"name": "dc_voltage", "regs": [3], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "current_ac", "regs": [4], "type": "unsigned", "factor": 0.1, "unit": "A"},
+      {"name": "power_ac", "regs": [7], "type": "signed", "factor": 0.1, "unit": "kW"},
+      {"name": "temperature_control_board", "regs": [34], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "string_current_1", "regs": [38], "type": "signed", "factor": 0.01, "unit": "A"},
+      {"name": "string_current_2", "regs": [39], "type": "signed", "factor": 0.01, "unit": "A"},
+      {"name": "string_current_3", "regs": [40], "type": "signed", "factor": 0.01, "unit": "A"},
+      {"name": "string_current_4", "regs": [41], "type": "signed", "factor": 0.01, "unit": "A"},
+      {"name": "string_current_5", "regs": [42], "type": "signed", "factor": 0.01, "unit": "A"},
+      {"name": "string_current_6", "regs": [43], "type": "signed", "factor": 0.01, "unit": "A"},
+      {"name": "string_current_7", "regs": [44], "type": "signed", "factor": 0.01, "unit": "A"},
+      {"name": "string_current_8", "regs": [45], "type": "signed", "factor": 0.01, "unit": "A"}
+    ]
   },
+  "writes": [
+    {"name": "inverter_operation", "function": 6, "regs": [0], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 0, "label": "inverter disabilitato"}, {"value": 1, "label": "inverter abilitato"}], "description": "Data I/O 1 → par. 189.01 Inverter operation: 0 disabilitato (scollega subito dalla rete), 1 abilitato (pag. 102; es. 4 pag. 110; par. 189.01)"},
+    {"name": "active_power_limit", "function": 6, "regs": [1], "type": "unsigned", "factor": 1, "unit": "%", "min": 0, "max": 200, "description": "Data I/O 2 → par. 130.75 External power limit, 0-200%, predefinito 200% (pag. 102; par. 130.75)"},
+    {"name": "reactive_power_reference", "function": 6, "regs": [2], "type": "signed", "factor": 1, "unit": null, "description": "Data I/O 3 → par. 124.01 User Qref; unità secondo 124.06 Q power ref type (pag. 102; par. 124.01)"},
+    {"name": "fault_reset", "function": 6, "regs": [58], "type": "unsigned", "factor": 1, "unit": null, "description": "Data I/O 59 → par. 131.11 Fault reset (pag. 104)"},
+    {"name": "reactive_power_reference_type", "function": 16, "regs": [12299, 12300], "type": "ulong_cdab", "factor": 1, "unit": null, "values": [{"value": 0, "label": "Ireact ref [A]"}, {"value": 1, "label": "Ireact ref [%]"}, {"value": 2, "label": "Qref [kVAr]"}, {"value": 3, "label": "Qref [%]"}, {"value": 4, "label": "Phi"}, {"value": 5, "label": "CosPhi"}, {"value": 8, "label": "curva Q(x)"}], "description": "Par. 124.06 Q power ref type in addressing mode 7 (32 bit, parola bassa per prima) (par. 124.06; formula pag. 109)"},
+    {"name": "external_trip", "function": 16, "regs": [45087, 45088], "type": "ulong_cdab", "factor": 1, "unit": null, "values": [{"value": 0, "label": "normale"}, {"value": 1, "label": "intervento esterno"}], "description": "Par. 188.16 External trip: 1 segnala rete instabile e l'inverter si scollega (pag. 22; par. 188.16; mode 7)"},
+    {"name": "modbus_address", "function": 16, "regs": [29701, 29702], "type": "ulong_cdab", "factor": 1, "unit": null, "min": 0, "max": 255, "description": "Par. 158.03 Node address, attivo dopo 158.06 Refresh o riaccensione (par. 158.03; mode 7)"},
+    {"name": "baud_rate", "function": 16, "regs": [29703, 29704], "type": "ulong_cdab", "factor": 1, "unit": null, "values": [{"value": 0, "label": "autodetect"}, {"value": 2, "label": "9600"}, {"value": 3, "label": "19200"}, {"value": 4, "label": "38400"}, {"value": 5, "label": "57600"}, {"value": 6, "label": "76800"}, {"value": 7, "label": "115200"}], "description": "Par. 158.04 Baud rate, attivo dopo refresh (par. 158.04; mode 7)"},
+    {"name": "parity", "function": 16, "regs": [29705, 29706], "type": "ulong_cdab", "factor": 1, "unit": null, "values": [{"value": 0, "label": "8N1"}, {"value": 1, "label": "8N2"}, {"value": 2, "label": "8E1"}, {"value": 3, "label": "8O1"}], "description": "Par. 158.05 Parity, attivo dopo refresh (par. 158.05; mode 7)"},
+    {"name": "comm_control", "function": 16, "regs": [29707, 29708], "type": "ulong_cdab", "factor": 1, "unit": null, "values": [{"value": 0, "label": "abilitato"}, {"value": 1, "label": "applica impostazioni"}, {"value": 2, "label": "modo silenzioso"}], "description": "Par. 158.06 Comm control: 1 riavvia Modbus RTU applicando la configurazione; 2 silenzioso fino a refresh/riaccensione (par. 158.06; mode 7)"}
+  ],
   "provenance": {
     "sources": [
       {
@@ -56,14 +67,20 @@
       }
     ],
     "verification": "documento",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.ABBProXX (associazione: nome): 29 definizioni, 24 esprimibili come campi decoder, 20 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». Corrisponde alla mappa Data I/O dell'ABB PRO-33.0-TL (inverter ABB serie drive, non Power-One/Aurora né SunSpec). Il decoder proposto copre i blocchi attuali; l'energia richiede 46:2.",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.ABBProXX (associazione: nome): 29 definizioni, 24 esprimibili come campi decoder, 20 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». Corrisponde alla mappa Data I/O dell'ABB PRO-33.0-TL (inverter ABB serie drive, non Power-One/Aurora né SunSpec). Il decoder proposto copre i blocchi attuali; l'energia richiede 46:2. Scritture (2026-12-16, da «ABB PRO-33.0-TL Service menu guide (3AXD50000015823, rev. C), capitolo Fieldbus interfaces»): Documento non SunSpec (inverter ABB serie drive). Indirizzi del documento = PDU (Data I/O 0-68 come nella mappa, es. 3 = DC voltage; esempi pag. 109-110 con indirizzi nel frame). Registri 0, 1, 2 e 58 sono i Data I/O di fabbrica per i comandi (pag. 102 e 104), scrivibili a 16 bit con 0x06 (es. 4). Gli altri parametri si scrivono in addressing mode 7 (predefinito, par. 158.33): indirizzo = 512×(gruppo-100) + 2×indice - 1, sempre 2 registri (0x10), ordine parole predefinito Lo-Hi (par. 158.34) → ulong_cdab (es. 2 pag. 109: 130.75 a 15509 = 0x3C95). Indirizzi calcolati: 124.06 = 12299, 188.16 = 45087, 158.03 = 29701, 158.04 = 29703, 158.05 = 29705, 158.06 = 29707. Esclusi: Data I/O 60 «Control board boot» 196.08 (riavvio scheda; indicato come registro 55 per refuso), contatore 158.10 azzerabile (diagnostica), rampe e curve (130.98/130.99, 124.30 ecc.) non necessarie alla mappa, firmware. Persistenza non indicata dal documento.",
     "doubts": [
       "I registri Data I/O sono programmabili (parametri 158.101-158.169): la mappa vale solo con la configurazione di fabbrica descritta nel documento.",
       "Ordine delle parole a 32 bit: predefinito Lo-Hi (parametro 158.34, parola bassa per prima) → ulong_cdab per Total energy 46-47; dedotto applicando 158.34 anche ai Data I/O.",
       "Registro 7: la tabella riporta 101.10 (Apparent power) sia per il 6 sia per il 7; si assume che il 7 sia Power 101.12 (10 = 1 kW). Nell'esempio 3 le unità di 6-9 sono stampate come «A»: refuso del documento.",
       "Tipi signed/unsigned dedotti dagli intervalli dei parametri (correnti di stringa −15…15 A → signed).",
       "Il modello e il seriale non sono nei Data I/O: sono leggibili solo in addressing mode 7 (registri 3644-3656 e 3664-3672, 32 bit, ASCII) o con la funzione 0x2B/0x0E.",
-      "Proposta del cross-check, non applicata: Sostituire 38:9 con 38:10 per leggere Total energy 46-47 (ulong_cdab, 1 kWh); oppure un unico blocco 3:45 (3-47), tutti registri Data I/O esistenti."
+      "Proposta del cross-check, non applicata: Sostituire 38:9 con 38:10 per leggere Total energy 46-47 (ulong_cdab, 1 kWh); oppure un unico blocco 3:45 (3-47), tutti registri Data I/O esistenti.",
+      "[scritture] I Data I/O sono programmabili (158.101-158.169): le scritture 0-2 e 58 valgono solo con la configurazione di fabbrica.",
+      "[scritture] 131.11 Fault reset: il documento non indica il valore da scrivere.",
+      "[scritture] 124.01 User Qref: scala «1=1 / 100=1» ambigua nel documento; unità dipendente da 124.06; tipo signed dedotto (reattiva ±).",
+      "[scritture] L'esempio 4 cita il parametro «189.9» mentre la tabella indica 189.01 (refuso del documento).",
+      "[scritture] Gli esempi indicano il nodo 158.02 come Node address, la tabella dei parametri 158.03: adottato 158.03 (pag. 71-72).",
+      "[scritture] Gli indirizzi in mode 7 sono calcolati con la formula del documento, non verificati sul dispositivo."
     ]
   }
 }

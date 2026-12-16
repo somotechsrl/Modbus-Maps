@@ -7,29 +7,52 @@
   "description": "Kostal Piko Inverters",
   "status": "active",
   "check": "kostal-piko-check",
-  "modbus": {
-    "function": 3,
-    "registers": "172:6 252:2 258:24 322:2",
-    "source": "https://cdn-production.kostal.com/-/media/document-library-folder---kse/2023/11/20/15/12/ba_kostal-interface-description-modbus_piko-ci.pdf",
-    "decoder": {
-      "kind": "inverter",
-      "model": "Kostal PIKO CI",
-      "fields": [
-        {"name": "power_active", "regs": [172, 173], "type": "float_dcba", "factor": 1, "unit": "W"},
-        {"name": "power_reactive", "regs": [174, 175], "type": "float_dcba", "factor": 1, "unit": "var"},
-        {"name": "meter_power", "regs": [252, 253], "type": "float_dcba", "factor": 1, "unit": "W"},
-        {"name": "current_dc_1", "regs": [258, 259], "type": "float_dcba", "factor": 1, "unit": "A"},
-        {"name": "power_dc_1", "regs": [260, 261], "type": "float_dcba", "factor": 1, "unit": "W"},
-        {"name": "voltage_dc_1", "regs": [266, 267], "type": "float_dcba", "factor": 1, "unit": "V"},
-        {"name": "current_dc_2", "regs": [268, 269], "type": "float_dcba", "factor": 1, "unit": "A"},
-        {"name": "power_dc_2", "regs": [270, 271], "type": "float_dcba", "factor": 1, "unit": "W"},
-        {"name": "voltage_dc_2", "regs": [276, 277], "type": "float_dcba", "factor": 1, "unit": "V"},
-        {"name": "current_dc_3", "regs": [278, 279], "type": "float_dcba", "factor": 1, "unit": "A"},
-        {"name": "power_dc_3", "regs": [280, 281], "type": "float_dcba", "factor": 1, "unit": "W"},
-        {"name": "energy_day", "regs": [322, 323], "type": "float_dcba", "factor": 0.001, "unit": "kWh"}
-      ]
-    }
+  "source": "https://cdn-production.kostal.com/-/media/document-library-folder---kse/2023/11/20/15/12/ba_kostal-interface-description-modbus_piko-ci.pdf",
+  "reads": [
+    {"function": 3, "registers": "172:6 252:2 258:24 322:2"}
+  ],
+  "decoder": {
+    "kind": "inverter",
+    "model": "Kostal PIKO CI",
+    "fields": [
+      {"name": "power_active", "regs": [172, 173], "type": "float_dcba", "factor": 1, "unit": "W"},
+      {"name": "power_reactive", "regs": [174, 175], "type": "float_dcba", "factor": 1, "unit": "var"},
+      {"name": "meter_power", "regs": [252, 253], "type": "float_dcba", "factor": 1, "unit": "W"},
+      {"name": "current_dc_1", "regs": [258, 259], "type": "float_dcba", "factor": 1, "unit": "A"},
+      {"name": "power_dc_1", "regs": [260, 261], "type": "float_dcba", "factor": 1, "unit": "W"},
+      {"name": "voltage_dc_1", "regs": [266, 267], "type": "float_dcba", "factor": 1, "unit": "V"},
+      {"name": "current_dc_2", "regs": [268, 269], "type": "float_dcba", "factor": 1, "unit": "A"},
+      {"name": "power_dc_2", "regs": [270, 271], "type": "float_dcba", "factor": 1, "unit": "W"},
+      {"name": "voltage_dc_2", "regs": [276, 277], "type": "float_dcba", "factor": 1, "unit": "V"},
+      {"name": "current_dc_3", "regs": [278, 279], "type": "float_dcba", "factor": 1, "unit": "A"},
+      {"name": "power_dc_3", "regs": [280, 281], "type": "float_dcba", "factor": 1, "unit": "W"},
+      {"name": "energy_day", "regs": [322, 323], "type": "float_dcba", "factor": 0.001, "unit": "kWh"}
+    ]
   },
+  "writes": [
+    {"name": "modbus_enable", "function": 6, "regs": [2], "type": "unsigned", "factor": 1, "unit": null, "min": 0, "max": 1, "description": "Abilitazione Modbus, formato Bool (doc. tab. 6.1 pag. 22)"},
+    {"name": "modbus_unit_id", "function": 6, "regs": [4], "type": "unsigned", "factor": 1, "unit": null, "description": "Unit-ID Modbus dell'inverter (doc. tab. 6.1 pag. 22)"},
+    {"name": "meter_modbus_address", "function": 6, "regs": [608], "type": "unsigned", "factor": 1, "unit": null, "description": "Indirizzo Modbus del contatore digitale (doc. tab. 6.1 pag. 24)"},
+    {"name": "meter_power_direction", "function": 6, "regs": [609], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 0, "label": "positivo"}, {"value": 1, "label": "negativo"}], "description": "Verso della potenza del contatore (rete→carico positivo) (doc. tab. 6.1 pag. 24)"},
+    {"name": "zero_feed_in_mode", "function": 6, "regs": [610], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 0, "label": "disabilitato"}, {"value": 1, "label": "limite da comando esterno"}, {"value": 2, "label": "limite da TA esterno"}, {"value": 3, "label": "limite da contatore digitale"}], "description": "Modo immissione zero / limitazione (doc. tab. 6.1 pag. 24)"},
+    {"name": "power_limit_meter_position", "function": 6, "regs": [611], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 0, "label": "lato rete"}, {"value": 1, "label": "lato carico"}], "description": "Posizione TA/contatore per la limitazione (doc. tab. 6.1 pag. 24)"},
+    {"name": "max_feed_in_power", "function": 16, "regs": [612, 613], "type": "ulong", "factor": 1, "unit": "W", "min": 0, "description": "Potenza massima immessa, U32 (doc. tab. 6.1 pag. 24)"},
+    {"name": "output_power_derating_percent", "function": 6, "regs": [12293], "type": "unsigned", "factor": 1, "unit": "%", "min": 0, "max": 100, "description": "Riduzione potenza di uscita in % (doc. tab. 6.1 pag. 24)"},
+    {"name": "output_power_derating_w", "function": 16, "regs": [12421, 12422], "type": "ulong", "factor": 1, "unit": "W", "min": 0, "description": "Riduzione potenza di uscita da comando Modbus, U32 (doc. tab. 6.1 pag. 25)"},
+    {"name": "power_limit_function", "function": 6, "regs": [12467], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 0, "label": "disabilitata"}, {"value": 1, "label": "dispositivo esterno"}, {"value": 2, "label": "sensore TA"}, {"value": 3, "label": "contatore digitale"}], "description": "Sorgente della funzione di limitazione (doc. tab. 6.1 pag. 25)"},
+    {"name": "power_limit_ct_ratio", "function": 6, "regs": [12468], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 1, "label": "1000:1"}, {"value": 2, "label": "2000:1"}, {"value": 3, "label": "2500:1"}, {"value": 4, "label": "3000:1"}, {"value": 5, "label": "4000:1"}, {"value": 6, "label": "5000:1"}, {"value": 7, "label": "6000:1"}, {"value": 8, "label": "10000:1"}], "description": "Rapporto del TA per la limitazione (doc. tab. 6.1 pag. 25)"},
+    {"name": "ct_location", "function": 6, "regs": [12469], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 0, "label": "lato rete"}, {"value": 1, "label": "lato carico"}], "description": "Posizione del TA (doc. tab. 6.1 pag. 26)"},
+    {"name": "max_grid_feed_in_power", "function": 16, "regs": [12473, 12474], "type": "ulong", "factor": 1, "unit": "W", "min": 0, "description": "Potenza massima immessa in rete, U32 (doc. tab. 6.1 pag. 26)"},
+    {"name": "reactive_power_control", "function": 6, "regs": [20528], "type": "unsigned", "factor": 1, "unit": null, "description": "Modo di controllo della potenza reattiva; codici non documentati (doc. tab. 6.1 pag. 28)"},
+    {"name": "cos_phi", "function": 6, "regs": [20529], "type": "signed", "factor": 0.001, "unit": null, "description": "cos φ di configurazione (doc. tab. 6.1 pag. 28)"},
+    {"name": "derating_watt_percent", "function": 6, "regs": [20740], "type": "unsigned", "factor": 1, "unit": "%", "min": 0, "max": 100, "description": "Riduzione potenza attiva in % (doc. tab. 6.1 pag. 29)"},
+    {"name": "remote_off_function", "function": 6, "regs": [21018], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 0, "label": "disabilitata"}, {"value": 1, "label": "abilitata"}], "description": "Funzione di spegnimento remoto (doc. tab. 6.1 pag. 30)"},
+    {"name": "output_power_factor", "function": 6, "regs": [24591], "type": "signed", "factor": 0.001, "unit": null, "description": "Fattore di potenza di uscita: + sovraeccitato (induttivo), − sottoeccitato (capacitivo) (doc. tab. 6.1 pag. 30)"},
+    {"name": "reactive_power_percent", "function": 6, "regs": [24592], "type": "signed", "factor": 0.01, "unit": "%", "description": "Potenza reattiva in %: + sovraeccitato, − sottoeccitato (doc. tab. 6.1 pag. 30)"},
+    {"name": "active_power_setpoint", "function": 6, "regs": [533], "type": "unsigned", "factor": 1, "unit": "%", "min": 1, "max": 100, "persistent": false, "description": "Setpoint potenza attiva in %, 1-100; solo scrittura, perso al riavvio (doc. §6.2 pag. 34)"},
+    {"name": "reactive_power_setpoint", "function": 6, "regs": [583], "type": "signed", "factor": 1, "unit": "%", "min": -100, "max": 100, "persistent": false, "description": "Setpoint potenza reattiva in %, -100..100; solo scrittura, perso al riavvio (doc. §6.2 pag. 34)"},
+    {"name": "delta_cos_phi_setpoint", "function": 6, "regs": [585], "type": "signed", "factor": 3.0517578125e-05, "unit": null, "min": -0.8, "max": 0.8, "persistent": false, "description": "Delta cos φ: -32768..32767 ↔ -1..+1, negativo sottoeccitato; massimo ±26214 (cos φ 0,80); perso al riavvio (doc. §6.2 pag. 34)"}
+  ],
   "provenance": {
     "sources": [
       {
@@ -51,13 +74,17 @@
       }
     ],
     "verification": "documento",
-    "notes": "Testo «description» corretto: «Kosta Pico Inverters» → «Kostal Piko Inverters». Testo «model» corretto: «Pico» → «Piko». Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». I blocchi corrispondono alla tabella PIKO CI: potenza AC totale e reattiva, potenza del contatore, correnti/potenze/tensioni DC1–DC2 e corrente/potenza DC3, energia del giorno. Mancano energia totale (320), tensione DC3 (286), frequenza (152) e stato (56).",
+    "notes": "Testo «description» corretto: «Kosta Pico Inverters» → «Kostal Piko Inverters». Testo «model» corretto: «Pico» → «Piko». Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». I blocchi corrispondono alla tabella PIKO CI: potenza AC totale e reattiva, potenza del contatore, correnti/potenze/tensioni DC1–DC2 e corrente/potenza DC3, energia del giorno. Mancano energia totale (320), tensione DC3 (286), frequenza (152) e stato (56). Scritture (2026-12-16, da «KOSTAL, PIKO CI – KOSTAL MODBUS (TCP) with control information, Interface description, rev. 1.5 (2025-08-11)»): Tabella 6.1 (pag. 22-31, colonna Access R/W, funzione 0x03/0x06) e §6.2 «Active power and reactive power control» (pag. 34, registri in sola scrittura e non conservati). Indirizzi decimali del documento usati senza conversione, come nella mappa (172 potenza AC totale = doc. 172). Esclusi: password App (12632), curve cos φ(P)/Q(U)/P(U)/Q(P), soglie di protezione rete 20480-20583 e codice normativo, tabelle RCR (12299-12315, 12672-12703), parametri del park controller, funzioni diagnostiche (isolamento, dispersione, arco) e la porzione SunSpec (§7).",
     "doubts": [
       "Ordine delle parole dei Float: il documento dichiara big-endian (parola alta prima, tipo float_dcba); i PLENTICORE/PIKO IQ, con la stessa disposizione dei registri, usano per impostazione predefinita l'ordine CDAB configurabile. Verificare su PIKO CI.",
       "La disposizione 172/252/258/322 coincide con la mappa PLENTICORE/PIKO IQ (stessi indirizzi): la mappa potrebbe essere stata pensata per quei modelli; i PIKO della vecchia generazione non hanno Modbus.",
       "Il documento non dice se la lettura di indirizzi non documentati (176–177, 262–265, 272–275) generi eccezione 02: verificare su inverter.",
       "Lo stato inverter (56, U16 con N=2: 1 Init, 6 FeedIn, 10 Standby, 15 Shutdown) non è letto.",
-      "Proposta del cross-check, non applicata: 172:8 (include la potenza apparente 178), 258:30 (include la tensione DC3 286), 320:4 (energia totale e del giorno); aggiungere 56:2 (stato) e 150:4 (cos φ e frequenza). Da provare su inverter, per i registri non documentati negli intervalli."
+      "Proposta del cross-check, non applicata: 172:8 (include la potenza apparente 178), 258:30 (include la tensione DC3 286), 320:4 (energia totale e del giorno); aggiungere 56:2 (stato) e 150:4 (cos φ e frequenza). Da provare su inverter, per i registri non documentati negli intervalli.",
+      "[scritture] Per i registri U32 (612, 12421, 12473) la tabella indica funzione 0x03/0x06, ma un valore a 2 registri richiede 0x10 (ammessa per gli RW dalla legenda §1.6): usata 16.",
+      "[scritture] Ordine delle parole U32 non dichiarato: assunto parola alta per prima (come i float della mappa).",
+      "[scritture] Codici di 20528 (Reactive Power Control) non documentati.",
+      "[scritture] Possibile errore dell'indirizzo decimale di 0x5116 (stampato 20578, atteso 20758); non usato."
     ]
   }
 }

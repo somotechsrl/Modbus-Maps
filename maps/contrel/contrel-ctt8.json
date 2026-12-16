@@ -7,42 +7,41 @@
   "description": "Centralina di temperatura CTT-8 (IM149): temperature istantanee e assolute, diagnostica sonde, allarmi e relè.",
   "status": "active",
   "check": "contrel-ctt8-check",
-  "modbus": {
-    "function": 3,
-    "registers": "600:8 624:2 640:8 656:8 768:8 784:8",
-    "source": "CTT temperature monitor device - Modbus communication protocol IM149-IU v0.94, http://contrel.it/data/products/protocol/ModbusProtocolCTTIM149-Uv0.94.pdf",
-    "decoder": {
-      "kind": "meter",
-      "model": "CTT-8",
-      "fields": [
-        {"name": "instantaneous_temperature_channel_1", "regs": [600], "output": "instantaneous_temperature_channel_1", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "instantaneous_temperature_channel_2", "regs": [601], "output": "instantaneous_temperature_channel_2", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "instantaneous_temperature_channel_3", "regs": [602], "output": "instantaneous_temperature_channel_3", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "instantaneous_temperature_channel_4", "regs": [603], "output": "instantaneous_temperature_channel_4", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "instantaneous_temperature_channel_5", "regs": [604], "output": "instantaneous_temperature_channel_5", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "instantaneous_temperature_channel_6", "regs": [605], "output": "instantaneous_temperature_channel_6", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "instantaneous_temperature_channel_7", "regs": [606], "output": "instantaneous_temperature_channel_7", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "instantaneous_temperature_channel_8", "regs": [607], "output": "instantaneous_temperature_channel_8", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "trip_alarm_led_status_bit_n_channel_n_1", "regs": [624], "output": "trip_alarm_led_status_bit_n_channel_n_1", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "output_relays_bit1_fan_bit2_alarm_bit3_trip", "regs": [625], "output": "output_relays_bit1_fan_bit2_alarm_bit3_trip", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "absolute_instantaneous_temperature_channel_1", "regs": [640], "output": "absolute_instantaneous_temperature_channel_1", "type": "signed", "factor": 1, "unit": "°C"},
-        {"name": "absolute_instantaneous_temperature_channel_2", "regs": [641], "output": "absolute_instantaneous_temperature_channel_2", "type": "signed", "factor": 1, "unit": "°C"},
-        {"name": "absolute_instantaneous_temperature_channel_3", "regs": [642], "output": "absolute_instantaneous_temperature_channel_3", "type": "signed", "factor": 1, "unit": "°C"},
-        {"name": "absolute_instantaneous_temperature_channel_4", "regs": [643], "output": "absolute_instantaneous_temperature_channel_4", "type": "signed", "factor": 1, "unit": "°C"},
-        {"name": "absolute_instantaneous_temperature_channel_5", "regs": [644], "output": "absolute_instantaneous_temperature_channel_5", "type": "signed", "factor": 1, "unit": "°C"},
-        {"name": "absolute_instantaneous_temperature_channel_6", "regs": [645], "output": "absolute_instantaneous_temperature_channel_6", "type": "signed", "factor": 1, "unit": "°C"},
-        {"name": "absolute_instantaneous_temperature_channel_7", "regs": [646], "output": "absolute_instantaneous_temperature_channel_7", "type": "signed", "factor": 1, "unit": "°C"},
-        {"name": "absolute_instantaneous_temperature_channel_8", "regs": [647], "output": "absolute_instantaneous_temperature_channel_8", "type": "signed", "factor": 1, "unit": "°C"},
-        {"name": "probe_diagnostic_channel_1", "regs": [656], "output": "probe_diagnostic_channel_1", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "probe_diagnostic_channel_2", "regs": [657], "output": "probe_diagnostic_channel_2", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "probe_diagnostic_channel_3", "regs": [658], "output": "probe_diagnostic_channel_3", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "probe_diagnostic_channel_4", "regs": [659], "output": "probe_diagnostic_channel_4", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "probe_diagnostic_channel_5", "regs": [660], "output": "probe_diagnostic_channel_5", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "probe_diagnostic_channel_6", "regs": [661], "output": "probe_diagnostic_channel_6", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "probe_diagnostic_channel_7", "regs": [662], "output": "probe_diagnostic_channel_7", "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "probe_diagnostic_channel_8", "regs": [663], "output": "probe_diagnostic_channel_8", "type": "unsigned", "factor": 1, "unit": null}
-      ]
-    }
+  "source": "CTT temperature monitor device - Modbus communication protocol IM149-IU v0.94, http://contrel.it/data/products/protocol/ModbusProtocolCTTIM149-Uv0.94.pdf",
+  "reads": [
+    {"function": 3, "registers": "600:8 624:2 640:8 656:8 768:8 784:8"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "CTT-8",
+    "fields": [
+      {"name": "instantaneous_temperature_channel_1", "regs": [600], "output": "instantaneous_temperature_channel_1", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "instantaneous_temperature_channel_2", "regs": [601], "output": "instantaneous_temperature_channel_2", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "instantaneous_temperature_channel_3", "regs": [602], "output": "instantaneous_temperature_channel_3", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "instantaneous_temperature_channel_4", "regs": [603], "output": "instantaneous_temperature_channel_4", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "instantaneous_temperature_channel_5", "regs": [604], "output": "instantaneous_temperature_channel_5", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "instantaneous_temperature_channel_6", "regs": [605], "output": "instantaneous_temperature_channel_6", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "instantaneous_temperature_channel_7", "regs": [606], "output": "instantaneous_temperature_channel_7", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "instantaneous_temperature_channel_8", "regs": [607], "output": "instantaneous_temperature_channel_8", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "trip_alarm_led_status_bit_n_channel_n_1", "regs": [624], "output": "trip_alarm_led_status_bit_n_channel_n_1", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "output_relays_bit1_fan_bit2_alarm_bit3_trip", "regs": [625], "output": "output_relays_bit1_fan_bit2_alarm_bit3_trip", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "absolute_instantaneous_temperature_channel_1", "regs": [640], "output": "absolute_instantaneous_temperature_channel_1", "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "absolute_instantaneous_temperature_channel_2", "regs": [641], "output": "absolute_instantaneous_temperature_channel_2", "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "absolute_instantaneous_temperature_channel_3", "regs": [642], "output": "absolute_instantaneous_temperature_channel_3", "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "absolute_instantaneous_temperature_channel_4", "regs": [643], "output": "absolute_instantaneous_temperature_channel_4", "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "absolute_instantaneous_temperature_channel_5", "regs": [644], "output": "absolute_instantaneous_temperature_channel_5", "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "absolute_instantaneous_temperature_channel_6", "regs": [645], "output": "absolute_instantaneous_temperature_channel_6", "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "absolute_instantaneous_temperature_channel_7", "regs": [646], "output": "absolute_instantaneous_temperature_channel_7", "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "absolute_instantaneous_temperature_channel_8", "regs": [647], "output": "absolute_instantaneous_temperature_channel_8", "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "probe_diagnostic_channel_1", "regs": [656], "output": "probe_diagnostic_channel_1", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "probe_diagnostic_channel_2", "regs": [657], "output": "probe_diagnostic_channel_2", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "probe_diagnostic_channel_3", "regs": [658], "output": "probe_diagnostic_channel_3", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "probe_diagnostic_channel_4", "regs": [659], "output": "probe_diagnostic_channel_4", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "probe_diagnostic_channel_5", "regs": [660], "output": "probe_diagnostic_channel_5", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "probe_diagnostic_channel_6", "regs": [661], "output": "probe_diagnostic_channel_6", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "probe_diagnostic_channel_7", "regs": [662], "output": "probe_diagnostic_channel_7", "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "probe_diagnostic_channel_8", "regs": [663], "output": "probe_diagnostic_channel_8", "type": "unsigned", "factor": 1, "unit": null}
+    ]
   },
   "provenance": {
     "sources": [

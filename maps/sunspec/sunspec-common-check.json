@@ -6,20 +6,19 @@
   "model": "SunSpec Common (verifica)",
   "description": "Mappa di verifica per qualsiasi dispositivo SunSpec: legge l’intestazione «SunS» a 40000, il modello Common (ID 1, lunghezza 65 o 66) e il costruttore. Solo collaudo, non telemetria.",
   "status": "active",
-  "modbus": {
-    "function": 3,
-    "registers": "40000:20",
-    "source": "SunSpec Information Model 1 (Common), https://github.com/sunspec/models",
-    "decoder": {
-      "kind": "inverter",
-      "model": "SunSpec Common",
-      "fields": [
-        {"name": "sunspec_id", "regs": [40000, 40001], "type": "ulong", "factor": 1, "unit": null},
-        {"name": "common_model_id", "regs": [40002], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "common_model_length", "regs": [40003], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "manufacturer", "regs": [40004, 40005, 40006, 40007, 40008, 40009, 40010, 40011, 40012, 40013, 40014, 40015, 40016, 40017, 40018, 40019], "type": "string", "factor": 1, "unit": null}
-      ]
-    }
+  "source": "SunSpec Information Model 1 (Common), https://github.com/sunspec/models",
+  "reads": [
+    {"function": 3, "registers": "40000:20"}
+  ],
+  "decoder": {
+    "kind": "inverter",
+    "model": "SunSpec Common",
+    "fields": [
+      {"name": "sunspec_id", "regs": [40000, 40001], "type": "ulong", "factor": 1, "unit": null},
+      {"name": "common_model_id", "regs": [40002], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "common_model_length", "regs": [40003], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "manufacturer", "regs": [40004, 40005, 40006, 40007, 40008, 40009, 40010, 40011, 40012, 40013, 40014, 40015, 40016, 40017, 40018, 40019], "type": "string", "factor": 1, "unit": null}
+    ]
   },
   "provenance": {
     "sources": [

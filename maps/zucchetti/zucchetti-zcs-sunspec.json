@@ -6,11 +6,10 @@
   "model": "Zucchetti Sunspec",
   "description": "ZCS Azzurro inverter with legacy SunSpec register block at 40070",
   "status": "draft",
-  "modbus": {
-    "function": 4,
-    "registers": "40070:48",
-    "source": "PVLogger legacy catalog"
-  },
+  "source": "PVLogger legacy catalog",
+  "reads": [
+    {"function": 4, "registers": "40070:48"}
+  ],
   "provenance": {
     "sources": [
       {
@@ -42,12 +41,13 @@
       }
     ],
     "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Mappa ereditata senza riscontri; non si propone un decoder. Rimossa dal pacchetto (status draft) nel cross-check del 2026-12-16: funzione 4 in contrasto con la specifica SunSpec e con il documento ZCS (funzione 3), nessun documento della mappa e nessun decoder; per una prova usare sunspec-common-check.",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Mappa ereditata senza riscontri; non si propone un decoder. Rimossa dal pacchetto (status draft) nel cross-check del 2026-12-16: funzione 4 in contrasto con la specifica SunSpec e con il documento ZCS (funzione 3), nessun documento della mappa e nessun decoder; per una prova usare sunspec-common-check. Scritture (2026-12-16): nessuna documentata. Nessuna scrittura: il documento ZCS descrive solo le funzioni (0x03 lettura, 0x10 scrittura; Power Magic anche 0x06) e rimanda le mappe dei registri al supporto su ticket; mappa draft senza riscontro SunSpec (funzione 4) e senza catena dei modelli documentata, quindi nessun indirizzo SunSpec fissato.",
     "doubts": [
       "Non è noto quali modelli ZCS espongano SunSpec né su quale base; la descrizione «legacy SunSpec register block at 40070» non trova riscontro in documenti pubblici.",
       "La funzione 4 potrebbe essere stata scelta per un vecchio modello o un convertitore specifico: da verificare su un dispositivo prima di cambiarla.",
       "Le mappe ZCS si ottengono solo su richiesta al supporto: non possono essere citate come documento pubblico.",
-      "Proposta del cross-check, non applicata: Se il dispositivo implementa davvero SunSpec, usare la funzione 3 (holding register) dopo verifica."
+      "Proposta del cross-check, non applicata: Se il dispositivo implementa davvero SunSpec, usare la funzione 3 (holding register) dopo verifica.",
+      "[scritture] Se il dispositivo implementa SunSpec, verificarne la base e la catena prima di qualsiasi scrittura."
     ]
   }
 }

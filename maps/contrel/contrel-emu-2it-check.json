@@ -6,19 +6,18 @@
   "model": "EMU-2it (verifica)",
   "description": "Mappa di verifica del funzionamento (EMU-2it): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
-  "modbus": {
-    "function": 3,
-    "registers": "148:12",
-    "source": "EMU-2it series AC/DC current analyzer - Modbus communication protocol IM186-IU v0.1, http://contrel.it/data/products/protocol/ModbusProtocolEMU2itIM186-Uv0.1.pdf",
-    "decoder": {
-      "kind": "meter",
-      "model": "EMU-2it",
-      "fields": [
-        {"name": "current_rms", "regs": [148, 149], "type": "float_badc", "factor": 1, "unit": "A"},
-        {"name": "current_dc", "regs": [150, 151], "type": "float_badc", "factor": 1, "unit": "A"},
-        {"name": "frequency", "regs": [154, 155], "type": "float_badc", "factor": 1, "unit": "Hz"}
-      ]
-    }
+  "source": "EMU-2it series AC/DC current analyzer - Modbus communication protocol IM186-IU v0.1, http://contrel.it/data/products/protocol/ModbusProtocolEMU2itIM186-Uv0.1.pdf",
+  "reads": [
+    {"function": 3, "registers": "148:12"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "EMU-2it",
+    "fields": [
+      {"name": "current_rms", "regs": [148, 149], "type": "float_badc", "factor": 1, "unit": "A"},
+      {"name": "current_dc", "regs": [150, 151], "type": "float_badc", "factor": 1, "unit": "A"},
+      {"name": "frequency", "regs": [154, 155], "type": "float_badc", "factor": 1, "unit": "Hz"}
+    ]
   },
   "provenance": {
     "sources": [

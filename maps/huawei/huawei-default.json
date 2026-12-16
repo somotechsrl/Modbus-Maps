@@ -7,46 +7,64 @@
   "description": "Mappa unificata per inverter Huawei legacy, 2019 e 2023",
   "status": "active",
   "check": "huawei-sun2000-check",
-  "modbus": {
-    "function": 3,
-    "registers": "30015:20 32000 32002 32003:2 32008 32009 32010 32016:16 32064:2 32080:2 32084:2 32153:10 32214:4 32262:12 32283:5 32290:2 32294:2 32298:10 37113:2",
-    "source": "https://support.huawei.com/enterprise/en/doc/EDOC1100480329",
-    "decoder": {
-      "kind": "inverter",
-      "model": "SUN2000",
-      "fields": [
-        {"name": "serial_number", "regs": [30015, 30016, 30017, 30018, 30019, 30020, 30021, 30022, 30023, 30024], "type": "string", "factor": 1, "unit": null},
-        {"name": "product_code", "regs": [30025, 30026, 30027, 30028, 30029, 30030, 30031, 30032, 30033, 30034], "type": "string", "factor": 1, "unit": null},
-        {"name": "state_1", "regs": [32000], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "state_2", "regs": [32002], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "state_3", "regs": [32003, 32004], "type": "ulong", "factor": 1, "unit": null},
-        {"name": "alarm_1", "regs": [32008], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "alarm_2", "regs": [32009], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "alarm_3", "regs": [32010], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "pv1_voltage", "regs": [32016], "type": "signed", "factor": 0.1, "unit": "V"},
-        {"name": "pv1_current", "regs": [32017], "type": "signed", "factor": 0.01, "unit": "A"},
-        {"name": "pv2_voltage", "regs": [32018], "type": "signed", "factor": 0.1, "unit": "V"},
-        {"name": "pv2_current", "regs": [32019], "type": "signed", "factor": 0.01, "unit": "A"},
-        {"name": "pv3_voltage", "regs": [32020], "type": "signed", "factor": 0.1, "unit": "V"},
-        {"name": "pv3_current", "regs": [32021], "type": "signed", "factor": 0.01, "unit": "A"},
-        {"name": "pv4_voltage", "regs": [32022], "type": "signed", "factor": 0.1, "unit": "V"},
-        {"name": "pv4_current", "regs": [32023], "type": "signed", "factor": 0.01, "unit": "A"},
-        {"name": "pv5_voltage", "regs": [32024], "type": "signed", "factor": 0.1, "unit": "V"},
-        {"name": "pv5_current", "regs": [32025], "type": "signed", "factor": 0.01, "unit": "A"},
-        {"name": "pv6_voltage", "regs": [32026], "type": "signed", "factor": 0.1, "unit": "V"},
-        {"name": "pv6_current", "regs": [32027], "type": "signed", "factor": 0.01, "unit": "A"},
-        {"name": "pv7_voltage", "regs": [32028], "type": "signed", "factor": 0.1, "unit": "V"},
-        {"name": "pv7_current", "regs": [32029], "type": "signed", "factor": 0.01, "unit": "A"},
-        {"name": "pv8_voltage", "regs": [32030], "type": "signed", "factor": 0.1, "unit": "V"},
-        {"name": "pv8_current", "regs": [32031], "type": "signed", "factor": 0.01, "unit": "A"},
-        {"name": "dc_input_power", "regs": [32064, 32065], "type": "long", "factor": 1, "unit": "W"},
-        {"name": "active_power", "regs": [32080, 32081], "type": "long", "factor": 1, "unit": "W"},
-        {"name": "power_factor", "regs": [32084], "type": "signed", "factor": 0.001, "unit": null},
-        {"name": "grid_frequency", "regs": [32085], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
-        {"name": "meter_active_power", "regs": [37113, 37114], "type": "long", "factor": 1, "unit": "W"}
-      ]
-    }
+  "source": "https://support.huawei.com/enterprise/en/doc/EDOC1100480329",
+  "reads": [
+    {"function": 3, "registers": "30015:20 32000 32002 32003:2 32008 32009 32010 32016:16 32064:2 32080:2 32084:2 32153:10 32214:4 32262:12 32283:5 32290:2 32294:2 32298:10 37113:2"}
+  ],
+  "decoder": {
+    "kind": "inverter",
+    "model": "SUN2000",
+    "fields": [
+      {"name": "serial_number", "regs": [30015, 30016, 30017, 30018, 30019, 30020, 30021, 30022, 30023, 30024], "type": "string", "factor": 1, "unit": null},
+      {"name": "product_code", "regs": [30025, 30026, 30027, 30028, 30029, 30030, 30031, 30032, 30033, 30034], "type": "string", "factor": 1, "unit": null},
+      {"name": "state_1", "regs": [32000], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "state_2", "regs": [32002], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "state_3", "regs": [32003, 32004], "type": "ulong", "factor": 1, "unit": null},
+      {"name": "alarm_1", "regs": [32008], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "alarm_2", "regs": [32009], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "alarm_3", "regs": [32010], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "pv1_voltage", "regs": [32016], "type": "signed", "factor": 0.1, "unit": "V"},
+      {"name": "pv1_current", "regs": [32017], "type": "signed", "factor": 0.01, "unit": "A"},
+      {"name": "pv2_voltage", "regs": [32018], "type": "signed", "factor": 0.1, "unit": "V"},
+      {"name": "pv2_current", "regs": [32019], "type": "signed", "factor": 0.01, "unit": "A"},
+      {"name": "pv3_voltage", "regs": [32020], "type": "signed", "factor": 0.1, "unit": "V"},
+      {"name": "pv3_current", "regs": [32021], "type": "signed", "factor": 0.01, "unit": "A"},
+      {"name": "pv4_voltage", "regs": [32022], "type": "signed", "factor": 0.1, "unit": "V"},
+      {"name": "pv4_current", "regs": [32023], "type": "signed", "factor": 0.01, "unit": "A"},
+      {"name": "pv5_voltage", "regs": [32024], "type": "signed", "factor": 0.1, "unit": "V"},
+      {"name": "pv5_current", "regs": [32025], "type": "signed", "factor": 0.01, "unit": "A"},
+      {"name": "pv6_voltage", "regs": [32026], "type": "signed", "factor": 0.1, "unit": "V"},
+      {"name": "pv6_current", "regs": [32027], "type": "signed", "factor": 0.01, "unit": "A"},
+      {"name": "pv7_voltage", "regs": [32028], "type": "signed", "factor": 0.1, "unit": "V"},
+      {"name": "pv7_current", "regs": [32029], "type": "signed", "factor": 0.01, "unit": "A"},
+      {"name": "pv8_voltage", "regs": [32030], "type": "signed", "factor": 0.1, "unit": "V"},
+      {"name": "pv8_current", "regs": [32031], "type": "signed", "factor": 0.01, "unit": "A"},
+      {"name": "dc_input_power", "regs": [32064, 32065], "type": "long", "factor": 1, "unit": "W"},
+      {"name": "active_power", "regs": [32080, 32081], "type": "long", "factor": 1, "unit": "W"},
+      {"name": "power_factor", "regs": [32084], "type": "signed", "factor": 0.001, "unit": null},
+      {"name": "grid_frequency", "regs": [32085], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+      {"name": "meter_active_power", "regs": [37113, 37114], "type": "long", "factor": 1, "unit": "W"}
+    ]
   },
+  "writes": [
+    {"name": "system_time", "function": 16, "regs": [40000, 40001], "type": "ulong", "factor": 1, "unit": "s", "min": 946684800, "max": 3155759999, "description": "Ora di sistema in secondi epoch, ora locale (doc. Issue 02 pag. 20, tab. 3-1, n. 60)"},
+    {"name": "qu_curve_mode", "function": 6, "regs": [40037], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 0, "label": "senza isteresi"}, {"value": 1, "label": "con isteresi"}], "description": "Modo curva Q-U: isteresi sì/no; solo alcuni modelli/codici di rete (doc. Issue 02 pag. 20, tab. 3-1)"},
+    {"name": "qu_dispatch_trigger_power", "function": 6, "regs": [40038], "type": "unsigned", "factor": 1, "unit": "%", "min": 0, "max": 100, "description": "Potenza di attivazione della curva Q-U in %; solo alcuni modelli (doc. Issue 02 pag. 20, tab. 3-1)"},
+    {"name": "active_power_limit_fixed_kw", "function": 6, "regs": [40120], "type": "unsigned", "factor": 0.1, "unit": "kW", "min": 0, "description": "Limite fisso di potenza attiva, 0..Pmax (doc. Issue 02 pag. 20, tab. 3-1)"},
+    {"name": "power_factor_setpoint", "function": 6, "regs": [40122], "type": "signed", "factor": 0.001, "unit": null, "min": -1, "max": 1, "description": "Compensazione reattiva come fattore di potenza; ammessi (-1,-0,8] e [0,8,1] (doc. Issue 02 pag. 20, tab. 3-1)"},
+    {"name": "reactive_power_q_s", "function": 6, "regs": [40123], "type": "signed", "factor": 0.001, "unit": null, "min": -1, "max": 1, "description": "Compensazione reattiva come rapporto Q/Smax, convertito in Q fisso (doc. Issue 02 pag. 20, tab. 3-1)"},
+    {"name": "active_power_limit_pct", "function": 6, "regs": [40125], "type": "unsigned", "factor": 0.1, "unit": "%", "min": 0, "max": 100, "description": "Riduzione potenza attiva in % (risoluzione 0,1%) (doc. Issue 02 pag. 20, tab. 3-1)"},
+    {"name": "active_power_limit_fixed_w", "function": 16, "regs": [40126, 40127], "type": "ulong", "factor": 1, "unit": "W", "min": 0, "description": "Limite fisso di potenza attiva in W, 0..Pmax (doc. Issue 02 pag. 21, tab. 3-1)"},
+    {"name": "reactive_power_night_kvar", "function": 16, "regs": [40129, 40130], "type": "long", "factor": 0.001, "unit": "kvar", "description": "Compensazione reattiva notturna, -Qmax..Qmax (doc. Issue 02 pag. 21, tab. 3-1)"},
+    {"name": "reactive_power_adjust_time", "function": 6, "regs": [40196], "type": "unsigned", "factor": 1, "unit": "s", "min": 1, "max": 120, "description": "Tempo di regolazione della potenza reattiva, predefinito 10 s (doc. Issue 02 pag. 21, tab. 3-1)"},
+    {"name": "qu_exit_power_pct", "function": 6, "regs": [40198], "type": "unsigned", "factor": 1, "unit": "%", "min": 0, "max": 100, "description": "Potenza in % per uscita dalla regolazione Q-U; solo alcuni modelli (doc. Issue 02 pag. 21, tab. 3-1)"},
+    {"name": "startup", "function": 6, "regs": [40200], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 0, "label": "avvio (valore dell'esempio)"}], "description": "Comando di avvio (WO); l'esempio della sezione 6.3.4 (n. 4) scrive 0 con funzione 0x06 (doc. Issue 02 pag. 21, tab. 3-1, esempio pag. 82)"},
+    {"name": "shutdown", "function": 6, "regs": [40201], "type": "unsigned", "factor": 1, "unit": null, "description": "Comando di arresto (WO); valore da scrivere non specificato (doc. Issue 02 pag. 21, tab. 3-1)"},
+    {"name": "reactive_power_gradient", "function": 16, "regs": [42015, 42016], "type": "ulong", "factor": 0.001, "unit": "%/s", "min": 0.1, "max": 1000, "description": "Gradiente di variazione della potenza reattiva (doc. Issue 02 pag. 22, tab. 3-1)"},
+    {"name": "active_power_gradient", "function": 16, "regs": [42017, 42018], "type": "ulong", "factor": 0.001, "unit": "%/s", "min": 0.1, "max": 1000, "description": "Gradiente di variazione della potenza attiva (doc. Issue 02 pag. 22, tab. 3-1)"},
+    {"name": "schedule_valid_duration", "function": 16, "regs": [42019, 42020], "type": "ulong", "factor": 1, "unit": "s", "min": 0, "max": 86400, "description": "Durata di validità dei comandi di regolazione; 0 = permanente (doc. Issue 02 pag. 22, tab. 3-1)"},
+    {"name": "time_zone", "function": 6, "regs": [43006], "type": "signed", "factor": 1, "unit": "min", "min": -720, "max": 840, "description": "Fuso orario in minuti (doc. Issue 02 pag. 22, tab. 3-1)"}
+  ],
   "provenance": {
     "sources": [
       {
@@ -93,8 +111,11 @@
       "Non è documentato se gli inverter recenti rispondano con eccezione 02 ai registri non definiti (32283–32299): se così fosse, l'intera richiesta fallirebbe. Da verificare sul dispositivo.",
       "La mappa non legge l'energia totale (32106, U32 kWh gain 100) né quella giornaliera (32114), pur essendo documentate da tutte le versioni.",
       "Unire nella stessa mappa due generazioni con significati opposti per gli stessi indirizzi (32153, 32262) impedisce un decoder univoco.",
-      "Proposta del cross-check, non applicata: Separare la mappa legacy (blocchi 32153 e da 32214 in poi) in una mappa dedicata, da documentare con il documento dei SUN2000 legacy; in alternativa, per i modelli recenti, allineare a huawei-default-2023 aggiungendo 32106:2 (energia totale) e 32114:2 (energia giornaliera). Se si mantiene 32153, portarlo a 32153:11 per non spezzare il valore a 32 bit 32162–32163 (secondo i documenti recenti)."
+      "Proposta del cross-check, non applicata: Separare la mappa legacy (blocchi 32153 e da 32214 in poi) in una mappa dedicata, da documentare con il documento dei SUN2000 legacy; in alternativa, per i modelli recenti, allineare a huawei-default-2023 aggiungendo 32106:2 (energia totale) e 32114:2 (energia giornaliera). Se si mantiene 32153, portarlo a 32153:11 per non spezzare il valore a 32 bit 32162–32163 (secondo i documenti recenti).",
+      "[scritture] La mappa unisce SUN2000 legacy, 2019 e 2023: per i SUN2000 legacy non esiste documento pubblico e le scritture potrebbero non valere.",
+      "[scritture] Shutdown 40201: valore da scrivere non specificato (l'esempio di pag. 82 scrive 0 su 40200).",
+      "[scritture] Segnali marcati * (40037, 40038, 40198) supportati solo da alcuni modelli."
     ],
-    "notes": "Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «discrepanze». Le parti in comune con huawei-default-2023 (32000–32085, 37113) sono confermate dal documento Issue 05 e dalle versioni V3.0 e SUN2000MB. 30015:20 legge SN e PN. Il resto della mappa riflette la mappa dei SUN2000 legacy, non documentata pubblicamente. Il decoder proposto copre solo i registri documentati."
+    "notes": "Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «discrepanze». Le parti in comune con huawei-default-2023 (32000–32085, 37113) sono confermate dal documento Issue 05 e dalle versioni V3.0 e SUN2000MB. 30015:20 legge SN e PN. Il resto della mappa riflette la mappa dei SUN2000 legacy, non documentata pubblicamente. Il decoder proposto copre solo i registri documentati. Scritture (2026-12-16, da «Huawei Solar Inverter Modbus Interface Definitions, Issue 02 (2021-08-12) (copia pubblica non ufficiale)»): Indirizzi del documento = indirizzi PDU a base zero, come nella mappa (es. SN 30015, 32000 letti dalla mappa coincidono col documento). Funzioni ammesse dal documento: 0x06 e 0x10 (par. 6.3.1); i valori a 32 bit (U32/I32, big-endian, parola alta per prima) si scrivono con 0x10. factor = 1/gain del documento, unità del documento (kW, kvar). Esclusi deliberatamente: curve MLD 40133/40154/40175 (struttura di 21 registri descritta in 5.2, non esprimibile con un tipo semplice), codice di rete 42000 (parametro normativo di protezione). Documento scelto: Issue 02 (2021), l'unico documento della provenance proprio di questa mappa (generazione 2019-2021); Issue 05 contiene gli stessi registri agli stessi indirizzi più 42405 (failsafe) e 45086, qui non riportati per non mescolare le versioni. Il documento non indica persistenza."
   }
 }

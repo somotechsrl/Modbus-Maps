@@ -16,7 +16,8 @@ delle applicazioni e non fanno parte di questo repository.
   consultabili e scaricabili da chiunque, **senza chiave**.
 - Le applicazioni scaricano anonimamente l'ultima release
   (`https://api.github.com/repos/somotechsrl/Modbus-Maps/releases/latest`, asset `manifest.json`
-  e `catalog.json`) e accettano il pacchetto solo se dimensione, SHA-256, versione e numero di
+  e `catalog.json` per il formato 1, `manifest-v2.json` e `catalog-v2.json` per il formato 2:
+  vedi «Due pacchetti») e accettano il pacchetto solo se dimensione, SHA-256, versione e numero di
   mappe corrispondono al manifest. Le richieste anonime a GitHub sono limitate (60 all'ora per
   indirizzo): aggiornare su richiesta o con intervalli ampi.
   - **Fieldbus-Toolkit**: aggiornamento su azione esplicita dell'utente.
@@ -63,18 +64,22 @@ REPORT.md                   rapporto dell'unificazione iniziale e dubbi aperti
   "model": "M1",
   "description": "Contatore trifase Acme M1",
   "status": "active",
-  "modbus": {
-    "function": 3,
-    "registers": "4096:4 4110",
-    "source": "Acme M1 Modbus protocol v1.2, https://…",
-    "decoder": {
-      "kind": "meter",
-      "model": "M1",
-      "fields": [
-        {"name": "voltage_l1_n", "regs": [4096, 4097], "output": "voltage_l1_n", "type": "ulong", "factor": 0.1, "unit": "V"}
-      ]
-    }
+  "source": "Acme M1 Modbus protocol v1.2, https://…",
+  "reads": [
+    {"function": 3, "registers": "4096:4 4110"},
+    {"function": 1, "registers": "0:8"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "M1",
+    "fields": [
+      {"name": "voltage_l1_n", "function": 3, "regs": [4096, 4097], "output": "voltage_l1_n", "type": "ulong", "factor": 0.1, "unit": "V"},
+      {"name": "relay_1", "function": 1, "regs": [0], "type": "bool", "factor": 1, "unit": null}
+    ]
   },
+  "writes": [
+    {"name": "reset_energy", "function": 6, "regs": [4200], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 1, "label": "azzera"}], "description": "Azzeramento energie (doc. pag. 9)"}
+  ],
   "provenance": {
     "sources": [{"project": "…", "path": "…", "commit": "…"}],
     "documents": [{"title": "…", "url": "…", "sha256": "…"}],
@@ -85,24 +90,39 @@ REPORT.md                   rapporto dell'unificazione iniziale e dubbi aperti
 }
 ```
 
+Tre sezioni operative, nello stesso file: **`reads`** (letture: funzione e blocchi di registri
+«puri»), **`decoder`** (decodifica dei campi letti) e **`writes`** (punti scrivibili).
+
 Regole (controllate da `tools/build.py`):
 
 | Campo | Regola |
 |---|---|
 | `name` | stabile, unico, `[a-z0-9-]`, massimo 64; il file è `maps/<family>/<name>.json`. Non rinominare: le configurazioni dei datalogger lo usano. |
 | `status` | `active` e `deprecated` entrano nel pacchetto (sui datalogger ogni mappa del pacchetto è eseguibile); `draft` resta solo nel repository. |
-| `modbus.function` | 1–4, solo lettura. |
-| `modbus.registers` | blocchi `addr[:count]` decimali separati da uno spazio, **indirizzi a base zero sul filo** (PDU), `addr + count ≤ 65536`. Il motore divide le richieste a 125 registri. |
-| `modbus` | chiavi ammesse: `function`, `registers`, `source`, `extent` (solo `"auto"`), `decoder`. |
-| `decoder` | chiavi ammesse: `kind`, `class_name`, `model`, `rated_power_w`, `fields`. |
-| `fields[]` | chiavi ammesse: `name`, `regs`, `output` (facoltativa), `type`, `factor`, `unit` (anche `null`). `regs` elenca ogni parola in ordine di significatività (anche non contigue) e deve essere coperto dai blocchi letti. |
+| `source` | facoltativo: documento di riferimento in breve (titolo e URL pubblico). |
+| `reads` | elenco non vuoto di letture `{"function", "registers"[, "extent"]}`, **una per funzione** (1 bobine, 2 ingressi digitali, 3 holding, 4 input register). `extent` solo `"auto"`. |
+| `reads[].registers` | blocchi `addr[:count]` decimali separati da uno spazio, **indirizzi a base zero sul filo** (PDU), `addr + count ≤ 65536`. Il motore divide le richieste a 125 registri. |
+| `decoder` | facoltativo; chiavi ammesse: `kind`, `class_name`, `model`, `rated_power_w`, `fields`. |
+| `fields[]` | chiavi ammesse: `name`, `function`, `regs`, `output` (facoltativa), `type`, `factor`, `unit` (anche `null`). `function` è obbligatoria solo con più letture (con una sola si sottintende). `regs` elenca ogni parola in ordine di significatività (anche non contigue) e deve essere coperto dai blocchi letti con quella funzione. Con le funzioni 1 e 2 il campo è `bool` a un solo indirizzo. |
 | `type` | semantica di IOTGate `modbus_postprocessor`: `unsigned`, `signed` (1 parola); `ulong`, `long`/`slong` (2 parole, alta per prima), `ulong_cdab`, `long_cdab`, `slong_cdab` (bassa per prima); `uint64`, `int64` (4 parole); `float_abcd`, `float_badc`, `float_cdab`, `float_dcba` (attenzione: IEEE-754 con parola alta per prima è `float_dcba`, con parola bassa per prima `float_badc`); `string` (n parole ASCII). |
 | `check` | facoltativo: nome della **mappa di check rapido** del dispositivo (una lettura breve di identità o stato e una misura viva, solo collaudo). Deve esistere, non avere a sua volta un `check` ed essere nel pacchetto se lo è la mappa completa. Più mappe complete possono condividere la stessa mappa di check. Entra nel pacchetto; Fieldbus-Toolkit la usa con «Check rapido». |
-| `aliases` | facoltativo: nomi precedenti della **stessa definizione** (una mappa, una definizione: niente doppioni). Ogni alias è unico, non è il nome di un'altra mappa e non si usa in `check` (indicare il nome canonico). Entra nel pacchetto sulla sola mappa canonica (nessuna voce duplicata): i consumatori risolvono un nome precedente tramite `aliases` (Fieldbus-Toolkit dalla 0.1.12). Un nome rinominato o unito a un'altra mappa diventa un alias, mai una cancellazione. |
+| `aliases` | facoltativo, solo per un **cambio di nome della stessa mappa** (stesso modello, stessa versione). Mai per unire modelli o versioni diverse: ognuno è un driver distinto. Ogni alias è unico, non è il nome di un'altra mappa e non si usa in `check`. Oggi nessuna mappa lo usa. |
+| `writes` | facoltativo: **registri e bobine scrivibili** (setpoint, limiti, comandi), separati da `reads`, che resta di sola lettura. Ogni voce: `name`, `function` (5 bobina singola, 6 registro singolo, 16 più registri), `regs` (indirizzi contigui a base zero), `type` (come sopra; `bool` per la funzione 5), `factor` e `unit` (valore scritto = valore / `factor`), `description`; facoltativi `min`/`max` in unità ingegneristiche, `values` (elenco `{"value", "label"}` per i codici ammessi) e `persistent` (`true` se finisce in memoria non volatile: non scriverlo ciclicamente). Entra nel pacchetto; i motori di lettura lo ignorano. |
 | `provenance` | non entra nel pacchetto. `verification`: `documento`, `simulatore`, `dispositivo` o `non verificato`. Fonti con `commit` (o `commit: null` e `sha256` se il file non era versionato). |
 | testi | nessun dato di impianto, cliente o persona, nessun indirizzo o host (vedi sopra). |
 
-Non sono ammessi altri campi in `modbus`, `decoder` e `fields[]`: Fieldbus-Toolkit rifiuta i pacchetti con chiavi sconosciute.
+Non sono ammessi altri campi nelle sezioni: la validazione rifiuta le chiavi sconosciute.
+
+### Due pacchetti
+
+Dagli stessi sorgenti `tools/build.py` genera due pacchetti, pubblicati insieme in ogni release:
+
+| Pacchetto | Asset | Contenuto |
+|---|---|---|
+| formato 1 | `manifest.json`, `catalog.json` | formato originale per i consumatori attuali: ogni mappa con `modbus` (`function`, `registers`, `source`, `decoder`), senza `writes` né campi `function` nel decoder. Contiene solo le mappe con **una sola** funzione di lettura; le altre sono elencate da `--check` come escluse dal v1. Byte per byte identico al pacchetto precedente alla migrazione. |
+| formato 2 | `manifest-v2.json`, `catalog-v2.json` | `{"schema_version":2,"maps":[…]}` con `source`, `reads`, `decoder`, `writes`, `check`, `aliases`: tutte le mappe pubblicate. |
+
+I consumatori passano al formato 2 ciascuno nel proprio repository.
 
 ### Mappe di verifica (`-check`)
 
@@ -120,7 +140,8 @@ questo collegamento e non deducono nulla dal nome.
 2. Riportare in `doubts` ogni deduzione (funzione, ordine delle parole, scale, unità).
 3. `python3 tools/build.py --format` (formato canonico: un campo del decoder per riga).
 4. `python3 -I tools/test_build.py` e `python3 tools/build.py --check` (con l'elenco privato disponibile).
-5. Commit e pull request; mai mappe con comandi di scrittura.
+5. Commit e pull request. Le scritture vanno solo in `writes`, documentate dal costruttore
+   (pagina o sezione nella `description`), mai in `reads`.
 
 Le mappe che richiedono codice dedicato del decoder (per esempio `decoder.layout` del
 gateway Higeco GWC) sono **estensioni**: per ora sono escluse dal repository e dal pacchetto
@@ -129,15 +150,19 @@ e restano nel catalogo di NoWireOS-U, finché non sarà definito un modello per 
 ## Release
 
 1. Su `main` pulito: `python3 tools/build.py --release` genera
-   - `dist/catalog.json`: `{"schema_version":1,"maps":[…]}` con i soli campi del pacchetto
-     (`name, directory, family, firm, model, description, modbus, status`), ordinato per nome,
-     JSON compatto e deterministico, identico nel formato a NoWireOS-U `export_modbus_bundle.py`;
-   - `dist/manifest.json`: `{"schema_version":1,"version":<sha256[:16]>,"sha256","size","map_count","bundle":"catalog.json","source_commit"}`.
+   - `dist/catalog.json`: `{"schema_version":1,"maps":[…]}` con i soli campi del pacchetto 1
+     (`name, directory, family, firm, model, description, modbus, status`, `check`, `aliases`),
+     ordinato per nome, JSON compatto e deterministico, identico nel formato a NoWireOS-U
+     `export_modbus_bundle.py`;
+   - `dist/manifest.json`: `{"schema_version":1,"version":<sha256[:16]>,"sha256","size","map_count","bundle":"catalog.json","source_commit"}`;
+   - `dist/catalog-v2.json` e `dist/manifest-v2.json`: stesso schema con `schema_version` 2 e
+     `"bundle":"catalog-v2.json"`.
 2. Tag `vAAAA.MM.GG` (seconda release dello stesso giorno: `vAAAA.MM.GG.2`, poi `.3`…).
-3. Release GitHub pubblica sul tag con **esattamente** gli asset `manifest.json` e `catalog.json`:
+3. Release GitHub pubblica sul tag con **esattamente** i quattro asset:
 
    ```sh
    gh release create v2026.12.16 dist/manifest.json dist/catalog.json \
+       dist/manifest-v2.json dist/catalog-v2.json \
        --repo somotechsrl/Modbus-Maps --title "Mappe Modbus 2026.12.16" --notes-file NOTE.md
    ```
 
