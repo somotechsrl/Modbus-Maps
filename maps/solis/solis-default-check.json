@@ -1,0 +1,46 @@
+{
+  "name": "solis-default-check",
+  "directory": "solis/default-check",
+  "family": "solis",
+  "firm": "Solis",
+  "model": "Default Modbus (verifica)",
+  "description": "Mappa di verifica del funzionamento (Default Modbus): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 4,
+    "registers": "3043:21",
+    "source": "Solis Modbus map verified on device",
+    "decoder": {
+      "kind": "inverter",
+      "model": "Default Modbus",
+      "fields": [
+        {"name": "status", "regs": [3043], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "power_reactive", "regs": [3055, 3056], "type": "long", "factor": 1, "unit": "var"},
+        {"name": "power_apparent", "regs": [3057, 3058], "type": "long", "factor": 1, "unit": "VA"},
+        {"name": "power_factor", "regs": [3059], "type": "signed", "factor": 0.01, "unit": null},
+        {"name": "serial_1", "regs": [3060], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "serial_2", "regs": [3061], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "serial_3", "regs": [3062], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "serial_4", "regs": [3063], "type": "unsigned", "factor": 1, "unit": null}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/solis/solis-default.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "Solis, RS485_MODBUS Communication Protocol, Solis PV Grid-Connected Inverter, Ver3.7 (revisione 2026-06-16)",
+        "url": "https://oss.soliscloud.com/templet/RS485_MODBUS%C2%A0Solis%20PV%C2%A0Grid-Connected%C2%A0Inverter.pdf",
+        "sha256": "41f04d5080839bd1d1a8a95fcd9a26f9d8cd5ad342eb5e812812a713472f1766"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. PDU 3043–3063: stato inverter, potenza reattiva e apparente, fattore di potenza e numero di serie (3060–3063, cifre esadecimali in ordine inverso per nibble secondo l'esempio del documento). Alternativa con identità di prodotto: 2999:17 (modello, versioni, Pac, energie) ma senza stato."
+  }
+}

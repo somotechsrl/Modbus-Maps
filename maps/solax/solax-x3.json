@@ -180,11 +180,14 @@
         "title": "SolaX X3-MEGA G2/X3-FORTH Modbus-RTU V1.1 (2023-05-16)"
       }
     ],
-    "verification": "documento",
-    "notes": "Indirizzi esadecimali del documento (input map, funzione 4) convertiti in decimale, invariati. Blocchi = soli intervalli contigui dei campi (nessun riempimento dei vuoti).",
+    "verification": "non verificato",
+    "notes": "Indirizzi esadecimali del documento (input map, funzione 4) convertiti in decimale, invariati. Blocchi = soli intervalli contigui dei campi (nessun riempimento dei vuoti). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Nessun documento ufficiale pubblico reperito. Decoder esistente non verificabile; nessuna mini-mappa proposta.",
     "doubts": [
       "Mai letta da un datalogger: verificare su inverter funzione 4 e limiti di richiesta.",
-      "Campi fault_time_* tipizzati «string» da IOTGate (3 registri): probabile data codificata, verificare."
+      "Campi fault_time_* tipizzati «string» da IOTGate (3 registri): probabile data codificata, verificare.",
+      "Nessun URL pubblico per il protocollo V1.1: l'importatore IOTGate lo dichiara ufficiale ma non ne conserva l'URL; la mappa resta verificata solo dalla trascrizione.",
+      "I protocolli pubblici SolaX per ibridi X1/X3 (V3.x) usano indirizzi diversi (per esempio 0x006A per la tensione di rete) e non sono applicabili a X3-MEGA G2/X3-FORTH.",
+      "Il blocco 768:100 (100 registri) va provato sul dispositivo per il limite per richiesta."
     ]
   }
 }

@@ -1,0 +1,42 @@
+{
+  "name": "contrel-emm-4l-check",
+  "directory": "contrel/emm-4l-check",
+  "family": "contrel",
+  "firm": "Contrel",
+  "model": "EMM-4L (verifica)",
+  "description": "Mappa di verifica del funzionamento (EMM-4L): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "304:9",
+    "source": "PVLogger legacy catalog",
+    "decoder": {
+      "kind": "meter",
+      "model": "EMM-4L",
+      "fields": [
+        {"name": "frequency", "regs": [304], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+        {"name": "voltage_l1_n", "regs": [305, 306], "type": "ulong", "factor": 0.1, "unit": "V"},
+        {"name": "voltage_l2_n", "regs": [307, 308], "type": "ulong", "factor": 0.1, "unit": "V"},
+        {"name": "voltage_l3_n", "regs": [309, 310], "type": "ulong", "factor": 0.1, "unit": "V"}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/contrel/contrel-emm-4l.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "EMM-4L digital multimeter - Modbus communication protocol IM457-IU v0.1 (file IM180)",
+        "url": "https://web.archive.org/web/20240801142940id_/http://contrel.it/data/products/protocol/ModbusProtocolEMM4LIM180-Uv0.1.pdf",
+        "sha256": "9086eaa799a98ce8bcefc11092aa8786d4650412e7a66fc31ceca18749fcc6e4"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. Frequenza e tensioni di fase (0130h–0138h), come l’esempio del documento. Nessun registro di identità disponibile."
+  }
+}

@@ -6,6 +6,7 @@
   "model": "EMU-2it",
   "description": "Analizzatore di corrente AC/DC EMU-2it (IM186): float32, parola bassa per prima (predefinito, selezionabile).",
   "status": "active",
+  "check": "contrel-emu-2it-check",
   "modbus": {
     "function": 3,
     "registers": "146 148:12 288:4 316:6 324:2",
@@ -20,12 +21,12 @@
         {"name": "current_ac", "regs": [152, 153], "output": "current_ac", "type": "float_badc", "factor": 1, "unit": "A"},
         {"name": "frequency", "regs": [154, 155], "output": "frequency", "type": "float_badc", "factor": 1, "unit": "Hz"},
         {"name": "crest_factor", "regs": [156, 157], "output": "crest_factor", "type": "float_badc", "factor": 1, "unit": null},
-        {"name": "current_thd", "regs": [158, 159], "output": "current_thd", "type": "float_badc", "factor": 1, "unit": null},
+        {"name": "current_thd", "regs": [158, 159], "output": "current_thd", "type": "float_badc", "factor": 1, "unit": "%"},
         {"name": "internal_temperature", "regs": [288, 289], "output": "internal_temperature", "type": "float_badc", "factor": 1, "unit": "°C"},
         {"name": "rtd_temperature", "regs": [290, 291], "output": "rtd_temperature", "type": "float_badc", "factor": 1, "unit": "°C"},
-        {"name": "ah", "regs": [316, 317], "output": "ah", "type": "float_badc", "factor": 1, "unit": "Ah"},
-        {"name": "ah_bis", "regs": [318, 319], "output": "ah_bis", "type": "float_badc", "factor": 1, "unit": "Ah"},
-        {"name": "ah_bis_bis", "regs": [320, 321], "output": "ah_bis_bis", "type": "float_badc", "factor": 1, "unit": "Ah"},
+        {"name": "ah_rms", "regs": [316, 317], "output": "ah", "type": "float_badc", "factor": 1, "unit": "Ah"},
+        {"name": "ah_dc", "regs": [318, 319], "output": "ah_bis", "type": "float_badc", "factor": 1, "unit": "Ah"},
+        {"name": "ah_ac", "regs": [320, 321], "output": "ah_bis_bis", "type": "float_badc", "factor": 1, "unit": "Ah"},
         {"name": "current_peak", "regs": [324, 325], "output": "current_peak", "type": "float_badc", "factor": 1, "unit": "A"}
       ]
     }
@@ -48,7 +49,6 @@
       }
     ],
     "verification": "documento",
-    "notes": "Modelli: EMU-2it.",
-    "doubts": []
+    "notes": "Modelli: EMU-2it. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Indirizzi e tipi di tutti i 13 campi corretti. SHA-256 ricalcolato: coincide."
   }
 }

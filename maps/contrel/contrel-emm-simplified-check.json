@@ -1,0 +1,46 @@
+{
+  "name": "contrel-emm-simplified-check",
+  "directory": "contrel/emm-simplified-check",
+  "family": "contrel",
+  "firm": "Contrel",
+  "model": "EMM Semplificato (verifica)",
+  "description": "Mappa di verifica del funzionamento (EMM Semplificato): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "4096:16",
+    "source": "Sottoinsieme della mappa EMM legacy verificato su EMM µD3, Modbus RTU 9600 8N1, 2026-12-02",
+    "decoder": {
+      "kind": "meter",
+      "model": "EMM Semplificato",
+      "fields": [
+        {"name": "voltage_system", "regs": [4096, 4097], "type": "ulong", "factor": 1, "unit": "V"},
+        {"name": "voltage_l1_n", "regs": [4098, 4099], "type": "ulong", "factor": 1, "unit": "V"},
+        {"name": "current_system", "regs": [4110, 4111], "type": "ulong", "factor": 0.001, "unit": "A"}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/contrel/contrel-emm-simplified.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "EMM-h series digital multimeters - Modbus communication protocol IM150-IU v0.95",
+        "url": "https://web.archive.org/web/20240801135844id_/http://contrel.it/data/products/protocol/ModbusProtocolEMMhIM150-Uv0.95.pdf",
+        "sha256": "9974d1971d0bcfa4a4fbddf4d78b97c1c78f8ef7022b40e194b21e08b920d9bc"
+      },
+      {
+        "title": "EMM-h-M series - Modbus communication protocol IM160-U v0.6",
+        "url": "https://web.archive.org/web/20240801172046id_/http://contrel.it/data/products/protocol/ModbusProtocolEMMhmIM160-Uv0.6.pdf",
+        "sha256": "adf751a62a283307bc689384bef03d921379d67b872b333dd544456032675987"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. Esempio del documento (1000h, 16 registri)."
+  }
+}

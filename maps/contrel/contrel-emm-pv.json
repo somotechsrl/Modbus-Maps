@@ -5,7 +5,7 @@
   "firm": "Contrel",
   "model": "EMM",
   "description": "Multimetro EMM (mappa legacy, duplicato di contrel-emm): deprecata, mantenuta per le configurazioni esistenti.",
-  "status": "deprecated",
+  "status": "draft",
   "modbus": {
     "function": 3,
     "registers": "4096:22 4119 4121 4123 4125 4127 4129 4131 4133:10 4144 4146 4148 4150 4152 4154 4156 4158:12 4174:12 4246:4",
@@ -24,11 +24,26 @@
         "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
       }
     ],
-    "documents": [],
+    "documents": [
+      {
+        "title": "EMM-h series digital multimeters - Modbus communication protocol IM150-IU v0.95",
+        "url": "https://web.archive.org/web/20240801135844id_/http://contrel.it/data/products/protocol/ModbusProtocolEMMhIM150-Uv0.95.pdf",
+        "sha256": "9974d1971d0bcfa4a4fbddf4d78b97c1c78f8ef7022b40e194b21e08b920d9bc"
+      },
+      {
+        "title": "EMM-h-M series - Modbus communication protocol IM160-U v0.6",
+        "url": "https://web.archive.org/web/20240801172046id_/http://contrel.it/data/products/protocol/ModbusProtocolEMMhmIM160-Uv0.6.pdf",
+        "sha256": "adf751a62a283307bc689384bef03d921379d67b872b333dd544456032675987"
+      }
+    ],
     "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Mappa identica a contrel-emm salvo 13864/13872: da deprecare a favore di contrel-emm, conservando il nome per le configurazioni esistenti. Mappa legacy con letture singole a metà dei valori a 32 bit, come la vecchia contrel-emm.",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Mappa identica a contrel-emm salvo 13864/13872: da deprecare a favore di contrel-emm, conservando il nome per le configurazioni esistenti. Mappa legacy con letture singole a metà dei valori a 32 bit, come la vecchia contrel-emm. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «discrepanze». Mappa deprecata: blocchi completi corretti; letture parziali da eliminare o allineare a contrel-emm. Rimossa dal pacchetto (status draft) nel cross-check del 2026-12-16: mappa deprecata, duplicata di contrel-emm, con letture di metà valore e registri inesistenti sugli EMM-h; usare contrel-emm.",
     "doubts": [
-      "Decidere se eliminarla o allinearla a contrel-emm (nuova mappa da documento) dopo il collaudo."
+      "Decidere se eliminarla o allinearla a contrel-emm (nuova mappa da documento) dopo il collaudo.",
+      "Le letture singole (4119…4156) violano la regola dei valori indivisibili; il collaudo su µD3 di contrel-emm-simplified le ha escluse, indizio che il dispositivo le rifiuta.",
+      "Il blocco 4174:12 è documentato solo per la serie EMM-h-M (IM160) in modalità BI-DIR: il µD3 collaudato potrebbe essere una variante h-M.",
+      "IM150 non indica il numero massimo di registri per richiesta (il gemello EMC IM154 limita a 32).",
+      "Proposta del cross-check, non applicata: Allineare a contrel-emm («4096:78 4240:4 4246:4», eventualmente divisa in blocchi ≤ 32 registri) oppure togliere le letture singole: «4096:22 4118:16 4134:8 4142:16 4158:12 4174:12 4246:4»."
     ]
   }
 }

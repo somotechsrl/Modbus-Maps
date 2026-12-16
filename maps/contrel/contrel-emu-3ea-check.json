@@ -1,0 +1,41 @@
+{
+  "name": "contrel-emu-3ea-check",
+  "directory": "contrel/emu-3ea-check",
+  "family": "contrel",
+  "firm": "Contrel",
+  "model": "EMU-3ea (verifica)",
+  "description": "Mappa di verifica del funzionamento (EMU-3ea): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "0:2",
+    "source": "EMU-3ea registers list IM192-U v0.1 (per file name; document itself is an untitled register list), http://contrel.it/data/products/protocol/ModbusProtocolEMU3eaIM192-Uv0.1.pdf",
+    "decoder": {
+      "kind": "meter",
+      "model": "EMU-3ea",
+      "fields": [
+        {"name": "machine_id", "regs": [0], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "hw_fw_version", "regs": [1], "type": "unsigned", "factor": 1, "unit": null}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/contrel/contrel-emu-3ea.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "EMU-3ea registers list IM192-U v0.1 (per file name; document itself is an untitled register list)",
+        "url": "https://web.archive.org/web/20240801145204id_/http://contrel.it/data/products/protocol/ModbusProtocolEMU3eaIM192-Uv0.1.pdf",
+        "original_url": "http://contrel.it/data/products/protocol/ModbusProtocolEMU3eaIM192-Uv0.1.pdf",
+        "sha256": "a39df671192d55e3b90ca16f75db10e660d65e6337d58f93b39d9902b52cc5c0"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. Machine_Id = 23, 28 o 32 (STD/PLUS/PRO) identifica il modello; misura viva in un secondo blocco 358:6."
+  }
+}

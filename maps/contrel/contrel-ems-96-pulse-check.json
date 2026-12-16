@@ -1,0 +1,39 @@
+{
+  "name": "contrel-ems-96-pulse-check",
+  "directory": "contrel/ems-96-pulse-check",
+  "family": "contrel",
+  "firm": "Contrel",
+  "model": "EMS-96-PULSE (verifica)",
+  "description": "Mappa di verifica del funzionamento (EMS-96-PULSE): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "16384:5",
+    "source": "PVLogger legacy catalog",
+    "decoder": {
+      "kind": "meter",
+      "model": "EMS-96-PULSE",
+      "fields": [
+        {"name": "serial_number", "regs": [16384, 16385, 16386, 16387, 16388], "type": "string", "factor": 1, "unit": null}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/contrel/contrel-ems-96-pulse.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "Modbus-RTU communication protocol for EMS-96 IM166-U v1.3 (firmware 100 or higher)",
+        "url": "https://web.archive.org/web/20210305024632id_/http://contrel.it/data/products/protocol/ModbusProtocolEMS96IM166-Uv1.3.pdf",
+        "sha256": "3c5a964f26ddbf4b5c0f75bd793b49a62c1ce8b714c691125e15562e55e4f1a0"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. IM166 4000h SERIAL NUMBER (ASCII, include modello). Contatori in 8192:8; misura elettrica non contigua (4096:2)."
+  }
+}

@@ -6,10 +6,60 @@
   "model": "Stringbox",
   "description": "Weidmuller Stringboxes",
   "status": "active",
+  "check": "weidmuller-stringbox-check",
   "modbus": {
     "function": 3,
     "registers": "0:37",
-    "source": "PVLogger legacy catalog"
+    "source": "PVLogger legacy catalog",
+    "decoder": {
+      "kind": "meter",
+      "class_name": "Loader.ModBus.WeidmullerSB",
+      "model": "Stringbox",
+      "fields": [
+        {"name": "Temp_1", "regs": [17], "output": "Temp_1", "type": "unsigned", "factor": 0.1, "unit": "°C"},
+        {"name": "Udc_1", "regs": [15], "output": "Udc_1", "type": "unsigned", "factor": 1.0, "unit": "V"},
+        {"name": "Idc_1", "regs": [1], "output": "Idc_1", "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "Temp_2", "regs": [17], "output": "Temp_2", "type": "unsigned", "factor": 0.1, "unit": "°C"},
+        {"name": "Udc_2", "regs": [15], "output": "Udc_2", "type": "unsigned", "factor": 1.0, "unit": "V"},
+        {"name": "Idc_2", "regs": [2], "output": "Idc_2", "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "Temp_3", "regs": [17], "output": "Temp_3", "type": "unsigned", "factor": 0.1, "unit": "°C"},
+        {"name": "Udc_3", "regs": [15], "output": "Udc_3", "type": "unsigned", "factor": 1.0, "unit": "V"},
+        {"name": "Idc_3", "regs": [3], "output": "Idc_3", "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "Temp_4", "regs": [17], "output": "Temp_4", "type": "unsigned", "factor": 0.1, "unit": "°C"},
+        {"name": "Udc_4", "regs": [15], "output": "Udc_4", "type": "unsigned", "factor": 1.0, "unit": "V"},
+        {"name": "Idc_4", "regs": [4], "output": "Idc_4", "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "Temp_5", "regs": [17], "output": "Temp_5", "type": "unsigned", "factor": 0.1, "unit": "°C"},
+        {"name": "Udc_5", "regs": [15], "output": "Udc_5", "type": "unsigned", "factor": 1.0, "unit": "V"},
+        {"name": "Idc_5", "regs": [5], "output": "Idc_5", "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "Temp_6", "regs": [17], "output": "Temp_6", "type": "unsigned", "factor": 0.1, "unit": "°C"},
+        {"name": "Udc_6", "regs": [15], "output": "Udc_6", "type": "unsigned", "factor": 1.0, "unit": "V"},
+        {"name": "Idc_6", "regs": [6], "output": "Idc_6", "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "Temp_7", "regs": [17], "output": "Temp_7", "type": "unsigned", "factor": 0.1, "unit": "°C"},
+        {"name": "Udc_7", "regs": [15], "output": "Udc_7", "type": "unsigned", "factor": 1.0, "unit": "V"},
+        {"name": "Idc_7", "regs": [7], "output": "Idc_7", "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "Temp_8", "regs": [17], "output": "Temp_8", "type": "unsigned", "factor": 0.1, "unit": "°C"},
+        {"name": "Udc_8", "regs": [15], "output": "Udc_8", "type": "unsigned", "factor": 1.0, "unit": "V"},
+        {"name": "Idc_8", "regs": [8], "output": "Idc_8", "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "Temp_9", "regs": [17], "output": "Temp_9", "type": "unsigned", "factor": 0.1, "unit": "°C"},
+        {"name": "Udc_9", "regs": [15], "output": "Udc_9", "type": "unsigned", "factor": 1.0, "unit": "V"},
+        {"name": "Idc_9", "regs": [9], "output": "Idc_9", "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "Temp_10", "regs": [17], "output": "Temp_10", "type": "unsigned", "factor": 0.1, "unit": "°C"},
+        {"name": "Udc_10", "regs": [15], "output": "Udc_10", "type": "unsigned", "factor": 1.0, "unit": "V"},
+        {"name": "Idc_10", "regs": [10], "output": "Idc_10", "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "Temp_11", "regs": [17], "output": "Temp_11", "type": "unsigned", "factor": 0.1, "unit": "°C"},
+        {"name": "Udc_11", "regs": [15], "output": "Udc_11", "type": "unsigned", "factor": 1.0, "unit": "V"},
+        {"name": "Idc_11", "regs": [11], "output": "Idc_11", "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "Temp_12", "regs": [17], "output": "Temp_12", "type": "unsigned", "factor": 0.1, "unit": "°C"},
+        {"name": "Udc_12", "regs": [15], "output": "Udc_12", "type": "unsigned", "factor": 1.0, "unit": "V"},
+        {"name": "Idc_12", "regs": [12], "output": "Idc_12", "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "Temp_13", "regs": [17], "output": "Temp_13", "type": "unsigned", "factor": 0.1, "unit": "°C"},
+        {"name": "Udc_13", "regs": [15], "output": "Udc_13", "type": "unsigned", "factor": 1.0, "unit": "V"},
+        {"name": "Idc_13", "regs": [13], "output": "Idc_13", "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "Temp_14", "regs": [17], "output": "Temp_14", "type": "unsigned", "factor": 0.1, "unit": "°C"},
+        {"name": "Udc_14", "regs": [15], "output": "Udc_14", "type": "unsigned", "factor": 1.0, "unit": "V"},
+        {"name": "Idc_14", "regs": [14], "output": "Idc_14", "type": "unsigned", "factor": 0.001, "unit": "A"}
+      ]
+    }
   },
   "provenance": {
     "sources": [
@@ -29,8 +79,36 @@
         "commit": "b4aec03062a9202d859cc6ef6c67a2826f9467a6"
       }
     ],
-    "documents": [],
+    "documents": [
+      {
+        "title": "Weidmüller Transclinic 8i+ / 14i+ – Bedienungsanleitung / User guide (R.T.Nr. 1485580000/04/11.16), Annex B: Modbus register table",
+        "url": "https://assets.dam.weidmueller.com/assets/api/161ffbe8-945d-47a0-b9e4-9e1eeb39d081/Original/1485580000.pdf",
+        "sha256": "a2c1f1bbf8fdbe7c4f93a8804f8cf74c0619ef2d09ba69025aacd0d3a704f460"
+      },
+      {
+        "title": "Weidmüller Transclinic 8i+ / 14i+ – Manual de usuario / Mode d'emploi / Manuale d'istruzioni / Manual de instruções (1485590000)",
+        "url": "https://assets.dam.weidmueller.com/assets/api/78f48eda-6948-4452-bcf2-74da94321943/Original/1485590000.pdf",
+        "sha256": "afb827d54326d5e465b74287926ec98785edb4d468635d2a2564c60bd0656d32"
+      },
+      {
+        "title": "Transclinic Xi+ Installation Guide, rev. 1.0 (edizione australiana, 2011) – copia di terzi (copia pubblica non ufficiale)",
+        "url": "https://manualzilla.com/doc/7327047/weidmuller-sl-mod-gw-installation-guide"
+      },
+      {
+        "title": "Weidmüller Solar SMS RS485 – User Manual v0.5 IT, Annex B: Registro modbus",
+        "url": "https://assets.dam.weidmueller.com/assets/api/4cbcc067-3fe3-44dd-a775-8800d11e8c16/Original/Solar+SMS+RS485+-+User+Manual+v0.5+IT.pdf",
+        "sha256": "b075220e916a07f00b5a6c1729253921eb228320d638ea2a9cb037262ead6f21"
+      }
+    ],
     "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.WeidmullerSB (associazione: nome (anche weidmuller-stringbox-16?)): 42 definizioni, 42 esprimibili come campi decoder, 42 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare)."
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.WeidmullerSB (associazione: nome (anche weidmuller-stringbox-16?)): 42 definizioni, 42 esprimibili come campi decoder, 42 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «discrepanze». Weidmüller PV Stringbox con unità di monitoraggio Transclinic 8i+/14i+ (14 ingressi). Il documento ufficiale raccomanda una sola lettura con funzione 0x04 dei registri 1–35.",
+    "doubts": [
+      "Il decoder PVPortal (Idc su PDU 1–14, Udc su PDU 15, Temp su PDU 17 ×0,1) coincide con lo schema dei valori istantanei della guida Transclinic Xi+ 2011 (copia non ufficiale), registri che nella guida ufficiale 2016 risultano lacune non documentate: il dispositivo installato è con ogni probabilità un Transclinic 8i+/14i+, ma va confermato sul campo.",
+      "La mappa legacy legge con la funzione 3; il documento ufficiale indica solo la funzione 0x04. Non è dimostrato se il firmware risponda alle misure anche con la funzione 3: verificare sul dispositivo prima di cambiare funzione.",
+      "Formato di VERS_HW/VERS_FW indicato come «00,01–99,99» senza unità: fattore 0,01 dedotto.",
+      "Il successore Weidmüller Solar SMS usa una tabella diversa (registri 1–44: MODEL_ID, HW_VERS, FW_VERS, TEMP, PV_VOLT, PV_CURRENT_01–32, flag): non è compatibile con il decoder PVPortal e non sembra il dispositivo di questa mappa.",
+      "Proposta del cross-check, non applicata: Funzione da 3 a 4 (input register), blocco 0:37 invariato; il decoder proposto vale solo con funzione 4. Applicare dopo verifica sul campo della risposta con funzione 4.",
+      "Decoder ripreso il 2026-12-16 dalla classe lato server Loader.ModBus.WeidmullerSB di PVPortal (stessa semantica: parole in ordine di significatività, adjust = factor), non da un documento del costruttore. Non riportati: soglie trigger/min/max (valori fuori scala non filtrati), descrizioni dei bit di allarme (le parole di allarme sono campi grezzi «<nome>_reg<registro>»). Unità dedotte dai nomi PVPortal."
+    ]
   }
 }

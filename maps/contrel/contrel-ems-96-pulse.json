@@ -6,10 +6,21 @@
   "model": "EMS-96-PULSE",
   "description": "ELECTRICAL MEASUREMENT SUPERVISOR EMS-96 PULSE ONLY",
   "status": "active",
+  "check": "contrel-ems-96-pulse-check",
   "modbus": {
     "function": 3,
-    "registers": "8192:16",
-    "source": "PVLogger legacy catalog"
+    "registers": "8192:8",
+    "source": "PVLogger legacy catalog",
+    "decoder": {
+      "kind": "meter",
+      "model": "EMS-96",
+      "fields": [
+        {"name": "input_counter_1", "regs": [8192, 8193], "type": "ulong", "factor": 1, "unit": null},
+        {"name": "input_counter_2", "regs": [8194, 8195], "type": "ulong", "factor": 1, "unit": null},
+        {"name": "input_counter_3", "regs": [8196, 8197], "type": "ulong", "factor": 1, "unit": null},
+        {"name": "input_counter_4", "regs": [8198, 8199], "type": "ulong", "factor": 1, "unit": null}
+      ]
+    }
   },
   "provenance": {
     "sources": [
@@ -24,8 +35,20 @@
         "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
       }
     ],
-    "documents": [],
-    "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Proposta Contrel: Lettura impulsi EMS-96 (8192:16) dal catalogo legacy: non trascritta da IM166, mantenuta."
+    "documents": [
+      {
+        "title": "Modbus-RTU communication protocol for EMS-96 IM166-U v1.3 (firmware 100 or higher)",
+        "url": "https://web.archive.org/web/20210305024632id_/http://contrel.it/data/products/protocol/ModbusProtocolEMS96IM166-Uv1.3.pdf",
+        "sha256": "3c5a964f26ddbf4b5c0f75bd793b49a62c1ce8b714c691125e15562e55e4f1a0"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Proposta Contrel: Lettura impulsi EMS-96 (8192:16) dal catalogo legacy: non trascritta da IM166, mantenuta. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «discrepanze». Documento ufficiale EMS-96 IM166-U v1.3 trovato (in precedenza indicato come non trascritto).",
+    "doubts": [
+      "Unità dei contatori non indicata («---»): valori grezzi (impulsi).",
+      "Ordine delle parole non dichiarato: parola alta per prima dedotta.",
+      "Se lo strumento non ha l’opzione ingressi, anche 2000h potrebbe non rispondere.",
+      "Blocco ridotto il 2026-12-16 da 8192:16 a 8192:8: i registri 8200–8207 non sono documentati in IM166."
+    ]
   }
 }

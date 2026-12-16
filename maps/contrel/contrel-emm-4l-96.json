@@ -6,6 +6,7 @@
   "model": "EMM-4L-96",
   "description": "Multimetro EMM-4L-96 (IM458): misure float32 in input register (funzione 04), parola bassa per prima (CDAB, predefinito).",
   "status": "active",
+  "check": "contrel-emm-4l-96-check",
   "modbus": {
     "function": 4,
     "registers": "0:64 82:34 122:2",
@@ -43,26 +44,26 @@
         {"name": "power_factor_l3", "regs": [52, 53], "output": "power_factor_l3", "type": "float_badc", "factor": 1, "unit": null},
         {"name": "power_factor_average", "regs": [54, 55], "output": "power_factor_average", "type": "float_badc", "factor": 1, "unit": null},
         {"name": "frequency", "regs": [56, 57], "output": "frequency", "type": "float_badc", "factor": 1, "unit": null},
-        {"name": "active_energy_net_total", "regs": [58, 59], "output": "active_energy_net_total", "type": "float_badc", "factor": 1, "unit": null},
-        {"name": "apparent_energy_net_total", "regs": [60, 61], "output": "apparent_energy_net_total", "type": "float_badc", "factor": 1, "unit": null},
-        {"name": "reactive_energy_net_total", "regs": [62, 63], "output": "reactive_energy_net_total", "type": "float_badc", "factor": 1, "unit": null},
+        {"name": "active_energy_net_total", "regs": [58, 59], "output": "active_energy_net_total", "type": "float_badc", "factor": 1, "unit": "kWh"},
+        {"name": "apparent_energy_net_total", "regs": [60, 61], "output": "apparent_energy_net_total", "type": "float_badc", "factor": 1, "unit": "kVAh"},
+        {"name": "reactive_energy_net_total", "regs": [62, 63], "output": "reactive_energy_net_total", "type": "float_badc", "factor": 1, "unit": "kvarh"},
         {"name": "hours_counter", "regs": [82, 83], "output": "hours_counter", "type": "float_badc", "factor": 1, "unit": null},
-        {"name": "active_energy_l1_imported", "regs": [84, 85], "output": "active_energy_l1_imported", "type": "float_badc", "factor": 1, "unit": null},
-        {"name": "active_energy_l2_imported", "regs": [86, 87], "output": "active_energy_l2_imported", "type": "float_badc", "factor": 1, "unit": null},
-        {"name": "active_energy_l3_imported", "regs": [88, 89], "output": "active_energy_l3_imported", "type": "float_badc", "factor": 1, "unit": null},
-        {"name": "active_energy_l1_exported", "regs": [90, 91], "output": "active_energy_l1_exported", "type": "float_badc", "factor": 1, "unit": null},
-        {"name": "active_energy_l2_exported", "regs": [92, 93], "output": "active_energy_l2_exported", "type": "float_badc", "factor": 1, "unit": null},
-        {"name": "active_energy_l3_exported", "regs": [94, 95], "output": "active_energy_l3_exported", "type": "float_badc", "factor": 1, "unit": null},
-        {"name": "active_energy_total_imported", "regs": [96, 97], "output": "active_energy_total_imported", "type": "float_badc", "factor": 1, "unit": null},
-        {"name": "active_energy_total_exported", "regs": [98, 99], "output": "active_energy_total_exported", "type": "float_badc", "factor": 1, "unit": null},
-        {"name": "reactive_energy_l1_imported", "regs": [100, 101], "output": "reactive_energy_l1_imported", "type": "float_badc", "factor": 1, "unit": null},
-        {"name": "reactive_energy_l2_imported", "regs": [102, 103], "output": "reactive_energy_l2_imported", "type": "float_badc", "factor": 1, "unit": null},
-        {"name": "reactive_energy_l3_imported", "regs": [104, 105], "output": "reactive_energy_l3_imported", "type": "float_badc", "factor": 1, "unit": null},
-        {"name": "reactive_energy_l1_exported", "regs": [106, 107], "output": "reactive_energy_l1_exported", "type": "float_badc", "factor": 1, "unit": null},
-        {"name": "reactive_energy_l2_exported", "regs": [108, 109], "output": "reactive_energy_l2_exported", "type": "float_badc", "factor": 1, "unit": null},
-        {"name": "reactive_energy_l3_exported", "regs": [110, 111], "output": "reactive_energy_l3_exported", "type": "float_badc", "factor": 1, "unit": null},
-        {"name": "reactive_energy_total_imported", "regs": [112, 113], "output": "reactive_energy_total_imported", "type": "float_badc", "factor": 1, "unit": null},
-        {"name": "reactive_energy_total_exported", "regs": [114, 115], "output": "reactive_energy_total_exported", "type": "float_badc", "factor": 1, "unit": null},
+        {"name": "active_energy_l1_imported", "regs": [84, 85], "output": "active_energy_l1_imported", "type": "float_badc", "factor": 1, "unit": "kWh"},
+        {"name": "active_energy_l2_imported", "regs": [86, 87], "output": "active_energy_l2_imported", "type": "float_badc", "factor": 1, "unit": "kWh"},
+        {"name": "active_energy_l3_imported", "regs": [88, 89], "output": "active_energy_l3_imported", "type": "float_badc", "factor": 1, "unit": "kWh"},
+        {"name": "active_energy_l1_exported", "regs": [90, 91], "output": "active_energy_l1_exported", "type": "float_badc", "factor": 1, "unit": "kWh"},
+        {"name": "active_energy_l2_exported", "regs": [92, 93], "output": "active_energy_l2_exported", "type": "float_badc", "factor": 1, "unit": "kWh"},
+        {"name": "active_energy_l3_exported", "regs": [94, 95], "output": "active_energy_l3_exported", "type": "float_badc", "factor": 1, "unit": "kWh"},
+        {"name": "active_energy_total_imported", "regs": [96, 97], "output": "active_energy_total_imported", "type": "float_badc", "factor": 1, "unit": "kWh"},
+        {"name": "active_energy_total_exported", "regs": [98, 99], "output": "active_energy_total_exported", "type": "float_badc", "factor": 1, "unit": "kWh"},
+        {"name": "reactive_energy_l1_imported", "regs": [100, 101], "output": "reactive_energy_l1_imported", "type": "float_badc", "factor": 1, "unit": "kvarh"},
+        {"name": "reactive_energy_l2_imported", "regs": [102, 103], "output": "reactive_energy_l2_imported", "type": "float_badc", "factor": 1, "unit": "kvarh"},
+        {"name": "reactive_energy_l3_imported", "regs": [104, 105], "output": "reactive_energy_l3_imported", "type": "float_badc", "factor": 1, "unit": "kvarh"},
+        {"name": "reactive_energy_l1_exported", "regs": [106, 107], "output": "reactive_energy_l1_exported", "type": "float_badc", "factor": 1, "unit": "kvarh"},
+        {"name": "reactive_energy_l2_exported", "regs": [108, 109], "output": "reactive_energy_l2_exported", "type": "float_badc", "factor": 1, "unit": "kvarh"},
+        {"name": "reactive_energy_l3_exported", "regs": [110, 111], "output": "reactive_energy_l3_exported", "type": "float_badc", "factor": 1, "unit": "kvarh"},
+        {"name": "reactive_energy_total_imported", "regs": [112, 113], "output": "reactive_energy_total_imported", "type": "float_badc", "factor": 1, "unit": "kvarh"},
+        {"name": "reactive_energy_total_exported", "regs": [114, 115], "output": "reactive_energy_total_exported", "type": "float_badc", "factor": 1, "unit": "kvarh"},
         {"name": "neutral_current", "regs": [122, 123], "output": "neutral_current", "type": "float_badc", "factor": 1, "unit": null}
       ]
     }
@@ -85,11 +86,14 @@
       }
     ],
     "verification": "documento",
-    "notes": "Modelli: EMM-4L-96.",
+    "notes": "Modelli: EMM-4L-96. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Campi a campione (voltage_l1_n, current_l1, active_power_total, power_factor_l1, frequency, active_energy_total_imported) corretti. SHA-256 ricalcolato: coincide.",
     "doubts": [
       "Funzione 04 dedotta dalla dicitura «Input Reg.» del documento.",
       "Esempio del documento incoerente sull’energia attiva totale (30090 contro 30096 della tabella).",
-      "Unità non stampate nella tabella dei registri; ordine CDAB modificabile dal registro 40070."
+      "Unità non stampate nella tabella dei registri; ordine CDAB modificabile dal registro 40070.",
+      "Funzione 04 ancora dedotta da «Input Reg.» (il documento non cita il codice funzione).",
+      "Ordine CDAB predefinito confermato dall’esempio pag. 2 (30090 = 43D7h, 30091 = 449Ah → 1234,12): float_badc corretto.",
+      "Incoerenza dell’esempio (30090 contro 30096) non risolta."
     ]
   }
 }

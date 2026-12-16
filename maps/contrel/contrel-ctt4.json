@@ -6,6 +6,7 @@
   "model": "CTT-4",
   "description": "Centralina di temperatura CTT-4 (IM149): temperature istantanee e assolute, diagnostica sonde, allarmi e relè.",
   "status": "active",
+  "check": "contrel-ctt4-check",
   "modbus": {
     "function": 3,
     "registers": "600:4 624:2 640:4 656:4 768:4 784:4",
@@ -14,10 +15,10 @@
       "kind": "meter",
       "model": "CTT-4",
       "fields": [
-        {"name": "instantaneous_temperature_channel_1", "regs": [600], "output": "instantaneous_temperature_channel_1", "type": "unsigned", "factor": 1, "unit": "°C"},
-        {"name": "instantaneous_temperature_channel_2", "regs": [601], "output": "instantaneous_temperature_channel_2", "type": "unsigned", "factor": 1, "unit": "°C"},
-        {"name": "instantaneous_temperature_channel_3", "regs": [602], "output": "instantaneous_temperature_channel_3", "type": "unsigned", "factor": 1, "unit": "°C"},
-        {"name": "instantaneous_temperature_channel_4", "regs": [603], "output": "instantaneous_temperature_channel_4", "type": "unsigned", "factor": 1, "unit": "°C"},
+        {"name": "instantaneous_temperature_channel_1", "regs": [600], "output": "instantaneous_temperature_channel_1", "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "instantaneous_temperature_channel_2", "regs": [601], "output": "instantaneous_temperature_channel_2", "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "instantaneous_temperature_channel_3", "regs": [602], "output": "instantaneous_temperature_channel_3", "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "instantaneous_temperature_channel_4", "regs": [603], "output": "instantaneous_temperature_channel_4", "type": "unsigned", "factor": 1, "unit": null},
         {"name": "trip_alarm_led_status_bit_n_channel_n_1", "regs": [624], "output": "trip_alarm_led_status_bit_n_channel_n_1", "type": "unsigned", "factor": 1, "unit": null},
         {"name": "output_relays_bit1_fan_bit2_alarm_bit3_trip", "regs": [625], "output": "output_relays_bit1_fan_bit2_alarm_bit3_trip", "type": "unsigned", "factor": 1, "unit": null},
         {"name": "absolute_instantaneous_temperature_channel_1", "regs": [640], "output": "absolute_instantaneous_temperature_channel_1", "type": "signed", "factor": 1, "unit": "°C"},
@@ -59,10 +60,13 @@
       }
     ],
     "verification": "documento",
-    "notes": "Modelli: CTT-4. Sostituisce la mappa legacy NoWireOS-U (funzione 3, registri «624:5 640:4 648:4 768:4 784:4», eseguibile). Parametri seriali predefiniti non indicati dal documento.",
+    "notes": "Modelli: CTT-4. Sostituisce la mappa legacy NoWireOS-U (funzione 3, registri «624:5 640:4 648:4 768:4 784:4», eseguibile). Parametri seriali predefiniti non indicati dal documento. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Campi a campione (temperature istantanee, LED, relè, temperature assolute, diagnostica) corretti negli indirizzi. SHA-256 ricalcolato: coincide.",
     "doubts": [
       "Temperature istantanee codificate (0 e 1 indicano sonda in corto o aperta; il decoder legacy sottrae 25): mostrate grezze.",
-      "Blocchi 768:4 e 784:4 della mappa attuale (soglie, usate dal decoder legacy) mantenuti, non trascritti dal documento."
+      "Blocchi 768:4 e 784:4 della mappa attuale (soglie, usate dal decoder legacy) mantenuti, non trascritti dal documento.",
+      "Dubbio sui blocchi 768/784 risolto: sono le soglie ALARM (0300h) e TRIP (0310h) documentate a pag. 7, °C.",
+      "Offset delle temperature istantanee confermato dal documento: +0019h (25).",
+      "Temperature istantanee (0258h): valore grezzo con offset +25 (0 = sonda in corto, 1 = interrotta, 25 = 0 °C), non esprimibile come fattore: unità null; usare le temperature assolute (0280h). Relè di uscita: bit nel byte alto, bit0 FAULT e bit5 HOLD attivi a 0."
     ]
   }
 }

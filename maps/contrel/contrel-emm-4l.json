@@ -6,10 +6,42 @@
   "model": "EMM-4L",
   "description": "ELECTRICAL MULTIFUNCTION METER v 4L",
   "status": "active",
+  "check": "contrel-emm-4l-check",
   "modbus": {
     "function": 3,
     "registers": "304 305:16 321:10 331:8 339:8 347:8 355:6 385:8 393:8 401:2 405:2 408:4 671:8",
-    "source": "PVLogger legacy catalog"
+    "source": "PVLogger legacy catalog",
+    "decoder": {
+      "kind": "meter",
+      "model": "EMM-4L",
+      "fields": [
+        {"name": "frequency", "regs": [304], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+        {"name": "voltage_l1_n", "regs": [305, 306], "type": "ulong", "factor": 0.1, "unit": "V"},
+        {"name": "voltage_l2_n", "regs": [307, 308], "type": "ulong", "factor": 0.1, "unit": "V"},
+        {"name": "voltage_l3_n", "regs": [309, 310], "type": "ulong", "factor": 0.1, "unit": "V"},
+        {"name": "voltage_l1_l2", "regs": [313, 314], "type": "ulong", "factor": 0.1, "unit": "V"},
+        {"name": "voltage_l2_l3", "regs": [315, 316], "type": "ulong", "factor": 0.1, "unit": "V"},
+        {"name": "voltage_l3_l1", "regs": [317, 318], "type": "ulong", "factor": 0.1, "unit": "V"},
+        {"name": "current_l1", "regs": [321, 322], "type": "ulong", "factor": 0.001, "unit": "A"},
+        {"name": "current_l2", "regs": [323, 324], "type": "ulong", "factor": 0.001, "unit": "A"},
+        {"name": "current_l3", "regs": [325, 326], "type": "ulong", "factor": 0.001, "unit": "A"},
+        {"name": "neutral_current", "regs": [329, 330], "type": "ulong", "factor": 0.001, "unit": "A"},
+        {"name": "active_power_l1", "regs": [331, 332], "type": "long", "factor": 1, "unit": "W"},
+        {"name": "active_power_l2", "regs": [333, 334], "type": "long", "factor": 1, "unit": "W"},
+        {"name": "active_power_l3", "regs": [335, 336], "type": "long", "factor": 1, "unit": "W"},
+        {"name": "active_power_total", "regs": [337, 338], "type": "long", "factor": 1, "unit": "W"},
+        {"name": "reactive_power_total", "regs": [345, 346], "type": "long", "factor": 1, "unit": "var"},
+        {"name": "apparent_power_total", "regs": [353, 354], "type": "ulong", "factor": 1, "unit": "VA"},
+        {"name": "power_factor_average", "regs": [358], "type": "signed", "factor": 1, "unit": null},
+        {"name": "active_energy_imported", "regs": [385, 386], "type": "ulong", "factor": 100, "unit": "Wh"},
+        {"name": "active_energy_exported", "regs": [387, 388], "type": "ulong", "factor": 100, "unit": "Wh"},
+        {"name": "reactive_energy_imported", "regs": [393, 394], "type": "ulong", "factor": 100, "unit": "varh"},
+        {"name": "reactive_energy_exported", "regs": [395, 396], "type": "ulong", "factor": 100, "unit": "varh"},
+        {"name": "hours_counter", "regs": [408, 409], "type": "ulong", "factor": 1, "unit": "min"},
+        {"name": "thd_voltage_average", "regs": [674], "type": "unsigned", "factor": 0.1, "unit": "%"},
+        {"name": "thd_current_average", "regs": [678], "type": "unsigned", "factor": 0.1, "unit": "%"}
+      ]
+    }
   },
   "provenance": {
     "sources": [
@@ -24,8 +56,19 @@
         "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
       }
     ],
-    "documents": [],
-    "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Proposta Contrel: IM457 (fuori produzione): ordine delle parole non indicato; mappa legacy mantenuta senza decoder."
+    "documents": [
+      {
+        "title": "EMM-4L digital multimeter - Modbus communication protocol IM457-IU v0.1 (file IM180)",
+        "url": "https://web.archive.org/web/20240801142940id_/http://contrel.it/data/products/protocol/ModbusProtocolEMM4LIM180-Uv0.1.pdf",
+        "sha256": "9086eaa799a98ce8bcefc11092aa8786d4650412e7a66fc31ceca18749fcc6e4"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Proposta Contrel: IM457 (fuori produzione): ordine delle parole non indicato; mappa legacy mantenuta senza decoder. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Tutti i blocchi corrispondono al documento IM457 (file IM180). Ordine delle parole: l’esempio di risposta mostra 0131h = 0000h 08EFh (228,7 V), quindi parola alta per prima.",
+    "doubts": [
+      "Scala del fattore di potenza non indicata (unità «-»): valore grezzo.",
+      "Unità della CO2 «Kg*1000» ambigua (grammi o kg×1000): non decodificata.",
+      "Il documento indica che per indirizzi fuori tabella lo strumento risponde con tutti zeri, non con eccezione."
+    ]
   }
 }

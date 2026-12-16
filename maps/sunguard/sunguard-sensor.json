@@ -5,7 +5,7 @@
   "firm": "Sunguard",
   "model": "Sensor",
   "description": "Sunguard Sensor Box",
-  "status": "active",
+  "status": "draft",
   "modbus": {
     "function": 3,
     "registers": "3:18",
@@ -26,6 +26,9 @@
     ],
     "documents": [],
     "verification": "non verificato",
-    "notes": "Registri normalizzati (spazi/zeri iniziali): «03:18» → «3:18». Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato."
+    "notes": "Registri normalizzati (spazi/zeri iniziali): «03:18» → «3:18». Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Sensore: un'eventuale mini-mappa coinciderebbe con la mappa. Rimossa dal pacchetto (status draft) nel cross-check del 2026-12-16: nessun documento pubblico e nessun decoder, né nel pacchetto né lato server.",
+    "doubts": [
+      "Esiste solo una scheda commerciale del Sunguard SG-SENSORBOX (RS485 Modbus, ingressi Pt100/Pt1000, mV e digitali) senza tabella dei registri."
+    ]
   }
 }

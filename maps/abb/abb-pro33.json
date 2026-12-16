@@ -3,13 +3,32 @@
   "directory": "abb/pro33",
   "family": "abb",
   "firm": "ABB",
-  "model": "ABB Pro",
-  "description": "ABB Pro Series Inverter",
+  "model": "PRO-33.0-TL (mappa Data I/O di fabbrica)",
+  "description": "Inverter ABB/FIMER PRO-33.0-TL: mappa Fieldbus «Data I/O» di fabbrica (tensione DC, corrente, potenza, temperatura e correnti di stringa)",
   "status": "active",
+  "check": "abb-pro33-check",
   "modbus": {
     "function": 3,
     "registers": "3:2 7 34 38:9",
-    "source": "PVLogger legacy catalog"
+    "source": "PVLogger legacy catalog",
+    "decoder": {
+      "kind": "inverter",
+      "model": "PRO-33.0-TL",
+      "fields": [
+        {"name": "dc_voltage", "regs": [3], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "current_ac", "regs": [4], "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "power_ac", "regs": [7], "type": "signed", "factor": 0.1, "unit": "kW"},
+        {"name": "temperature_control_board", "regs": [34], "type": "signed", "factor": 1, "unit": "°C"},
+        {"name": "string_current_1", "regs": [38], "type": "signed", "factor": 0.01, "unit": "A"},
+        {"name": "string_current_2", "regs": [39], "type": "signed", "factor": 0.01, "unit": "A"},
+        {"name": "string_current_3", "regs": [40], "type": "signed", "factor": 0.01, "unit": "A"},
+        {"name": "string_current_4", "regs": [41], "type": "signed", "factor": 0.01, "unit": "A"},
+        {"name": "string_current_5", "regs": [42], "type": "signed", "factor": 0.01, "unit": "A"},
+        {"name": "string_current_6", "regs": [43], "type": "signed", "factor": 0.01, "unit": "A"},
+        {"name": "string_current_7", "regs": [44], "type": "signed", "factor": 0.01, "unit": "A"},
+        {"name": "string_current_8", "regs": [45], "type": "signed", "factor": 0.01, "unit": "A"}
+      ]
+    }
   },
   "provenance": {
     "sources": [
@@ -29,8 +48,22 @@
         "commit": "b4aec03062a9202d859cc6ef6c67a2826f9467a6"
       }
     ],
-    "documents": [],
-    "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.ABBProXX (associazione: nome): 29 definizioni, 24 esprimibili come campi decoder, 20 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare)."
+    "documents": [
+      {
+        "title": "ABB PRO-33.0-TL Service menu guide (3AXD50000015823, rev. C), capitolo Fieldbus interfaces",
+        "url": "https://www.fimer.com/sites/default/files/EN_PRO-33.0-TL_Service_Menu_Guide_C_A4.pdf",
+        "sha256": "145ee03ecc8a033ea896059694b86082a95b5f4e08f840eaa157f6739c55cc73"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.ABBProXX (associazione: nome): 29 definizioni, 24 esprimibili come campi decoder, 20 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». Corrisponde alla mappa Data I/O dell'ABB PRO-33.0-TL (inverter ABB serie drive, non Power-One/Aurora né SunSpec). Il decoder proposto copre i blocchi attuali; l'energia richiede 46:2.",
+    "doubts": [
+      "I registri Data I/O sono programmabili (parametri 158.101-158.169): la mappa vale solo con la configurazione di fabbrica descritta nel documento.",
+      "Ordine delle parole a 32 bit: predefinito Lo-Hi (parametro 158.34, parola bassa per prima) → ulong_cdab per Total energy 46-47; dedotto applicando 158.34 anche ai Data I/O.",
+      "Registro 7: la tabella riporta 101.10 (Apparent power) sia per il 6 sia per il 7; si assume che il 7 sia Power 101.12 (10 = 1 kW). Nell'esempio 3 le unità di 6-9 sono stampate come «A»: refuso del documento.",
+      "Tipi signed/unsigned dedotti dagli intervalli dei parametri (correnti di stringa −15…15 A → signed).",
+      "Il modello e il seriale non sono nei Data I/O: sono leggibili solo in addressing mode 7 (registri 3644-3656 e 3664-3672, 32 bit, ASCII) o con la funzione 0x2B/0x0E.",
+      "Proposta del cross-check, non applicata: Sostituire 38:9 con 38:10 per leggere Total energy 46-47 (ulong_cdab, 1 kWh); oppure un unico blocco 3:45 (3-47), tutti registri Data I/O esistenti."
+    ]
   }
 }

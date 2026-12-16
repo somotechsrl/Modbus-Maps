@@ -4,12 +4,28 @@
   "family": "seneca",
   "firm": "Seneca",
   "model": "Z4AI",
-  "description": "Seneca Z4AI Gateway Interface",
+  "description": "Modulo Seneca Z-4AI a 4 ingressi analogici",
   "status": "active",
+  "check": "seneca-z4ai-check",
   "modbus": {
     "function": 3,
     "registers": "0:40",
-    "source": "PVLogger legacy catalog"
+    "source": "PVLogger legacy catalog",
+    "decoder": {
+      "kind": "meter",
+      "model": "Z-4AI",
+      "fields": [
+        {"name": "machine_id", "regs": [0], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "status", "regs": [15], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "input_1", "regs": [16], "type": "signed", "factor": 1, "unit": null},
+        {"name": "input_2", "regs": [17], "type": "signed", "factor": 1, "unit": null},
+        {"name": "input_3", "regs": [18], "type": "signed", "factor": 1, "unit": null},
+        {"name": "input_4", "regs": [19], "type": "signed", "factor": 1, "unit": null},
+        {"name": "input_type", "regs": [24], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "firmware_code", "regs": [34], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "errors", "regs": [35], "type": "unsigned", "factor": 1, "unit": null}
+      ]
+    }
   },
   "provenance": {
     "sources": [
@@ -24,8 +40,21 @@
         "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
       }
     ],
-    "documents": [],
-    "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato."
+    "documents": [
+      {
+        "title": "Seneca Z-4AI series – User manual (MI002572-E)",
+        "url": "https://www.seneca.it/media/1329/mi00257-2-en.pdf",
+        "sha256": "23560c3cbdc705edfe025a39919c8509576a397e9afc5ec330cf40172c944118"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». Modulo I/O, non contatore: decoder di tipo meter solo come contenitore delle misure grezze.",
+    "doubts": [
+      "Non è documentato se il modulo risponde sugli offset non elencati (20-23, 33, 36-39): se la mappa funziona sul campo, il modulo li tollera.",
+      "Le misure IN1-IN4 sono normalizzate tra NSS e NES configurabili (default 0…10000): l'unità fisica dipende dalla configurazione, quindi il decoder non può assegnare un'unità certa.",
+      "Tipo con segno dedotto dal campo ±32000 delle scale normalizzate.",
+      "La descrizione della mappa («Gateway Interface») è impropria: il Z-4AI è un modulo con 4 ingressi analogici tensione/corrente.",
+      "Proposta del cross-check, non applicata: Sostituire «0:40» con «0:20 24:12» (offset documentati 0-19 e 24-35) per non leggere registri non documentati; in alternativa «0:36» se il dispositivo tollera i registri 20-23 e 33."
+    ]
   }
 }

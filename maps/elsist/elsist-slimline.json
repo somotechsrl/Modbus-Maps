@@ -9,7 +9,16 @@
   "modbus": {
     "function": 3,
     "registers": "39999:4 40063:19 40165:5 40263:19 40365:5",
-    "source": "PVLogger legacy catalog"
+    "source": "PVLogger legacy catalog",
+    "decoder": {
+      "kind": "meter",
+      "class_name": "Loader.ModBus.ElsistSlimline",
+      "model": "SlimLine",
+      "fields": [
+        {"name": "Eac_1", "regs": [40063], "output": "Eac_1", "type": "unsigned", "factor": 100.0, "unit": "Wh"},
+        {"name": "Eac_2", "regs": [40263], "output": "Eac_2", "type": "unsigned", "factor": 100.0, "unit": "Wh"}
+      ]
+    }
   },
   "provenance": {
     "sources": [
@@ -31,6 +40,11 @@
     ],
     "documents": [],
     "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.ElsistSlimline (associazione: nome): 2 definizioni, 2 esprimibili come campi decoder, 2 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare)."
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.ElsistSlimline (associazione: nome): 2 definizioni, 2 esprimibili come campi decoder, 2 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Nessuna tabella pubblica Elsist per questa applicazione; la mappa va verificata sull'applicazione o sul dispositivo.",
+    "doubts": [
+      "Elsist SlimLine è un PLC programmabile: l'area Modbus letta dipende dal programma applicativo installato (contabilizzatori energia), non da una tabella fissa del costruttore.",
+      "Gli indirizzi 39999/40063/… sembrano numeri 4x con offset −1 o indirizzi di memoria del PLC: senza il programma applicativo non si può stabilire la convenzione.",
+      "Decoder ripreso il 2026-12-16 dalla classe lato server Loader.ModBus.ElsistSlimline di PVPortal (stessa semantica: parole in ordine di significatività, adjust = factor), non da un documento del costruttore. Non riportati: soglie trigger/min/max (valori fuori scala non filtrati), descrizioni dei bit di allarme (le parole di allarme sono campi grezzi «<nome>_reg<registro>»). Unità dedotte dai nomi PVPortal."
+    ]
   }
 }

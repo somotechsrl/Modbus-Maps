@@ -1,0 +1,43 @@
+{
+  "name": "contrel-ctt4-check",
+  "directory": "contrel/ctt4-check",
+  "family": "contrel",
+  "firm": "Contrel",
+  "model": "CTT-4 (verifica)",
+  "description": "Mappa di verifica del funzionamento (CTT-4): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "640:4",
+    "source": "CTT temperature monitor device - Modbus communication protocol IM149-IU v0.94, http://contrel.it/data/products/protocol/ModbusProtocolCTTIM149-Uv0.94.pdf",
+    "decoder": {
+      "kind": "meter",
+      "model": "CTT-4",
+      "fields": [
+        {"name": "absolute_temperature_channel_1", "regs": [640], "type": "signed", "factor": 1, "unit": "°C"},
+        {"name": "absolute_temperature_channel_2", "regs": [641], "type": "signed", "factor": 1, "unit": "°C"},
+        {"name": "absolute_temperature_channel_3", "regs": [642], "type": "signed", "factor": 1, "unit": "°C"},
+        {"name": "absolute_temperature_channel_4", "regs": [643], "type": "signed", "factor": 1, "unit": "°C"}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/contrel/contrel-ctt4.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "CTT temperature monitor device - Modbus communication protocol IM149-IU v0.94",
+        "url": "https://web.archive.org/web/20240801150824id_/http://contrel.it/data/products/protocol/ModbusProtocolCTTIM149-Uv0.94.pdf",
+        "original_url": "http://contrel.it/data/products/protocol/ModbusProtocolCTTIM149-Uv0.94.pdf",
+        "sha256": "3eecefc1a609b84c9f1dbc8cace82c1e7699ad891b1f753ad8b713b245aa81df"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. Temperature assolute (0280h): misura viva; nessun registro di identità."
+  }
+}

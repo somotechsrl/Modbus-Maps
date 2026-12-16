@@ -1,0 +1,45 @@
+{
+  "name": "abb-pro33-check",
+  "directory": "abb/pro33-check",
+  "family": "abb",
+  "firm": "ABB",
+  "model": "PRO-33.0-TL (mappa Data I/O di fabbrica) (verifica)",
+  "description": "Mappa di verifica del funzionamento (PRO-33.0-TL (mappa Data I/O di fabbrica)): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "3:16",
+    "source": "PVLogger legacy catalog",
+    "decoder": {
+      "kind": "inverter",
+      "model": "PRO-33.0-TL (mappa Data I/O di fabbrica)",
+      "fields": [
+        {"name": "dc_voltage", "regs": [3], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "current_ac", "regs": [4], "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "frequency", "regs": [5], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+        {"name": "power_apparent", "regs": [6], "type": "unsigned", "factor": 0.1, "unit": "kVA"},
+        {"name": "power_ac", "regs": [7], "type": "signed", "factor": 0.1, "unit": "kW"},
+        {"name": "tripping_fault", "regs": [11], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "main_status_word", "regs": [18], "type": "unsigned", "factor": 1, "unit": null}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/abb/abb-pro33.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "ABB PRO-33.0-TL Service menu guide (3AXD50000015823, rev. C), capitolo Fieldbus interfaces",
+        "url": "https://www.fimer.com/sites/default/files/EN_PRO-33.0-TL_Service_Menu_Guide_C_A4.pdf",
+        "sha256": "145ee03ecc8a033ea896059694b86082a95b5f4e08f840eaa157f6739c55cc73"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. Blocco 3-18 documentato (esempio 3 del documento legge 3:7): misure vive (tensione DC, corrente, frequenza ≈ 50 Hz come plausibilità, potenza), codice di guasto e main status word. Nessun registro d'identità nei Data I/O."
+  }
+}

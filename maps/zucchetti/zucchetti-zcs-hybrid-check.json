@@ -1,0 +1,46 @@
+{
+  "name": "zucchetti-zcs-hybrid-check",
+  "directory": "zucchetti/zcs-hybrid-check",
+  "family": "zucchetti",
+  "firm": "Zucchetti",
+  "model": "ZCS Hybrid Inverter (verifica)",
+  "description": "Mappa di verifica del funzionamento (ZCS Hybrid Inverter): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "1156:7",
+    "source": "PVLogger legacy catalog",
+    "decoder": {
+      "kind": "inverter",
+      "model": "ZCS Hybrid Inverter",
+      "fields": [
+        {"name": "grid_frequency", "regs": [1156], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+        {"name": "active_power", "regs": [1157], "type": "signed", "factor": 10, "unit": "W"},
+        {"name": "pcc_active_power", "regs": [1160], "type": "signed", "factor": 10, "unit": "W"}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/zucchetti/zucchetti-zcs-hybrid.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "SofarSolar Modbus Communication Protocol (首航Modbus通讯协议) V1.2, 2020 - documento del costruttore OEM (Sofar) ripubblicato su un forum comunitario (copia pubblica non ufficiale)",
+        "url": "https://community.jeedom.com/uploads/short-url/iYlPDAz5JyuRMlRd6TS8qHnc987.pdf",
+        "sha256": "802bd74d7697d529552578e1bf4df77807bee47d0dc186bd3d580b6b244d354b"
+      },
+      {
+        "title": "ZCS Azzurro - Communication with ZCS devices rev1 (dichiara che la mappa Modbus si ottiene solo tramite ticket)",
+        "url": "https://www.zcsazzurro.com/uploads/documetazione/Communication-with-ZCS-devices_rev1.pdf",
+        "sha256": "2523174a9ab5500039fc9bfa1ef9bd3d659839ebf733f4f139c87d5c041e308b"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. Un solo blocco breve con frequenza di rete (plausibile 49,5-50,5 Hz) e potenza attiva. Identità (1093:7) e stato (1028) sono troppo distanti per un unico blocco ≤ 20 registri."
+  }
+}

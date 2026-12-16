@@ -6,10 +6,29 @@
   "model": "Piko",
   "description": "Kostal Piko Inverters",
   "status": "active",
+  "check": "kostal-piko-check",
   "modbus": {
     "function": 3,
     "registers": "172:6 252:2 258:24 322:2",
-    "source": "https://cdn-production.kostal.com/-/media/document-library-folder---kse/2023/11/20/15/12/ba_kostal-interface-description-modbus_piko-ci.pdf"
+    "source": "https://cdn-production.kostal.com/-/media/document-library-folder---kse/2023/11/20/15/12/ba_kostal-interface-description-modbus_piko-ci.pdf",
+    "decoder": {
+      "kind": "inverter",
+      "model": "Kostal PIKO CI",
+      "fields": [
+        {"name": "power_active", "regs": [172, 173], "type": "float_dcba", "factor": 1, "unit": "W"},
+        {"name": "power_reactive", "regs": [174, 175], "type": "float_dcba", "factor": 1, "unit": "var"},
+        {"name": "meter_power", "regs": [252, 253], "type": "float_dcba", "factor": 1, "unit": "W"},
+        {"name": "current_dc_1", "regs": [258, 259], "type": "float_dcba", "factor": 1, "unit": "A"},
+        {"name": "power_dc_1", "regs": [260, 261], "type": "float_dcba", "factor": 1, "unit": "W"},
+        {"name": "voltage_dc_1", "regs": [266, 267], "type": "float_dcba", "factor": 1, "unit": "V"},
+        {"name": "current_dc_2", "regs": [268, 269], "type": "float_dcba", "factor": 1, "unit": "A"},
+        {"name": "power_dc_2", "regs": [270, 271], "type": "float_dcba", "factor": 1, "unit": "W"},
+        {"name": "voltage_dc_2", "regs": [276, 277], "type": "float_dcba", "factor": 1, "unit": "V"},
+        {"name": "current_dc_3", "regs": [278, 279], "type": "float_dcba", "factor": 1, "unit": "A"},
+        {"name": "power_dc_3", "regs": [280, 281], "type": "float_dcba", "factor": 1, "unit": "W"},
+        {"name": "energy_day", "regs": [322, 323], "type": "float_dcba", "factor": 0.001, "unit": "kWh"}
+      ]
+    }
   },
   "provenance": {
     "sources": [
@@ -26,11 +45,19 @@
     ],
     "documents": [
       {
-        "title": "Kostal Piko Inverters",
-        "url": "https://cdn-production.kostal.com/-/media/document-library-folder---kse/2023/11/20/15/12/ba_kostal-interface-description-modbus_piko-ci.pdf"
+        "title": "KOSTAL, PIKO CI – KOSTAL MODBUS (TCP) with control information, Interface description, rev. 1.5 (2025-08-11)",
+        "url": "https://cdn-production.kostal.com/-/media/document-library-folder---kse/2023/11/20/15/12/ba_kostal-interface-description-modbus_piko-ci.pdf",
+        "sha256": "fe0fb4a7a7efc2d731193e64b2b748a80369842487786736c7b58c993c7c509d"
       }
     ],
     "verification": "documento",
-    "notes": "Testo «description» corretto: «Kosta Pico Inverters» → «Kostal Piko Inverters». Testo «model» corretto: «Pico» → «Piko»."
+    "notes": "Testo «description» corretto: «Kosta Pico Inverters» → «Kostal Piko Inverters». Testo «model» corretto: «Pico» → «Piko». Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». I blocchi corrispondono alla tabella PIKO CI: potenza AC totale e reattiva, potenza del contatore, correnti/potenze/tensioni DC1–DC2 e corrente/potenza DC3, energia del giorno. Mancano energia totale (320), tensione DC3 (286), frequenza (152) e stato (56).",
+    "doubts": [
+      "Ordine delle parole dei Float: il documento dichiara big-endian (parola alta prima, tipo float_dcba); i PLENTICORE/PIKO IQ, con la stessa disposizione dei registri, usano per impostazione predefinita l'ordine CDAB configurabile. Verificare su PIKO CI.",
+      "La disposizione 172/252/258/322 coincide con la mappa PLENTICORE/PIKO IQ (stessi indirizzi): la mappa potrebbe essere stata pensata per quei modelli; i PIKO della vecchia generazione non hanno Modbus.",
+      "Il documento non dice se la lettura di indirizzi non documentati (176–177, 262–265, 272–275) generi eccezione 02: verificare su inverter.",
+      "Lo stato inverter (56, U16 con N=2: 1 Init, 6 FeedIn, 10 Standby, 15 Shutdown) non è letto.",
+      "Proposta del cross-check, non applicata: 172:8 (include la potenza apparente 178), 258:30 (include la tensione DC3 286), 320:4 (energia totale e del giorno); aggiungere 56:2 (stato) e 150:4 (cos φ e frequenza). Da provare su inverter, per i registri non documentati negli intervalli."
+    ]
   }
 }

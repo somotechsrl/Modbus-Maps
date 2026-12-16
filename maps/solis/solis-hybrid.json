@@ -6,6 +6,7 @@
   "model": "Hybrid",
   "description": "Inverter ibridi Solis: produzione, stringhe DC, rete, batteria e contatore (registri 33000).",
   "status": "draft",
+  "check": "solis-hybrid-check",
   "modbus": {
     "function": 4,
     "registers": "33000:4 33029:12 33047:12 33073:12 33093:3 33116:6 33126:6 33133:2 33139:2 33147:6 33161:3 33165:2 33169:2 33173:2 33177:2",
@@ -17,15 +18,8 @@
         {"name": "product_model", "regs": [33000], "type": "unsigned", "factor": 1, "unit": null},
         {"name": "dsp_version", "regs": [33001], "type": "unsigned", "factor": 1, "unit": null},
         {"name": "hmi_version", "regs": [33002], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "protocol_version", "regs": [33003], "type": "unsigned", "factor": 1, "unit": null},
         {"name": "energy_active", "regs": [33029, 33030], "type": "ulong", "factor": 1, "unit": "kWh"},
-        {"name": "energy_month", "regs": [33031, 33032], "type": "ulong", "factor": 1, "unit": "kWh"},
-        {"name": "energy_last_month", "regs": [33033, 33034], "type": "ulong", "factor": 1, "unit": "kWh"},
         {"name": "energy_day", "regs": [33035], "type": "unsigned", "factor": 0.1, "unit": "kWh"},
-        {"name": "energy_yesterday", "regs": [33036], "type": "unsigned", "factor": 0.1, "unit": "kWh"},
-        {"name": "energy_year", "regs": [33037, 33038], "type": "ulong", "factor": 1, "unit": "kWh"},
-        {"name": "energy_last_year", "regs": [33039, 33040], "type": "ulong", "factor": 1, "unit": "kWh"},
-        {"name": "ac_output_type", "regs": [33047], "type": "unsigned", "factor": 1, "unit": null},
         {"name": "dc_input_type", "regs": [33048], "type": "unsigned", "factor": 1, "unit": null},
         {"name": "voltage_dc_1", "regs": [33049], "type": "unsigned", "factor": 0.1, "unit": "V"},
         {"name": "current_dc_1", "regs": [33050], "type": "unsigned", "factor": 0.1, "unit": "A"},
@@ -48,22 +42,13 @@
         {"name": "temperature", "regs": [33093], "type": "signed", "factor": 0.1, "unit": "°C"},
         {"name": "frequency", "regs": [33094], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
         {"name": "status", "regs": [33095], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "fault_code_01", "regs": [33116], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "fault_code_02", "regs": [33117], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "fault_code_03", "regs": [33118], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "fault_code_04", "regs": [33119], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "fault_code_05", "regs": [33120], "type": "unsigned", "factor": 1, "unit": null},
         {"name": "operating_status", "regs": [33121], "type": "unsigned", "factor": 1, "unit": null},
-        {"name": "meter_energy", "regs": [33126, 33127], "type": "ulong", "factor": 0.001, "unit": "kWh"},
-        {"name": "meter_voltage", "regs": [33128], "type": "unsigned", "factor": 0.1, "unit": "V"},
-        {"name": "meter_current", "regs": [33129], "type": "unsigned", "factor": 0.1, "unit": "A"},
-        {"name": "meter_power", "regs": [33130, 33131], "type": "long", "factor": 1, "unit": "W"},
         {"name": "battery_voltage", "regs": [33133], "type": "unsigned", "factor": 0.1, "unit": "V"},
         {"name": "battery_current", "regs": [33134], "type": "signed", "factor": 0.1, "unit": "A"},
         {"name": "battery_soc", "regs": [33139], "type": "unsigned", "factor": 1, "unit": "%"},
         {"name": "battery_soh", "regs": [33140], "type": "unsigned", "factor": 1, "unit": "%"},
         {"name": "load_power", "regs": [33147], "type": "unsigned", "factor": 1, "unit": "W"},
-        {"name": "backup_load_power", "regs": [33148], "type": "unsigned", "factor": 1, "unit": "W"},
+        {"name": "backup_load_power", "regs": [33148], "type": "signed", "factor": 1, "unit": "W"},
         {"name": "battery_power", "regs": [33149, 33150], "type": "long", "factor": 1, "unit": "W"},
         {"name": "grid_port_power", "regs": [33151, 33152], "type": "long", "factor": 1, "unit": "W"},
         {"name": "battery_charge_total", "regs": [33161, 33162], "type": "ulong", "factor": 1, "unit": "kWh"},
@@ -83,12 +68,23 @@
         "commit": "f1f6f71bcd03ff03c3322dc536ed607eddc47545"
       }
     ],
-    "documents": [],
+    "documents": [
+      {
+        "title": "Solis, Communication Protocol for Energy Storage Inverters (RS485_MODBUS ESINV-33000ID Hybrid Inverter), Ver3.5",
+        "url": "https://oss.soliscloud.com/file/RS485_MODBUS%28ESINV-33000ID%29%20Hybrid%20Inverter.pdf",
+        "sha256": "49bff58ddfbf91f7f9d7e8e3e879f8abb6efcb0237d3a7e6249c55c317f0b7fb"
+      }
+    ],
     "verification": "non verificato",
-    "notes": "HYBRID_REGISTERS IOTGate; blocchi = soli intervalli contigui dei campi.",
+    "notes": "HYBRID_REGISTERS IOTGate; blocchi = soli intervalli contigui dei campi. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «discrepanze». Funzione 4 e indirizzi senza scostamento confermati per identità, PV, rete, temperatura, stato, batteria ed energie cumulative. Da rimuovere o marcare come non documentati: protocol_version, energie mensili/annuali e di ieri, ac_output_type, fault_code_01…05, campi contatore 33126–33131. Il contatore va eventualmente riletto da 33251 in poi. backup_load_power è S16.",
     "doubts": [
       "Funzione Modbus non indicata in IOTGate (che decodifica solo il payload): 4 dedotta dalla mappa Solis di rete; documento di riferimento non citato. Bozza esclusa dal pacchetto.",
-      "Indirizzi copiati da IOTGate senza correzione: la mappa Solis di rete IOTGate è risultata spostata di +1 rispetto al filo (confronto con PVPortal); verificare se vale anche qui."
+      "Indirizzi copiati da IOTGate senza correzione: la mappa Solis di rete IOTGate è risultata spostata di +1 rispetto al filo (confronto con PVPortal); verificare se vale anche qui.",
+      "Diversi campi (33003, 33031–33040, 33047, 33116–33120, 33126–33131) non compaiono nella Ver3.5 ufficiale; potrebbero provenire da una versione precedente (copia non ufficiale del 2018 citata in rete, non scaricabile da questo ambiente). Nessun rischio di eccezione: il documento dichiara che i registri non implementati restituiscono 0x0000.",
+      "Lo scostamento +1 ipotizzato nella mappa non si applica: gli indirizzi coincidono con il documento, che usa PDU.",
+      "battery_power (33149–33150): il documento indica che il valore assoluto rappresenta la potenza e il verso è dato da 33135; verificare il segno su inverter.",
+      "load_power (33147) è la sola parola bassa; oltre 65 kW occorre 34343 (non letto).",
+      "Proposta del cross-check, non applicata: Gli offset sono corretti. Si possono eliminare i blocchi 33116:6 e 33126:6 (campi non documentati) e ridurre 33029:12 a 33029:7, 33000:4 a 33000:3; il contatore, se serve, va letto da 33251 (per esempio 33251:32)."
     ]
   }
 }

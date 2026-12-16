@@ -1,0 +1,42 @@
+{
+  "name": "contrel-emm-check",
+  "directory": "contrel/emm-check",
+  "family": "contrel",
+  "firm": "Contrel",
+  "model": "EMM serie h (verifica)",
+  "description": "Mappa di verifica del funzionamento (EMM serie h): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "4096:16",
+    "source": "EMM-h series digital multimeters - Modbus communication protocol IM150-IU v0.95, http://contrel.it/data/products/protocol/ModbusProtocolEMMhIM150-Uv0.95.pdf",
+    "decoder": {
+      "kind": "meter",
+      "model": "EMM serie h",
+      "fields": [
+        {"name": "voltage_system", "regs": [4096, 4097], "type": "ulong", "factor": 1, "unit": "V"},
+        {"name": "voltage_l1_n", "regs": [4098, 4099], "type": "ulong", "factor": 1, "unit": "V"},
+        {"name": "current_system", "regs": [4110, 4111], "type": "ulong", "factor": 0.001, "unit": "A"}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/contrel/contrel-emm.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "EMM-h series digital multimeters - Modbus communication protocol IM150-IU v0.95",
+        "url": "https://web.archive.org/web/20240801135844id_/http://contrel.it/data/products/protocol/ModbusProtocolEMMhIM150-Uv0.95.pdf",
+        "original_url": "http://contrel.it/data/products/protocol/ModbusProtocolEMMhIM150-Uv0.95.pdf",
+        "sha256": "9974d1971d0bcfa4a4fbddf4d78b97c1c78f8ef7022b40e194b21e08b920d9bc"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. Identica all’esempio del documento (1000h, 16 registri). Identità leggibile solo con FC 11h (tipo 50h = EMM)."
+  }
+}

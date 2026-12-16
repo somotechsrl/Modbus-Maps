@@ -1,0 +1,59 @@
+{
+  "name": "solaredge-sunspec-check",
+  "directory": "solaredge/sunspec-check",
+  "family": "solaredge",
+  "firm": "SolarEdge",
+  "model": "Sunspec (verifica)",
+  "description": "Mappa di verifica del funzionamento (Sunspec): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "40069:40",
+    "source": "https://knowledge-center.solaredge.com/sites/kc/files/sunspec-implementation-technical-note.pdf",
+    "decoder": {
+      "kind": "inverter",
+      "model": "Sunspec",
+      "fields": [
+        {"name": "model_id", "regs": [40069], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "model_length", "regs": [40070], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "voltage_l1_n", "regs": [40079], "type": "unsigned", "factor": 1, "unit": "V"},
+        {"name": "voltage_sf", "regs": [40082], "type": "signed", "factor": 1, "unit": null},
+        {"name": "power_ac", "regs": [40083], "type": "signed", "factor": 1, "unit": "W"},
+        {"name": "power_ac_sf", "regs": [40084], "type": "signed", "factor": 1, "unit": null},
+        {"name": "energy_total", "regs": [40093, 40094], "type": "ulong", "factor": 1, "unit": "Wh"},
+        {"name": "energy_total_sf", "regs": [40095], "type": "signed", "factor": 1, "unit": null},
+        {"name": "status", "regs": [40107], "type": "unsigned", "factor": 1, "unit": null}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/solaredge/solaredge-sunspec.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "SolarEdge SunSpec Implementation Technical Note",
+        "url": "https://knowledge-center.solaredge.com/sites/kc/files/sunspec-implementation-technical-note.pdf"
+      },
+      {
+        "title": "SunSpec Information Model 1 (Common), definizione JSON ufficiale",
+        "url": "https://raw.githubusercontent.com/sunspec/models/master/json/model_1.json",
+        "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+      },
+      {
+        "title": "SunSpec Information Model 103 (inverter trifase int+SF), definizione JSON ufficiale",
+        "url": "https://raw.githubusercontent.com/sunspec/models/master/json/model_103.json",
+        "sha256": "5b5dd26a9cb8058e32c1f70f5c3a9681d326cbb37068d1f3b9765b5188fe7455"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. ID 101/102/103 e L=50 identificano il modello inverter SunSpec; W e WH con i rispettivi SF danno la misura viva, St lo stato. Identità del costruttore (Mn «SolarEdge») a 40004-40019, fuori dal blocco.",
+    "doubts": [
+      "I valori SunSpec del decoder sono grezzi: il pacchetto non applica i fattori di scala dinamici (*_SF), letti come campi separati; il valore reale è grezzo × 10^SF."
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "aros-default-check",
+  "directory": "aros/default-check",
+  "family": "aros",
+  "firm": "AROS",
+  "model": "Inverters (verifica)",
+  "description": "Mappa di verifica del funzionamento (Inverters): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "10:25",
+    "source": "PVLogger legacy catalog",
+    "decoder": {
+      "kind": "inverter",
+      "model": "Inverters",
+      "fields": [
+        {"name": "temperature", "regs": [10], "type": "signed", "factor": 0.1, "unit": "°C"},
+        {"name": "pv1_voltage", "regs": [11], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "ac_voltage_l1", "regs": [20], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "grid_frequency", "regs": [23], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+        {"name": "active_power_l1", "regs": [24], "type": "unsigned", "factor": 10, "unit": "W"},
+        {"name": "operating_mode", "regs": [34], "type": "unsigned", "factor": 1, "unit": null}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/aros/aros-default.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "AROS Solar Technology / Riello - NetMan 204 Solar, manuale d'uso 0MNPVESA52LUA (capitolo Modbus TCP/IP, mappe registri inverter) - copia su CDN di un rivenditore (copia pubblica non ufficiale)",
+        "url": "https://cdn.autosolar.es/pdf/Riello-Netman-204-manual.pdf",
+        "sha256": "d371b2c9fedb23ccc84b54a2718f654b98117e8a1aeda5dc62b0f5306cbef52f"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. Un blocco di 25 registri con misure vive e modo operativo; l'identità (seriale/modello 88:16) è troppo distante per un solo blocco ≤ 20."
+  }
+}

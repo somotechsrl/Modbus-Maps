@@ -6,6 +6,7 @@
   "model": "TTC-V-485",
   "description": "Trasformatore di corrente AC/DC TTC-V-485: corrente float32 (parola bassa per prima, confermata dall’esempio) e contatore Ah.",
   "status": "active",
+  "check": "contrel-ttc-v-485-check",
   "modbus": {
     "function": 3,
     "registers": "0 36:2 47 49 52:2",
@@ -40,9 +41,11 @@
       }
     ],
     "verification": "documento",
-    "notes": "Modelli: TTC-V-485.",
+    "notes": "Modelli: TTC-V-485. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Tutti i 5 campi corretti. SHA-256 ricalcolato: coincide.",
     "doubts": [
-      "Velocità predefinita codice 1 = 2400 bps secondo la tabella del documento: verificare."
+      "Velocità predefinita codice 1 = 2400 bps secondo la tabella del documento: verificare.",
+      "Velocità predefinita confermata dal documento: 40005 DEF 1 = 2400 bps, 8N1.",
+      "Esempio pag. 4: 24h = E422h, 25h = 3E05h → 0x3E05E422 ≈ 0,13 A: «Float» = parola bassa per prima, float_badc corretto («Float Swapped» a 40051)."
     ]
   }
 }

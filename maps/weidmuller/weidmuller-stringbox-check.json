@@ -1,0 +1,59 @@
+{
+  "name": "weidmuller-stringbox-check",
+  "directory": "weidmuller/stringbox-check",
+  "family": "weidmuller",
+  "firm": "Weidmuller",
+  "model": "Stringbox (verifica)",
+  "description": "Mappa di verifica del funzionamento (Stringbox): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 4,
+    "registers": "32:5",
+    "source": "PVLogger legacy catalog",
+    "decoder": {
+      "kind": "meter",
+      "model": "Stringbox",
+      "fields": [
+        {"name": "voltage_dc", "regs": [32], "type": "unsigned", "factor": 1, "unit": "V"},
+        {"name": "temperature", "regs": [34], "type": "signed", "factor": 0.1, "unit": "°C"},
+        {"name": "hw_version", "regs": [35], "type": "unsigned", "factor": 0.01, "unit": null},
+        {"name": "fw_version", "regs": [36], "type": "unsigned", "factor": 0.01, "unit": null}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/weidmuller/weidmuller-stringbox.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "Weidmüller Transclinic 8i+ / 14i+ – Bedienungsanleitung / User guide (R.T.Nr. 1485580000/04/11.16), Annex B: Modbus register table",
+        "url": "https://assets.dam.weidmueller.com/assets/api/161ffbe8-945d-47a0-b9e4-9e1eeb39d081/Original/1485580000.pdf",
+        "sha256": "a2c1f1bbf8fdbe7c4f93a8804f8cf74c0619ef2d09ba69025aacd0d3a704f460"
+      },
+      {
+        "title": "Weidmüller Transclinic 8i+ / 14i+ – Manual de usuario / Mode d'emploi / Manuale d'istruzioni / Manual de instruções (1485590000)",
+        "url": "https://assets.dam.weidmueller.com/assets/api/78f48eda-6948-4452-bcf2-74da94321943/Original/1485590000.pdf",
+        "sha256": "afb827d54326d5e465b74287926ec98785edb4d468635d2a2564c60bd0656d32"
+      },
+      {
+        "title": "Transclinic Xi+ Installation Guide, rev. 1.0 (edizione australiana, 2011) – copia di terzi (copia pubblica non ufficiale)",
+        "url": "https://manualzilla.com/doc/7327047/weidmuller-sl-mod-gw-installation-guide"
+      },
+      {
+        "title": "Weidmüller Solar SMS RS485 – User Manual v0.5 IT, Annex B: Registro modbus",
+        "url": "https://assets.dam.weidmueller.com/assets/api/4cbcc067-3fe3-44dd-a775-8800d11e8c16/Original/Solar+SMS+RS485+-+User+Manual+v0.5+IT.pdf",
+        "sha256": "b075220e916a07f00b5a6c1729253921eb228320d638ea2a9cb037262ead6f21"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. Registri 33–37 (PDU 32–36): tensione di stringa, temperatura e versioni HW/FW; il registro 34 è una lacuna ma il documento dichiara che le lacune non generano eccezione. Il modello non ha registri di identità né di stato oltre agli ingressi digitali (registro 1).",
+    "doubts": [
+      "Il documento ufficiale prescrive la funzione 4, la mappa di produzione usa la 3: questa mappa di verifica serve anche a provare la funzione 4 sul dispositivo."
+    ]
+  }
+}

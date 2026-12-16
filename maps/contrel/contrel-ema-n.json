@@ -69,9 +69,12 @@
       }
     ],
     "verification": "documento",
-    "notes": "Modelli: EMA-D6, EMA-90N, EMA-11N. Parametri seriali predefiniti non indicati dal documento.",
+    "notes": "Modelli: EMA-D6, EMA-90N, EMA-11N. Parametri seriali predefiniti non indicati dal documento. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Campi a campione (system_voltage, line_current_l1, system_power_factor, system_active_power, temperature, system_active_energy_in) e poi tutti: corretti. SHA-256 ricalcolato: coincide.",
     "doubts": [
-      "Come contrel-ems: unità con LMH=1, blocco float escluso."
+      "Come contrel-ems: unità con LMH=1, blocco float escluso.",
+      "LMH=1 confermato come predefinito (50B0h, pag. 25: «1: MEDIUM … [Default]»): dubbio risolto.",
+      "Incoerenza del documento: 50B0h descrive le energie con LMH=1 come «100k Wh», la tabella pag. 10 come 100·Wh; la nota sul riavvolgimento (1 000 000 000 × 100·Wh = 100 000 000 kWh) conferma la tabella e quindi factor 100 Wh.",
+      "Blocco float A00h: ordine delle parole ancora non indicato (dubbio non risolto)."
     ]
   }
 }

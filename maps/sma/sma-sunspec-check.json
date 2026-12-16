@@ -1,0 +1,74 @@
+{
+  "name": "sma-sunspec-check",
+  "directory": "sma/sunspec-check",
+  "family": "sma",
+  "firm": "SMA",
+  "model": "SunSpec (verifica)",
+  "description": "Mappa di verifica del funzionamento (SunSpec): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "40185:40",
+    "source": "https://files.sma.de/downloads/SMA-Modbus-general-TI-en-10.pdf",
+    "decoder": {
+      "kind": "inverter",
+      "model": "SunSpec",
+      "fields": [
+        {"name": "model_id", "regs": [40185], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "model_length", "regs": [40186], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "voltage_l1_n", "regs": [40195], "type": "unsigned", "factor": 1, "unit": "V"},
+        {"name": "voltage_sf", "regs": [40198], "type": "signed", "factor": 1, "unit": null},
+        {"name": "power_ac", "regs": [40199], "type": "signed", "factor": 1, "unit": "W"},
+        {"name": "power_ac_sf", "regs": [40200], "type": "signed", "factor": 1, "unit": null},
+        {"name": "status", "regs": [40223], "type": "unsigned", "factor": 1, "unit": null}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/sma/sma-sunspec.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "SMA and SunSpec Modbus Interface, Technical Information (SMA-Modbus-general-TI-en-10)",
+        "url": "https://files.sma.de/downloads/SMA-Modbus-general-TI-en-10.pdf",
+        "sha256": "1cda68d8bcfd39c4a8694e8d9b7e7159d16425c92014f4f13c45addce903cd58"
+      },
+      {
+        "title": "SunSpec Modbus, Technical Information (SunSpecModbus-TI-en-11, versione 1.1)",
+        "url": "https://files.sma.de/downloads/SunSpecModbus-TI-en-11.pdf",
+        "sha256": "66bb401b57f5d3572b595644d82796e06219a30cacd0b4aa71fbb73f4ee14194"
+      },
+      {
+        "title": "SunSpec Information Model 1 (Common), definizione JSON ufficiale",
+        "url": "https://raw.githubusercontent.com/sunspec/models/master/json/model_1.json",
+        "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+      },
+      {
+        "title": "SunSpec Information Model 11 (Ethernet link layer), definizione JSON ufficiale",
+        "url": "https://raw.githubusercontent.com/sunspec/models/master/json/model_11.json",
+        "sha256": "a2b99c84e14131a1b54d614414e5a69a10d910042eab2bd607c6d8ba38e9c3f4"
+      },
+      {
+        "title": "SunSpec Information Model 12 (IPv4), definizione JSON ufficiale",
+        "url": "https://raw.githubusercontent.com/sunspec/models/master/json/model_12.json",
+        "sha256": "f32b2262f71b04560ed61726f52b43afd77dc5cfbb90fbfcdb7e91e749a26372"
+      },
+      {
+        "title": "SunSpec Information Model 103 (inverter trifase int+SF), definizione JSON ufficiale",
+        "url": "https://raw.githubusercontent.com/sunspec/models/master/json/model_103.json",
+        "sha256": "5b5dd26a9cb8058e32c1f70f5c3a9681d326cbb37068d1f3b9765b5188fe7455"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. ID atteso 101/102/103 e L=50 confermano posizione e tipo del modello; W con W_SF e St danno misura viva e stato. Il modello Common (Mn/Md/SN) sta a 40004-40067, fuori da questo blocco. Indirizzi dedotti (modello 1 L=66): se ID ≠ 101-103, leggere 40000:4 per verificare SunS e L del modello 1.",
+    "doubts": [
+      "I valori SunSpec del decoder sono grezzi: il pacchetto non applica i fattori di scala dinamici (*_SF), letti come campi separati; il valore reale è grezzo × 10^SF.",
+      "Indirizzo del modello 103 (40185) dedotto dalla catena 1, 11, 12, 103 con modello 1 di 66 registri: la verifica di model_id = 103 e model_length = 50 lo conferma sul dispositivo. Unit ID predefinito 126."
+    ]
+  }
+}

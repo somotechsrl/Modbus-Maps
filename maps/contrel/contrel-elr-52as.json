@@ -6,6 +6,7 @@
   "model": "ELR-52AS",
   "description": "Relè differenziale a due toroidi ELR-52AS (IM190.2).",
   "status": "active",
+  "check": "contrel-elr-52as-check",
   "modbus": {
     "function": 3,
     "registers": "256:8 280:4",
@@ -41,9 +42,10 @@
       }
     ],
     "verification": "documento",
-    "notes": "Modelli: ELR-52AS. Parametri seriali predefiniti non indicati dal documento.",
+    "notes": "Modelli: ELR-52AS. Parametri seriali predefiniti non indicati dal documento. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Tutti i 6 campi corretti. SHA-256 ricalcolato: coincide.",
     "doubts": [
-      "Blocco float 200h escluso: ordine delle parole non indicato."
+      "Blocco float 200h escluso: ordine delle parole non indicato.",
+      "Blocco float 200h: ordine non indicato (non risolto)."
     ]
   }
 }

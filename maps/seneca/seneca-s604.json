@@ -6,10 +6,33 @@
   "model": "S604",
   "description": "ELECTRICAL MEASUREMENT",
   "status": "active",
+  "check": "seneca-s604-check",
   "modbus": {
     "function": 4,
     "registers": "0:14 14:10 24:16 40:16 56:16 72:16 1048:12 1148:16 1232:12",
-    "source": "PVLogger legacy catalog"
+    "source": "PVLogger legacy catalog",
+    "decoder": {
+      "kind": "meter",
+      "model": "S604",
+      "fields": [
+        {"name": "voltage_l1_n", "regs": [0, 1], "type": "ulong", "factor": 0.001, "unit": "V"},
+        {"name": "voltage_l2_n", "regs": [2, 3], "type": "ulong", "factor": 0.001, "unit": "V"},
+        {"name": "voltage_l3_n", "regs": [4, 5], "type": "ulong", "factor": 0.001, "unit": "V"},
+        {"name": "voltage_l1_l2", "regs": [6, 7], "type": "ulong", "factor": 0.001, "unit": "V"},
+        {"name": "current_l1", "regs": [14, 15], "type": "long", "factor": 0.001, "unit": "A"},
+        {"name": "current_l2", "regs": [16, 17], "type": "long", "factor": 0.001, "unit": "A"},
+        {"name": "current_l3", "regs": [18, 19], "type": "long", "factor": 0.001, "unit": "A"},
+        {"name": "active_power_l1", "regs": [24, 25, 26, 27], "type": "int64", "factor": 0.001, "unit": "W"},
+        {"name": "active_power_l2", "regs": [28, 29, 30, 31], "type": "int64", "factor": 0.001, "unit": "W"},
+        {"name": "active_power_l3", "regs": [32, 33, 34, 35], "type": "int64", "factor": 0.001, "unit": "W"},
+        {"name": "active_power", "regs": [36, 37, 38, 39], "type": "int64", "factor": 0.001, "unit": "W"},
+        {"name": "apparent_power", "regs": [52, 53, 54, 55], "type": "int64", "factor": 0.001, "unit": "VA"},
+        {"name": "reactive_power", "regs": [68, 69, 70, 71], "type": "int64", "factor": 0.001, "unit": "var"},
+        {"name": "power_factor", "regs": [78, 79], "type": "long", "factor": 0.001, "unit": null},
+        {"name": "active_energy_import", "regs": [1048, 1049, 1050, 1051], "type": "int64", "factor": 0.1, "unit": "Wh"},
+        {"name": "active_energy_export", "regs": [1052, 1053, 1054, 1055], "type": "int64", "factor": 0.1, "unit": "Wh"}
+      ]
+    }
   },
   "provenance": {
     "sources": [
@@ -24,8 +47,20 @@
         "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
       }
     ],
-    "documents": [],
-    "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato."
+    "documents": [
+      {
+        "title": "Seneca S604 UniversalPowerMeter – User manual, Use & Programming, MODBUS Protocol (MI00394-3-EN)",
+        "url": "https://www.seneca.it/media/3675/mi00394-3-en.pdf",
+        "sha256": "1a4f429d0d84c7d0e970369b43ba07fb8dd254696388afa591a4e173e8e90059"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Tutti i blocchi corrispondono esattamente a gruppi interi del manuale. Esiste anche un'area IEEE float da $1000 non usata dalla mappa.",
+    "doubts": [
+      "Il manuale indica che per i registri con segno «la conversione cambia secondo il modello» (bit di segno o complemento a 2): si propone complemento a 2 (signed/long/int64) da verificare sul dispositivo.",
+      "Ordine delle parole per i valori a 4 parole dedotto dall'esempio a 2 parole (parola alta per prima).",
+      "Alcuni registri dei blocchi 1148:16 dipendono dalla versione dello strumento (contatori apparenti totali o separati): se non disponibili possono restituire zero o eccezione.",
+      "La funzione 4 della mappa è documentata come equivalente alla 3."
+    ]
   }
 }

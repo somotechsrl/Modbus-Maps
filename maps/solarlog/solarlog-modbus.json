@@ -3,13 +3,37 @@
   "directory": "solarlog/modbus",
   "family": "solarlog",
   "firm": "Solarlog",
-  "model": "Modbus",
-  "description": "Solarlog Modbus Registers",
+  "model": "Modbus TCP Free (area compact)",
+  "description": "Datalogger Solar-Log via Modbus TCP (interfaccia «Modbus TCP Free», area compact 3500): totali di impianto già aggregati dal Solar-Log",
   "status": "active",
+  "check": "solarlog-modbus-check",
   "modbus": {
     "function": 3,
     "registers": "3500:32",
-    "source": "PVLogger legacy catalog"
+    "source": "PVLogger legacy catalog",
+    "decoder": {
+      "kind": "inverter",
+      "model": "Solar-Log Modbus TCP Free",
+      "fields": [
+        {"name": "last_update_time", "regs": [3500, 3501], "type": "ulong_cdab", "factor": 1, "unit": "s"},
+        {"name": "ac_power", "regs": [3502, 3503], "type": "ulong_cdab", "factor": 1, "unit": "W"},
+        {"name": "dc_power", "regs": [3504, 3505], "type": "ulong_cdab", "factor": 1, "unit": "W"},
+        {"name": "ac_voltage", "regs": [3506], "type": "unsigned", "factor": 1, "unit": "V"},
+        {"name": "dc_voltage", "regs": [3507], "type": "unsigned", "factor": 1, "unit": "V"},
+        {"name": "energy_day", "regs": [3508, 3509], "type": "ulong_cdab", "factor": 1, "unit": "Wh"},
+        {"name": "energy_yesterday", "regs": [3510, 3511], "type": "ulong_cdab", "factor": 1, "unit": "Wh"},
+        {"name": "energy_month", "regs": [3512, 3513], "type": "ulong_cdab", "factor": 1, "unit": "Wh"},
+        {"name": "energy_year", "regs": [3514, 3515], "type": "ulong_cdab", "factor": 1, "unit": "Wh"},
+        {"name": "energy_total", "regs": [3516, 3517], "type": "ulong_cdab", "factor": 1, "unit": "Wh"},
+        {"name": "consumption_power", "regs": [3518, 3519], "type": "ulong_cdab", "factor": 1, "unit": "W"},
+        {"name": "consumption_energy_day", "regs": [3520, 3521], "type": "ulong_cdab", "factor": 1, "unit": "Wh"},
+        {"name": "consumption_energy_yesterday", "regs": [3522, 3523], "type": "ulong_cdab", "factor": 1, "unit": "Wh"},
+        {"name": "consumption_energy_month", "regs": [3524, 3525], "type": "ulong_cdab", "factor": 1, "unit": "Wh"},
+        {"name": "consumption_energy_year", "regs": [3526, 3527], "type": "ulong_cdab", "factor": 1, "unit": "Wh"},
+        {"name": "consumption_energy_total", "regs": [3528, 3529], "type": "ulong_cdab", "factor": 1, "unit": "Wh"},
+        {"name": "installed_power", "regs": [3530, 3531], "type": "ulong_cdab", "factor": 1, "unit": "Wp"}
+      ]
+    }
   },
   "provenance": {
     "sources": [
@@ -29,8 +53,21 @@
         "commit": "b4aec03062a9202d859cc6ef6c67a2826f9467a6"
       }
     ],
-    "documents": [],
-    "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.Solarlog (associazione: nome): 2 definizioni, 2 esprimibili come campi decoder, 2 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare)."
+    "documents": [
+      {
+        "title": "Solar-Log Datasheet Modbus TCP Free EN (versione 1.12, 07.2026)",
+        "url": "https://www.solar-log.com/fileadmin/user_upload/documents/Datenblaetter/en_GB/Komponenten/Kommunikation/SolarLog_Datasheet_Modbus_TCP_Free_EN.pdf",
+        "sha256": "e34951162ecfd6cbc1a1980cc9fe2c29ecfe49b982ffc4a71ae7e0b21c2f0667"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.Solarlog (associazione: nome): 2 definizioni, 2 esprimibili come campi decoder, 2 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «discrepanze». Il blocco copre esattamente l'area «compact» documentata.",
+    "doubts": [
+      "Funzione: il documento elenca solo la funzione 04; se la mappa con funzione 3 funziona sul campo, il firmware accetta anche la 3, ma non è documentato.",
+      "Base dell'indirizzo dedotta dal decoder PVPortal in produzione, non da una trama d'esempio.",
+      "Dal firmware 6.4.2 l'interfaccia Modbus TCP Free è disattivata di default e va abilitata manualmente.",
+      "Per i valori a 32 bit si usa ulong_cdab con regs in ordine di indirizzo (parola bassa al primo registro), come per le altre mappe del repository.",
+      "Proposta del cross-check, non applicata: Cambiare «modbus.function» da 3 a 4 come da documento, dopo verifica su un dispositivo reale (la mappa attuale con funzione 3 potrebbe essere già funzionante)."
+    ]
   }
 }

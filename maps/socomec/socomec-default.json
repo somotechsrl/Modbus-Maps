@@ -9,7 +9,20 @@
   "modbus": {
     "function": 3,
     "registers": "4097:6 4208:14 4160:4",
-    "source": "PVLogger legacy catalog"
+    "source": "PVLogger legacy catalog",
+    "decoder": {
+      "kind": "inverter",
+      "class_name": "Loader.ModBus.Socomec",
+      "model": "Socomec",
+      "fields": [
+        {"name": "Fac", "regs": [4208], "output": "Fac", "type": "unsigned", "factor": 0.1, "unit": "Hz"},
+        {"name": "Pac", "regs": [4215], "output": "Pac", "type": "unsigned", "factor": 100.0, "unit": "W"},
+        {"name": "Pdc", "regs": [4219], "output": "Pdc", "type": "unsigned", "factor": 100.0, "unit": "W"},
+        {"name": "Pdc_1", "regs": [4219], "output": "Pdc_1", "type": "unsigned", "factor": 100.0, "unit": "W"},
+        {"name": "error", "regs": [4160, 4161, 4162, 4163], "output": "error", "type": "uint64", "factor": 1.0, "unit": null},
+        {"name": "nPac", "regs": [4097], "output": "nPac", "type": "unsigned", "factor": 0.1, "unit": null}
+      ]
+    }
   },
   "provenance": {
     "sources": [
@@ -31,6 +44,11 @@
     ],
     "documents": [],
     "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.Socomec (associazione: nome): 8 definizioni, 7 esprimibili come campi decoder, 6 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare)."
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.Socomec (associazione: nome): 8 definizioni, 7 esprimibili come campi decoder, 6 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Probabile inverter Socomec Sunsys; indirizzi 0x1001/0x1070/0x1040 senza riscontro documentale pubblico.",
+    "doubts": [
+      "Nessuna tabella Modbus pubblica trovata per gli inverter Socomec Sunsys (probabile famiglia: il decoder PVPortal ha flag inverter e stringbox).",
+      "Il registro di temperatura 4196 usato da PVPortal non è coperto dai blocchi letti.",
+      "Decoder ripreso il 2026-12-16 dalla classe lato server Loader.ModBus.Socomec di PVPortal (stessa semantica: parole in ordine di significatività, adjust = factor), non da un documento del costruttore. Non riportati: soglie trigger/min/max (valori fuori scala non filtrati), descrizioni dei bit di allarme (le parole di allarme sono campi grezzi «<nome>_reg<registro>»), definizioni escluse (registri non letti dai blocchi: 1; callback hex2StringSwapped: 1). Unità dedotte dai nomi PVPortal."
+    ]
   }
 }

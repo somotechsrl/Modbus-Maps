@@ -6,6 +6,7 @@
   "model": "EMU-3ea",
   "description": "Analizzatore trifase EMU-3ea (IM192): energie int64 e misure float32.",
   "status": "active",
+  "check": "contrel-emu-3ea-check",
   "modbus": {
     "function": 3,
     "registers": "0 2 256:4 272:4 288:4 304:4 320:4 336:4 352:4 358:6 366:6 374:8 384:8 398:2 406:10 424:2 484:2",
@@ -66,11 +67,14 @@
       }
     ],
     "verification": "documento",
-    "notes": "Modelli: EMU-3ea.",
+    "notes": "Modelli: EMU-3ea. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Campi a campione (machine_id, active_energy_system, voltage_l1_n, current_l1, active_power_sum, power_factor_system, frequency, internal_temperature) corretti. SHA-256 ricalcolato: coincide.",
     "doubts": [
       "Indirizzi convertiti come N − 40001 senza esempio di conferma nel documento.",
       "Ordine delle parole non indicato: float con parola bassa per prima come nei documenti gemelli EMU-2it/EMT-1C/TTC-V.",
-      "Tensione L1-N a 40359 in tabella ma 40361 nella descrizione degli allarmi."
+      "Tensione L1-N a 40359 in tabella ma 40361 nella descrizione degli allarmi.",
+      "Tensione L1-N: la tabella è internamente coerente (40353 energia apparente a 4 registri, 40357 Wh_storage_count a 2, poi 40359 V_L1_N); l’esempio 40361 di Alarm_Register_start_address è probabilmente un refuso: la mappa segue correttamente la tabella.",
+      "Unità delle energie valida solo con Energy_unit_factor (40030) = 0 (predefinito, Wh/10).",
+      "Formato misure selezionabile (40007 bit 11..12, predefinito Float): ordine LSW-first dedotto dai gemelli."
     ]
   }
 }

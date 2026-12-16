@@ -297,3 +297,183 @@ Le definizioni esprimibili usano comunque soglie `trigger`/`min`/`max` che andre
     download anonimo (e IOTGate come al punto 10).
 13. **PVPortal come consumatore**: previsto, da fare più avanti senza interventi immediati perché è in
     produzione; nel frattempo resta valida la scelta del §5 (decoder lato server in PVPortal).
+
+## 7. Cross-check con i documenti pubblici dei costruttori (2026-12-16)
+
+Ogni mappa è stata confrontata con i documenti pubblici dei costruttori (area download
+ufficiale, CDN del costruttore, definizioni SunSpec ufficiali; in mancanza copie pubbliche,
+segnalate nel titolo come «copia pubblica non ufficiale»). In `provenance.documents` sono
+registrati titolo, URL e SHA-256; nessun PDF è nel repository. Ogni deduzione è in `doubts`.
+
+Esito: 125 file (81 mappe di dispositivo + 44 mappe di verifica), 118 nel pacchetto.
+Mappe di dispositivo: 46 `documento`, 2 `dispositivo`, 33 `non verificato`; 71 delle 74
+pubblicate hanno un decoder (erano 25).
+
+### Criteri applicati (le mappe devono restare utilizzabili)
+- **Funzione Modbus invariata** sulle mappe di produzione anche quando il documento indica
+  un'altra funzione (Weidmüller, Solar-Log: 4 invece di 3): la funzione documentata si prova
+  con la mappa `-check`, poi si decide.
+- **Blocchi modificati solo se la lettura attuale non poteva funzionare**: `contrel-ema` ed
+  `eteco-ema` (letture di metà valore vietate da IM145.1, registri non documentati),
+  `contrel-ems-96-pulse` (`8192:16` → `8192:8`, registri 8200–8207 inesistenti). Da collaudare.
+- **Limite di richiesta non esprimibile**: EMC (IM154) ed EML-16 (IM165) ammettono al massimo
+  32 registri per richiesta, ma i motori di NoWireOS-U, IOTGate e Fieldbus-Toolkit riuniscono
+  i blocchi contigui fino a 125 registri: dividere i blocchi non serve. Blocchi lasciati
+  invariati, dubbio registrato; serve un parametro di dimensione massima nel motore condiviso.
+- **Decoder**: dal documento del costruttore dove esiste; altrimenti ripreso dalla classe
+  PVPortal associata (21 mappe, `class_name` valorizzato, sola lettura di
+  `pvportal/native_drivers` al commit `b4aec03`), con la stessa semantica (parole in ordine di
+  significatività, `adjust` = `factor`, `float32` = `float_dcba`). Non riportati: soglie
+  `trigger`/`min`/`max`, descrizioni dei bit (le parole di allarme diventano campi grezzi
+  `<nome>_reg<registro>`), offset e callback `byteLow/High`, `reg2String`,
+  `hex2StringSwapped`, `mbregsum`, `absSignedWord`, `solis_serial`.
+- **SunSpec**: i decoder leggono i fattori `*_SF` come campi separati; i valori sono grezzi.
+- **`solis-default`** (verificata sul dispositivo): decoder mantenuto, aggiunti 4 campi
+  documentati. Il documento ufficiale Ver3.7 usa indirizzi già a base zero (frame `0x0BB7` =
+  2999 «Product model»): **lo scostamento di 1 del §6.1 è risolto, gli indirizzi sono corretti.**
+- Ancora senza decoder: `setecna-mbotg` (coil, funzione 1), `ingeteam-sunstring` (valori a
+  byte), `tecnint-ems-sau-mbs` (valore assoluto con segno).
+
+### Mappe di verifica (`<nome>-check`)
+Una sola richiesta documentata (di norma ≤ 22 registri, sempre entro il limite del
+dispositivo) con identità o stato e una misura viva: serve al collaudo della comunicazione,
+non alla telemetria. `huawei-sun2000-check` vale per le tre mappe SUN2000,
+`zucchetti-zcs-hybrid-check` per le due ibride ZCS, `sunspec-common-check` (`SunS` a 40000 e
+modello Common) per qualsiasi dispositivo SunSpec. Non sono ancora state lette da un dispositivo.
+
+### Tolte dal pacchetto (`status: draft`, file conservati)
+Mappe vuote o prive di senso: nessun documento e nessun decoder, né nel pacchetto né lato
+server, oppure duplicato errato.
+
+| Mappa | Motivo |
+|---|---|
+| `contrel-emm-pv` | deprecata, duplicato errato di `contrel-emm` (metà valori, registri inesistenti) |
+| `contrel-emu-8di` | nessun documento Contrel, nessun decoder |
+| `huawei-sunspec` | SunSpec non documentato sui SUN2000, nessun decoder; usare `sunspec-common-check` |
+| `zucchetti-zcs-sunspec` | funzione 4 contraria a SunSpec e al documento ZCS, nessun decoder |
+| `sunguard-sensor`, `sunguard-stringbox` | nessun documento, contenuto dei registri ignoto |
+
+Un datalogger configurato con una di queste mappe non la trova nel nuovo pacchetto:
+verificare le configurazioni prima di aggiornare. `solis-hybrid` resta `draft` (offset
+confermati da Ver3.5, ma campi del contatore e storici non documentati).
+
+### Principali problemi trovati
+- `huawei-default`: metà dei blocchi segue la mappa SUN2000 legacy senza documento pubblico;
+  `32153:10` divide un valore a 32 bit; mancano energia totale (32106) e giornaliera (32114).
+- `abb-pro33`: è la mappa «Data I/O» di fabbrica del PRO-33.0-TL (documento FIMER): l'energia
+  totale 46–47 è letta a metà (serve `38:10`).
+- `solaredge-sunspec` e `abb-pvsxxx`: energia `WH` letta a metà e stato `St` non letto.
+- `fronius-dm`: funziona solo con il profilo int+SF impostato sul Datamanager; URL del
+  documento corretto (Datamanager, non GEN24).
+- `sma-sunspec`: base 40001 e catena dei modelli confermate da SMA; l'indirizzo assoluto del
+  modello 103 (40185) è dedotto: lo conferma `sma-sunspec-check`.
+- `kostal-piko`: `172:6` e `258:24` leggono registri non documentati e tralasciano potenza
+  apparente e tensione DC3; float con parola alta prima (da collaudare).
+- `sofar-default`: è il protocollo degli inverter ad accumulo ME3000-SP / HYD-ES, non dei KTL.
+- `zucchetti-zcs-hybrid`: il decoder PVPortal ha tre errori (frequenza, potenza stringa 2,
+  seriale); `zucchetti-zcs-hybrid-v3` non legge `1156:7`, usato dal decoder.
+- `sunaway-tgxx`: è il Santerno Sunway TG; temperatura in decimi (PVPortal usa centesimi).
+- `seneca-z4ai`: non è un gateway ma un modulo a 4 ingressi analogici; `0:40` legge offset
+  non documentati.
+- `sunmeter-default`: temperatura in formato 14.2 (fattore 0,25; PVPortal usa 0,01).
+- Kernel, Astrid, TEM: i decoder PVPortal usano registri non letti dalle mappe.
+- CTT-4/8: temperature istantanee con offset +25; EMU-2it: campi Ah rinominati
+  (`ah_rms`, `ah_dc`, `ah_ac`).
+
+### Dettaglio per mappa
+Esito del confronto: confermata, parziale, discrepanze, nessun documento. Decoder = numero
+di campi. Dettagli, blocco per blocco, nelle `notes` e nei `doubts` di ogni file.
+
+| Mappa | Esito | Verifica | Decoder | Check |
+|---|---|---|---|---|
+| `abb-pro33` | parziale | documento | 12 | `abb-pro33-check` |
+| `abb-pvsxxx` | nessun documento | non verificato | 13 (PVPortal) | `sunspec-common-check` |
+| `aros-default` | parziale | documento | 24 | `aros-default-check` |
+| `astrid-array` | nessun documento | non verificato | 33 (PVPortal) | — |
+| `astrid-copernico` | nessun documento | non verificato | 5 (PVPortal) | — |
+| `contrel-ctt4` | confermata | documento | 14 | `contrel-ctt4-check` |
+| `contrel-ctt8` | confermata | documento | 26 | `contrel-ctt8-check` |
+| `contrel-elr-1ch` | confermata | documento | 6 | `contrel-elr-1ch-check` |
+| `contrel-elr-4c` | confermata | documento | 9 | `contrel-elr-4c-check` |
+| `contrel-elr-52as` | confermata | documento | 6 | `contrel-elr-52as-check` |
+| `contrel-elr-d2v` | confermata | documento | 5 | `contrel-elr-d2v-check` |
+| `contrel-ema-n` | confermata | documento | 34 | — |
+| `contrel-ema` | discrepanze | documento | 27 | `contrel-ema-check` |
+| `contrel-emc` | discrepanze | documento | 41 | `contrel-emc-check` |
+| `contrel-eml-16` | discrepanze | documento | 20 | `contrel-eml-16-check` |
+| `contrel-emm-4l-96` | confermata | documento | 50 | `contrel-emm-4l-96-check` |
+| `contrel-emm-4l` | confermata | documento | 25 | `contrel-emm-4l-check` |
+| `contrel-emm-dc` | confermata | documento | 16 | `contrel-emm-dc-check` |
+| `contrel-emm-h-m` | confermata | documento | 45 | `contrel-emm-h-m-check` |
+| `contrel-emm-pv` *(draft)* | discrepanze | non verificato | — | — |
+| `contrel-emm-simplified` | parziale | dispositivo | 8 | `contrel-emm-simplified-check` |
+| `contrel-emm` | confermata | documento | 43 | `contrel-emm-check` |
+| `contrel-ems-96-pulse` | discrepanze | documento | 4 | `contrel-ems-96-pulse-check` |
+| `contrel-ems-d3` | confermata | documento | 21 | `contrel-ems-d3-check` |
+| `contrel-ems` | parziale | documento | 34 | `contrel-ems-check` |
+| `contrel-emt-1c` | confermata | documento | 11 | `contrel-emt-1c-check` |
+| `contrel-emu-2it` | confermata | documento | 13 | `contrel-emu-2it-check` |
+| `contrel-emu-3ea` | confermata | documento | 31 | `contrel-emu-3ea-check` |
+| `contrel-emu-8di` *(draft)* | nessun documento | non verificato | — | — |
+| `contrel-hri-r40` | confermata | documento | 6 | `contrel-hri-r40-check` |
+| `contrel-ri-sm` | discrepanze | documento | 5 | `contrel-ri-sm-check` |
+| `contrel-ttc-v-485` | confermata | documento | 5 | `contrel-ttc-v-485-check` |
+| `eteco-ema` | discrepanze | documento | 27 | `eteco-ema-check` |
+| `elsist-slimline` | nessun documento | non verificato | 2 (PVPortal) | — |
+| `energyteam-gsl` | nessun documento | non verificato | 4 (PVPortal) | — |
+| `friem-recon-alt` | nessun documento | non verificato | 36 (PVPortal) | — |
+| `fronius-dm` | parziale | documento | 9 (PVPortal) | `fronius-dm-check` |
+| `goodwe-gw30k-mt` | nessun documento | documento | 24 | — |
+| `huawei-default-2023` | confermata | documento | 27 | `huawei-sun2000-check` |
+| `huawei-default` | discrepanze | non verificato | 29 | — |
+| `huawei-dtsu666-h` | nessun documento | non verificato | 12 (PVPortal) | — |
+| `huawei-minimal-2023` | confermata | documento | 15 | — |
+| `huawei-sunspec` *(draft)* | nessun documento | non verificato | — | — |
+| `ingburo-sirs485` | confermata | documento | 4 | — |
+| `ingecon-sunxxtl` | nessun documento | non verificato | 5 (PVPortal) | — |
+| `ingeteam-sunpower` | nessun documento | non verificato | 8 (PVPortal) | — |
+| `ingeteam-sunstring` | nessun documento | non verificato | — | — |
+| `kernel-st1` | nessun documento | non verificato | 18 (PVPortal) | — |
+| `kernel-st21625` | nessun documento | non verificato | 17 (PVPortal) | — |
+| `kostal-piko` | parziale | documento | 12 | `kostal-piko-check` |
+| `omron-default` | nessun documento | non verificato | 10 (PVPortal) | — |
+| `seneca-s604` | confermata | documento | 16 | `seneca-s604-check` |
+| `seneca-z4ai` | parziale | documento | 9 | `seneca-z4ai-check` |
+| `setecna-mbotg` | parziale | non verificato | — | — |
+| `siel-csp-12` | nessun documento | non verificato | 9 (PVPortal) | — |
+| `siel-dsp-soleil` | nessun documento | non verificato | 8 (PVPortal) | — |
+| `sma-sunspec` | parziale | non verificato | 23 | `sma-sunspec-check` |
+| `socomec-countis` | parziale | documento | 15 | — |
+| `socomec-default` | nessun documento | non verificato | 6 (PVPortal) | — |
+| `sofar-default` | parziale | documento | 8 | `sofar-default-check` |
+| `solaredge-sunspec` | discrepanze | documento | 12 (PVPortal) | `solaredge-sunspec-check` |
+| `solarlog-modbus` | discrepanze | documento | 17 | `solarlog-modbus-check` |
+| `solax-x3` | nessun documento | non verificato | 150 | — |
+| `solis-default` | parziale | dispositivo | 35 | `solis-default-check` |
+| `solis-hybrid` *(draft)* | discrepanze | non verificato | 42 | `solis-hybrid-check` |
+| `sunaway-tgxx` | parziale | documento | 11 | `sunaway-tgxx-check` |
+| `sungrow-default` | confermata | documento | 59 | `sungrow-default-check` |
+| `sunguard-sensor` *(draft)* | nessun documento | non verificato | — | — |
+| `sunguard-stringbox` *(draft)* | nessun documento | non verificato | — | — |
+| `sunmeter-default` | confermata | documento | 6 | — |
+| `sztyft-md02` | confermata | documento | 2 | — |
+| `sztyft-sht20` | confermata | documento | 2 | — |
+| `tecnint-ems-sau-mbs` | nessun documento | non verificato | — | — |
+| `tem-sb-16` | nessun documento | non verificato | 37 (PVPortal) | — |
+| `weidmuller-stringbox-16` | discrepanze | non verificato | 23 | `weidmuller-stringbox-16-check` |
+| `weidmuller-stringbox` | discrepanze | non verificato | 42 (PVPortal) | `weidmuller-stringbox-check` |
+| `xantrex-default` | nessun documento | non verificato | 13 (PVPortal) | — |
+| `zucchetti-zcs-0140` | nessun documento | non verificato | 16 (PVPortal) | — |
+| `zucchetti-zcs-hybrid-v3` | parziale | documento | 12 | — |
+| `zucchetti-zcs-hybrid` | parziale | documento | 12 | `zucchetti-zcs-hybrid-check` |
+| `zucchetti-zcs-sunspec` *(draft)* | nessun documento | non verificato | — | — |
+
+### Prossimi passi proposti
+1. Collaudare le mappe `-check` sui dispositivi disponibili, poi le funzioni documentate
+   (Weidmüller, Solar-Log) e i blocchi corretti (EMA, EMS-96 pulse).
+2. Formato v2, insieme all'adeguamento dei driver: dimensione massima della richiesta,
+   fattori SunSpec dinamici, bit di allarme, soglie di validità, offset; eventualmente decoder
+   in file separati dalla lista dei registri (`decoders/<family>/<name>.json`), riuniti da
+   `tools/build.py` nel pacchetto.
+3. Consumatori: con `class_name` valorizzato su più mappe, l'importazione PVPortal dei profili
+   va adeguata (§6.10) prima di usare questi decoder lato server.

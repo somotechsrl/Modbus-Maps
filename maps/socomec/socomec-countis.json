@@ -9,7 +9,28 @@
   "modbus": {
     "function": 3,
     "registers": "50512:62 50768:65",
-    "source": "https://media.socomec.com/files/live/sites/extranet/files/openLibrary/llmlbo/Communication_table/Cross/COUNTIS-P-COM-tables_/COUNTIS-P34-COM-tables_COMMUNICATION-TABLE_2025-12-11-17-08-52_English_PLURI.html"
+    "source": "https://media.socomec.com/files/live/sites/extranet/files/openLibrary/llmlbo/Communication_table/Cross/COUNTIS-P-COM-tables_/COUNTIS-P34-COM-tables_COMMUNICATION-TABLE_2025-12-11-17-08-52_English_PLURI.html",
+    "decoder": {
+      "kind": "meter",
+      "model": "Countis",
+      "fields": [
+        {"name": "hour_meter", "regs": [50512, 50513], "type": "ulong", "factor": 0.01, "unit": "h"},
+        {"name": "voltage_l1_l2", "regs": [50514, 50515], "type": "ulong", "factor": 0.01, "unit": "V"},
+        {"name": "voltage_l2_l3", "regs": [50516, 50517], "type": "ulong", "factor": 0.01, "unit": "V"},
+        {"name": "voltage_l3_l1", "regs": [50518, 50519], "type": "ulong", "factor": 0.01, "unit": "V"},
+        {"name": "voltage_l1_n", "regs": [50520, 50521], "type": "ulong", "factor": 0.01, "unit": "V"},
+        {"name": "voltage_l2_n", "regs": [50522, 50523], "type": "ulong", "factor": 0.01, "unit": "V"},
+        {"name": "voltage_l3_n", "regs": [50524, 50525], "type": "ulong", "factor": 0.01, "unit": "V"},
+        {"name": "frequency", "regs": [50526, 50527], "type": "ulong", "factor": 0.01, "unit": "Hz"},
+        {"name": "current_l1", "regs": [50528, 50529], "type": "ulong", "factor": 0.001, "unit": "A"},
+        {"name": "current_l2", "regs": [50530, 50531], "type": "ulong", "factor": 0.001, "unit": "A"},
+        {"name": "current_l3", "regs": [50532, 50533], "type": "ulong", "factor": 0.001, "unit": "A"},
+        {"name": "active_power", "regs": [50536, 50537], "type": "long", "factor": 10, "unit": "W"},
+        {"name": "reactive_power", "regs": [50538, 50539], "type": "long", "factor": 10, "unit": "var"},
+        {"name": "apparent_power", "regs": [50540, 50541], "type": "ulong", "factor": 10, "unit": "VA"},
+        {"name": "power_factor", "regs": [50542, 50543], "type": "long", "factor": 0.001, "unit": null}
+      ]
+    }
   },
   "provenance": {
     "sources": [
@@ -26,10 +47,29 @@
     ],
     "documents": [
       {
-        "title": "Socomec Countis Energy Meter",
+        "title": "Socomec COUNTIS P34 – Communication table (HTML, 2025-12-11)",
         "url": "https://media.socomec.com/files/live/sites/extranet/files/openLibrary/llmlbo/Communication_table/Cross/COUNTIS-P-COM-tables_/COUNTIS-P34-COM-tables_COMMUNICATION-TABLE_2025-12-11-17-08-52_English_PLURI.html"
+      },
+      {
+        "title": "Socomec COUNTIS P44-4QCT – Modbus tables (HTML, 2025-12-11)",
+        "url": "https://www.socomec.co.in/sites/default/files/2025-12/COUNTIS-P44-4QCT-COM-tables_COMMUNICATION-TABLE_2025-12-11-17-09-41_English_PLURI.html"
+      },
+      {
+        "title": "BTicino F3N200 PM Multifunction meter – Modbus table v1.01 (tabella OEM con la stessa struttura Socomec C550/C650) (copia pubblica non ufficiale)",
+        "url": "https://dar.bticino.it/asset/Documents/IDP000024_EN_v1.01.pdf",
+        "sha256": "15a586205dccbac66f21c677f96981d0e57308eca5101a5ff03bd0934e60f360"
       }
     ],
-    "verification": "documento"
+    "verification": "documento",
+    "doubts": [
+      "La tabella Socomec citata nella mappa (COUNTIS P34) non è stata scaricata: host media.socomec.com irraggiungibile e copia socomec.co.in protetta da verifica anti-bot; nessun SHA-256 disponibile.",
+      "La struttura C550 è stata letta su una tabella OEM BTicino (F3N200) derivata da Socomec, non sul documento Socomec: scale e tipi vanno ricontrollati sulla tabella COUNTIS del modello installato.",
+      "La famiglia Countis comprende modelli con tabelle diverse (E0x/E1x/E2x/E4x, P3x/P4x): non tutti espongono i blocchi C550/C650; la mappa è valida solo per i modelli che li espongono.",
+      "Nella tabella OEM ΣS è indicata «signed long»; nelle tabelle Socomec di solito è U32: da verificare.",
+      "Lunghezza del blocco 50768:65 non confermata dal documento.",
+      "Proposta del cross-check, non applicata: Nessuna modifica certa. Verificare sulla tabella del modello installato la fine del blocco C650 (50768:65) ed eventualmente ridurlo alle sole energie documentate.",
+      "Decoder aggiunto il 2026-12-16 dalla tabella OEM BTicino con la stessa disposizione Socomec (copia non ufficiale), perché la tabella Socomec ufficiale non era scaricabile: confrontare con la tabella del modello installato."
+    ],
+    "notes": "Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». Il documento ufficiale indicato nella mappa non è leggibile da qui; i dati di verifica provengono da una tabella OEM con la stessa struttura e dagli estratti della tabella COUNTIS P44. Decoder proposto solo come bozza da confermare."
   }
 }

@@ -31,6 +31,10 @@
     ],
     "documents": [],
     "verification": "non verificato",
-    "notes": "Registri normalizzati (spazi/zeri iniziali): «1:16  19» → «1:16 19». Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.IngeteamSunString (associazione: nome): 16 definizioni, 0 esprimibili come campi decoder, 0 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare)."
+    "notes": "Registri normalizzati (spazi/zeri iniziali): «1:16  19» → «1:16 19». Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.IngeteamSunString (associazione: nome): 16 definizioni, 0 esprimibili come campi decoder, 0 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Nessun documento ufficiale o open source affidabile trovato.",
+    "doubts": [
+      "Nessuna mappa Modbus pubblica per INGECON SUN String Control / SunString.",
+      "Le correnti codificate in singoli byte non sono esprimibili con i tipi decoder attuali."
+    ]
   }
 }

@@ -6,6 +6,7 @@
   "model": "EMA/EMS serie N",
   "description": "Analizzatori EMS-D6/EMS-96 (IM145.1, Modbus RTU e TCP): blocco intero 1000h con LMH=1 predefinito ed energie 1400h.",
   "status": "active",
+  "check": "contrel-ems-check",
   "modbus": {
     "function": 3,
     "registers": "4096:32 4134:2 4142:10 4158:8 4170:2 4310:4 5120:10",
@@ -76,13 +77,23 @@
         "url": "https://web.archive.org/web/20240801145222id_/http://contrel.it/data/products/protocol/ModbusProtocolEMSD6IM145.1-Uv1.3.pdf",
         "original_url": "http://contrel.it/data/products/protocol/ModbusProtocolEMSD6IM145.1-Uv1.3.pdf",
         "sha256": "8646d5a1fe451b6368e6869f6b4dc15d8fcef8c3112eac080d1cfafc82187021"
+      },
+      {
+        "title": "Modbus-RTU communication protocol for EMS-96 IM166-U v1.3 (firmware 100 or higher)",
+        "url": "https://web.archive.org/web/20210305024632id_/http://contrel.it/data/products/protocol/ModbusProtocolEMS96IM166-Uv1.3.pdf",
+        "sha256": "3c5a964f26ddbf4b5c0f75bd793b49a62c1ce8b714c691125e15562e55e4f1a0"
       }
     ],
     "verification": "documento",
-    "notes": "Modelli: EMS-D6, EMS-96. Sostituisce la mappa legacy NoWireOS-U (funzione 3, registri «4096:23 4120 4122 4124 4126 4128 4130 4132 4134:9 4144 4146 4148 4150 4152 4154 4156 4160:2 4168:2 4246:4 5120:8 8192:8 53264:6 53424:6 53584:6 53744:6 53904:6 54064:6 54224:6 54384:6 54544:6 54704:6 54864:6 55024:6 55184:6 55344:6 55504:6 55664:6 55824:6 55984:6 56144:6 56304:6», non eseguibile). Parametri seriali predefiniti non indicati dal documento.",
+    "notes": "Modelli: EMS-D6, EMS-96. Sostituisce la mappa legacy NoWireOS-U (funzione 3, registri «4096:23 4120 4122 4124 4126 4128 4130 4132 4134:9 4144 4146 4148 4150 4152 4154 4156 4160:2 4168:2 4246:4 5120:8 8192:8 53264:6 53424:6 53584:6 53744:6 53904:6 54064:6 54224:6 54384:6 54544:6 54704:6 54864:6 55024:6 55184:6 55344:6 55504:6 55664:6 55824:6 55984:6 56144:6 56304:6», non eseguibile). Parametri seriali predefiniti non indicati dal documento. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». Tutti i 34 campi verificati su IM145.1 pag. 6–7 (misure istantanee 1000h–10D9h) e pag. 10 (energie 1400h): indirizzi, segno (potenze signed, apparente unsigned), scale con LMH=1 (mV, mA, W, ±1000, d°C, %×100, 100·Wh) corrispondono. SHA-256 ricalcolato: coincide.",
     "doubts": [
       "Unità del blocco intero dipendenti dall’impostazione LMH: la mappa assume LMH=1 (predefinito).",
-      "Blocco float A00h escluso: ordine delle parole non indicato."
+      "Blocco float A00h escluso: ordine delle parole non indicato.",
+      "LMH=1 confermato come predefinito (50B0h, pag. 25: «1: MEDIUM … [Default]»): dubbio risolto.",
+      "Incoerenza del documento: 50B0h descrive le energie con LMH=1 come «100k Wh», la tabella pag. 10 come 100·Wh; la nota sul riavvolgimento (1 000 000 000 × 100·Wh = 100 000 000 kWh) conferma la tabella e quindi factor 100 Wh.",
+      "Blocco float A00h: ordine delle parole ancora non indicato (dubbio non risolto).",
+      "EMS-96 ha un proprio documento IM166-U v1.3 (firmware 100+): in esso non esistono 10D6h/10D8h (DO/DI STATE) e la corrente di neutro è «Signed». Su EMS-96 con quel firmware il blocco 4310:4 rischia l’eccezione 02.",
+      "Proposta del cross-check, non applicata: Per EMS-96 (IM166) togliere «4310:4» o creare una mappa dedicata."
     ]
   }
 }

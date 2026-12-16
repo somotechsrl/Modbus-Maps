@@ -5,7 +5,7 @@
   "firm": "Sunguard",
   "model": "Stringbox",
   "description": "Sunguard Stringbox",
-  "status": "active",
+  "status": "draft",
   "modbus": {
     "function": 3,
     "registers": "1:8",
@@ -26,6 +26,10 @@
     ],
     "documents": [],
     "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato."
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Ricerche senza esito. Rimossa dal pacchetto (status draft) nel cross-check del 2026-12-16: nessun documento pubblico e nessun decoder, né nel pacchetto né lato server: il contenuto dei registri letti è ignoto.",
+    "doubts": [
+      "Nessun documento pubblico; il nome «Sunguard» è associato a un ecosistema di monitoraggio (SunGuard Box / String Control) senza protocollo Modbus pubblicato.",
+      "Né la mappa né PVPortal hanno un decoder: contenuto dei registri 1–8 ignoto."
+    ]
   }
 }

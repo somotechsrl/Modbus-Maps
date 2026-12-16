@@ -1,0 +1,47 @@
+{
+  "name": "contrel-elr-1ch-check",
+  "directory": "contrel/elr-1ch-check",
+  "family": "contrel",
+  "firm": "Contrel",
+  "model": "ELR-3AN / ELR-51AS (verifica)",
+  "description": "Mappa di verifica del funzionamento (ELR-3AN / ELR-51AS): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "256:14",
+    "source": "ELR-3AN Modbus RTU communication protocol IM190.3-U v1.1 (firmware 070 or higher), http://contrel.it/data/products/protocol/ModbusProtocolELR3ANIM190.3-Uv1.1.pdf",
+    "decoder": {
+      "kind": "meter",
+      "model": "ELR-3AN / ELR-51AS",
+      "fields": [
+        {"name": "leakage_current", "regs": [256, 257], "type": "ulong", "factor": 0.001, "unit": "A"},
+        {"name": "thd", "regs": [264, 265], "type": "ulong", "factor": 0.01, "unit": "%"},
+        {"name": "status", "regs": [268, 269], "type": "ulong", "factor": 1, "unit": null}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/contrel/contrel-elr-1ch.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "ELR-3AN - Modbus RTU communication protocol IM190.3-U v1.1 (firmware 070 or higher)",
+        "url": "https://web.archive.org/web/20240801144632id_/http://contrel.it/data/products/protocol/ModbusProtocolELR3ANIM190.3-Uv1.1.pdf",
+        "original_url": "http://contrel.it/data/products/protocol/ModbusProtocolELR3ANIM190.3-Uv1.1.pdf",
+        "sha256": "bddd00a3a6507d3a3b014b134aabdcf61a3b937b33e8ef17c06e93aad7bcbd53"
+      },
+      {
+        "title": "ELR-51AS - Modbus RTU communication protocol IM190.4-U v0.1",
+        "url": "https://web.archive.org/web/20240228171629id_/https://contrel.it/data/products/protocol/ModbusProtocolELR51ASIM190.4-Uv0.1.pdf",
+        "sha256": "fa1ae7addf264b1793727911ee1c4ed5b9cb9ffd5d9e27c78c00f4725d3af399"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. Misure e stato (100h–10Dh), tutti documentati."
+  }
+}

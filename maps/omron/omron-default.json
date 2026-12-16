@@ -9,7 +9,24 @@
   "modbus": {
     "function": 3,
     "registers": "23041:19 31237:1 65531:4",
-    "source": "PVLogger legacy catalog"
+    "source": "PVLogger legacy catalog",
+    "decoder": {
+      "kind": "inverter",
+      "class_name": "Loader.ModBus.Omron",
+      "model": "Inverter",
+      "fields": [
+        {"name": "Pdc", "regs": [23045], "output": "Pdc", "type": "unsigned", "factor": 1.0, "unit": "W"},
+        {"name": "Pac", "regs": [23059], "output": "Pac", "type": "unsigned", "factor": 1.0, "unit": "W"},
+        {"name": "Udc_1", "regs": [23041], "output": "Udc_1", "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "Pdc_1", "regs": [23045], "output": "Pdc_1", "type": "unsigned", "factor": 1.0, "unit": "W"},
+        {"name": "Idc_1", "regs": [23043], "output": "Idc_1", "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "Fac", "regs": [23053], "output": "Fac", "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+        {"name": "error_reg65531", "regs": [65531], "output": "error_reg65531", "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "error_reg65532", "regs": [65532], "output": "error_reg65532", "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "error_reg65533", "regs": [65533], "output": "error_reg65533", "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "error_reg65534", "regs": [65534], "output": "error_reg65534", "type": "unsigned", "factor": 1, "unit": null}
+      ]
+    }
   },
   "provenance": {
     "sources": [
@@ -31,6 +48,11 @@
     ],
     "documents": [],
     "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.Omron (associazione: nome): 10 definizioni, 6 esprimibili come campi decoder, 6 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare)."
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.Omron (associazione: nome): 10 definizioni, 6 esprimibili come campi decoder, 6 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Nessun documento verificabile; serie probabile Omron KP (KPG/KPL/KPV).",
+    "doubts": [
+      "Esiste un manuale «Grid Connect Photovoltaic Inverter KPG/KPL Communication Manual» (CompoWay/F e Modbus RTU), ma solo su siti di terze parti non accessibili; nessuna copia sul sito Omron.",
+      "Gli indirizzi 0x5Axx/0x7Axx suggeriscono una derivazione dalle aree variabili CompoWay/F: deduzione non verificata.",
+      "Decoder ripreso il 2026-12-16 dalla classe lato server Loader.ModBus.Omron di PVPortal (stessa semantica: parole in ordine di significatività, adjust = factor), non da un documento del costruttore. Non riportati: soglie trigger/min/max (valori fuori scala non filtrati), descrizioni dei bit di allarme (le parole di allarme sono campi grezzi «<nome>_reg<registro>»). Unità dedotte dai nomi PVPortal."
+    ]
   }
 }

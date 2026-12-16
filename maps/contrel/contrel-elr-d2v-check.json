@@ -1,0 +1,41 @@
+{
+  "name": "contrel-elr-d2v-check",
+  "directory": "contrel/elr-d2v-check",
+  "family": "contrel",
+  "firm": "Contrel",
+  "model": "ELR-D2V (verifica)",
+  "description": "Mappa di verifica del funzionamento (ELR-D2V): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "4096:10",
+    "source": "ELR-D2 earth leakage relay - Modbus communication protocol IM190-IU v0.11, http://contrel.it/data/products/protocol/ModbusProtocolELRD2IM190-Uv0.11.pdf",
+    "decoder": {
+      "kind": "meter",
+      "model": "ELR-D2V",
+      "fields": [
+        {"name": "alarm_led_status", "regs": [4096, 4097], "type": "ulong", "factor": 1, "unit": null},
+        {"name": "leakage_current", "regs": [4104, 4105], "type": "ulong", "factor": 0.001, "unit": "A"}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/contrel/contrel-elr-d2v.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "ELR-D2 earth leakage relay - Modbus communication protocol IM190-IU v0.11",
+        "url": "https://web.archive.org/web/20240801154056id_/http://contrel.it/data/products/protocol/ModbusProtocolELRD2IM190-Uv0.11.pdf",
+        "original_url": "http://contrel.it/data/products/protocol/ModbusProtocolELRD2IM190-Uv0.11.pdf",
+        "sha256": "daf385ac949868dce28a9729c613b0598e0c8dc197992dc55d36f9fbc67437ff"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. Stati e corrente differenziale."
+  }
+}

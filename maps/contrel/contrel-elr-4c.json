@@ -6,6 +6,7 @@
   "model": "ELR-4C",
   "description": "Relè differenziale a quattro canali ELR-4C (IM190.1 v1.2).",
   "status": "active",
+  "check": "contrel-elr-4c-check",
   "modbus": {
     "function": 3,
     "registers": "256:16 304:2",
@@ -37,14 +38,16 @@
     ],
     "documents": [
       {
-        "title": "ELR-4C Modbus RTU communication protocol IM190.1-U v1.2 (firmware 030 or higher)",
+        "title": "ELR-4C - Modbus RTU communication protocol IM190.1-U v1.2 (firmware 030 or higher)",
         "url": "https://web.archive.org/web/20240330210915id_/https://contrel.it/data/products/protocol/ModbusProtocolELR4CIM190.1-Uv1.2.pdf",
         "original_url": "https://contrel.it/data/products/protocol/ModbusProtocolELR4CIM190.1-Uv1.2.pdf",
         "sha256": "985c1ee012ddefbcf5a4ac736d66e1cd5ef2ca1ffae753311246b68e9c2ba8f0"
       }
     ],
     "verification": "documento",
-    "notes": "Modelli: ELR-4C. Parametri seriali predefiniti non indicati dal documento.",
-    "doubts": []
+    "notes": "Modelli: ELR-4C. Parametri seriali predefiniti non indicati dal documento. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Campi a campione (canali 1–4, filtrate, status 1) corretti. SHA-256 ricalcolato: coincide.",
+    "doubts": [
+      "Proposta del cross-check, non applicata: Facoltativo: «304:8» per gli stati di tutti e 4 i canali."
+    ]
   }
 }

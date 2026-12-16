@@ -31,6 +31,10 @@
     ],
     "documents": [],
     "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.TecnintEmsSauMbs (associazione: nome): 16 definizioni, 0 esprimibili come campi decoder, 0 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare)."
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.TecnintEmsSauMbs (associazione: nome): 16 definizioni, 0 esprimibili come campi decoder, 0 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Ricerche senza esito; richiedere il protocollo a Tecnint HTE.",
+    "doubts": [
+      "Nessun documento pubblico trovato per Tecnint HTE EMS-SAU-MBS.",
+      "PVPortal legge correnti con segno (absSignedWord, mA) sui registri 1–8 e 4130–4137: la scelta tra le due serie e la funzione non sono documentate."
+    ]
   }
 }

@@ -1,0 +1,41 @@
+{
+  "name": "eteco-ema-check",
+  "directory": "contrel/eteco-ema-check",
+  "family": "contrel",
+  "firm": "Contrel",
+  "model": "EMA (verifica)",
+  "description": "Mappa di verifica del funzionamento (EMA): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "16384:13",
+    "source": "PVLogger legacy catalog",
+    "decoder": {
+      "kind": "meter",
+      "model": "EMA",
+      "fields": [
+        {"name": "serial_number", "regs": [16384, 16385, 16386, 16387, 16388], "type": "string", "factor": 1, "unit": null},
+        {"name": "hw_revision", "regs": [16389, 16390, 16391, 16392], "type": "string", "factor": 1, "unit": null},
+        {"name": "hw_customization", "regs": [16393, 16394, 16395, 16396], "type": "string", "factor": 1, "unit": null}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/contrel/eteco-ema.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "Modbus RTU & TCP/IP communication protocol for EMA/EMS series (EMA-N) IM145.1-U v1.3 (firmware 726 or higher)",
+        "url": "https://web.archive.org/web/20240801145222id_/http://contrel.it/data/products/protocol/ModbusProtocolEMSD6IM145.1-Uv1.3.pdf",
+        "sha256": "8646d5a1fe451b6368e6869f6b4dc15d8fcef8c3112eac080d1cfafc82187021"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. Identità IM145.1 (4000h–400Ch, blocco già letto dalla mappa). Misura viva non contigua: 4098:2 (tensione L1-N)."
+  }
+}

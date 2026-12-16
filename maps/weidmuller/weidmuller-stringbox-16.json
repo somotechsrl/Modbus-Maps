@@ -6,10 +6,40 @@
   "model": "Stringbox",
   "description": "Weidmuller Stringbox 16",
   "status": "active",
+  "check": "weidmuller-stringbox-16-check",
   "modbus": {
     "function": 3,
     "registers": "1000:23",
-    "source": "PVLogger legacy catalog"
+    "source": "PVLogger legacy catalog",
+    "decoder": {
+      "kind": "meter",
+      "model": "Transclinic 16i+",
+      "fields": [
+        {"name": "model_id", "regs": [1000], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "hw_version", "regs": [1001], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "fw_version", "regs": [1002], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "temperature", "regs": [1003], "type": "signed", "factor": 0.1, "unit": "°C"},
+        {"name": "voltage_dc", "regs": [1004], "type": "unsigned", "factor": 1, "unit": "V"},
+        {"name": "current_in_01", "regs": [1005], "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "current_in_02", "regs": [1006], "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "current_in_03", "regs": [1007], "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "current_in_04", "regs": [1008], "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "current_in_05", "regs": [1009], "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "current_in_06", "regs": [1010], "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "current_in_07", "regs": [1011], "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "current_in_08", "regs": [1012], "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "current_in_09", "regs": [1013], "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "current_in_10", "regs": [1014], "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "current_in_11", "regs": [1015], "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "current_in_12", "regs": [1016], "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "current_in_13", "regs": [1017], "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "current_in_14", "regs": [1018], "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "current_in_15", "regs": [1019], "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "current_in_16", "regs": [1020], "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "event_flags", "regs": [1021], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "blown_fuse_flags", "regs": [1022], "type": "unsigned", "factor": 1, "unit": null}
+      ]
+    }
   },
   "provenance": {
     "sources": [
@@ -24,8 +54,21 @@
         "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
       }
     ],
-    "documents": [],
+    "documents": [
+      {
+        "title": "Weidmüller Transclinic 16i+ / 16i+ 1k5 / 16i+ 1k5 H – Manuale d'istruzioni multilingue (2020860000/03/11.2017), Annex B: Modbus register table",
+        "url": "https://assets.dam.weidmueller.com/assets/api/0cc04ce2-b188-4a30-a038-7b83fe0541eb/Original/2020860000_03_11_17_BPZ_Transclinic_16i_4spr_Print.pdf",
+        "sha256": "c19a248bd9c009e8780644f0b200d2947ba0eadaafda5d30121b658dd80f6714"
+      }
+    ],
     "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato."
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «discrepanze». Weidmüller Transclinic 16i+ (anche 16i+ 1k5 / 1k5 H): tabella ufficiale in inglese nell'allegato B del manuale multilingue.",
+    "doubts": [
+      "La mappa legacy usa la funzione 3: verificare sul campo se il dispositivo risponde anche con 3 prima di cambiare funzione.",
+      "HW_VERS/FW_VERS codificati come numero decimale (65535 = 6.55.35): non esprimibile come fattore, campo riportato grezzo.",
+      "Associazione del nome «stringbox-16» al Transclinic 16i+ dedotta dalla coincidenza del blocco 1000:23 con la tabella ufficiale.",
+      "Proposta del cross-check, non applicata: Funzione da 3 a 4; facoltativamente blocco 1000:24 per includere FLG_UC (registro 1024). Applicare dopo verifica sul campo.",
+      "Decoder aggiunto il 2026-12-16 dal documento ufficiale, che prescrive la funzione 4: la mappa resta con la funzione 3 già in uso; la disposizione dei registri è la stessa, da confermare sul dispositivo (vedi weidmuller-stringbox-16-check)."
+    ]
   }
 }

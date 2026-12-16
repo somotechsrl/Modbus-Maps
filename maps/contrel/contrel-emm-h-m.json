@@ -6,6 +6,7 @@
   "model": "EMM serie h-M",
   "description": "Multimetri EMM serie h-M (IM160), modalità BI-DIR: energie importate/esportate totali e per fase.",
   "status": "active",
+  "check": "contrel-emm-h-m-check",
   "modbus": {
     "function": 3,
     "registers": "4096:68 4166:4 4174:14 4246:4",
@@ -80,11 +81,15 @@
       }
     ],
     "verification": "documento",
-    "notes": "Modelli: EMM serie h-M (bidirezionali). Parametri seriali predefiniti non indicati dal documento.",
+    "notes": "Modelli: EMM serie h-M (bidirezionali). Parametri seriali predefiniti non indicati dal documento. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Campi a campione (voltage_l1_n, current_l1, active_energy_imported_total, active_energy_exported_total, active_energy_imported_l1, reactive_energy_capacitive, frequency, temperature) corretti. SHA-256 ricalcolato: coincide. Questa tabella spiega il blocco 4174:12 delle mappe EMM legacy.",
     "doubts": [
       "Il blocco energie dipende dalla modalità impostata (BI-DIR, TOT-PAR, TIMEBAND): la mappa segue BI-DIR.",
       "Modelli esatti non elencati dal documento.",
-      "Scala del fattore di potenza non indicata; ordine delle parole dedotto."
+      "Scala del fattore di potenza non indicata; ordine delle parole dedotto.",
+      "Dipendenza dalla modalità energie (BI-DIR/TOT-PAR/TIMEBAND) confermata da pag. 8: dubbio corretto.",
+      "Massimo registri per richiesta non indicato; 4096:68 potrebbe superare il limite dei gemelli (32).",
+      "Scala del fattore di potenza non indicata.",
+      "Il documento non indica una dimensione massima della richiesta; i motori riuniscono i blocchi contigui fino a 125 registri: da collaudare con la richiesta unica."
     ]
   }
 }

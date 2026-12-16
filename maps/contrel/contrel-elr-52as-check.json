@@ -1,0 +1,42 @@
+{
+  "name": "contrel-elr-52as-check",
+  "directory": "contrel/elr-52as-check",
+  "family": "contrel",
+  "firm": "Contrel",
+  "model": "ELR-52AS (verifica)",
+  "description": "Mappa di verifica del funzionamento (ELR-52AS): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "256:20",
+    "source": "ELR-52AS earth leakage relay 2 toroidal inputs - Modbus RTU communication protocol IM190.2-U v0.1, https://contrel.it/data/products/protocol/ModbusProtocolELR52ASIM190.2-Uv0.1.pdf",
+    "decoder": {
+      "kind": "meter",
+      "model": "ELR-52AS",
+      "fields": [
+        {"name": "leakage_current_i1", "regs": [256, 257], "type": "ulong", "factor": 0.001, "unit": "A"},
+        {"name": "leakage_current_i2", "regs": [258, 259], "type": "ulong", "factor": 0.001, "unit": "A"},
+        {"name": "thd_i1", "regs": [272, 273], "type": "ulong", "factor": 0.01, "unit": "%"}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/contrel/contrel-elr-52as.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "ELR-52AS earth leakage relay 2 toroidal inputs - Modbus RTU communication protocol IM190.2-U v0.1",
+        "url": "https://web.archive.org/web/20240330161105id_/https://contrel.it/data/products/protocol/ModbusProtocolELR52ASIM190.2-Uv0.1.pdf",
+        "original_url": "https://contrel.it/data/products/protocol/ModbusProtocolELR52ASIM190.2-Uv0.1.pdf",
+        "sha256": "0bd232b90538ba5e5cc1573bd4c107063d62e4ada5b552293fdac6837ce24938"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. 100h–113h correnti, massime e THD, tutti documentati; stato a 118h non contiguo entro 20."
+  }
+}

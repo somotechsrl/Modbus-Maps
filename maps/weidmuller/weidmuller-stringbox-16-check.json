@@ -1,0 +1,47 @@
+{
+  "name": "weidmuller-stringbox-16-check",
+  "directory": "weidmuller/stringbox-16-check",
+  "family": "weidmuller",
+  "firm": "Weidmuller",
+  "model": "Stringbox (verifica)",
+  "description": "Mappa di verifica del funzionamento (Stringbox): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 4,
+    "registers": "1000:5",
+    "source": "PVLogger legacy catalog",
+    "decoder": {
+      "kind": "meter",
+      "model": "Stringbox",
+      "fields": [
+        {"name": "model_id", "regs": [1000], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "hw_version", "regs": [1001], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "fw_version", "regs": [1002], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "temperature", "regs": [1003], "type": "signed", "factor": 0.1, "unit": "°C"},
+        {"name": "voltage_dc", "regs": [1004], "type": "unsigned", "factor": 1, "unit": "V"}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/weidmuller/weidmuller-stringbox-16.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "Weidmüller Transclinic 16i+ / 16i+ 1k5 / 16i+ 1k5 H – Manuale d'istruzioni multilingue (2020860000/03/11.2017), Annex B: Modbus register table",
+        "url": "https://assets.dam.weidmueller.com/assets/api/0cc04ce2-b188-4a30-a038-7b83fe0541eb/Original/2020860000_03_11_17_BPZ_Transclinic_16i_4spr_Print.pdf",
+        "sha256": "c19a248bd9c009e8780644f0b200d2947ba0eadaafda5d30121b658dd80f6714"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. Registri 1001–1005: identità (MODEL_ID, versioni HW/FW), temperatura e tensione di stringa. Il primo registro di stato (FLG_EV, 1022) richiederebbe un blocco di 22 registri.",
+    "doubts": [
+      "Il documento ufficiale prescrive la funzione 4, la mappa di produzione usa la 3: questa mappa di verifica serve anche a provare la funzione 4 sul dispositivo.",
+      "HW_VERS/FW_VERS codificati come numero decimale (65535 = 6.55.35): valore riportato grezzo."
+    ]
+  }
+}

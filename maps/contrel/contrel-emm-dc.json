@@ -6,6 +6,7 @@
   "model": "EMM-dc",
   "description": "Multimetri DC EMM-4dc/EMM-4d2c (IM174, fuori produzione): tensioni, correnti, potenze ed energie DC.",
   "status": "active",
+  "check": "contrel-emm-dc-check",
   "modbus": {
     "function": 3,
     "registers": "4096:16 4128:12 4164:4",
@@ -51,9 +52,10 @@
       }
     ],
     "verification": "documento",
-    "notes": "Modelli: EMM-4dc, EMM-4d2c. Prodotto fuori produzione. Parametri seriali predefiniti non indicati dal documento.",
+    "notes": "Modelli: EMM-4dc, EMM-4d2c. Prodotto fuori produzione. Parametri seriali predefiniti non indicati dal documento. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Campi a campione (voltage_vl, line_current_l1, line_power_l1, imported_energy_l1, temperature, hours_counter) corretti. SHA-256 ricalcolato: coincide.",
     "doubts": [
-      "La nota energia del documento (Value×10 kWh) contrasta con l’unità 100*Wh della tabella."
+      "La nota energia del documento (Value×10 kWh) contrasta con l’unità 100*Wh della tabella.",
+      "Nota energia («Energy [kWh] = Value×10», solo EMM-4dc) incoerente con 100·Wh della tabella: dubbio non risolto, factor 100 Wh coerente con la tabella."
     ]
   }
 }

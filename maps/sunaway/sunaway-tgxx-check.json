@@ -1,0 +1,43 @@
+{
+  "name": "sunaway-tgxx-check",
+  "directory": "sunaway/tgxx-check",
+  "family": "sunaway",
+  "firm": "Sunaway",
+  "model": "TGXX (verifica)",
+  "description": "Mappa di verifica del funzionamento (TGXX): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "1651:12",
+    "source": "PVLogger legacy catalog",
+    "decoder": {
+      "kind": "inverter",
+      "model": "TGXX",
+      "fields": [
+        {"name": "grid_frequency", "regs": [1651], "type": "signed", "factor": 0.01, "unit": "Hz"},
+        {"name": "active_power", "regs": [1653], "type": "signed", "factor": 100, "unit": "W"},
+        {"name": "grid_voltage", "regs": [1657], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "pv_voltage", "regs": [1660], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "pv_power", "regs": [1662], "type": "signed", "factor": 100, "unit": "W"}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/sunaway/sunaway-tgxx.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "Elettronica Santerno - 15R0710B300 SUNWAY TG and TG TE Programming R05 EN (Software Version 1.72)",
+        "url": "https://enertronicasanterno.it/prodotti-fotovoltaico/sunway-tg-800v/ (sezione Manuals/EN, file «15R0710B300 SUNWAY TG and TG TE Programming R05 EN.pdf»)",
+        "sha256": "3ea61aad62ca633a1576266db820fff64d46680f83a52a9897f319e0ddcb26cd"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. Misure generali M001-M012 contigue: frequenza e tensione di rete plausibili confermano dispositivo e offset. Nessun registro di identità documentato; lo stato (1739) è in un blocco separato."
+  }
+}

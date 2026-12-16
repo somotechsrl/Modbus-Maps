@@ -9,7 +9,31 @@
   "modbus": {
     "function": 3,
     "registers": "1:16 40:2",
-    "source": "PVLogger legacy catalog"
+    "source": "PVLogger legacy catalog",
+    "decoder": {
+      "kind": "meter",
+      "class_name": "Loader.ModBus.KernelST21625",
+      "model": "ST21625",
+      "fields": [
+        {"name": "Udc", "regs": [40], "output": "Udc", "type": "unsigned", "factor": 1.0, "unit": "V"},
+        {"name": "Idc_1", "regs": [1], "output": "Idc_1", "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "Idc_2", "regs": [2], "output": "Idc_2", "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "Idc_3", "regs": [3], "output": "Idc_3", "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "Idc_4", "regs": [4], "output": "Idc_4", "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "Idc_5", "regs": [5], "output": "Idc_5", "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "Idc_6", "regs": [6], "output": "Idc_6", "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "Idc_7", "regs": [7], "output": "Idc_7", "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "Idc_8", "regs": [8], "output": "Idc_8", "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "Idc_9", "regs": [9], "output": "Idc_9", "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "Idc_10", "regs": [10], "output": "Idc_10", "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "Idc_11", "regs": [11], "output": "Idc_11", "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "Idc_12", "regs": [12], "output": "Idc_12", "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "Idc_13", "regs": [13], "output": "Idc_13", "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "Idc_14", "regs": [14], "output": "Idc_14", "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "Idc_15", "regs": [15], "output": "Idc_15", "type": "unsigned", "factor": 0.001, "unit": "A"},
+        {"name": "Idc_16", "regs": [16], "output": "Idc_16", "type": "unsigned", "factor": 0.001, "unit": "A"}
+      ]
+    }
   },
   "provenance": {
     "sources": [
@@ -29,8 +53,19 @@
         "commit": "b4aec03062a9202d859cc6ef6c67a2826f9467a6"
       }
     ],
-    "documents": [],
+    "documents": [
+      {
+        "title": "Solar-Log – Manual SCB Kernel EN (documento Solar-Log, non Kernel: elenca solo ST0HS/ST0N, nessuna tabella registri) (copia pubblica non ufficiale)",
+        "url": "https://solar-log.com/fileadmin/user_upload/documents/Handbuecher_und_Inlet/en_GB/SolarLog_Manual_SCB_Kernel_EN.pdf",
+        "sha256": "48305b9391002e3ed7ed5b5879b3f28bfe45075f217bd3f5c9f8d2c9c6a02c4f"
+      }
+    ],
     "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.KernelST21625 (associazione: nome): 18 definizioni, 18 esprimibili come campi decoder, 17 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare)."
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.KernelST21625 (associazione: nome): 18 definizioni, 18 esprimibili come campi decoder, 17 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Documentazione pubblica disponibile solo per l'elenco modelli ST0HS/ST0N nel manuale Solar-Log, senza registri.",
+    "doubts": [
+      "Nessuna tabella registri pubblica per Kernel ST2 1625 (forse affine alla serie ST0HS 1625, non verificabile).",
+      "Incoerenza interna: PVPortal legge la temperatura dal registro 44, non coperto dal blocco 40:2.",
+      "Decoder ripreso il 2026-12-16 dalla classe lato server Loader.ModBus.KernelST21625 di PVPortal (stessa semantica: parole in ordine di significatività, adjust = factor), non da un documento del costruttore. Non riportati: soglie trigger/min/max (valori fuori scala non filtrati), descrizioni dei bit di allarme (le parole di allarme sono campi grezzi «<nome>_reg<registro>»), definizioni escluse (registri non letti dai blocchi: 1). Unità dedotte dai nomi PVPortal."
+    ]
   }
 }

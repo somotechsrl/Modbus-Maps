@@ -9,7 +9,22 @@
   "modbus": {
     "function": 3,
     "registers": "2000:29",
-    "source": "PVLogger legacy catalog"
+    "source": "PVLogger legacy catalog",
+    "decoder": {
+      "kind": "inverter",
+      "class_name": "Loader.ModBus.SielDSPSoleil",
+      "model": "Soleil",
+      "fields": [
+        {"name": "Pac", "regs": [2008], "output": "Pac", "type": "unsigned", "factor": 1000.0, "unit": "W"},
+        {"name": "Temp", "regs": [2009], "output": "Temp", "type": "unsigned", "factor": 1.0, "unit": "°C"},
+        {"name": "Udc", "regs": [2011], "output": "Udc", "type": "unsigned", "factor": 1.0, "unit": "V"},
+        {"name": "Idc", "regs": [2012], "output": "Idc", "type": "unsigned", "factor": 1.0, "unit": "A"},
+        {"name": "status_reg2000", "regs": [2000], "output": "status_reg2000", "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "status_reg2001", "regs": [2001], "output": "status_reg2001", "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "error_reg2000", "regs": [2000], "output": "error_reg2000", "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "error_reg2001", "regs": [2001], "output": "error_reg2001", "type": "unsigned", "factor": 1, "unit": null}
+      ]
+    }
   },
   "provenance": {
     "sources": [
@@ -31,6 +46,10 @@
     ],
     "documents": [],
     "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.SielDSPSoleil (associazione: nome): 29 definizioni, 5 esprimibili come campi decoder, 5 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare)."
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.SielDSPSoleil (associazione: nome): 29 definizioni, 5 esprimibili come campi decoder, 5 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Nessun documento ufficiale o open source trovato.",
+    "doubts": [
+      "Nessuna documentazione Modbus pubblica per gli inverter Siel Soleil DSP (costruttore non più attivo).",
+      "Decoder ripreso il 2026-12-16 dalla classe lato server Loader.ModBus.SielDSPSoleil di PVPortal (stessa semantica: parole in ordine di significatività, adjust = factor), non da un documento del costruttore. Non riportati: soglie trigger/min/max (valori fuori scala non filtrati), descrizioni dei bit di allarme (le parole di allarme sono campi grezzi «<nome>_reg<registro>»). Unità dedotte dai nomi PVPortal."
+    ]
   }
 }

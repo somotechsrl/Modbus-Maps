@@ -1,0 +1,50 @@
+{
+  "name": "sunspec-common-check",
+  "directory": "sunspec/common-check",
+  "family": "sunspec",
+  "firm": "SunSpec",
+  "model": "SunSpec Common (verifica)",
+  "description": "Mappa di verifica per qualsiasi dispositivo SunSpec: legge l’intestazione «SunS» a 40000, il modello Common (ID 1, lunghezza 65 o 66) e il costruttore. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "40000:20",
+    "source": "SunSpec Information Model 1 (Common), https://github.com/sunspec/models",
+    "decoder": {
+      "kind": "inverter",
+      "model": "SunSpec Common",
+      "fields": [
+        {"name": "sunspec_id", "regs": [40000, 40001], "type": "ulong", "factor": 1, "unit": null},
+        {"name": "common_model_id", "regs": [40002], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "common_model_length", "regs": [40003], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "manufacturer", "regs": [40004, 40005, 40006, 40007, 40008, 40009, 40010, 40011, 40012, 40013, 40014, 40015, 40016, 40017, 40018, 40019], "type": "string", "factor": 1, "unit": null}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/abb/abb-pvsxxx.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "SunSpec Information Model 1 (Common), definizione JSON ufficiale",
+        "url": "https://raw.githubusercontent.com/sunspec/models/master/json/model_1.json",
+        "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+      },
+      {
+        "title": "SunSpec Information Model 103 (inverter trifase int+SF), definizione JSON ufficiale",
+        "url": "https://raw.githubusercontent.com/sunspec/models/master/json/model_103.json",
+        "sha256": "5b5dd26a9cb8058e32c1f70f5c3a9681d326cbb37068d1f3b9765b5188fe7455"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16, valida per abb-pvsxxx e per i dispositivi SunSpec in genere (secondo la specifica, non un documento del singolo costruttore). sunspec_id deve valere 0x53756E53 («SunS»); la lunghezza del modello Common (65 o 66) indica se il modello inverter inizia a 40069 o 40070.",
+    "doubts": [
+      "Alcuni dispositivi pongono la base SunSpec a 0 o 50000 invece di 40000: in quel caso la lettura fallisce o non restituisce «SunS»."
+    ]
+  }
+}

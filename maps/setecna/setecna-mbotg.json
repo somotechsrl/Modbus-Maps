@@ -24,8 +24,18 @@
         "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
       }
     ],
-    "documents": [],
+    "documents": [
+      {
+        "title": "Setecna MB-OTG Gateway Modbus-to-OpenTherm – Technical manual Rev. 01 (copia su sito terzo) (copia pubblica non ufficiale)",
+        "url": "https://manualshive.com/en/manual/setecna/mb-otg/1247255?page=8"
+      }
+    ],
     "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato."
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». La mappa legge i 4 coil di stato principali della caldaia.",
+    "doubts": [
+      "Documento ufficiale Setecna non trovato; la copia su manualshive non è scaricabile da qui e non ha SHA-256.",
+      "Numerazione dei coil (0 o 1) non confermata da esempi di trama.",
+      "I registri holding (funzione 3) del gateway, per esempio temperature di mandata, non sono letti dalla mappa: la funzione 1 limita la mappa ai soli bit di stato."
+    ]
   }
 }

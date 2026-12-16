@@ -9,7 +9,15 @@
   "modbus": {
     "function": 4,
     "registers": "1:2",
-    "source": "PVLogger legacy catalog"
+    "source": "PVLogger legacy catalog",
+    "decoder": {
+      "kind": "meter",
+      "model": "SHT20",
+      "fields": [
+        {"name": "temperature", "regs": [1], "type": "signed", "factor": 0.1, "unit": "°C"},
+        {"name": "humidity", "regs": [2], "type": "unsigned", "factor": 0.1, "unit": "%"}
+      ]
+    }
   },
   "provenance": {
     "sources": [
@@ -24,8 +32,25 @@
         "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
       }
     ],
-    "documents": [],
-    "verification": "non verificato",
-    "notes": "Testo «description» corretto: «RS485 Tempereture/Humidity Sensor» → «RS485 Temperature/Humidity Sensor». Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato."
+    "documents": [
+      {
+        "title": "XY-MD02 Temperature and humidity transmitter SHT20 – Modbus RS485 manual (copia pubblicata da un sito universitario) (copia pubblica non ufficiale)",
+        "url": "https://iot-kmutnb.github.io/blogs/sensors/xy-md02/xy-md02_manual-2.pdf",
+        "sha256": "3dd90d79a170634151a7586d4308e028ffefa7732e5b5b59e809ae10ce04c96a"
+      },
+      {
+        "title": "XY-MD02 manual (scheda prodotto, copia di un distributore) (copia pubblica non ufficiale)",
+        "url": "https://knowledgebase.grenton.com/hubfs/xy-md02-manual.pdf",
+        "sha256": "9a556c577751c602ed73c87161b8da1d4243c49ab1c634cb143db119ec308440"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Testo «description» corretto: «RS485 Tempereture/Humidity Sensor» → «RS485 Temperature/Humidity Sensor». Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Sensore: la mini-mappa di check coincide con la mappa. Le due mappe md02 e sht20 descrivono con ogni probabilità lo stesso modulo.",
+    "doubts": [
+      "Il costruttore del modulo generico XY-MD02 non pubblica documenti propri: il manuale è una copia diffusa da terzi.",
+      "Scala dell'umidità ×0,1 dedotta dalla risoluzione dichiarata (0,1 %RH); l'esempio della risposta di umidità è troncato.",
+      "Il marchio «SZYFT» non è stato trovato nei documenti; il modulo è identificato dal codice XY-MD02 con sensore SHT20.",
+      "Per «sztyft-sht20» si presume lo stesso protocollo del trasmettitore XY-MD02 basato su SHT20 (stessa funzione e stessi registri): verificare il modello effettivo installato."
+    ]
   }
 }

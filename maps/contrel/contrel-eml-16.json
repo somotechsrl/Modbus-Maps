@@ -6,6 +6,7 @@
   "model": "EML-16",
   "description": "Concentratore di impulsi EML-16 (IM165, fuori produzione): 16 contatori totali e parziali a 64 bit.",
   "status": "active",
+  "check": "contrel-eml-16-check",
   "modbus": {
     "function": 3,
     "registers": "256:80",
@@ -55,9 +56,12 @@
       }
     ],
     "verification": "documento",
-    "notes": "Modelli: EML-16. Prodotto fuori produzione. Parametri seriali predefiniti non indicati dal documento.",
+    "notes": "Modelli: EML-16. Prodotto fuori produzione. Parametri seriali predefiniti non indicati dal documento. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «discrepanze». Indirizzi dei 20 campi corretti (pag. 6). SHA-256 ricalcolato: coincide.",
     "doubts": [
-      "Unità dei contatori dipendenti dalla configurazione degli ingressi: valori grezzi."
+      "Unità dei contatori dipendenti dalla configurazione degli ingressi: valori grezzi.",
+      "Unità dei contatori dipendenti dalla configurazione (non risolto).",
+      "Ordine delle parole del valore a 64 bit non dichiarato.",
+      "Limite del dispositivo (IM165: al massimo 64 byte (32 registri) per richiesta) non esprimibile nel formato attuale: i motori di NoWireOS-U, IOTGate e Fieldbus-Toolkit riuniscono i blocchi contigui fino a 125 registri, quindi dividere il blocco non cambierebbe la richiesta. Se il dispositivo rifiuta la richiesta lunga serve un parametro di dimensione massima nel motore condiviso; da collaudare."
     ]
   }
 }

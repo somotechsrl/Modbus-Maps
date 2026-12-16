@@ -9,7 +9,25 @@
   "modbus": {
     "function": 3,
     "registers": "1093:7 1412:48 1284 1287 1292 1300 1308",
-    "source": "PVLogger legacy catalog"
+    "source": "PVLogger legacy catalog",
+    "decoder": {
+      "kind": "inverter",
+      "model": "ZCS Azzurro HYD V3 (mappa Sofar)",
+      "fields": [
+        {"name": "serial_number", "regs": [1093, 1094, 1095, 1096, 1097, 1098, 1099], "type": "string", "factor": 1, "unit": null},
+        {"name": "pv1_voltage", "regs": [1412], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "pv1_current", "regs": [1413], "type": "unsigned", "factor": 0.01, "unit": "A"},
+        {"name": "pv1_power", "regs": [1414], "type": "unsigned", "factor": 10, "unit": "W"},
+        {"name": "pv2_voltage", "regs": [1415], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "pv2_current", "regs": [1416], "type": "unsigned", "factor": 0.01, "unit": "A"},
+        {"name": "pv2_power", "regs": [1417], "type": "unsigned", "factor": 10, "unit": "W"},
+        {"name": "load_active_power", "regs": [1284], "type": "signed", "factor": 10, "unit": "W"},
+        {"name": "output_frequency", "regs": [1287], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+        {"name": "load_active_power_l1", "regs": [1292], "type": "signed", "factor": 10, "unit": "W"},
+        {"name": "load_active_power_l2", "regs": [1300], "type": "signed", "factor": 10, "unit": "W"},
+        {"name": "load_active_power_l3", "regs": [1308], "type": "signed", "factor": 10, "unit": "W"}
+      ]
+    }
   },
   "provenance": {
     "sources": [
@@ -29,8 +47,25 @@
         "commit": "b4aec03062a9202d859cc6ef6c67a2826f9467a6"
       }
     ],
-    "documents": [],
-    "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.ZcsHybridV3 (associazione: nome): 51 definizioni, 51 esprimibili come campi decoder, 48 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare)."
+    "documents": [
+      {
+        "title": "SofarSolar Modbus Communication Protocol (首航Modbus通讯协议) V1.2, 2020 - documento del costruttore OEM (Sofar) ripubblicato su un forum comunitario (copia pubblica non ufficiale)",
+        "url": "https://community.jeedom.com/uploads/short-url/iYlPDAz5JyuRMlRd6TS8qHnc987.pdf",
+        "sha256": "802bd74d7697d529552578e1bf4df77807bee47d0dc186bd3d580b6b244d354b"
+      },
+      {
+        "title": "ZCS Azzurro - Communication with ZCS devices rev1 (dichiara che la mappa Modbus si ottiene solo tramite ticket)",
+        "url": "https://www.zcsazzurro.com/uploads/documetazione/Communication-with-ZCS-devices_rev1.pdf",
+        "sha256": "2523174a9ab5500039fc9bfa1ef9bd3d659839ebf733f4f139c87d5c041e308b"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.ZcsHybridV3 (associazione: nome): 51 definizioni, 51 esprimibili come campi decoder, 48 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». Tutti i blocchi letti esistono e corrispondono a misure documentate; la mappa però non legge potenza e frequenza di uscita verso rete (1156:7), né stato (1028) ed energia (1670:2).",
+    "doubts": [
+      "Documento Sofar (OEM) ripubblicato su forum, non documento ZCS; l'equivalenza della serie ZCS «V3» con questa mappa è dedotta.",
+      "Il decoder PVPortal associato legge frequenza e potenza a 1156/1157, che questa mappa non legge: quei campi oggi non sono coperti.",
+      "Il decoder PVPortal usa per il seriale 1092-1098 (codice prodotto + 6 registri) mentre la mappa legge 1093:7, conforme al documento.",
+      "Proposta del cross-check, non applicata: Aggiungere 1156:7 (frequenza di rete e potenze di uscita/PCC), usato dal decoder legacy ma non letto; facoltativi 1028 (stato) e 1670:2 (energia totale)."
+    ]
   }
 }

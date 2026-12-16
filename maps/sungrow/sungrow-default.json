@@ -3,13 +3,79 @@
   "directory": "sungrow/default",
   "family": "sungrow",
   "firm": "Sungrow",
-  "model": "TLK Modbus",
-  "description": "TLK Inverters",
+  "model": "Inverter di rete residenziali e commerciali",
+  "description": "Inverter di rete Sungrow (protocollo di comunicazione PV, input register 5000+)",
   "status": "active",
+  "check": "sungrow-default-check",
   "modbus": {
     "function": 4,
     "registers": "4999:25 5030:6 5037:8 5048 5070 5076:4 5112:13 5127:10 5143:5 7012:9",
-    "source": "https://support.sungrowpower.com/storage-assets/general-materials/431023ec-e5b5-42cb-b3db-254c2864bc39.pdf"
+    "source": "https://support.sungrowpower.com/storage-assets/general-materials/431023ec-e5b5-42cb-b3db-254c2864bc39.pdf",
+    "decoder": {
+      "kind": "inverter",
+      "model": "Sungrow (rete, residenziale e commerciale)",
+      "fields": [
+        {"name": "device_type_code", "regs": [4999], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "nominal_power", "regs": [5000], "type": "unsigned", "factor": 0.1, "unit": "kW"},
+        {"name": "output_type", "regs": [5001], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "energy_day", "regs": [5002], "type": "unsigned", "factor": 0.1, "unit": "kWh"},
+        {"name": "running_time", "regs": [5005, 5006], "type": "ulong_cdab", "factor": 1, "unit": "h"},
+        {"name": "temperature", "regs": [5007], "type": "signed", "factor": 0.1, "unit": "°C"},
+        {"name": "power_apparent", "regs": [5008, 5009], "type": "ulong_cdab", "factor": 1, "unit": "VA"},
+        {"name": "voltage_dc_1", "regs": [5010], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "current_dc_1", "regs": [5011], "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "voltage_dc_2", "regs": [5012], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "current_dc_2", "regs": [5013], "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "voltage_dc_3", "regs": [5014], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "current_dc_3", "regs": [5015], "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "power_dc", "regs": [5016, 5017], "type": "ulong_cdab", "factor": 1, "unit": "W"},
+        {"name": "voltage_ac_1", "regs": [5018], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "voltage_ac_2", "regs": [5019], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "voltage_ac_3", "regs": [5020], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "current_ac_1", "regs": [5021], "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "current_ac_2", "regs": [5022], "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "current_ac_3", "regs": [5023], "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "power_active", "regs": [5030, 5031], "type": "long_cdab", "factor": 1, "unit": "W"},
+        {"name": "power_reactive", "regs": [5032, 5033], "type": "long_cdab", "factor": 1, "unit": "var"},
+        {"name": "power_factor", "regs": [5034], "type": "signed", "factor": 0.001, "unit": null},
+        {"name": "status", "regs": [5037], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "fault_code", "regs": [5044], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "nominal_reactive_power", "regs": [5048], "type": "unsigned", "factor": 0.1, "unit": "kvar"},
+        {"name": "insulation_resistance", "regs": [5070], "type": "unsigned", "factor": 1, "unit": "kOhm"},
+        {"name": "running_time_day", "regs": [5112], "type": "unsigned", "factor": 1, "unit": "min"},
+        {"name": "voltage_dc_4", "regs": [5114], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "current_dc_4", "regs": [5115], "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "voltage_dc_5", "regs": [5116], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "current_dc_5", "regs": [5117], "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "voltage_dc_6", "regs": [5118], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "current_dc_6", "regs": [5119], "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "voltage_dc_7", "regs": [5120], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "current_dc_7", "regs": [5121], "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "voltage_dc_8", "regs": [5122], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "current_dc_8", "regs": [5123], "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "energy_month", "regs": [5127, 5128], "type": "ulong_cdab", "factor": 0.1, "unit": "kWh"},
+        {"name": "voltage_dc_9", "regs": [5129], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "current_dc_9", "regs": [5130], "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "voltage_dc_10", "regs": [5131], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "current_dc_10", "regs": [5132], "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "voltage_dc_11", "regs": [5133], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "current_dc_11", "regs": [5134], "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "voltage_dc_12", "regs": [5135], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "current_dc_12", "regs": [5136], "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "energy_active", "regs": [5143, 5144], "type": "ulong_cdab", "factor": 0.1, "unit": "kWh"},
+        {"name": "voltage_bus", "regs": [5146], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "frequency", "regs": [5147], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+        {"name": "current_string_1", "regs": [7012], "type": "unsigned", "factor": 0.01, "unit": "A"},
+        {"name": "current_string_2", "regs": [7013], "type": "unsigned", "factor": 0.01, "unit": "A"},
+        {"name": "current_string_3", "regs": [7014], "type": "unsigned", "factor": 0.01, "unit": "A"},
+        {"name": "current_string_4", "regs": [7015], "type": "unsigned", "factor": 0.01, "unit": "A"},
+        {"name": "current_string_5", "regs": [7016], "type": "unsigned", "factor": 0.01, "unit": "A"},
+        {"name": "current_string_6", "regs": [7017], "type": "unsigned", "factor": 0.01, "unit": "A"},
+        {"name": "current_string_7", "regs": [7018], "type": "unsigned", "factor": 0.01, "unit": "A"},
+        {"name": "current_string_8", "regs": [7019], "type": "unsigned", "factor": 0.01, "unit": "A"},
+        {"name": "current_string_9", "regs": [7020], "type": "unsigned", "factor": 0.01, "unit": "A"}
+      ]
+    }
   },
   "provenance": {
     "sources": [
@@ -31,11 +97,19 @@
     ],
     "documents": [
       {
-        "title": "TLK Inverters",
-        "url": "https://support.sungrowpower.com/storage-assets/general-materials/431023ec-e5b5-42cb-b3db-254c2864bc39.pdf"
+        "title": "Sungrow, Communication Protocol of Residential & Commercial PV Grid-Connected Inverters, V1.1.79 (2025-12-10)",
+        "url": "https://support.sungrowpower.com/storage-assets/general-materials/431023ec-e5b5-42cb-b3db-254c2864bc39.pdf",
+        "sha256": "b36d632a970a38d8432c62dd110f0c2db76c8511dec52204387e18f13904e89b"
       }
     ],
     "verification": "documento",
-    "notes": "PVPortal decodifica questa mappa con Loader.ModBus.Sungrow (associazione: nome): 5 definizioni, 5 esprimibili come campi decoder, 4 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare)."
+    "notes": "PVPortal decodifica questa mappa con Loader.ModBus.Sungrow (associazione: nome): 5 definizioni, 5 esprimibili come campi decoder, 4 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Tutti i blocchi letti corrispondono a registri documentati, con offset −1 corretto e funzione 4. Attenzione all'ordine delle parole: U32/S32 con parola bassa per prima (ulong_cdab/long_cdab). Per l'energia totale si propone 5144–5145 (0,1 kWh) invece di 5004–5005 (1 kWh), e per la frequenza 5148 (0,01 Hz) invece di 5036 (0,1 Hz).",
+    "doubts": [
+      "Il documento vieta la redistribuzione: citare soltanto l'URL ufficiale, senza copiarne il contenuto.",
+      "Titolo nella mappa («TLK Inverters») non corrisponde al titolo del documento: aggiornarlo.",
+      "Registri non disponibili restituiscono 0xFFFF (U16), 0x7FFF (S16) o 0x00 (UTF-8) e non un'eccezione: il decoder deve trattarli come valore assente.",
+      "Le tensioni AC (5019–5021) sono di fase o concatenate a seconda del tipo di uscita (5002).",
+      "Proposta del cross-check, non applicata: Nessuna correzione necessaria. Facoltativo: 5076:6 per includere lo stato di lavoro 2 (registri 5081–5082)."
+    ]
   }
 }

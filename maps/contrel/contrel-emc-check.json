@@ -1,0 +1,42 @@
+{
+  "name": "contrel-emc-check",
+  "directory": "contrel/emc-check",
+  "family": "contrel",
+  "firm": "Contrel",
+  "model": "EMC (verifica)",
+  "description": "Mappa di verifica del funzionamento (EMC): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "4096:16",
+    "source": "EMC series electrical multifunction meter - Modbus RTU communication protocol IM154-U v0.94, http://contrel.it/data/products/protocol/ModbusProtocolEMCIM154-Uv0.94.pdf",
+    "decoder": {
+      "kind": "meter",
+      "model": "EMC",
+      "fields": [
+        {"name": "voltage_system", "regs": [4096, 4097], "type": "ulong", "factor": 1, "unit": "V"},
+        {"name": "voltage_l1_n", "regs": [4098, 4099], "type": "ulong", "factor": 1, "unit": "V"},
+        {"name": "current_system", "regs": [4110, 4111], "type": "ulong", "factor": 0.001, "unit": "A"}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/contrel/contrel-emc.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "EMC series electrical multifunction meter - Modbus RTU communication protocol IM154-U v0.94",
+        "url": "https://web.archive.org/web/20240801173211id_/http://contrel.it/data/products/protocol/ModbusProtocolEMCIM154-Uv0.94.pdf",
+        "original_url": "http://contrel.it/data/products/protocol/ModbusProtocolEMCIM154-Uv0.94.pdf",
+        "sha256": "c800a7c78f2e03b495dd54bbe9d383049896a176558c7f73d39db1e266da00bf"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. Tensioni e corrente trifase; ≤ 32 registri. Nessun registro di identità."
+  }
+}

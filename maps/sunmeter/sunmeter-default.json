@@ -9,7 +9,19 @@
   "modbus": {
     "function": 3,
     "registers": "256:3 32768:5",
-    "source": "PVLogger legacy catalog"
+    "source": "PVLogger legacy catalog",
+    "decoder": {
+      "kind": "meter",
+      "model": "SM1-485 PRO",
+      "fields": [
+        {"name": "irradiance", "regs": [256], "type": "unsigned", "factor": 1, "unit": "W/m²"},
+        {"name": "module_temperature", "regs": [257], "type": "signed", "factor": 0.25, "unit": "°C"},
+        {"name": "status", "regs": [258], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "serial_number", "regs": [32768, 32769], "type": "ulong_cdab", "factor": 1, "unit": null},
+        {"name": "firmware_major", "regs": [32770], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "firmware_minor", "regs": [32771], "type": "unsigned", "factor": 1, "unit": null}
+      ]
+    }
   },
   "provenance": {
     "sources": [
@@ -29,8 +41,19 @@
         "commit": "b4aec03062a9202d859cc6ef6c67a2826f9467a6"
       }
     ],
-    "documents": [],
-    "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.SunMeter (associazione: nome): 2 definizioni, 2 esprimibili come campi decoder, 2 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare)."
+    "documents": [
+      {
+        "title": "SunMeter SM1-485 PRO Certified – User manual (copia pubblicata da un distributore) (copia pubblica non ufficiale)",
+        "url": "https://ahlsell.se/external-assets/Documents/90/31/AssetDocument76859031.pdf",
+        "sha256": "04afadae0db831360bd70468ac5de6ac86cdddf96d43610721bb5255ad36b60e"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.SunMeter (associazione: nome): 2 definizioni, 2 esprimibili come campi decoder, 2 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Sensore: la mini-mappa di check coincide con la mappa. Entrambi i blocchi corrispondono a registri documentati.",
+    "doubts": [
+      "Il decoder PVPortal applica alla temperatura (registro 257) il fattore 0,01: secondo il manuale il formato 14.2 richiede ÷4 (fattore 0,25). In alternativa il registro 0x0202 (PDU 0x0201 = 513) fornisce la temperatura ×10.",
+      "Documento pubblicato da un distributore, non dal costruttore (sito originale non trovato).",
+      "Il manuale cita il programma SMConfig scaricabile dal sito FIMER: possibile legame con la linea di prodotti ex ABB/FIMER, non verificato."
+    ]
   }
 }

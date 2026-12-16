@@ -67,6 +67,12 @@
         "url": "https://pdfcoffee.com/modbus-protocol-grid-englishx-pdf-free.html"
       }
     ],
-    "verification": "documento"
+    "verification": "documento",
+    "doubts": [
+      "Sul sito GoodWe non risulta pubblicato il protocollo Modbus MT/SMT; i manuali indicano «Modbus-RTU (SunSpec compliant)» e rinviano al canale commerciale.",
+      "Esiste una copia pubblica non ufficiale «Modbus Protocol of Inverter Grid-tied MTG2/SMT/SDTG2/MS/DNS/XS series (Customer Version)» sulla libreria Loxone, che dovrebbe documentare i registri 768 e seguenti per MT/SMT; non è stato possibile scaricarla (host non risolvibile da questo ambiente): da verificare in seguito.",
+      "La fonte attuale (pdfcoffee) non è ufficiale e non era raggiungibile da questo ambiente."
+    ],
+    "notes": "Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Nessun documento ufficiale reperito. Il decoder esistente concorda con l'elenco secondario per tutti i campi 768–857 (Pac composto da 854 alta e 781 bassa). Identità (512–519, 528–532) non verificabile."
   }
 }

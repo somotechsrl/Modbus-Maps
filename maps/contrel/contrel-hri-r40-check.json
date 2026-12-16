@@ -1,0 +1,42 @@
+{
+  "name": "contrel-hri-r40-check",
+  "directory": "contrel/hri-r40-check",
+  "family": "contrel",
+  "firm": "Contrel",
+  "model": "HRI-R40 (verifica)",
+  "description": "Mappa di verifica del funzionamento (HRI-R40): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "4608:15",
+    "source": "HRI-R40 medical insulation monitoring device - Modbus communication protocol IM155-IU v0.2, http://contrel.it/data/products/protocol/ModbusProtocolHRIR40IM155-Uv0.2.pdf",
+    "decoder": {
+      "kind": "meter",
+      "model": "HRI-R40",
+      "fields": [
+        {"name": "insulation_resistance", "regs": [4608], "type": "unsigned", "factor": 1, "unit": "kOhm"},
+        {"name": "alarm_status", "regs": [4618], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "network_frequency", "regs": [4622], "type": "unsigned", "factor": 1, "unit": "Hz"}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/contrel/contrel-hri-r40.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "HRI-R40 medical insulation monitoring device - Modbus communication protocol IM155-IU v0.2",
+        "url": "https://web.archive.org/web/20240801134212id_/http://contrel.it/data/products/protocol/ModbusProtocolHRIR40IM155-Uv0.2.pdf",
+        "original_url": "http://contrel.it/data/products/protocol/ModbusProtocolHRIR40IM155-Uv0.2.pdf",
+        "sha256": "557956fb741c39109e290ba48e00a9c5b5e2e048481d5ca7d0e7e0e623c6beed"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. 1200h–120Eh tutti documentati: misure, allarmi, frequenza di rete."
+  }
+}

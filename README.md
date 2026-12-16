@@ -97,10 +97,20 @@ Regole (controllate da `tools/build.py`):
 | `decoder` | chiavi ammesse: `kind`, `class_name`, `model`, `rated_power_w`, `fields`. |
 | `fields[]` | chiavi ammesse: `name`, `regs`, `output` (facoltativa), `type`, `factor`, `unit` (anche `null`). `regs` elenca ogni parola in ordine di significatività (anche non contigue) e deve essere coperto dai blocchi letti. |
 | `type` | semantica di IOTGate `modbus_postprocessor`: `unsigned`, `signed` (1 parola); `ulong`, `long`/`slong` (2 parole, alta per prima), `ulong_cdab`, `long_cdab`, `slong_cdab` (bassa per prima); `uint64`, `int64` (4 parole); `float_abcd`, `float_badc`, `float_cdab`, `float_dcba` (attenzione: IEEE-754 con parola alta per prima è `float_dcba`, con parola bassa per prima `float_badc`); `string` (n parole ASCII). |
+| `check` | facoltativo: nome della **mappa di check rapido** del dispositivo (una lettura breve di identità o stato e una misura viva, solo collaudo). Deve esistere, non avere a sua volta un `check` ed essere nel pacchetto se lo è la mappa completa. Più mappe complete possono condividere la stessa mappa di check. Entra nel pacchetto; Fieldbus-Toolkit la usa con «Check rapido». |
 | `provenance` | non entra nel pacchetto. `verification`: `documento`, `simulatore`, `dispositivo` o `non verificato`. Fonti con `commit` (o `commit: null` e `sha256` se il file non era versionato). |
 | testi | nessun dato di impianto, cliente o persona, nessun indirizzo o host (vedi sopra). |
 
-Non sono ammessi altri campi: Fieldbus-Toolkit rifiuta i pacchetti con chiavi sconosciute.
+Non sono ammessi altri campi in `modbus`, `decoder` e `fields[]`: Fieldbus-Toolkit rifiuta i pacchetti con chiavi sconosciute.
+
+### Mappe di verifica (`-check`)
+
+Per molti dispositivi esiste anche una mappa `<nome>-check`: una sola richiesta documentata,
+breve, con identità o stato e una misura viva. Serve a collaudare la comunicazione con il
+dispositivo (indirizzo, funzione, ordine delle parole) prima di usare la mappa di
+telemetria; `sunspec-common-check` vale per qualsiasi dispositivo SunSpec.
+La mappa completa indica la propria mappa di verifica con `check`: i consumatori seguono
+questo collegamento e non deducono nulla dal nome.
 
 ## Aggiungere o correggere una mappa
 

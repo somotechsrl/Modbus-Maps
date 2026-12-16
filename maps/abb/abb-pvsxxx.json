@@ -6,10 +6,31 @@
   "model": "ABB PVS Sunspec",
   "description": "ABB PVS Series Inverter",
   "status": "active",
+  "check": "sunspec-common-check",
   "modbus": {
     "function": 3,
     "registers": "40072 40076 40084:4 40094 40096:7 40104 40107",
-    "source": "PVLogger legacy catalog"
+    "source": "PVLogger legacy catalog",
+    "decoder": {
+      "kind": "inverter",
+      "class_name": "Loader.ModBus.ABBPvsXXX",
+      "model": "ABB PVS Sunspec",
+      "fields": [
+        {"name": "Iac", "regs": [40072], "output": "Iac", "type": "unsigned", "factor": 1, "unit": "A"},
+        {"name": "Pac", "regs": [40084], "output": "Pac", "type": "unsigned", "factor": 1, "unit": "W"},
+        {"name": "Fac", "regs": [40086], "output": "Fac", "type": "unsigned", "factor": 1, "unit": "Hz"},
+        {"name": "Eac", "regs": [40094], "output": "Eac", "type": "unsigned", "factor": 1, "unit": "Wh"},
+        {"name": "Idc", "regs": [40097], "output": "Idc", "type": "unsigned", "factor": 1, "unit": "A"},
+        {"name": "Pdc", "regs": [40101], "output": "Pdc", "type": "unsigned", "factor": 1, "unit": "W"},
+        {"name": "Temp", "regs": [40104], "output": "Temp", "type": "unsigned", "factor": 1, "unit": "°C"},
+        {"name": "Iac_SF", "regs": [40076], "output": "Iac_SF", "type": "signed", "factor": 1, "unit": "A"},
+        {"name": "Pac_SF", "regs": [40085], "output": "Pac_SF", "type": "signed", "factor": 1, "unit": "W"},
+        {"name": "Fac_SF", "regs": [40087], "output": "Fac_SF", "type": "signed", "factor": 1, "unit": "Hz"},
+        {"name": "Idc_SF", "regs": [40098], "output": "Idc_SF", "type": "signed", "factor": 1, "unit": "A"},
+        {"name": "Pdc_SF", "regs": [40102], "output": "Pdc_SF", "type": "signed", "factor": 1, "unit": "W"},
+        {"name": "Temp_SF", "regs": [40107], "output": "Temp_SF", "type": "signed", "factor": 1, "unit": "°C"}
+      ]
+    }
   },
   "provenance": {
     "sources": [
@@ -29,8 +50,26 @@
         "commit": "b4aec03062a9202d859cc6ef6c67a2826f9467a6"
       }
     ],
-    "documents": [],
+    "documents": [
+      {
+        "title": "SunSpec Information Model 1 (Common), definizione JSON ufficiale",
+        "url": "https://raw.githubusercontent.com/sunspec/models/master/json/model_1.json",
+        "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+      },
+      {
+        "title": "SunSpec Information Model 103 (inverter trifase int+SF), definizione JSON ufficiale",
+        "url": "https://raw.githubusercontent.com/sunspec/models/master/json/model_103.json",
+        "sha256": "5b5dd26a9cb8058e32c1f70f5c3a9681d326cbb37068d1f3b9765b5188fe7455"
+      }
+    ],
     "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.ABBPvsXXX (associazione: test PVPortal): 14 definizioni, 14 esprimibili come campi decoder, 13 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare)."
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.ABBPvsXXX (associazione: test PVPortal): 14 definizioni, 14 esprimibili come campi decoder, 13 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». La mappa è lo schema SolarEdge spostato di +1, coerente con un Common di 66 registri. Energia letta a metà e stato assente.",
+    "doubts": [
+      "Nessun documento ufficiale pubblico: la posizione del modello 103 (ID a 40070, modello 1 con L=66) è dedotta dalla mappa stessa (identica a SolarEdge con +1) e confermata solo da un'integrazione open source di terze parti per inverter di stringa ABB/FIMER (modello 103 all'offset 70 dalla base 40000), non specifica per PVS.",
+      "Gli inverter PVS-50/60 e PVS-100/120 possono esporre SunSpec tramite scheda/logger diversi (VSN300/VSN700 con base 0 o 40000): la base va verificata leggendo «SunS».",
+      "I decoder del pacchetto non applicano i fattori di scala SunSpec dinamici: le grandezze sono riportate grezze (factor 1) e i registri *_SF sono campi signed separati con unità null; il valore reale è grezzo × 10^SF e deve essere calcolato dal consumatore.",
+      "Proposta del cross-check, non applicata: Dopo verifica della base: leggere 40070:40 (ID 103 → StVnd), che include WH completo (40094-40095) e St (40108).",
+      "Decoder ripreso il 2026-12-16 dalla classe lato server Loader.ModBus.ABBPvsXXX di PVPortal (stessa semantica: parole in ordine di significatività, adjust = factor), non da un documento del costruttore. Non riportati: soglie trigger/min/max (valori fuori scala non filtrati), descrizioni dei bit di allarme (le parole di allarme sono campi grezzi «<nome>_reg<registro>»), definizioni escluse (registri non letti dai blocchi: 1). Unità dedotte dai nomi PVPortal."
+    ]
   }
 }

@@ -5,7 +5,8 @@
   "firm": "HUAWEI",
   "model": "Inverters",
   "description": "HUAWEI Inverters Sunspec",
-  "status": "active",
+  "status": "draft",
+  "check": "sunspec-common-check",
   "modbus": {
     "function": 3,
     "registers": "40070:48",
@@ -24,8 +25,24 @@
         "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
       }
     ],
-    "documents": [],
+    "documents": [
+      {
+        "title": "SunSpec Information Model 1 (Common), definizione JSON ufficiale",
+        "url": "https://raw.githubusercontent.com/sunspec/models/master/json/model_1.json",
+        "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+      },
+      {
+        "title": "SunSpec Information Model 103 (inverter trifase int+SF), definizione JSON ufficiale",
+        "url": "https://raw.githubusercontent.com/sunspec/models/master/json/model_103.json",
+        "sha256": "5b5dd26a9cb8058e32c1f70f5c3a9681d326cbb37068d1f3b9765b5188fe7455"
+      }
+    ],
     "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato."
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Mappa ereditata senza riscontri. Non si propone un decoder. Rimossa dal pacchetto (status draft) nel cross-check del 2026-12-16: il supporto SunSpec degli inverter Huawei non è documentato pubblicamente e nessun decoder interpreta questi registri; per una prova usare sunspec-common-check.",
+    "doubts": [
+      "Non è documentato pubblicamente quali SUN2000 (o SmartLogger) espongano SunSpec, su quale base e con quale lunghezza del Common.",
+      "Se l'apparato non implementa SunSpec, la lettura 40070:48 genera eccezione 02.",
+      "Per i SUN2000 sono pubbliche le «Solar Inverter Modbus Interface Definitions» con registri proprietari: è preferibile una mappa dedicata basata su quel documento."
+    ]
   }
 }

@@ -1,0 +1,44 @@
+{
+  "name": "solis-hybrid-check",
+  "directory": "solis/hybrid-check",
+  "family": "solis",
+  "firm": "Solis",
+  "model": "Hybrid (verifica)",
+  "description": "Mappa di verifica del funzionamento (Hybrid): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 4,
+    "registers": "33073:23",
+    "source": "Mappa pubblica Solis in sola lettura, importata da IOTGate",
+    "decoder": {
+      "kind": "inverter",
+      "model": "Hybrid",
+      "fields": [
+        {"name": "voltage_ac_1", "regs": [33073], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "current_ac_1", "regs": [33076], "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "power_active", "regs": [33079, 33080], "type": "long", "factor": 1, "unit": "W"},
+        {"name": "temperature", "regs": [33093], "type": "signed", "factor": 0.1, "unit": "°C"},
+        {"name": "frequency", "regs": [33094], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+        {"name": "status", "regs": [33095], "type": "unsigned", "factor": 1, "unit": null}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/solis/solis-hybrid.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "Solis, Communication Protocol for Energy Storage Inverters (RS485_MODBUS ESINV-33000ID Hybrid Inverter), Ver3.5",
+        "url": "https://oss.soliscloud.com/file/RS485_MODBUS%28ESINV-33000ID%29%20Hybrid%20Inverter.pdf",
+        "sha256": "49bff58ddfbf91f7f9d7e8e3e879f8abb6efcb0237d3a7e6249c55c317f0b7fb"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. PDU 33073–33095: tensioni e correnti AC, potenze, temperatura, frequenza e stato. Per l'identità serve un blocco separato 33000:20 (modello, versioni e seriale ASCII 33004–33019, come nell'esempio del documento)."
+  }
+}

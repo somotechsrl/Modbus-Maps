@@ -6,6 +6,7 @@
   "model": "EMT-1C",
   "description": "Analizzatori monofase EMT-1C (IM178): misure float32 con parola bassa per prima, confermata dall’esempio del documento.",
   "status": "active",
+  "check": "contrel-emt-1c-check",
   "modbus": {
     "function": 3,
     "registers": "72:22",
@@ -21,7 +22,7 @@
         {"name": "apparent_power", "regs": [80, 81], "output": "apparent_power", "type": "float_badc", "factor": 1, "unit": "VA"},
         {"name": "cosphi", "regs": [82, 83], "output": "cosphi", "type": "float_badc", "factor": 1, "unit": null},
         {"name": "frequency", "regs": [84, 85], "output": "frequency", "type": "float_badc", "factor": 1, "unit": "Hz"},
-        {"name": "thd", "regs": [86, 87], "output": "thd", "type": "float_badc", "factor": 1, "unit": null},
+        {"name": "thd", "regs": [86, 87], "output": "thd", "type": "float_badc", "factor": 1, "unit": "%"},
         {"name": "active_energy_total", "regs": [88, 89], "output": "active_energy_total", "type": "float_badc", "factor": 1, "unit": "kWh"},
         {"name": "active_energy_imported", "regs": [90, 91], "output": "active_energy_imported", "type": "float_badc", "factor": 1, "unit": "kWh"},
         {"name": "active_energy_exported", "regs": [92, 93], "output": "active_energy_exported", "type": "float_badc", "factor": 1, "unit": "kWh"}
@@ -46,9 +47,11 @@
       }
     ],
     "verification": "documento",
-    "notes": "Modelli: EMT-1C/50, EMT-1C/300.",
+    "notes": "Modelli: EMT-1C/50, EMT-1C/300. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Tutti gli 11 campi corretti (corrente in mA → factor 0,001). SHA-256 ricalcolato: coincide.",
     "doubts": [
-      "Velocità predefinita codice 1 = 2400 bps secondo la tabella del documento: verificare."
+      "Velocità predefinita codice 1 = 2400 bps secondo la tabella del documento: verificare.",
+      "Velocità predefinita: confermata dal documento (40005, DEF 1 = 2400 bps, formato 0 = 8N1): non è un errore della mappa.",
+      "Esempio pag. 1: risposta 95D7h 3FF0h su 0058h coerente con float a parola bassa per prima (0x3FF095D7 ≈ 1,88 kWh); il testo cita per errore 24h."
     ]
   }
 }

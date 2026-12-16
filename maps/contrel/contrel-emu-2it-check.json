@@ -1,0 +1,42 @@
+{
+  "name": "contrel-emu-2it-check",
+  "directory": "contrel/emu-2it-check",
+  "family": "contrel",
+  "firm": "Contrel",
+  "model": "EMU-2it (verifica)",
+  "description": "Mappa di verifica del funzionamento (EMU-2it): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "148:12",
+    "source": "EMU-2it series AC/DC current analyzer - Modbus communication protocol IM186-IU v0.1, http://contrel.it/data/products/protocol/ModbusProtocolEMU2itIM186-Uv0.1.pdf",
+    "decoder": {
+      "kind": "meter",
+      "model": "EMU-2it",
+      "fields": [
+        {"name": "current_rms", "regs": [148, 149], "type": "float_badc", "factor": 1, "unit": "A"},
+        {"name": "current_dc", "regs": [150, 151], "type": "float_badc", "factor": 1, "unit": "A"},
+        {"name": "frequency", "regs": [154, 155], "type": "float_badc", "factor": 1, "unit": "Hz"}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/contrel/contrel-emu-2it.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "EMU-2it series AC/DC current analyzer - Modbus communication protocol IM186-IU v0.1",
+        "url": "https://web.archive.org/web/20240801164035id_/http://contrel.it/data/products/protocol/ModbusProtocolEMU2itIM186-Uv0.1.pdf",
+        "original_url": "http://contrel.it/data/products/protocol/ModbusProtocolEMU2itIM186-Uv0.1.pdf",
+        "sha256": "5b833a49d95b954518da510a7abff92d629a393fe880564672b08040c211534d"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. Misure vive 0094h–009Fh (come il blocco della mappa); 0093h non è documentato, quindi lo stato 0092h va letto a parte (146:1)."
+  }
+}

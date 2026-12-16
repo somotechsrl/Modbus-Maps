@@ -9,7 +9,47 @@
   "modbus": {
     "function": 3,
     "registers": "21:15 41:4 46:4 121:20 191:6 201:6 211:13 221:10 241:20",
-    "source": "PVLogger legacy catalog"
+    "source": "PVLogger legacy catalog",
+    "decoder": {
+      "kind": "meter",
+      "class_name": "Loader.ModBus.Astrid.ArrayMonitor",
+      "model": "Array Monitor",
+      "fields": [
+        {"name": "Udc_1", "regs": [32], "output": "Udc_1", "type": "unsigned", "factor": 1.0, "unit": "V"},
+        {"name": "Idc_1", "regs": [21], "output": "Idc_1", "type": "unsigned", "factor": 0.01, "unit": "A"},
+        {"name": "Pdc_1", "regs": [121], "output": "Pdc_1", "type": "unsigned", "factor": 0.01, "unit": "W"},
+        {"name": "error_reg201", "regs": [201], "output": "error_reg201", "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "error_reg203", "regs": [203], "output": "error_reg203", "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "status_reg205", "regs": [205], "output": "status_reg205", "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "Udc_2", "regs": [32], "output": "Udc_2", "type": "unsigned", "factor": 1.0, "unit": "V"},
+        {"name": "Idc_2", "regs": [22], "output": "Idc_2", "type": "unsigned", "factor": 0.01, "unit": "A"},
+        {"name": "Pdc_2", "regs": [122], "output": "Pdc_2", "type": "unsigned", "factor": 0.01, "unit": "W"},
+        {"name": "Udc_3", "regs": [32], "output": "Udc_3", "type": "unsigned", "factor": 1.0, "unit": "V"},
+        {"name": "Idc_3", "regs": [23], "output": "Idc_3", "type": "unsigned", "factor": 0.01, "unit": "A"},
+        {"name": "Pdc_3", "regs": [123], "output": "Pdc_3", "type": "unsigned", "factor": 0.01, "unit": "W"},
+        {"name": "Udc_4", "regs": [32], "output": "Udc_4", "type": "unsigned", "factor": 1.0, "unit": "V"},
+        {"name": "Idc_4", "regs": [24], "output": "Idc_4", "type": "unsigned", "factor": 0.01, "unit": "A"},
+        {"name": "Pdc_4", "regs": [124], "output": "Pdc_4", "type": "unsigned", "factor": 0.01, "unit": "W"},
+        {"name": "Udc_5", "regs": [32], "output": "Udc_5", "type": "unsigned", "factor": 1.0, "unit": "V"},
+        {"name": "Idc_5", "regs": [25], "output": "Idc_5", "type": "unsigned", "factor": 0.01, "unit": "A"},
+        {"name": "Pdc_5", "regs": [125], "output": "Pdc_5", "type": "unsigned", "factor": 0.01, "unit": "W"},
+        {"name": "Udc_6", "regs": [32], "output": "Udc_6", "type": "unsigned", "factor": 1.0, "unit": "V"},
+        {"name": "Idc_6", "regs": [26], "output": "Idc_6", "type": "unsigned", "factor": 0.01, "unit": "A"},
+        {"name": "Pdc_6", "regs": [126], "output": "Pdc_6", "type": "unsigned", "factor": 0.01, "unit": "W"},
+        {"name": "Udc_7", "regs": [32], "output": "Udc_7", "type": "unsigned", "factor": 1.0, "unit": "V"},
+        {"name": "Idc_7", "regs": [27], "output": "Idc_7", "type": "unsigned", "factor": 0.01, "unit": "A"},
+        {"name": "Pdc_7", "regs": [127], "output": "Pdc_7", "type": "unsigned", "factor": 0.01, "unit": "W"},
+        {"name": "Udc_8", "regs": [32], "output": "Udc_8", "type": "unsigned", "factor": 1.0, "unit": "V"},
+        {"name": "Idc_8", "regs": [28], "output": "Idc_8", "type": "unsigned", "factor": 0.01, "unit": "A"},
+        {"name": "Pdc_8", "regs": [128], "output": "Pdc_8", "type": "unsigned", "factor": 0.01, "unit": "W"},
+        {"name": "Udc_9", "regs": [32], "output": "Udc_9", "type": "unsigned", "factor": 1.0, "unit": "V"},
+        {"name": "Idc_9", "regs": [29], "output": "Idc_9", "type": "unsigned", "factor": 0.01, "unit": "A"},
+        {"name": "Pdc_9", "regs": [129], "output": "Pdc_9", "type": "unsigned", "factor": 0.01, "unit": "W"},
+        {"name": "Udc_10", "regs": [32], "output": "Udc_10", "type": "unsigned", "factor": 1.0, "unit": "V"},
+        {"name": "Idc_10", "regs": [30], "output": "Idc_10", "type": "unsigned", "factor": 0.01, "unit": "A"},
+        {"name": "Pdc_10", "regs": [130], "output": "Pdc_10", "type": "unsigned", "factor": 0.01, "unit": "W"}
+      ]
+    }
   },
   "provenance": {
     "sources": [
@@ -31,6 +71,11 @@
     ],
     "documents": [],
     "verification": "non verificato",
-    "notes": "Testo «description» corretto: «Astrif Array Monitor Stringbox» → «Astrid Array Monitor Stringbox». Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.Astrid.ArrayMonitor (associazione: nome): 72 definizioni, 30 esprimibili come campi decoder, 30 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare)."
+    "notes": "Testo «description» corretto: «Astrif Array Monitor Stringbox» → «Astrid Array Monitor Stringbox». Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.Astrid.ArrayMonitor (associazione: nome): 72 definizioni, 30 esprimibili come campi decoder, 30 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Ricerche senza esito; richiedere il protocollo al costruttore.",
+    "doubts": [
+      "Nessun documento pubblico per Astrid Array Monitor; costruttore non identificato in rete.",
+      "Incoerenza interna: PVPortal legge allarmi dal registro 200, non coperto dai blocchi 191:6 e 201:6.",
+      "Decoder ripreso il 2026-12-16 dalla classe lato server Loader.ModBus.Astrid.ArrayMonitor di PVPortal (stessa semantica: parole in ordine di significatività, adjust = factor), non da un documento del costruttore. Non riportati: soglie trigger/min/max (valori fuori scala non filtrati), descrizioni dei bit di allarme (le parole di allarme sono campi grezzi «<nome>_reg<registro>»), definizioni escluse (registri non letti dai blocchi: 11; callback reg2String: 1). Unità dedotte dai nomi PVPortal."
+    ]
   }
 }

@@ -6,6 +6,7 @@
   "model": "ELR-D2V",
   "description": "Relè differenziale ELR-D2V (IM190, documento intitolato ELR-D2): stati LED/relè e corrente di dispersione.",
   "status": "active",
+  "check": "contrel-elr-d2v-check",
   "modbus": {
     "function": 3,
     "registers": "4096:10",
@@ -40,9 +41,10 @@
       }
     ],
     "verification": "documento",
-    "notes": "Modelli: ELR-D2V. Parametri seriali predefiniti non indicati dal documento.",
+    "notes": "Modelli: ELR-D2V. Parametri seriali predefiniti non indicati dal documento. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Tutti i 5 campi corretti. SHA-256 ricalcolato: coincide.",
     "doubts": [
-      "Corrispondenza ELR-D2 / ELR-D2V dedotta: le pagine prodotto che collegavano i documenti non esistono più."
+      "Corrispondenza ELR-D2 / ELR-D2V dedotta: le pagine prodotto che collegavano i documenti non esistono più.",
+      "Corrispondenza ELR-D2 / ELR-D2V non risolvibile dal documento."
     ]
   }
 }

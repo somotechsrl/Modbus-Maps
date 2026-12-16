@@ -1,0 +1,43 @@
+{
+  "name": "kostal-piko-check",
+  "directory": "kostal/piko-check",
+  "family": "kostal",
+  "firm": "Kostal",
+  "model": "Piko (verifica)",
+  "description": "Mappa di verifica del funzionamento (Piko): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "559:21",
+    "source": "https://cdn-production.kostal.com/-/media/document-library-folder---kse/2023/11/20/15/12/ba_kostal-interface-description-modbus_piko-ci.pdf",
+    "decoder": {
+      "kind": "inverter",
+      "model": "Piko",
+      "fields": [
+        {"name": "serial", "regs": [559, 560, 561, 562, 563, 564, 565, 566, 567, 568, 569, 570, 571, 572, 573, 574], "type": "string", "factor": 1, "unit": null},
+        {"name": "power_active_int", "regs": [575], "type": "signed", "factor": 1, "unit": "W"},
+        {"name": "power_scale_factor", "regs": [576], "type": "signed", "factor": 1, "unit": null},
+        {"name": "energy_active_int", "regs": [577, 578], "type": "ulong", "factor": 1, "unit": "Wh"},
+        {"name": "energy_scale_factor", "regs": [579], "type": "signed", "factor": 1, "unit": null}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/kostal/kostal-piko.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "KOSTAL, PIKO CI – KOSTAL MODBUS (TCP) with control information, Interface description, rev. 1.5 (2025-08-11)",
+        "url": "https://cdn-production.kostal.com/-/media/document-library-folder---kse/2023/11/20/15/12/ba_kostal-interface-description-modbus_piko-ci.pdf",
+        "sha256": "fe0fb4a7a7efc2d731193e64b2b748a80369842487786736c7b58c993c7c509d"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. 559–579: numero di serie (String, 16 registri), potenza generata (S16) con fattore di scala, energia generata (U32 Wh) con fattore di scala. Il fattore di scala (−10…10, potenza di dieci) va applicato a parte. Lo stato (56) richiede un blocco separato."
+  }
+}

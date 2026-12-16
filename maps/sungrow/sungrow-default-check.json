@@ -1,0 +1,45 @@
+{
+  "name": "sungrow-default-check",
+  "directory": "sungrow/default-check",
+  "family": "sungrow",
+  "firm": "Sungrow",
+  "model": "Inverter di rete residenziali e commerciali (verifica)",
+  "description": "Mappa di verifica del funzionamento (Inverter di rete residenziali e commerciali): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 4,
+    "registers": "4989:22",
+    "source": "https://support.sungrowpower.com/storage-assets/general-materials/431023ec-e5b5-42cb-b3db-254c2864bc39.pdf",
+    "decoder": {
+      "kind": "inverter",
+      "model": "Inverter di rete residenziali e commerciali",
+      "fields": [
+        {"name": "serial", "regs": [4989, 4990, 4991, 4992, 4993, 4994, 4995, 4996, 4997, 4998], "type": "string", "factor": 1, "unit": null},
+        {"name": "device_type_code", "regs": [4999], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "nominal_power", "regs": [5000], "type": "unsigned", "factor": 0.1, "unit": "kW"},
+        {"name": "energy_day", "regs": [5002], "type": "unsigned", "factor": 0.1, "unit": "kWh"},
+        {"name": "temperature", "regs": [5007], "type": "signed", "factor": 0.1, "unit": "°C"},
+        {"name": "power_apparent", "regs": [5008, 5009], "type": "ulong_cdab", "factor": 1, "unit": "VA"},
+        {"name": "voltage_dc_1", "regs": [5010], "type": "unsigned", "factor": 0.1, "unit": "V"}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/sungrow/sungrow-default.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "Sungrow, Communication Protocol of Residential & Commercial PV Grid-Connected Inverters, V1.1.79 (2025-12-10)",
+        "url": "https://support.sungrowpower.com/storage-assets/general-materials/431023ec-e5b5-42cb-b3db-254c2864bc39.pdf",
+        "sha256": "b36d632a970a38d8432c62dd110f0c2db76c8511dec52204387e18f13904e89b"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. Registri 4990–5011: numero di serie (UTF-8, 10 registri), codice tipo dispositivo (Appendice 1), potenza nominale, energia giornaliera, temperatura, potenza apparente e tensione MPPT 1. Lo stato (5038) richiederebbe un secondo blocco; 22 registri, poco oltre la soglia di 20."
+  }
+}

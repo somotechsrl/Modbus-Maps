@@ -4,12 +4,34 @@
   "family": "huawei",
   "firm": "HUAWEI",
   "model": "Huawei Minimal 2023",
-  "description": "Profilo minimo Huawei 2023: potenza DC in ingresso e potenza AC attiva",
+  "description": "Profilo minimo Huawei 2023: potenza DC e AC dell'inverter e contatore collegato all'inverter (registri 37100–37122)",
   "status": "active",
+  "check": "huawei-sun2000-check",
   "modbus": {
     "function": 3,
     "registers": "32064:2 32080:2 37100:23",
-    "source": "https://support.huawei.com/enterprise/en/doc/EDOC1100480329"
+    "source": "https://support.huawei.com/enterprise/en/doc/EDOC1100480329",
+    "decoder": {
+      "kind": "inverter",
+      "model": "SUN2000",
+      "fields": [
+        {"name": "dc_input_power", "regs": [32064, 32065], "type": "long", "factor": 1, "unit": "W"},
+        {"name": "active_power", "regs": [32080, 32081], "type": "long", "factor": 1, "unit": "W"},
+        {"name": "meter_status", "regs": [37100], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "meter_voltage_a", "regs": [37101, 37102], "type": "long", "factor": 0.1, "unit": "V"},
+        {"name": "meter_voltage_b", "regs": [37103, 37104], "type": "long", "factor": 0.1, "unit": "V"},
+        {"name": "meter_voltage_c", "regs": [37105, 37106], "type": "long", "factor": 0.1, "unit": "V"},
+        {"name": "meter_current_a", "regs": [37107, 37108], "type": "long", "factor": 0.01, "unit": "A"},
+        {"name": "meter_current_b", "regs": [37109, 37110], "type": "long", "factor": 0.01, "unit": "A"},
+        {"name": "meter_current_c", "regs": [37111, 37112], "type": "long", "factor": 0.01, "unit": "A"},
+        {"name": "meter_active_power", "regs": [37113, 37114], "type": "long", "factor": 1, "unit": "W"},
+        {"name": "meter_reactive_power", "regs": [37115, 37116], "type": "long", "factor": 1, "unit": "var"},
+        {"name": "meter_power_factor", "regs": [37117], "type": "signed", "factor": 0.001, "unit": null},
+        {"name": "meter_frequency", "regs": [37118], "type": "signed", "factor": 0.01, "unit": "Hz"},
+        {"name": "meter_positive_active_energy", "regs": [37119, 37120], "type": "long", "factor": 0.01, "unit": "kWh"},
+        {"name": "meter_reverse_active_energy", "regs": [37121, 37122], "type": "long", "factor": 0.01, "unit": "kWh"}
+      ]
+    }
   },
   "provenance": {
     "sources": [
@@ -26,11 +48,26 @@
     ],
     "documents": [
       {
-        "title": "Profilo minimo Huawei 2023: potenza DC in ingresso e potenza AC attiva",
+        "title": "Huawei EDOC1100480329 (URL attuale della mappa; pagina generata via JavaScript, contenuto non scaricabile automaticamente)",
         "url": "https://support.huawei.com/enterprise/en/doc/EDOC1100480329"
+      },
+      {
+        "title": "Huawei Solar Inverter Modbus Interface Definitions, Issue 05 (2023-02-16) (copia pubblica non ufficiale)",
+        "url": "https://forum.iobroker.net/assets/uploads/files/1699119419919-solar-inverter-modbus-interface-definitions-v5.pdf",
+        "sha256": "2e465e85a2776cee43b896968e472c532c83369cd804c2d1f79dcb2c7be9d6b2"
+      },
+      {
+        "title": "Huawei Solar Inverter Modbus Interface Definitions, Issue 02 (2021-08-12) (copia pubblica non ufficiale)",
+        "url": "https://community.symcon.de/uploads/short-url/g80bOFCOJbpY2zKvpaA30EdGNDK.pdf",
+        "sha256": "321b019d105c92d83af5dc248399f39d0b61df651f281804f27166d45ff23e16"
       }
     ],
     "verification": "documento",
-    "notes": "Chiavi del catalogo NoWireOS-U non previste dal pacchetto e non riportate: publish_as='huawei-default-2023'."
+    "notes": "Chiavi del catalogo NoWireOS-U non previste dal pacchetto e non riportate: publish_as='huawei-default-2023'. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». La descrizione cita solo potenza DC e potenza AC, ma il blocco 37100:23 legge l'intero contatore collegato all'inverter (tensioni, correnti, potenze, frequenza, energie bidirezionali).",
+    "doubts": [
+      "Documento ufficiale EDOC1100480329 non scaricabile automaticamente: verifica su copie pubbliche (forum) dei documenti Huawei Issue 05 e Issue 02, concordi.",
+      "Segni ed energie: secondo il documento, la potenza positiva indica immissione in rete; «positive active electricity» (37119) è l'energia immessa dall'inverter in rete e «reverse» (37121) quella prelevata dalla rete. I nomi dei campi di output vanno scelti con attenzione.",
+      "Il documento non dice cosa restituiscano i registri 37100–37122 se nessun contatore è collegato (attesi stato 0 e valori nulli, da verificare)."
+    ]
   }
 }

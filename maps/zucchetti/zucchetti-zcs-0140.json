@@ -9,7 +9,30 @@
   "modbus": {
     "function": 3,
     "registers": "0:32 8192:10",
-    "source": "PVLogger legacy catalog"
+    "source": "PVLogger legacy catalog",
+    "decoder": {
+      "kind": "inverter",
+      "class_name": "Loader.ModBus.Zcs0140",
+      "model": "ZCS string inverter (legacy map 0/8192)",
+      "fields": [
+        {"name": "Pac", "regs": [12], "output": "Pac", "type": "unsigned", "factor": 10.0, "unit": "W"},
+        {"name": "Fac", "regs": [14], "output": "Fac", "type": "unsigned", "factor": 10.0, "unit": "Hz"},
+        {"name": "invCumEac", "regs": [21, 22], "output": "invCumEac", "type": "ulong", "factor": 1000.0, "unit": "Wh"},
+        {"name": "error_reg0", "regs": [0], "output": "error_reg0", "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "error_reg1", "regs": [1], "output": "error_reg1", "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "error_reg2", "regs": [2], "output": "error_reg2", "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "error_reg3", "regs": [3], "output": "error_reg3", "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "error_reg4", "regs": [4], "output": "error_reg4", "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "error_reg5", "regs": [5], "output": "error_reg5", "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "serial", "regs": [8192, 8193, 8195, 8196, 8197, 8198, 8199], "output": "serial", "type": "string", "factor": 1, "unit": null},
+        {"name": "Udc_1", "regs": [6], "output": "Udc_1", "type": "unsigned", "factor": 0.01, "unit": "V"},
+        {"name": "Idc_1", "regs": [7], "output": "Idc_1", "type": "unsigned", "factor": 0.01, "unit": "A"},
+        {"name": "Pdc_1", "regs": [10], "output": "Pdc_1", "type": "unsigned", "factor": 10.0, "unit": "W"},
+        {"name": "Udc_2", "regs": [8], "output": "Udc_2", "type": "unsigned", "factor": 0.01, "unit": "V"},
+        {"name": "Idc_2", "regs": [9], "output": "Idc_2", "type": "unsigned", "factor": 0.01, "unit": "A"},
+        {"name": "Pdc_2", "regs": [12], "output": "Pdc_2", "type": "unsigned", "factor": 10.0, "unit": "W"}
+      ]
+    }
   },
   "provenance": {
     "sources": [
@@ -29,8 +52,31 @@
         "commit": "b4aec03062a9202d859cc6ef6c67a2826f9467a6"
       }
     ],
-    "documents": [],
+    "documents": [
+      {
+        "title": "ZCS Azzurro - Communication with ZCS devices rev1 (dichiara che la mappa Modbus si ottiene solo tramite ticket)",
+        "url": "https://www.zcsazzurro.com/uploads/documetazione/Communication-with-ZCS-devices_rev1.pdf",
+        "sha256": "2523174a9ab5500039fc9bfa1ef9bd3d659839ebf733f4f139c87d5c041e308b"
+      },
+      {
+        "title": "home_assistant_solarman, inverter_definitions/sofar_lsw3.yaml (integrazione open source, non ufficiale)",
+        "url": "https://raw.githubusercontent.com/StephanJoubert/home_assistant_solarman/main/custom_components/solarman/inverter_definitions/sofar_lsw3.yaml",
+        "sha256": "58a7f7b542455c6c8eeff66b814afb09d564ee65fb8e3c18cbc5189c9fe9a382"
+      },
+      {
+        "title": "homeassistant-solax-modbus, plugin_sofar_old.py (integrazione open source, non ufficiale)",
+        "url": "https://raw.githubusercontent.com/wills106/homeassistant-solax-modbus/main/custom_components/solax_modbus/plugin_sofar_old.py",
+        "sha256": "417b5710addc48b7b6b3d62bec27aa082313f0fbbe2d8495da346c5952d6e208"
+      }
+    ],
     "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.Zcs0140 (associazione: nome): 16 definizioni, 10 esprimibili come campi decoder, 10 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare)."
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.Zcs0140 (associazione: nome): 16 definizioni, 10 esprimibili come campi decoder, 10 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Nessun documento ufficiale. Le fonti non ufficiali (integrazioni Home Assistant) sono riportate con official:false come solo riferimento; non si propone un decoder certificato.",
+    "doubts": [
+      "ZCS dichiara che la mappa Modbus si ottiene solo tramite ticket: nessun documento pubblico ufficiale per questa serie «legacy».",
+      "Le due integrazioni open source consultate non concordano sul layout trifase dei registri 0x0006-0x0020.",
+      "Il decoder PVPortal usa fattore 0,01 per la tensione PV (le fonti indicano 0,1 V), fattore 10 per la frequenza (le fonti indicano 0,01 Hz) e associa la potenza PV2 a 12 (potenza AC) invece di 11.",
+      "Il seriale del decoder PVPortal (8192, 8193, 8195-8199) salta 8194 senza giustificazione documentata.",
+      "Decoder ripreso il 2026-12-16 dalla classe lato server Loader.ModBus.Zcs0140 di PVPortal (stessa semantica: parole in ordine di significatività, adjust = factor), non da un documento del costruttore. Non riportati: soglie trigger/min/max (valori fuori scala non filtrati), descrizioni dei bit di allarme (le parole di allarme sono campi grezzi «<nome>_reg<registro>»). Unità dedotte dai nomi PVPortal."
+    ]
   }
 }

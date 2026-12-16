@@ -4,12 +4,31 @@
   "family": "huawei",
   "firm": "HUAWEI",
   "model": "DTSU666-H",
-  "description": "Huawei DTSU666-H esposto dal SUN2000: misure trifase, potenza, frequenza ed energia bidirezionale",
+  "description": "Huawei DTSU666-H letto direttamente sul bus RS485 del contatore: misure trifase, potenza, frequenza ed energia bidirezionale",
   "status": "active",
   "modbus": {
     "function": 3,
     "registers": "2102:80",
-    "source": "https://github.com/Vuko791/sun2000-dtsu666h-sniffer"
+    "source": "https://github.com/Vuko791/sun2000-dtsu666h-sniffer",
+    "decoder": {
+      "kind": "meter",
+      "class_name": "Loader.ModBus.HuaweiDTSU666H",
+      "model": "DTSU666-H",
+      "fields": [
+        {"name": "Uac_1", "regs": [2110, 2111], "output": "Uac_1", "type": "float_dcba", "factor": 1, "unit": "V"},
+        {"name": "Uac_2", "regs": [2112, 2113], "output": "Uac_2", "type": "float_dcba", "factor": 1, "unit": "V"},
+        {"name": "Uac_3", "regs": [2114, 2115], "output": "Uac_3", "type": "float_dcba", "factor": 1, "unit": "V"},
+        {"name": "Iac_1", "regs": [2102, 2103], "output": "Iac_1", "type": "float_dcba", "factor": 1, "unit": "A"},
+        {"name": "Iac_2", "regs": [2104, 2105], "output": "Iac_2", "type": "float_dcba", "factor": 1, "unit": "A"},
+        {"name": "Iac_3", "regs": [2106, 2107], "output": "Iac_3", "type": "float_dcba", "factor": 1, "unit": "A"},
+        {"name": "Pac", "regs": [2126, 2127], "output": "Pac", "type": "float_dcba", "factor": 1, "unit": "W"},
+        {"name": "Qac", "regs": [2134, 2135], "output": "Qac", "type": "float_dcba", "factor": 1, "unit": "var"},
+        {"name": "PF", "regs": [2150, 2151], "output": "PF", "type": "float_dcba", "factor": 1, "unit": null},
+        {"name": "Fac", "regs": [2124, 2125], "output": "Fac", "type": "float_dcba", "factor": 1, "unit": "Hz"},
+        {"name": "Eac_Grid", "regs": [2174, 2175], "output": "Eac_Grid", "type": "float_dcba", "factor": 1000, "unit": "Wh"},
+        {"name": "Eac_Use", "regs": [2166, 2167], "output": "Eac_Use", "type": "float_dcba", "factor": 1000, "unit": "Wh"}
+      ]
+    }
   },
   "provenance": {
     "sources": [
@@ -31,11 +50,37 @@
     ],
     "documents": [
       {
-        "title": "Huawei DTSU666-H esposto dal SUN2000: misure trifase, potenza, frequenza ed energia bidirezionale",
-        "url": "https://github.com/Vuko791/sun2000-dtsu666h-sniffer"
+        "title": "Sniffer SUN2000–DTSU666-H, flusso Node-RED flows-dtsu666h.json (fonte attuale della mappa, non ufficiale)",
+        "url": "https://github.com/Vuko791/sun2000-dtsu666h-sniffer",
+        "sha256": "a84689eb121c0062684acfbdea360f169cb50377823f30d85c5e7624fe273a47"
+      },
+      {
+        "title": "Huawei DTSU666-H 100 A and 250 A Smart Power Sensor User Manual, Issue 02 (2019-08-30) — rimanda al documento «Huawei Inverter Matching Meter Modbus Interface Definition Description» V100 (2018-01-29), tabella 2.1 (Float), non trovato (copia pubblica non ufficiale)",
+        "url": "https://cdn.shopify.com/s/files/1/0257/3103/9284/files/DTSU666-H_100_A_and_250_A_Smart_Power_Sensor_User_Manual-30-08-2019.pdf",
+        "sha256": "4e0d98c0cf06ab4443a72b650e630d538ac7b7c414889c20976639e3e2b033b3"
+      },
+      {
+        "title": "evcc, template huawei-meter.yaml (non ufficiale)",
+        "url": "https://github.com/evcc-io/evcc/blob/master/templates/definition/meter/huawei-meter.yaml",
+        "sha256": "352fe118ef63d8c96792a40f86f95c424804fbc73222f00eee961f8be5a9fb70"
+      },
+      {
+        "title": "SensorsIot/Modbus_Proxy, dtsu666.h (non ufficiale)",
+        "url": "https://github.com/SensorsIot/Modbus_Proxy/blob/main/Modbus_Proxy/src/dtsu666.h",
+        "sha256": "acb113de577e3b154ff71346ad70ca886c43dbc629a5065f170e7fe38de038b6"
       }
     ],
-    "verification": "documento",
-    "notes": "PVPortal decodifica questa mappa con Loader.ModBus.HuaweiDTSU666H (associazione: README PVPortal): 12 definizioni, 12 esprimibili come campi decoder, 12 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare)."
+    "verification": "non verificato",
+    "notes": "PVPortal decodifica questa mappa con Loader.ModBus.HuaweiDTSU666H (associazione: README PVPortal): 12 definizioni, 12 esprimibili come campi decoder, 12 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Mappa coerente con tre fonti comunitarie indipendenti (sniffer, evcc, SensorsIot) su indirizzi, funzione e formato float. Senza documento ufficiale non si propone un decoder certificato. Proposta non verificata, per eventuale check: funzione 3, 2110:18 (tensioni di fase 2110–2114, concatenate 2118–2122, frequenza 2124, potenza attiva totale 2126; tutti float_dcba, fattore 1). Nessun registro di identità o stato documentato (le fonti comunitarie citano 2001 stato e 2214 versione, non verificati).",
+    "doubts": [
+      "Il manuale Huawei del DTSU666-H rimanda a un documento separato (Huawei Inverter Matching Meter Modbus Interface Definition Description V100, 2018-01-29) non reperito pubblicamente: la mappa resta basata su fonti comunitarie.",
+      "La descrizione «esposto dal SUN2000» è imprecisa: 2102:80 è la richiesta che il SUN2000 invia direttamente al contatore sul bus RS485 (indirizzo del contatore, nello sniffer 11). Lo stesso contatore visto attraverso l'inverter si legge a 37100–37138 (vedi huawei-minimal-2023).",
+      "Tipo: float IEEE-754 con parola alta per prima (readFloatBE sui 4 byte nell'ordine del filo) → in questo repository «float_dcba». Deduzione da codice comunitario.",
+      "Scale: le fonti comunitarie usano i float così come sono (A, V, Hz, W, var, VA, kWh), a differenza del DTSU666 Chint generico che usa float scalati (es. ×0,1 V). Da confermare sul dispositivo.",
+      "Registri 2158–2164: lo sniffer li legge come energie reattive (2158 import, 2160 export), SensorsIot come domanda di potenza attiva. Discordanza non risolvibile senza documento.",
+      "Segno della potenza e verso delle energie (import/export) non documentati ufficialmente; evcc considera 2166 energia prelevata e 2174 energia restituita per l'uso «grid».",
+      "Proposta del cross-check, non applicata: Nessuna sui blocchi; correggere la descrizione (lettura diretta del contatore sul bus RS485, non tramite SUN2000) e segnare la verifica come «non verificato» finché non si trova il documento Huawei.",
+      "Decoder ripreso il 2026-12-16 dalla classe lato server Loader.ModBus.HuaweiDTSU666H di PVPortal (stessa semantica: parole in ordine di significatività, adjust = factor), non da un documento del costruttore. Non riportati: soglie trigger/min/max (valori fuori scala non filtrati), descrizioni dei bit di allarme (le parole di allarme sono campi grezzi «<nome>_reg<registro>»). Unità dedotte dai nomi PVPortal."
+    ]
   }
 }

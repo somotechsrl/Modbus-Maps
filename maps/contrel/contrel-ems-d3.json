@@ -6,6 +6,7 @@
   "model": "EMS-D3",
   "description": "Analizzatore EMS-D3 (IM145.3): tensioni in decimi di volt, correnti, potenze ed energie.",
   "status": "active",
+  "check": "contrel-ems-d3-check",
   "modbus": {
     "function": 3,
     "registers": "4096:24 4134:2 4142:10 4158:6",
@@ -56,9 +57,10 @@
       }
     ],
     "verification": "documento",
-    "notes": "Modelli: EMS-D3. Parametri seriali predefiniti non indicati dal documento.",
+    "notes": "Modelli: EMS-D3. Parametri seriali predefiniti non indicati dal documento. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Campi a campione (voltage_system 0,1 V, current_l1, power_factor_system, active_power_system, frequency, temperature) corretti. SHA-256 ricalcolato: coincide.",
     "doubts": [
-      "Energie stampate come «10*kWh»: non è chiaro se il passo sia 10 kWh o 0,1 kWh; scala lasciata grezza."
+      "Energie stampate come «10*kWh»: non è chiaro se il passo sia 10 kWh o 0,1 kWh; scala lasciata grezza.",
+      "Energie 10C0h «10*kWh» (signed in BI-DIR): dubbio non risolto, non lette dalla mappa."
     ]
   }
 }

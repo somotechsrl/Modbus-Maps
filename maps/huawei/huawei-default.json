@@ -6,10 +6,46 @@
   "model": "SUN2000/SUN5000",
   "description": "Mappa unificata per inverter Huawei legacy, 2019 e 2023",
   "status": "active",
+  "check": "huawei-sun2000-check",
   "modbus": {
     "function": 3,
     "registers": "30015:20 32000 32002 32003:2 32008 32009 32010 32016:16 32064:2 32080:2 32084:2 32153:10 32214:4 32262:12 32283:5 32290:2 32294:2 32298:10 37113:2",
-    "source": "https://support.huawei.com/enterprise/en/doc/EDOC1100480329"
+    "source": "https://support.huawei.com/enterprise/en/doc/EDOC1100480329",
+    "decoder": {
+      "kind": "inverter",
+      "model": "SUN2000",
+      "fields": [
+        {"name": "serial_number", "regs": [30015, 30016, 30017, 30018, 30019, 30020, 30021, 30022, 30023, 30024], "type": "string", "factor": 1, "unit": null},
+        {"name": "product_code", "regs": [30025, 30026, 30027, 30028, 30029, 30030, 30031, 30032, 30033, 30034], "type": "string", "factor": 1, "unit": null},
+        {"name": "state_1", "regs": [32000], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "state_2", "regs": [32002], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "state_3", "regs": [32003, 32004], "type": "ulong", "factor": 1, "unit": null},
+        {"name": "alarm_1", "regs": [32008], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "alarm_2", "regs": [32009], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "alarm_3", "regs": [32010], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "pv1_voltage", "regs": [32016], "type": "signed", "factor": 0.1, "unit": "V"},
+        {"name": "pv1_current", "regs": [32017], "type": "signed", "factor": 0.01, "unit": "A"},
+        {"name": "pv2_voltage", "regs": [32018], "type": "signed", "factor": 0.1, "unit": "V"},
+        {"name": "pv2_current", "regs": [32019], "type": "signed", "factor": 0.01, "unit": "A"},
+        {"name": "pv3_voltage", "regs": [32020], "type": "signed", "factor": 0.1, "unit": "V"},
+        {"name": "pv3_current", "regs": [32021], "type": "signed", "factor": 0.01, "unit": "A"},
+        {"name": "pv4_voltage", "regs": [32022], "type": "signed", "factor": 0.1, "unit": "V"},
+        {"name": "pv4_current", "regs": [32023], "type": "signed", "factor": 0.01, "unit": "A"},
+        {"name": "pv5_voltage", "regs": [32024], "type": "signed", "factor": 0.1, "unit": "V"},
+        {"name": "pv5_current", "regs": [32025], "type": "signed", "factor": 0.01, "unit": "A"},
+        {"name": "pv6_voltage", "regs": [32026], "type": "signed", "factor": 0.1, "unit": "V"},
+        {"name": "pv6_current", "regs": [32027], "type": "signed", "factor": 0.01, "unit": "A"},
+        {"name": "pv7_voltage", "regs": [32028], "type": "signed", "factor": 0.1, "unit": "V"},
+        {"name": "pv7_current", "regs": [32029], "type": "signed", "factor": 0.01, "unit": "A"},
+        {"name": "pv8_voltage", "regs": [32030], "type": "signed", "factor": 0.1, "unit": "V"},
+        {"name": "pv8_current", "regs": [32031], "type": "signed", "factor": 0.01, "unit": "A"},
+        {"name": "dc_input_power", "regs": [32064, 32065], "type": "long", "factor": 1, "unit": "W"},
+        {"name": "active_power", "regs": [32080, 32081], "type": "long", "factor": 1, "unit": "W"},
+        {"name": "power_factor", "regs": [32084], "type": "signed", "factor": 0.001, "unit": null},
+        {"name": "grid_frequency", "regs": [32085], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+        {"name": "meter_active_power", "regs": [37113, 37114], "type": "long", "factor": 1, "unit": "W"}
+      ]
+    }
   },
   "provenance": {
     "sources": [
@@ -26,10 +62,39 @@
     ],
     "documents": [
       {
-        "title": "Mappa unificata per inverter Huawei legacy, 2019 e 2023",
+        "title": "Huawei EDOC1100480329 (URL attuale della mappa; pagina generata via JavaScript, contenuto non scaricabile automaticamente)",
         "url": "https://support.huawei.com/enterprise/en/doc/EDOC1100480329"
+      },
+      {
+        "title": "Huawei Solar Inverter Modbus Interface Definitions, Issue 05 (2023-02-16) (copia pubblica non ufficiale)",
+        "url": "https://forum.iobroker.net/assets/uploads/files/1699119419919-solar-inverter-modbus-interface-definitions-v5.pdf",
+        "sha256": "2e465e85a2776cee43b896968e472c532c83369cd804c2d1f79dcb2c7be9d6b2"
+      },
+      {
+        "title": "Huawei Solar Inverter Modbus Interface Definitions (V3.0), Issue 01 (2023-01-17) (copia pubblica non ufficiale)",
+        "url": "https://community.symcon.de/uploads/short-url/pqZXWOienoBK2AsEzGD2oH1bcPR.pdf",
+        "sha256": "bc9c3dae749e3a268013eff245a6a7faf06ae62a3449d7e2c0ed12b09c40f361"
+      },
+      {
+        "title": "Huawei Solar Inverter Modbus Interface Definitions, Issue 02 (2021-08-12) (copia pubblica non ufficiale)",
+        "url": "https://community.symcon.de/uploads/short-url/g80bOFCOJbpY2zKvpaA30EdGNDK.pdf",
+        "sha256": "321b019d105c92d83af5dc248399f39d0b61df651f281804f27166d45ff23e16"
+      },
+      {
+        "title": "Huawei SUN2000MB V200R023C10 Modbus Interface Definitions, Issue 02 (2024-02-01) (copia pubblica non ufficiale)",
+        "url": "https://community.jeedom.com/uploads/short-url/cEJpNRU5j3k0LvPW43eRU7nKzfr.pdf",
+        "sha256": "994ed820b2fae81b1575679734fc6b3bad8ab67de645c1b4306ec79bb379706d"
       }
     ],
-    "verification": "documento"
+    "verification": "non verificato",
+    "doubts": [
+      "Il documento ufficiale indicato (EDOC1100480329) non è scaricabile automaticamente: le verifiche usano copie pubbliche di documenti Huawei ospitate da forum, non l'area download ufficiale.",
+      "I blocchi 32153:10, 32214:4, 32262:12, 32283:5, 32290:2, 32294:2 e 32298:10 sembrano riferiti alla mappa dei SUN2000 legacy, per cui non è stato trovato alcun documento pubblico; sui modelli recenti hanno significato diverso o non sono definiti.",
+      "Non è documentato se gli inverter recenti rispondano con eccezione 02 ai registri non definiti (32283–32299): se così fosse, l'intera richiesta fallirebbe. Da verificare sul dispositivo.",
+      "La mappa non legge l'energia totale (32106, U32 kWh gain 100) né quella giornaliera (32114), pur essendo documentate da tutte le versioni.",
+      "Unire nella stessa mappa due generazioni con significati opposti per gli stessi indirizzi (32153, 32262) impedisce un decoder univoco.",
+      "Proposta del cross-check, non applicata: Separare la mappa legacy (blocchi 32153 e da 32214 in poi) in una mappa dedicata, da documentare con il documento dei SUN2000 legacy; in alternativa, per i modelli recenti, allineare a huawei-default-2023 aggiungendo 32106:2 (energia totale) e 32114:2 (energia giornaliera). Se si mantiene 32153, portarlo a 32153:11 per non spezzare il valore a 32 bit 32162–32163 (secondo i documenti recenti)."
+    ],
+    "notes": "Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «discrepanze». Le parti in comune con huawei-default-2023 (32000–32085, 37113) sono confermate dal documento Issue 05 e dalle versioni V3.0 e SUN2000MB. 30015:20 legge SN e PN. Il resto della mappa riflette la mappa dei SUN2000 legacy, non documentata pubblicamente. Il decoder proposto copre solo i registri documentati."
   }
 }

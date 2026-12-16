@@ -1,0 +1,42 @@
+{
+  "name": "contrel-emt-1c-check",
+  "directory": "contrel/emt-1c-check",
+  "family": "contrel",
+  "firm": "Contrel",
+  "model": "EMT-1C (verifica)",
+  "description": "Mappa di verifica del funzionamento (EMT-1C): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "72:10",
+    "source": "EMT-1C series single-phase network analyzer - Modbus communication protocol IM178-IU v0.1, http://contrel.it/data/products/protocol/ModbusProtocolEMT1CIM178-Uv0.1.pdf",
+    "decoder": {
+      "kind": "meter",
+      "model": "EMT-1C",
+      "fields": [
+        {"name": "voltage", "regs": [72, 73], "type": "float_badc", "factor": 1, "unit": "V"},
+        {"name": "current", "regs": [74, 75], "type": "float_badc", "factor": 0.001, "unit": "A"},
+        {"name": "active_power", "regs": [76, 77], "type": "float_badc", "factor": 1, "unit": "W"}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/contrel/contrel-emt-1c.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "EMT-1C series single-phase network analyzer - Modbus communication protocol IM178-IU v0.1",
+        "url": "https://web.archive.org/web/20240801153547id_/http://contrel.it/data/products/protocol/ModbusProtocolEMT1CIM178-Uv0.1.pdf",
+        "original_url": "http://contrel.it/data/products/protocol/ModbusProtocolEMT1CIM178-Uv0.1.pdf",
+        "sha256": "9139032d8b87a5f4eef6a297cef2011519e37d3f7d847798f82ba0313b226f26"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. Misure istantanee principali; nessun registro di identità."
+  }
+}

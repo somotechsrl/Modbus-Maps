@@ -6,10 +6,41 @@
   "model": "Inverters",
   "description": "AROS Inverters",
   "status": "active",
+  "check": "aros-default-check",
   "modbus": {
     "function": 3,
     "registers": "1:112",
-    "source": "PVLogger legacy catalog"
+    "source": "PVLogger legacy catalog",
+    "decoder": {
+      "kind": "inverter",
+      "model": "AROS Sirio",
+      "fields": [
+        {"name": "temperature", "regs": [10], "type": "signed", "factor": 0.1, "unit": "°C"},
+        {"name": "pv1_voltage", "regs": [11], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "pv2_voltage", "regs": [12], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "pv3_voltage", "regs": [13], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "pv1_current", "regs": [14], "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "pv2_current", "regs": [15], "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "pv3_current", "regs": [16], "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "ac_current_l1", "regs": [17], "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "ac_current_l2", "regs": [18], "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "ac_current_l3", "regs": [19], "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "ac_voltage_l1", "regs": [20], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "ac_voltage_l2", "regs": [21], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "ac_voltage_l3", "regs": [22], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "grid_frequency", "regs": [23], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+        {"name": "active_power_l1", "regs": [24], "type": "unsigned", "factor": 10, "unit": "W"},
+        {"name": "active_power_l2", "regs": [25], "type": "unsigned", "factor": 10, "unit": "W"},
+        {"name": "active_power_l3", "regs": [26], "type": "unsigned", "factor": 10, "unit": "W"},
+        {"name": "energy_total", "regs": [30, 31], "type": "ulong", "factor": 0.1, "unit": "kWh"},
+        {"name": "operating_hours", "regs": [32, 33], "type": "ulong", "factor": 1, "unit": "h"},
+        {"name": "operating_mode", "regs": [34], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "energy_daily", "regs": [48, 49], "type": "ulong", "factor": 0.1, "unit": "kWh"},
+        {"name": "serial_number", "regs": [88, 89, 90, 91, 92, 93, 94, 95], "type": "string", "factor": 1, "unit": null},
+        {"name": "model_name", "regs": [96, 97, 98, 99, 100, 101, 102, 103], "type": "string", "factor": 1, "unit": null},
+        {"name": "firmware_version", "regs": [85, 86, 87], "type": "string", "factor": 1, "unit": null}
+      ]
+    }
   },
   "provenance": {
     "sources": [
@@ -29,8 +60,22 @@
         "commit": "b4aec03062a9202d859cc6ef6c67a2826f9467a6"
       }
     ],
-    "documents": [],
-    "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.AROS (associazione: nome): 17 definizioni, 14 esprimibili come campi decoder, 14 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare)."
+    "documents": [
+      {
+        "title": "AROS Solar Technology / Riello - NetMan 204 Solar, manuale d'uso 0MNPVESA52LUA (capitolo Modbus TCP/IP, mappe registri inverter) - copia su CDN di un rivenditore (copia pubblica non ufficiale)",
+        "url": "https://cdn.autosolar.es/pdf/Riello-Netman-204-manual.pdf",
+        "sha256": "d371b2c9fedb23ccc84b54a2718f654b98117e8a1aeda5dc62b0f5306cbef52f"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.AROS (associazione: nome): 17 definizioni, 14 esprimibili come campi decoder, 14 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». Campi del decoder legacy coerenti con il documento (con PDU = numero − 1). Valore 0xFFFF = misura non disponibile.",
+    "doubts": [
+      "Offset 1-based dedotto dal decoder legacy: il manuale non lo dichiara esplicitamente.",
+      "Il documento è il manuale della scheda NetMan 204 Solar (Modbus TCP); per la seriale RS485 diretta degli inverter Sirio si assume la stessa mappa.",
+      "Copia del manuale del costruttore pubblicata su CDN di un rivenditore, non sul sito AROS/Riello.",
+      "Tipo con segno della temperatura dedotto (il documento indica solo l'unità 0,1 °C); 0xFFFF indica misura non in uso.",
+      "Le colonne di versione (Centr./Evo-Easy) indicano che alcuni registri esistono solo su certi modelli.",
+      "Proposta del cross-check, non applicata: Nessuna modifica necessaria se il dispositivo accetta il blocco unico; in caso di eccezione 02 dividere in 1:53 e 79:33 (escludendo l'intervallo non descritto e il registro di comando)."
+    ]
   }
 }

@@ -1,0 +1,41 @@
+{
+  "name": "contrel-ems-d3-check",
+  "directory": "contrel/ems-d3-check",
+  "family": "contrel",
+  "firm": "Contrel",
+  "model": "EMS-D3 (verifica)",
+  "description": "Mappa di verifica del funzionamento (EMS-D3): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "4096:16",
+    "source": "EMS-D3 power meter - Modbus communication protocol IM145.3-IU v0.1, http://contrel.it/data/products/protocol/ModbusProtocolEMSD3IM145.3-Uv0.1.pdf",
+    "decoder": {
+      "kind": "meter",
+      "model": "EMS-D3",
+      "fields": [
+        {"name": "voltage_system", "regs": [4096, 4097], "type": "ulong", "factor": 0.1, "unit": "V"},
+        {"name": "current_system", "regs": [4110, 4111], "type": "ulong", "factor": 0.001, "unit": "A"}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/contrel/contrel-ems-d3.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "EMS-D3 power meter - Modbus communication protocol IM145.3-IU v0.1",
+        "url": "https://web.archive.org/web/20240801180957id_/http://contrel.it/data/products/protocol/ModbusProtocolEMSD3IM145.3-Uv0.1.pdf",
+        "original_url": "http://contrel.it/data/products/protocol/ModbusProtocolEMSD3IM145.3-Uv0.1.pdf",
+        "sha256": "aaff8dfcdb7cf886bbbf10cb96aab2fe3841ea92551d62c4fd3f7da77439a21c"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. Esempio del documento (1000h, 16 registri)."
+  }
+}

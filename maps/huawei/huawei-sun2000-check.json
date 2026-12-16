@@ -1,0 +1,60 @@
+{
+  "name": "huawei-sun2000-check",
+  "directory": "huawei/sun2000-check",
+  "family": "huawei",
+  "firm": "HUAWEI",
+  "model": "SUN2000 (verifica)",
+  "description": "Mappa di verifica del funzionamento (SUN2000/SUN5000 (profilo essenziale)): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "32080:10",
+    "source": "https://support.huawei.com/enterprise/en/doc/EDOC1100480329",
+    "decoder": {
+      "kind": "inverter",
+      "model": "SUN2000/SUN5000 (profilo essenziale)",
+      "fields": [
+        {"name": "active_power", "regs": [32080, 32081], "type": "long", "factor": 1, "unit": "W"},
+        {"name": "reactive_power", "regs": [32082, 32083], "type": "long", "factor": 1, "unit": "var"},
+        {"name": "power_factor", "regs": [32084], "type": "signed", "factor": 0.001, "unit": null},
+        {"name": "grid_frequency", "regs": [32085], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+        {"name": "efficiency", "regs": [32086], "type": "unsigned", "factor": 0.01, "unit": "%"},
+        {"name": "internal_temperature", "regs": [32087], "type": "signed", "factor": 0.1, "unit": "°C"},
+        {"name": "insulation_resistance", "regs": [32088], "type": "unsigned", "factor": 0.001, "unit": "MΩ"},
+        {"name": "device_status", "regs": [32089], "type": "unsigned", "factor": 1, "unit": null}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/huawei/huawei-default-2023.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "Huawei EDOC1100480329 (URL attuale della mappa; pagina generata via JavaScript, contenuto non scaricabile automaticamente)",
+        "url": "https://support.huawei.com/enterprise/en/doc/EDOC1100480329"
+      },
+      {
+        "title": "Huawei Solar Inverter Modbus Interface Definitions, Issue 05 (2023-02-16) (copia pubblica non ufficiale)",
+        "url": "https://forum.iobroker.net/assets/uploads/files/1699119419919-solar-inverter-modbus-interface-definitions-v5.pdf",
+        "sha256": "2e465e85a2776cee43b896968e472c532c83369cd804c2d1f79dcb2c7be9d6b2"
+      },
+      {
+        "title": "Huawei Solar Inverter Modbus Interface Definitions (V3.0), Issue 01 (2023-01-17) (copia pubblica non ufficiale)",
+        "url": "https://community.symcon.de/uploads/short-url/pqZXWOienoBK2AsEzGD2oH1bcPR.pdf",
+        "sha256": "bc9c3dae749e3a268013eff245a6a7faf06ae62a3449d7e2c0ed12b09c40f361"
+      },
+      {
+        "title": "Huawei SUN2000MB V200R023C10 Modbus Interface Definitions, Issue 02 (2024-02-01) (copia pubblica non ufficiale)",
+        "url": "https://community.jeedom.com/uploads/short-url/cEJpNRU5j3k0LvPW43eRU7nKzfr.pdf",
+        "sha256": "994ed820b2fae81b1575679734fc6b3bad8ab67de645c1b4306ec79bb379706d"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. Blocco contiguo documentato in tutte le versioni consultate (32080–32089, nessun valore a 32 bit spezzato): potenza attiva viva, frequenza, temperatura e stato del dispositivo (32089, enumerazione). L'identità (modello 30000:15, stringa) non è contigua alle misure: se serve una seconda richiesta, 30000:15 restituisce il modello dalla targa."
+  }
+}

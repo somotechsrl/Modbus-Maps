@@ -1,0 +1,42 @@
+{
+  "name": "contrel-emm-dc-check",
+  "directory": "contrel/emm-dc-check",
+  "family": "contrel",
+  "firm": "Contrel",
+  "model": "EMM-dc (verifica)",
+  "description": "Mappa di verifica del funzionamento (EMM-dc): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "4096:16",
+    "source": "EMM-dc series (EMM-4dc, EMM-4d2c) - Modbus RTU communication protocol IM174-U v0.3, http://contrel.it/data/products/protocol/ModbusProtocolEMMdcIM174-Uv0.3.pdf",
+    "decoder": {
+      "kind": "meter",
+      "model": "EMM-dc",
+      "fields": [
+        {"name": "voltage_vl", "regs": [4096, 4097], "type": "slong", "factor": 0.1, "unit": "V"},
+        {"name": "line_current_l1", "regs": [4100, 4101], "type": "slong", "factor": 0.001, "unit": "A"},
+        {"name": "line_power_l1", "regs": [4104, 4105], "type": "slong", "factor": 0.1, "unit": "W"}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/contrel/contrel-emm-dc.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "EMM-dc series (EMM-4dc, EMM-4d2c) - Modbus RTU communication protocol IM174-U v0.3",
+        "url": "https://web.archive.org/web/20240801183532id_/http://contrel.it/data/products/protocol/ModbusProtocolEMMdcIM174-Uv0.3.pdf",
+        "original_url": "http://contrel.it/data/products/protocol/ModbusProtocolEMMdcIM174-Uv0.3.pdf",
+        "sha256": "b8673f071fb9136cb8271c2038c2d597322517223ebceb9044acecced441d359"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. Blocco misure istantanee, entro 32 registri."
+  }
+}

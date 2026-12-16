@@ -6,10 +6,44 @@
   "model": "SUN2000/SUN5000 (profilo essenziale)",
   "description": "Profilo di telemetria essenziale verificato sulle definizioni Modbus Huawei",
   "status": "active",
+  "check": "huawei-sun2000-check",
   "modbus": {
     "function": 3,
     "registers": "32000 32002 32003:2 32008 32009 32010 32016:16 32064:2 32080:2 32084:2 37113:2",
-    "source": "https://support.huawei.com/enterprise/en/doc/EDOC1100480329"
+    "source": "https://support.huawei.com/enterprise/en/doc/EDOC1100480329",
+    "decoder": {
+      "kind": "inverter",
+      "model": "SUN2000",
+      "fields": [
+        {"name": "state_1", "regs": [32000], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "state_2", "regs": [32002], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "state_3", "regs": [32003, 32004], "type": "ulong", "factor": 1, "unit": null},
+        {"name": "alarm_1", "regs": [32008], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "alarm_2", "regs": [32009], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "alarm_3", "regs": [32010], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "pv1_voltage", "regs": [32016], "type": "signed", "factor": 0.1, "unit": "V"},
+        {"name": "pv1_current", "regs": [32017], "type": "signed", "factor": 0.01, "unit": "A"},
+        {"name": "pv2_voltage", "regs": [32018], "type": "signed", "factor": 0.1, "unit": "V"},
+        {"name": "pv2_current", "regs": [32019], "type": "signed", "factor": 0.01, "unit": "A"},
+        {"name": "pv3_voltage", "regs": [32020], "type": "signed", "factor": 0.1, "unit": "V"},
+        {"name": "pv3_current", "regs": [32021], "type": "signed", "factor": 0.01, "unit": "A"},
+        {"name": "pv4_voltage", "regs": [32022], "type": "signed", "factor": 0.1, "unit": "V"},
+        {"name": "pv4_current", "regs": [32023], "type": "signed", "factor": 0.01, "unit": "A"},
+        {"name": "pv5_voltage", "regs": [32024], "type": "signed", "factor": 0.1, "unit": "V"},
+        {"name": "pv5_current", "regs": [32025], "type": "signed", "factor": 0.01, "unit": "A"},
+        {"name": "pv6_voltage", "regs": [32026], "type": "signed", "factor": 0.1, "unit": "V"},
+        {"name": "pv6_current", "regs": [32027], "type": "signed", "factor": 0.01, "unit": "A"},
+        {"name": "pv7_voltage", "regs": [32028], "type": "signed", "factor": 0.1, "unit": "V"},
+        {"name": "pv7_current", "regs": [32029], "type": "signed", "factor": 0.01, "unit": "A"},
+        {"name": "pv8_voltage", "regs": [32030], "type": "signed", "factor": 0.1, "unit": "V"},
+        {"name": "pv8_current", "regs": [32031], "type": "signed", "factor": 0.01, "unit": "A"},
+        {"name": "dc_input_power", "regs": [32064, 32065], "type": "long", "factor": 1, "unit": "W"},
+        {"name": "active_power", "regs": [32080, 32081], "type": "long", "factor": 1, "unit": "W"},
+        {"name": "power_factor", "regs": [32084], "type": "signed", "factor": 0.001, "unit": null},
+        {"name": "grid_frequency", "regs": [32085], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+        {"name": "meter_active_power", "regs": [37113, 37114], "type": "long", "factor": 1, "unit": "W"}
+      ]
+    }
   },
   "provenance": {
     "sources": [
@@ -31,11 +65,32 @@
     ],
     "documents": [
       {
-        "title": "Profilo di telemetria essenziale verificato sulle definizioni Modbus Huawei",
+        "title": "Huawei EDOC1100480329 (URL attuale della mappa; pagina generata via JavaScript, contenuto non scaricabile automaticamente)",
         "url": "https://support.huawei.com/enterprise/en/doc/EDOC1100480329"
+      },
+      {
+        "title": "Huawei Solar Inverter Modbus Interface Definitions, Issue 05 (2023-02-16) (copia pubblica non ufficiale)",
+        "url": "https://forum.iobroker.net/assets/uploads/files/1699119419919-solar-inverter-modbus-interface-definitions-v5.pdf",
+        "sha256": "2e465e85a2776cee43b896968e472c532c83369cd804c2d1f79dcb2c7be9d6b2"
+      },
+      {
+        "title": "Huawei Solar Inverter Modbus Interface Definitions (V3.0), Issue 01 (2023-01-17) (copia pubblica non ufficiale)",
+        "url": "https://community.symcon.de/uploads/short-url/pqZXWOienoBK2AsEzGD2oH1bcPR.pdf",
+        "sha256": "bc9c3dae749e3a268013eff245a6a7faf06ae62a3449d7e2c0ed12b09c40f361"
+      },
+      {
+        "title": "Huawei SUN2000MB V200R023C10 Modbus Interface Definitions, Issue 02 (2024-02-01) (copia pubblica non ufficiale)",
+        "url": "https://community.jeedom.com/uploads/short-url/cEJpNRU5j3k0LvPW43eRU7nKzfr.pdf",
+        "sha256": "994ed820b2fae81b1575679734fc6b3bad8ab67de645c1b4306ec79bb379706d"
       }
     ],
     "verification": "documento",
-    "notes": "PVPortal decodifica questa mappa con Loader.ModBus.Huawei (associazione: README PVPortal): 81 definizioni, 78 esprimibili come campi decoder, 19 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare)."
+    "notes": "PVPortal decodifica questa mappa con Loader.ModBus.Huawei (associazione: README PVPortal): 81 definizioni, 78 esprimibili come campi decoder, 19 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Tutti i blocchi sono documentati con funzione 3, indirizzi PDU corretti, nessun valore a 32 bit spezzato. 32016:16 copre PV1–PV8.",
+    "doubts": [
+      "Documento ufficiale EDOC1100480329 non scaricabile automaticamente: verifica condotta su copie pubbliche (forum) di documenti Huawei Issue 05, V3.0 e SUN2000MB, concordi su indirizzi, tipi e guadagni.",
+      "La mappa non legge l'energia totale (32106) né quella giornaliera (32114), né lo stato del dispositivo (32089): una mappa di telemetria essenziale probabilmente li richiede.",
+      "Il fattore 1 per potenze I32 con gain 1000 in kW produce W: deduzione aritmetica, non indicata come tale nel documento.",
+      "Proposta del cross-check, non applicata: Facoltativo: aggiungere 32089 (stato del dispositivo), 32106:2 (energia totale, U32 kWh gain 100 → fattore 0,01) e 32114:2 (energia giornaliera); per contiguità si può usare 32080:10 al posto di 32080:2 32084:2 e 32106:10 per 32106–32115."
+    ]
   }
 }

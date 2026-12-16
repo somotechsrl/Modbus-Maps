@@ -4,12 +4,30 @@
   "family": "sunaway",
   "firm": "Sunaway",
   "model": "TGXX",
-  "description": "Sunaway TGXX Inverters",
+  "description": "Inverter Santerno Sunway TG (nome di mappa storico «sunaway»)",
   "status": "active",
+  "check": "sunaway-tgxx-check",
   "modbus": {
     "function": 3,
     "registers": "1651:5 1660:3 1714:1 1739:2 3295:2",
-    "source": "PVLogger legacy catalog"
+    "source": "PVLogger legacy catalog",
+    "decoder": {
+      "kind": "inverter",
+      "model": "Santerno Sunway TG",
+      "fields": [
+        {"name": "grid_frequency", "regs": [1651], "type": "signed", "factor": 0.01, "unit": "Hz"},
+        {"name": "active_power", "regs": [1653], "type": "signed", "factor": 100, "unit": "W"},
+        {"name": "reactive_power", "regs": [1654], "type": "signed", "factor": 100, "unit": "var"},
+        {"name": "apparent_power", "regs": [1655], "type": "signed", "factor": 100, "unit": "VA"},
+        {"name": "pv_voltage", "regs": [1660], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "pv_current", "regs": [1661], "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "pv_power", "regs": [1662], "type": "signed", "factor": 100, "unit": "W"},
+        {"name": "igbt_temperature", "regs": [1714], "type": "signed", "factor": 0.1, "unit": "°C"},
+        {"name": "inverter_state", "regs": [1739], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "active_alarm", "regs": [1740], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "energy_total", "regs": [3296, 3295], "type": "ulong", "factor": 0.1, "unit": "kWh"}
+      ]
+    }
   },
   "provenance": {
     "sources": [
@@ -29,8 +47,22 @@
         "commit": "b4aec03062a9202d859cc6ef6c67a2826f9467a6"
       }
     ],
-    "documents": [],
-    "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.TgXX (associazione: nome): 63 definizioni, 7 esprimibili come campi decoder, 7 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare)."
+    "documents": [
+      {
+        "title": "Elettronica Santerno - 15R0710B300 SUNWAY TG and TG TE Programming R05 EN (Software Version 1.72)",
+        "url": "https://enertronicasanterno.it/prodotti-fotovoltaico/sunway-tg-800v/ (sezione Manuals/EN, file «15R0710B300 SUNWAY TG and TG TE Programming R05 EN.pdf»)",
+        "sha256": "3ea61aad62ca633a1576266db820fff64d46680f83a52a9897f319e0ddcb26cd"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.TgXX (associazione: nome): 63 definizioni, 7 esprimibili come campi decoder, 7 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». Manuale ufficiale Santerno, versione software 1.72. Il nome commerciale corretto è «Sunway TG» di Elettronica Santerno (oggi Enertronica Santerno); il nome tecnico della mappa non va cambiato, ma firm/description potrebbero essere corretti.",
+    "doubts": [
+      "«Sunaway TGXX» corrisponde con ogni probabilità a Elettronica Santerno Sunway TG / TG TE (stesse misure Mxxx agli stessi indirizzi): identificazione dedotta.",
+      "Base dell'indirizzo (0 o 1) non dichiarata nel manuale di programmazione; la mappa legacy presuppone PDU = indirizzo.",
+      "Funzione Modbus non indicata nel manuale di programmazione: si mantiene la funzione 3 della mappa legacy.",
+      "Ordine delle parole di M113_LS dedotto da U004 (documentata come LSWord, MSWord): parola bassa a 3295.",
+      "M002 ha intervallo «0÷1» con visualizzazione 0÷1,00: la scala intera non è chiara e il campo non è proposto.",
+      "Proposta del cross-check, non applicata: Facoltativo: 3295:3 per includere M113_H. Valutare firm «Santerno» e descrizione «Santerno Sunway TG» senza cambiare name."
+    ]
   }
 }

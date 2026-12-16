@@ -1,0 +1,41 @@
+{
+  "name": "contrel-ri-sm-check",
+  "directory": "contrel/ri-sm-check",
+  "family": "contrel",
+  "firm": "Contrel",
+  "model": "RI-SM / RI-R44 (verifica)",
+  "description": "Mappa di verifica del funzionamento (RI-SM / RI-R44): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "4608:10",
+    "source": "Modbus RTU communication protocol for RI-SM and RI-R44 series IM173-U v0.8, http://contrel.it/data/products/protocol/ModbusProtocolRISMIM173-Uv0.8.pdf",
+    "decoder": {
+      "kind": "meter",
+      "model": "RI-SM / RI-R44",
+      "fields": [
+        {"name": "insulation_resistance", "regs": [4608, 4609], "type": "ulong", "factor": 1, "unit": null},
+        {"name": "state", "regs": [4616, 4617], "type": "ulong", "factor": 1, "unit": null}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/contrel/contrel-ri-sm.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "Modbus RTU communication protocol for RI-SM and RI-R44 series IM173-U v0.8",
+        "url": "https://web.archive.org/web/20240801182919id_/http://contrel.it/data/products/protocol/ModbusProtocolRISMIM173-Uv0.8.pdf",
+        "original_url": "http://contrel.it/data/products/protocol/ModbusProtocolRISMIM173-Uv0.8.pdf",
+        "sha256": "0fb321555fcdd6fb0188c219412dbebdc2aeadd5647d0523911f8668036a3aac"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. Per RI-SM/RI-R44; per i modelli -V usare 4688:10."
+  }
+}

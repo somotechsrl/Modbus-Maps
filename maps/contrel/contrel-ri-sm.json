@@ -6,6 +6,7 @@
   "model": "RI-SM / RI-R44",
   "description": "Controllori d’isolamento RI-SM e RI-R44 (IM173): resistenza d’isolamento e stato.",
   "status": "active",
+  "check": "contrel-ri-sm-check",
   "modbus": {
     "function": 3,
     "registers": "4608:4 4616:2 4688:2 4696:2",
@@ -40,9 +41,13 @@
       }
     ],
     "verification": "documento",
-    "notes": "Modelli: RI-SM485, RI-SM-V, RI-R44, RI-R44V.",
+    "notes": "Modelli: RI-SM485, RI-SM-V, RI-R44, RI-R44V. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «discrepanze». Indirizzi corretti, ma la mappa unisce due famiglie con tabelle diverse. SHA-256 ricalcolato: coincide.",
     "doubts": [
-      "Il documento descrive entrambe le famiglie con registri diversi; ordine delle parole dedotto."
+      "Il documento descrive entrambe le famiglie con registri diversi; ordine delle parole dedotto.",
+      "Ordine delle parole non dichiarato (non risolto).",
+      "Fuori scala lo strumento restituisce 0xFFFFFFFF (pag. 4).",
+      "Proposta del cross-check, non applicata: Dividere in due mappe: RI-SM/RI-R44 «4608:10», RI-R44(H)-V «4688:10».",
+      "IM173: RI-SM in kΩ, RI-R44 in Ω×100 (fattore 0,1 per kΩ): la stessa mappa mescola due famiglie con tabelle diverse; valutare due mappe (4608:10 e 4688:10)."
     ]
   }
 }

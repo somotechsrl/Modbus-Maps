@@ -1,0 +1,46 @@
+{
+  "name": "solarlog-modbus-check",
+  "directory": "solarlog/modbus-check",
+  "family": "solarlog",
+  "firm": "Solarlog",
+  "model": "Modbus TCP Free (area compact) (verifica)",
+  "description": "Mappa di verifica del funzionamento (Modbus TCP Free (area compact)): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 4,
+    "registers": "3500:8",
+    "source": "PVLogger legacy catalog",
+    "decoder": {
+      "kind": "inverter",
+      "model": "Modbus TCP Free (area compact)",
+      "fields": [
+        {"name": "last_update_time", "regs": [3500, 3501], "type": "ulong_cdab", "factor": 1, "unit": "s"},
+        {"name": "ac_power", "regs": [3502, 3503], "type": "ulong_cdab", "factor": 1, "unit": "W"},
+        {"name": "dc_power", "regs": [3504, 3505], "type": "ulong_cdab", "factor": 1, "unit": "W"},
+        {"name": "ac_voltage", "regs": [3506], "type": "unsigned", "factor": 1, "unit": "V"},
+        {"name": "dc_voltage", "regs": [3507], "type": "unsigned", "factor": 1, "unit": "V"}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/solarlog/solarlog-modbus.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "Solar-Log Datasheet Modbus TCP Free EN (versione 1.12, 07.2026)",
+        "url": "https://www.solar-log.com/fileadmin/user_upload/documents/Datenblaetter/en_GB/Komponenten/Kommunikation/SolarLog_Datasheet_Modbus_TCP_Free_EN.pdf",
+        "sha256": "e34951162ecfd6cbc1a1980cc9fe2c29ecfe49b982ffc4a71ae7e0b21c2f0667"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. lastUpdateTime (0 = nessun dato ancora) funge da stato, Pac/Pdc e Uac/Udc sono le misure vive; nessun registro di identità nell'area «compact».",
+    "doubts": [
+      "Il documento consente solo la funzione 4, la mappa di produzione usa la 3: questa mappa di verifica prova la funzione documentata."
+    ]
+  }
+}

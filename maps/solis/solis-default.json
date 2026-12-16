@@ -6,6 +6,7 @@
   "model": "Default Modbus",
   "description": "Solis grid inverters (input registers 3000)",
   "status": "active",
+  "check": "solis-default-check",
   "modbus": {
     "function": 4,
     "registers": "3000:50",
@@ -44,7 +45,11 @@
         {"name": "current_ac_3", "regs": [3038], "output": "Iac_C", "type": "unsigned", "factor": 0.1, "unit": "A"},
         {"name": "temperature", "regs": [3041], "output": "Temp", "type": "signed", "factor": 0.1, "unit": "°C"},
         {"name": "frequency", "regs": [3042], "output": "Fac", "type": "unsigned", "factor": 0.01, "unit": "Hz"},
-        {"name": "status", "regs": [3043], "output": "status", "type": "unsigned", "factor": 1, "unit": null}
+        {"name": "status", "regs": [3043], "output": "status", "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "hmi_version_major", "regs": [3001], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "energy_yesterday", "regs": [3015], "type": "unsigned", "factor": 0.1, "unit": "kWh"},
+        {"name": "working_mode", "regs": [3040], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "active_power_percentage", "regs": [3049], "type": "unsigned", "factor": 0.01, "unit": "%"}
       ]
     }
   },
@@ -71,13 +76,24 @@
         "commit": "b4aec03062a9202d859cc6ef6c67a2826f9467a6"
       }
     ],
-    "documents": [],
+    "documents": [
+      {
+        "title": "Solis, RS485_MODBUS Communication Protocol, Solis PV Grid-Connected Inverter, Ver3.7 (revisione 2026-06-16)",
+        "url": "https://oss.soliscloud.com/templet/RS485_MODBUS%C2%A0Solis%20PV%C2%A0Grid-Connected%C2%A0Inverter.pdf",
+        "sha256": "41f04d5080839bd1d1a8a95fcd9a26f9d8cd5ad342eb5e812812a713472f1766"
+      }
+    ],
     "verification": "dispositivo",
-    "notes": "Testo «description» corretto: «Inverters» → «Solis grid inverters (input registers 3000)». Decoder dai GRID_REGISTERS IOTGate con indirizzi diminuiti di 1: IOTGate usa la numerazione del documento, mentre sul filo (PDU) gli stessi valori sono un registro prima, come li decodifica PVPortal (Loader.ModBus.Solis, in produzione). Coincidenze verificate con PVPortal: power_active=Pac@3004, power_dc=Pdc@3006, energy_active=invCumEac@3008, energy_day=Eac@3014, voltage_ac_1=Uac_A@3033, voltage_ac_2=Uac_B@3034, voltage_ac_3=Uac_C@3035, current_ac_1=Iac_A@3036, current_ac_2=Iac_B@3037, current_ac_3=Iac_C@3038, temperature=Temp@3041, frequency=Fac@3042, status=status@3043; codici guasto 3095–3099 in entrambi. Output = nomi standard PVPortal. Registri letti invariati (3000:50, verificati sul dispositivo); campi fuori dalla lettura esclusi: product_model (2999), power_reactive (3055), power_apparent (3057), power_factor (3059), ct_current (3082), ct_power (3083), leakage_current (3085), insulation_resistance (3086), fault_code_01 (3095), fault_code_02 (3096), fault_code_03 (3097), fault_code_04 (3098), fault_code_05 (3099). PVPortal decodifica inoltre stato a bit 3071, seriale 3060–3063 e stringhe 3288–3334 quando un datalogger li legge: non esprimibili o non letti da questa mappa.",
+    "notes": "Testo «description» corretto: «Inverters» → «Solis grid inverters (input registers 3000)». Decoder dai GRID_REGISTERS IOTGate con indirizzi diminuiti di 1: IOTGate usa la numerazione del documento, mentre sul filo (PDU) gli stessi valori sono un registro prima, come li decodifica PVPortal (Loader.ModBus.Solis, in produzione). Coincidenze verificate con PVPortal: power_active=Pac@3004, power_dc=Pdc@3006, energy_active=invCumEac@3008, energy_day=Eac@3014, voltage_ac_1=Uac_A@3033, voltage_ac_2=Uac_B@3034, voltage_ac_3=Uac_C@3035, current_ac_1=Iac_A@3036, current_ac_2=Iac_B@3037, current_ac_3=Iac_C@3038, temperature=Temp@3041, frequency=Fac@3042, status=status@3043; codici guasto 3095–3099 in entrambi. Output = nomi standard PVPortal. Registri letti invariati (3000:50, verificati sul dispositivo); campi fuori dalla lettura esclusi: product_model (2999), power_reactive (3055), power_apparent (3057), power_factor (3059), ct_current (3082), ct_power (3083), leakage_current (3085), insulation_resistance (3086), fault_code_01 (3095), fault_code_02 (3096), fault_code_03 (3097), fault_code_04 (3098), fault_code_05 (3099). PVPortal decodifica inoltre stato a bit 3071, seriale 3060–3063 e stringhe 3288–3334 quando un datalogger li legge: non esprimibili o non letti da questa mappa. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». Il dubbio sullo scostamento è risolto dal documento ufficiale: gli indirizzi della Ver3.7 sono già PDU e coincidono con la mappa e con PVPortal (Pac 3004–3005, energia totale 3008–3009, Uac 3033–3035, temperatura 3041, frequenza 3042, stato 3043). Il decoder esistente è confermato su tutti i campi documentati; tipi e scale corretti (Pac S32, energia U32 kWh, energia giornaliera 0,1 kWh, temperatura S16 0,1 °C). Si può aggiungere energy_yesterday (3015) e working_mode (3040).",
     "doubts": [
       "Scostamento di 1 tra IOTGate e PVPortal risolto a favore di PVPortal (decodifica in produzione): le definizioni Solis già importate nel database IOTGate risultano spostate di un registro.",
       "Estendere la lettura (per esempio 3000:100) per i campi oltre 3049 solo dopo prova su inverter: oggi i datalogger leggono 3000:50.",
-      "I registri di identità (product_model IOTGate 3000 → 2999, dsp_version 3000, tipi AC/DC 3002–3003) non hanno riscontro in PVPortal: lo scostamento è confermato solo per misure, energie, stato e guasti."
+      "I registri di identità (product_model IOTGate 3000 → 2999, dsp_version 3000, tipi AC/DC 3002–3003) non hanno riscontro in PVPortal: lo scostamento è confermato solo per misure, energie, stato e guasti.",
+      "ac_output_type (3002), energy_year (3016–3017), energy_last_year (3018–3019) e voltage_bus (3031) non compaiono nella Ver3.7: probabilmente presenti in versioni precedenti; sui modelli recenti potrebbero valere 0.",
+      "product_model è a 2999, fuori dalla lettura 3000:50; per includerlo servirebbe 2999:50 (perdendo 3049) da provare su inverter.",
+      "Il documento dichiara di valere per macchine prodotte dopo la metà del 2023: per inverter più vecchi gli indirizzi di misura coincidono (confermato da PVPortal), ma l'identità può differire.",
+      "Proposta del cross-check, non applicata: Nessuna correzione degli offset. Facoltativo, da provare su inverter: 2999:50 per leggere anche product_model (2999), rinunciando a 3049.",
+      "Cross-check Ver3.7: ac_output_type (3002), energy_year/energy_last_year (3016–3019) e voltage_bus (3031) non compaiono nel documento ufficiale; mantenuti perché la mappa è verificata sul dispositivo."
     ]
   }
 }

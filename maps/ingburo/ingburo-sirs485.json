@@ -9,7 +9,17 @@
   "modbus": {
     "function": 4,
     "registers": "0 3 7 8",
-    "source": "PVLogger legacy catalog"
+    "source": "PVLogger legacy catalog",
+    "decoder": {
+      "kind": "meter",
+      "model": "Si-RS485",
+      "fields": [
+        {"name": "irradiance", "regs": [0], "type": "unsigned", "factor": 0.1, "unit": "W/m²"},
+        {"name": "wind_speed", "regs": [3], "type": "unsigned", "factor": 0.1, "unit": "m/s"},
+        {"name": "cell_temperature", "regs": [7], "type": "signed", "factor": 0.1, "unit": "°C"},
+        {"name": "external_temperature_1", "regs": [8], "type": "signed", "factor": 0.1, "unit": "°C"}
+      ]
+    }
   },
   "provenance": {
     "sources": [
@@ -29,8 +39,25 @@
         "commit": "b4aec03062a9202d859cc6ef6c67a2826f9467a6"
       }
     ],
-    "documents": [],
-    "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.IngBuroSi (associazione: nome): 3 definizioni, 3 esprimibili come campi decoder, 3 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare)."
+    "documents": [
+      {
+        "title": "IMT Technology – Modbus Specification for Irradiance Sensors Si-RS485…-MB (firmware 2.03, gennaio 2026)",
+        "url": "https://imt-technology.com/fileadmin/docs/de/produkte/Si-RS485_Modbus_SPEC_EN.pdf",
+        "sha256": "9d5928289883ec15b04ae1e9e5e595c39d43ecd9bafb0131cd35b6a0101fa960"
+      },
+      {
+        "title": "IMT Technology – Si-Sensor RS485 instruction manual",
+        "url": "https://imt-technology.com/fileadmin/docs/en/products/Si-Sensor-RS485_IM_EN.pdf",
+        "sha256": "04ac2e651fd762652e61f1fa1979003dfe15aa76572f5832355f9e2b1b24ea9c"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.IngBuroSi (associazione: nome): 3 definizioni, 3 esprimibili come campi decoder, 3 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Sensore: la mini-mappa di check coincide con la mappa (un solo blocco 0:9). Seriale e versione si leggono solo con la funzione proprietaria 0x46, non con le letture standard.",
+    "doubts": [
+      "Su firmware anteriori a 1.53 i registri 7 e 8 non esistono (possibile eccezione 02).",
+      "Base dell'indirizzo dedotta dalla numerazione 0…9 del documento e dal decoder PVPortal, senza trama d'esempio.",
+      "Il produttore è oggi IMT Technology GmbH (ex Ingenieurbüro Mencke & Tegtmeyer).",
+      "Proposta del cross-check, non applicata: Facoltativo: «0:9» in un'unica richiesta al posto di quattro letture singole (registri 1-6 documentati, compatibilità con firmware vecchi)."
+    ]
   }
 }

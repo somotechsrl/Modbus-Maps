@@ -6,6 +6,7 @@
   "model": "HRI-R40",
   "description": "Controllore d’isolamento per locali medici HRI-R40 (IM155 v0.2): resistenza, impedenza, temperature e corrente del trasformatore.",
   "status": "active",
+  "check": "contrel-hri-r40-check",
   "modbus": {
     "function": 3,
     "registers": "4608:5 4618",
@@ -41,7 +42,6 @@
       }
     ],
     "verification": "documento",
-    "notes": "Modelli: HRI-R40. Parametri seriali predefiniti non indicati dal documento.",
-    "doubts": []
+    "notes": "Modelli: HRI-R40. Parametri seriali predefiniti non indicati dal documento. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Tutti i 6 campi corretti. SHA-256 ricalcolato: coincide. Numero di serie disponibile a 121Dh (3 registri)."
   }
 }

@@ -1,0 +1,49 @@
+{
+  "name": "sofar-default-check",
+  "directory": "sofar/default-check",
+  "family": "sofar",
+  "firm": "Sofar",
+  "model": "ME3000-SP / HYD 3…6K-ES (accumulo) (verifica)",
+  "description": "Mappa di verifica del funzionamento (ME3000-SP / HYD 3…6K-ES (accumulo)): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "512:22",
+    "source": "PVLogger legacy catalog",
+    "decoder": {
+      "kind": "inverter",
+      "model": "ME3000-SP / HYD 3…6K-ES (accumulo)",
+      "fields": [
+        {"name": "status", "regs": [512], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "voltage_ac_1", "regs": [518], "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "frequency", "regs": [524], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+        {"name": "battery_soc", "regs": [528], "type": "unsigned", "factor": 1, "unit": "%"},
+        {"name": "grid_port_power", "regs": [530], "type": "signed", "factor": 0.01, "unit": "kW"},
+        {"name": "power_active", "regs": [533], "type": "unsigned", "factor": 0.01, "unit": "kW"}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/sofar/sofar-default.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "SOFARSOLAR ModBus-RTU Communication Protocol (accumulo ME3000SP), 2017-11-27 (copia pubblica non ufficiale)",
+        "url": "https://community.openenergymonitor.org/uploads/short-url/dF8j79PsvtCS0xQ5aPxHXO4HZDE.pdf",
+        "sha256": "108acecc594383b07d186aa1a4d5b835550ed219930d43ed7138f48fc4e77450"
+      },
+      {
+        "title": "SofarSolar GmbH, SOFAR Modbus User Guide (2023-07-24) (copia pubblica non ufficiale)",
+        "url": "https://community.jeedom.com/uploads/short-url/haVG4qG6XX56ZJkaViVUr08cQCs.pdf",
+        "sha256": "f989b4c77f403cb7c0215e5eb8f387a3a2f83e128d7ae5a677d530b89541c137"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. 0x0200–0x0215: stato (0 attesa … 7 guasto permanente), guasti, tensioni/correnti di rete, frequenza, batteria, potenze. L'identità (0x2000 codice prodotto, 0x2001–0x2007 seriale) è solo con funzione 4 e richiede una richiesta separata."
+  }
+}

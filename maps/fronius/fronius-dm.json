@@ -6,10 +6,27 @@
   "model": "Datamanager (Modbus)",
   "description": "Datamanager 2.0 via SunSpec Modbus (profilo int+SF)",
   "status": "active",
+  "check": "fronius-dm-check",
   "modbus": {
     "function": 3,
     "registers": "40000:109 40109:8 40117:14",
-    "source": "https://manuals.fronius.com/html/4204102649/en-US.html"
+    "source": "https://manuals.fronius.com/html/4204102649/en-US.html",
+    "decoder": {
+      "kind": "inverter",
+      "class_name": "Loader.ModBus.FroniusDM",
+      "model": "Datamanager (Modbus)",
+      "fields": [
+        {"name": "Pac", "regs": [40091, 40092], "output": "Pac", "type": "float_dcba", "factor": 1.0, "unit": "W"},
+        {"name": "Fac", "regs": [40093, 40094], "output": "Fac", "type": "float_dcba", "factor": 1.0, "unit": "Hz"},
+        {"name": "Pdc", "regs": [40107, 40108], "output": "Pdc", "type": "float_dcba", "factor": 1.0, "unit": "W"},
+        {"name": "Temp", "regs": [40109, 40110], "output": "Temp", "type": "float_dcba", "factor": 1.0, "unit": "°C"},
+        {"name": "Idc_1", "regs": [40103, 40104], "output": "Idc_1", "type": "float_dcba", "factor": 1.0, "unit": "A"},
+        {"name": "Udc_1", "regs": [40105, 40106], "output": "Udc_1", "type": "float_dcba", "factor": 1.0, "unit": "V"},
+        {"name": "Pdc_1", "regs": [40107, 40108], "output": "Pdc_1", "type": "float_dcba", "factor": 1.0, "unit": "W"},
+        {"name": "status_reg40117", "regs": [40117], "output": "status_reg40117", "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "error_reg40117", "regs": [40117], "output": "error_reg40117", "type": "unsigned", "factor": 1, "unit": null}
+      ]
+    }
   },
   "provenance": {
     "sources": [
@@ -31,11 +48,42 @@
     ],
     "documents": [
       {
-        "title": "Datamanager 2.0 via SunSpec Modbus (profilo int+SF)",
-        "url": "https://manuals.fronius.com/html/4204102649/en-US.html"
+        "title": "Fronius GEN24 – Modbus TCP and RTU, operating instructions (HTML, 42,0410,2649), URL attualmente in mappa",
+        "url": "https://manuals.fronius.com/html/4204102649/en-US.html",
+        "sha256": "4b329150c8dd4383fb9bedbac0e46335094a7aa89034c39b2b6068ac19a36a89"
+      },
+      {
+        "title": "Fronius Datamanager – Modbus TCP and RTU, operating instructions (HTML, 42,0410,2049)",
+        "url": "https://manuals.fronius.com/html/4204102049/en-US.html",
+        "sha256": "4826bb323578de08fb88938a941b4a9c0bb1868a7dee1c5b7a6853c928235bb1"
+      },
+      {
+        "title": "SunSpec Information Model 1 (Common), definizione JSON ufficiale",
+        "url": "https://raw.githubusercontent.com/sunspec/models/master/json/model_1.json",
+        "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+      },
+      {
+        "title": "SunSpec Information Model 103 (inverter trifase int+SF), definizione JSON ufficiale",
+        "url": "https://raw.githubusercontent.com/sunspec/models/master/json/model_103.json",
+        "sha256": "5b5dd26a9cb8058e32c1f70f5c3a9681d326cbb37068d1f3b9765b5188fe7455"
+      },
+      {
+        "title": "SunSpec Information Model 113 (inverter trifase float), definizione JSON ufficiale",
+        "url": "https://raw.githubusercontent.com/sunspec/models/master/json/model_113.json",
+        "sha256": "d66b811a52f97b81ebc3d47c1685073d570e7c9ae183d3d0aad92ea0d3a37e7f"
       }
     ],
     "verification": "documento",
-    "notes": "PVPortal decodifica questa mappa con Loader.ModBus.FroniusDM (associazione: nome): 10 definizioni, 8 esprimibili come campi decoder, 8 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare)."
+    "notes": "PVPortal decodifica questa mappa con Loader.ModBus.FroniusDM (associazione: nome): 10 definizioni, 8 esprimibili come campi decoder, 8 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». I blocchi sono coerenti con il profilo int+SF. Alternativa senza fattori di scala: registri Fronius F_Site_Power (500-501, W) e F_Site_Energy_Total (510-513, Wh), totali d'impianto del Datamanager (tipo e ordine delle parole da verificare sulle tabelle).",
+    "doubts": [
+      "Il Datamanager usa per impostazione predefinita il tipo «float» (modelli 111/112/113): la mappa (int+SF) funziona solo se l'installatore ha impostato int+SF. Con float i registri letti esistono ma i valori sono float32 in posizioni diverse (W a 40091-40092, St a 40117).",
+      "Le tabelle dei registri dei modelli sono nel file separato «SunSpec Maps, State Codes and Events» (non scaricato): gli indirizzi dei punti derivano dalla definizione SunSpec del modello 103 e dalle posizioni documentate (40001, 40005 Mn, 40121/40131 Nameplate). Fronius segnala come «Not supported» alcuni punti: TmpCab/TmpSnk/DCA/DCV potrebbero restituire valori non implementati.",
+      "L'URL della mappa punta al manuale GEN24 (4204102649), non al Datamanager: per «Datamanager 2.0» va usato 4204102049. Fronius avverte che gli indirizzi possono cambiare: cercare il modello e usare gli offset.",
+      "Gli inverter monofase espongono il modello 101: stessa disposizione dei punti.",
+      "I decoder del pacchetto non applicano i fattori di scala SunSpec dinamici: le grandezze sono riportate grezze (factor 1) e i registri *_SF sono campi signed separati con unità null; il valore reale è grezzo × 10^SF e deve essere calcolato dal consumatore.",
+      "Valori non implementati SunSpec: 0x8000 (int16), 0xFFFF (uint16), 0x00000000 (acc32) e 0x8000 negli SF; di notte molti inverter restituiscono questi valori.",
+      "Proposta del cross-check, non applicata: Correggere l'URL del documento in https://manuals.fronius.com/html/4204102049/en-US.html. Blocchi facoltativamente riducibili a 40000:109 (eventi e Nameplate non servono al decoder).",
+      "Decoder ripreso il 2026-12-16 dalla classe lato server Loader.ModBus.FroniusDM di PVPortal (stessa semantica: parole in ordine di significatività, adjust = factor), non da un documento del costruttore. Non riportati: soglie trigger/min/max (valori fuori scala non filtrati), descrizioni dei bit di allarme (le parole di allarme sono campi grezzi «<nome>_reg<registro>»). Unità dedotte dai nomi PVPortal."
+    ]
   }
 }

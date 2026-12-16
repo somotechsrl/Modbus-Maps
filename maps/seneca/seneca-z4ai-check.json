@@ -1,0 +1,44 @@
+{
+  "name": "seneca-z4ai-check",
+  "directory": "seneca/z4ai-check",
+  "family": "seneca",
+  "firm": "Seneca",
+  "model": "Z4AI (verifica)",
+  "description": "Mappa di verifica del funzionamento (Z4AI): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "0:20",
+    "source": "PVLogger legacy catalog",
+    "decoder": {
+      "kind": "meter",
+      "model": "Z4AI",
+      "fields": [
+        {"name": "machine_id", "regs": [0], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "status", "regs": [15], "type": "unsigned", "factor": 1, "unit": null},
+        {"name": "input_1", "regs": [16], "type": "signed", "factor": 1, "unit": null},
+        {"name": "input_2", "regs": [17], "type": "signed", "factor": 1, "unit": null},
+        {"name": "input_3", "regs": [18], "type": "signed", "factor": 1, "unit": null},
+        {"name": "input_4", "regs": [19], "type": "signed", "factor": 1, "unit": null}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/seneca/seneca-z4ai.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "Seneca Z-4AI series – User manual (MI002572-E)",
+        "url": "https://www.seneca.it/media/1329/mi00257-2-en.pdf",
+        "sha256": "23560c3cbdc705edfe025a39919c8509576a397e9afc5ec330cf40172c944118"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. MachineID (byte alto 0x07) identifica il modulo; IN1-IN4 sono le misure vive e Status riporta overflow/underflow per ingresso."
+  }
+}

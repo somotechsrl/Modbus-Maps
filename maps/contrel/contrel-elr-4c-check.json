@@ -1,0 +1,41 @@
+{
+  "name": "contrel-elr-4c-check",
+  "directory": "contrel/elr-4c-check",
+  "family": "contrel",
+  "firm": "Contrel",
+  "model": "ELR-4C (verifica)",
+  "description": "Mappa di verifica del funzionamento (ELR-4C): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "256:8",
+    "source": "ELR-4C Modbus RTU communication protocol IM190.1-U v1.2 (firmware 030 or higher), https://contrel.it/data/products/protocol/ModbusProtocolELR4CIM190.1-Uv1.2.pdf",
+    "decoder": {
+      "kind": "meter",
+      "model": "ELR-4C",
+      "fields": [
+        {"name": "leakage_current_channel_1", "regs": [256, 257], "type": "ulong", "factor": 0.001, "unit": "A"},
+        {"name": "leakage_current_channel_2", "regs": [258, 259], "type": "ulong", "factor": 0.001, "unit": "A"}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/contrel/contrel-elr-4c.json",
+        "commit": "8663963f3e73083a4b96ca7afbc2f31845553842"
+      }
+    ],
+    "documents": [
+      {
+        "title": "ELR-4C - Modbus RTU communication protocol IM190.1-U v1.2 (firmware 030 or higher)",
+        "url": "https://web.archive.org/web/20240330210915id_/https://contrel.it/data/products/protocol/ModbusProtocolELR4CIM190.1-Uv1.2.pdf",
+        "original_url": "https://contrel.it/data/products/protocol/ModbusProtocolELR4CIM190.1-Uv1.2.pdf",
+        "sha256": "985c1ee012ddefbcf5a4ac736d66e1cd5ef2ca1ffae753311246b68e9c2ba8f0"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. Correnti dei 4 canali."
+  }
+}

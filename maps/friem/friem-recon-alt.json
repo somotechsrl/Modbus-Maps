@@ -9,7 +9,50 @@
   "modbus": {
     "function": 3,
     "registers": "100:7 120:7 140:7 900:7 920:7 940:7",
-    "source": "PVPortal Loader.ModBus.FriemRecon"
+    "source": "PVPortal Loader.ModBus.FriemRecon",
+    "decoder": {
+      "kind": "inverter",
+      "class_name": "Loader.ModBus.FriemRecon",
+      "model": "Recon 30 Alternate",
+      "fields": [
+        {"name": "Uac_0", "regs": [100], "output": "Uac_0", "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "Iac_0", "regs": [101], "output": "Iac_0", "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "Fac_0", "regs": [102], "output": "Fac_0", "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+        {"name": "Pac_0", "regs": [103], "output": "Pac_0", "type": "unsigned", "factor": 100.0, "unit": "W"},
+        {"name": "Udc_0", "regs": [105], "output": "Udc_0", "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "Idc_0", "regs": [106], "output": "Idc_0", "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "Uac_1", "regs": [120], "output": "Uac_1", "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "Iac_1", "regs": [121], "output": "Iac_1", "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "Fac_1", "regs": [122], "output": "Fac_1", "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+        {"name": "Pac_1", "regs": [123], "output": "Pac_1", "type": "unsigned", "factor": 100.0, "unit": "W"},
+        {"name": "Udc_1", "regs": [125], "output": "Udc_1", "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "Idc_1", "regs": [126], "output": "Idc_1", "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "Uac_2", "regs": [140], "output": "Uac_2", "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "Iac_2", "regs": [141], "output": "Iac_2", "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "Fac_2", "regs": [142], "output": "Fac_2", "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+        {"name": "Pac_2", "regs": [143], "output": "Pac_2", "type": "unsigned", "factor": 100.0, "unit": "W"},
+        {"name": "Udc_2", "regs": [145], "output": "Udc_2", "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "Idc_2", "regs": [146], "output": "Idc_2", "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "Uac_3", "regs": [900], "output": "Uac_3", "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "Iac_3", "regs": [901], "output": "Iac_3", "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "Fac_3", "regs": [902], "output": "Fac_3", "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+        {"name": "Pac_3", "regs": [903], "output": "Pac_3", "type": "unsigned", "factor": 100.0, "unit": "W"},
+        {"name": "Udc_3", "regs": [905], "output": "Udc_3", "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "Idc_3", "regs": [906], "output": "Idc_3", "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "Uac_4", "regs": [920], "output": "Uac_4", "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "Iac_4", "regs": [921], "output": "Iac_4", "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "Fac_4", "regs": [922], "output": "Fac_4", "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+        {"name": "Pac_4", "regs": [923], "output": "Pac_4", "type": "unsigned", "factor": 100.0, "unit": "W"},
+        {"name": "Udc_4", "regs": [925], "output": "Udc_4", "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "Idc_4", "regs": [926], "output": "Idc_4", "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "Uac_5", "regs": [940], "output": "Uac_5", "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "Iac_5", "regs": [941], "output": "Iac_5", "type": "unsigned", "factor": 0.1, "unit": "A"},
+        {"name": "Fac_5", "regs": [942], "output": "Fac_5", "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+        {"name": "Pac_5", "regs": [943], "output": "Pac_5", "type": "unsigned", "factor": 100.0, "unit": "W"},
+        {"name": "Udc_5", "regs": [945], "output": "Udc_5", "type": "unsigned", "factor": 0.1, "unit": "V"},
+        {"name": "Idc_5", "regs": [946], "output": "Idc_5", "type": "unsigned", "factor": 0.1, "unit": "A"}
+      ]
+    }
   },
   "provenance": {
     "sources": [
@@ -31,6 +74,11 @@
     ],
     "documents": [],
     "verification": "non verificato",
-    "notes": "PVPortal decodifica questa mappa con Loader.ModBus.FriemRecon (associazione: source del catalogo NoWireOS-U): 36 definizioni, 36 esprimibili come campi decoder, 36 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare)."
+    "notes": "PVPortal decodifica questa mappa con Loader.ModBus.FriemRecon (associazione: source del catalogo NoWireOS-U): 36 definizioni, 36 esprimibili come campi decoder, 36 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Friem non pubblica il protocollo di comunicazione dei convertitori RECON.",
+    "doubts": [
+      "Nessun documento pubblico del protocollo Modbus Friem RECON.",
+      "Struttura a blocchi di 7 registri per inverter virtuale (Uac ×0,1, Iac ×0,1, Fac ×0,01, Pac ×100, Udc ×0,1, Idc ×0,1 secondo PVPortal) non verificabile; il registro +4 di ogni blocco è letto ma non decodificato.",
+      "Decoder ripreso il 2026-12-16 dalla classe lato server Loader.ModBus.FriemRecon di PVPortal (stessa semantica: parole in ordine di significatività, adjust = factor), non da un documento del costruttore. Non riportati: soglie trigger/min/max (valori fuori scala non filtrati), descrizioni dei bit di allarme (le parole di allarme sono campi grezzi «<nome>_reg<registro>»). Unità dedotte dai nomi PVPortal."
+    ]
   }
 }

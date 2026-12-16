@@ -6,6 +6,7 @@
   "model": "EMC",
   "description": "Contatori multifunzione EMC (IM154): stessa disposizione dei registri degli EMM serie h.",
   "status": "active",
+  "check": "contrel-emc-check",
   "modbus": {
     "function": 3,
     "registers": "4096:78 4246:4",
@@ -76,9 +77,12 @@
       }
     ],
     "verification": "documento",
-    "notes": "Modelli: EMC-3B, EMC-D3B. Parametri seriali predefiniti non indicati dal documento.",
+    "notes": "Modelli: EMC-3B, EMC-D3B. Parametri seriali predefiniti non indicati dal documento. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «discrepanze». Campi a campione (voltage_system, current_l1, active_power_system, system_active_energy_t1, frequency, neutral_current, temperature, hours_counter) corretti. SHA-256 ricalcolato: coincide.",
     "doubts": [
-      "Scala del fattore di potenza non indicata; ordine delle parole dedotto dalla tabella dei comandi di azzeramento."
+      "Scala del fattore di potenza non indicata; ordine delle parole dedotto dalla tabella dei comandi di azzeramento.",
+      "Scala del fattore di potenza non indicata (dubbio non risolto).",
+      "Ordine delle parole: l’esempio dei comandi DO ($11A8 = stato, $11A9 = codice) non riguarda valori a 32 bit: dubbio non risolto.",
+      "Limite del dispositivo (IM154 pag. 3: al massimo 32 registri per richiesta) non esprimibile nel formato attuale: i motori di NoWireOS-U, IOTGate e Fieldbus-Toolkit riuniscono i blocchi contigui fino a 125 registri, quindi dividere il blocco non cambierebbe la richiesta. Se il dispositivo rifiuta la richiesta lunga serve un parametro di dimensione massima nel motore condiviso; da collaudare."
     ]
   }
 }
