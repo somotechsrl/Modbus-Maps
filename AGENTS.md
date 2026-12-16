@@ -14,5 +14,8 @@
   `dist/manifest.json`, `dist/catalog.json` (formato 1) e `dist/manifest-v2.json`,
   `dist/catalog-v2.json` (formato 2: `reads`, `decoder`, `writes`). Il v1 non deve cambiare per
   effetto del solo formato: confrontarne lo SHA-256 quando si tocca `tools/build.py`.
+  Più i vocabolari `config/fields.json` (italiano) e `config/fields.en.json` (inglese).
+- Tenere sempre separate le cose: una lingua per file (mai voci bilingui), una mappa per
+  modello/versione, scritture e letture in sezioni distinte.
 - Non modificare da qui i progetti consumatori: i loro adeguamenti si fanno nei rispettivi
   repository. PVPortal è in produzione: nessun intervento senza richiesta esplicita.

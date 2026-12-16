@@ -31,6 +31,7 @@ MAPS = ROOT / 'maps'
 DIST = ROOT / 'dist'
 FORBIDDEN_PATTERNS = ROOT / 'config/forbidden-patterns.txt'
 VOCABULARY = ROOT / 'config/fields.json'
+VOCABULARY_EN = ROOT / 'config/fields.en.json'   # set inglese, file separato
 PRIVATE_WORDS_VARIABLE = 'MODBUS_MAPS_PRIVATE_WORDS'
 SCAN_SKIP_DIRS = {'.git', 'dist', '__pycache__'}
 SCAN_SUFFIXES = {'.json', '.md', '.py', '.txt', '.yml', '.yaml', '.toml', '.cfg', '.sh', ''}
@@ -274,6 +275,18 @@ def load_vocabulary(path: Path = VOCABULARY) -> Vocabulary:
     except (OSError, json.JSONDecodeError) as error:
         raise MapError(f'vocabolario {path.name} non leggibile: {error}') from None
 
+
+def check_translation(base: Vocabulary, path: Path = VOCABULARY_EN) -> Vocabulary:
+    """The English set is a separate file: same names, units and order, only texts differ."""
+    other = load_vocabulary(path)
+    for key in ('fields', 'patterns', 'writes', 'write_patterns'):
+        mine = [(x['name'], x['unit']) for x in base.document.get(key) or []]
+        theirs = [(x['name'], x['unit']) for x in other.document.get(key) or []]
+        if mine != theirs:
+            diff = sorted(set(mine) ^ set(theirs)) or ['ordine diverso']
+            raise MapError(f'{path.name}: {key} non allineato a {VOCABULARY.name}: {diff[:5]}')
+    return other
+
 def _number(value) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool) and value == value
 
@@ -500,6 +513,7 @@ def validate(root: Path = MAPS, forbidden: list[re.Pattern] | None = None, check
              require_words: bool = False) -> list[dict]:
     blocked = load_forbidden(require_words=require_words) if forbidden is None else forbidden
     vocabulary = load_vocabulary()
+    check_translation(vocabulary)
     errors, names, maps = [], set(), []
     for path, entry in load_maps(root):
         where = path.relative_to(root.parent)

@@ -215,6 +215,18 @@ class ValidationTest(unittest.TestCase):
         self.assertEqual([(item['name'], item['aliases']) for item in maps], [('acme-meter', ['acme-old', 'acme-older'])])
         self.assertEqual(json.loads(build.bundle([dict(canon, status='draft')]))['maps'], [])
 
+    def test_vocabulary_english_set(self):
+        english = build.check_translation(build.load_vocabulary())
+        self.assertEqual(english.document['language'], 'en')
+        self.assertEqual(english.unit('voltage_l1_l2'), 'V')
+        broken = json.loads(build.VOCABULARY_EN.read_text(encoding='utf-8'))
+        broken['fields'][0]['unit'] = 'kW'
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'fields.en.json'
+            path.write_text(json.dumps(broken), encoding='utf-8')
+            with self.assertRaises(build.MapError):
+                build.check_translation(build.load_vocabulary(), path)
+
     def test_vocabulary(self):
         vocabulary = build.load_vocabulary()
         self.assertEqual(vocabulary.unit('power_active'), 'W')
