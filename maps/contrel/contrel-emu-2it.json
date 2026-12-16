@@ -9,12 +9,14 @@
   "check": "contrel-emu-2it-check",
   "source": "EMU-2it series AC/DC current analyzer - Modbus communication protocol IM186-IU v0.1, http://contrel.it/data/products/protocol/ModbusProtocolEMU2itIM186-Uv0.1.pdf",
   "reads": [
-    {"function": 3, "registers": "146 148:12 288:4 316:6 324:2"}
+    {"function": 3, "registers": "0:2 146 148:12 288:34 324:2"}
   ],
   "decoder": {
     "kind": "meter",
     "model": "EMU-2it",
     "fields": [
+      {"name": "device_model_code", "regs": [0], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_hw_fw_revision", "regs": [1], "type": "unsigned", "factor": 1, "unit": null},
       {"name": "status", "regs": [146], "type": "unsigned", "factor": 1, "unit": null},
       {"name": "x_current_rms", "regs": [148, 149], "type": "float_badc", "factor": 1, "unit": "A"},
       {"name": "current_dc", "regs": [150, 151], "type": "float_badc", "factor": 1, "unit": "A"},
@@ -24,6 +26,18 @@
       {"name": "thd_current", "regs": [158, 159], "type": "float_badc", "factor": 1, "unit": "%"},
       {"name": "temperature_internal", "regs": [288, 289], "type": "float_badc", "factor": 1, "unit": "°C"},
       {"name": "temperature", "regs": [290, 291], "type": "float_badc", "factor": 1, "unit": "°C"},
+      {"name": "x_rtd_resistance", "regs": [292, 293], "type": "float_badc", "factor": 1, "unit": "Ω"},
+      {"name": "x_rtd_third_wire_resistance", "regs": [294, 295], "type": "float_badc", "factor": 1, "unit": "Ω"},
+      {"name": "x_ntc_resistance", "regs": [296, 297], "type": "float_badc", "factor": 1, "unit": "Ω"},
+      {"name": "x_current_rms_average", "regs": [298, 299], "type": "float_badc", "factor": 1, "unit": "A"},
+      {"name": "x_current_rms_max", "regs": [300, 301], "type": "float_badc", "factor": 1, "unit": "A"},
+      {"name": "x_current_rms_min", "regs": [302, 303], "type": "float_badc", "factor": 1, "unit": "A"},
+      {"name": "x_current_dc_average", "regs": [304, 305], "type": "float_badc", "factor": 1, "unit": "A"},
+      {"name": "x_current_dc_max", "regs": [306, 307], "type": "float_badc", "factor": 1, "unit": "A"},
+      {"name": "x_current_dc_min", "regs": [308, 309], "type": "float_badc", "factor": 1, "unit": "A"},
+      {"name": "x_current_ac_average", "regs": [310, 311], "type": "float_badc", "factor": 1, "unit": "A"},
+      {"name": "x_current_ac_max", "regs": [312, 313], "type": "float_badc", "factor": 1, "unit": "A"},
+      {"name": "x_current_ac_min", "regs": [314, 315], "type": "float_badc", "factor": 1, "unit": "A"},
       {"name": "x_ah_rms", "regs": [316, 317], "type": "float_badc", "factor": 1, "unit": "Ah"},
       {"name": "x_ah_dc", "regs": [318, 319], "type": "float_badc", "factor": 1, "unit": "Ah"},
       {"name": "x_ah_ac", "regs": [320, 321], "type": "float_badc", "factor": 1, "unit": "Ah"},
@@ -72,13 +86,16 @@
       }
     ],
     "verification": "documento",
-    "notes": "Modelli: EMU-2it. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Indirizzi e tipi di tutti i 13 campi corretti. SHA-256 ricalcolato: coincide. Scritture (2026-12-16, da «EMU-2it series AC/DC current analyzer - Modbus communication protocol IM186-IU v0.1»): Indirizzi esadecimali = PDU a base zero (mappa: 148 = 0094h). Funzioni 06h e 10h per il setup (10h fino a 4 registri), comandi con 10h: 06 per registri singoli, 16 per i float e per il registro comandi. Float con parola bassa per prima (default bit 11-12 di 0006h = 0, 'Float LSW first'; la mappa legge float_badc). Persistenza: comando C1C0h 'Salvataggio parametri'. Escluso C1A0h 'Ripristina sistema'.",
+    "notes": "Modelli: EMU-2it. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Indirizzi e tipi di tutti i 13 campi corretti. SHA-256 ricalcolato: coincide. Scritture (2026-12-16, da «EMU-2it series AC/DC current analyzer - Modbus communication protocol IM186-IU v0.1»): Indirizzi esadecimali = PDU a base zero (mappa: 148 = 0094h). Funzioni 06h e 10h per il setup (10h fino a 4 registri), comandi con 10h: 06 per registri singoli, 16 per i float e per il registro comandi. Float con parola bassa per prima (default bit 11-12 di 0006h = 0, 'Float LSW first'; la mappa legge float_badc). Persistenza: comando C1C0h 'Salvataggio parametri'. Escluso C1A0h 'Ripristina sistema'. Letture estese (2026-12-16) da «EMU-2it series AC/DC current analyzer - Modbus communication protocol IM186-IU v0.1», indirizzi esadecimali a base zero e float con parola bassa per prima come la mappa: ID strumento 0000h (predefinito 15/25) e revisione HW/FW 0001h pag. 5; resistenze RTD, terzo filo RTD e NTC 0124h-0129h, corrente media/massima/minima RMS, CC e CA 012Ah-013Bh pag. 6. Escluse le armoniche 00A0h-011Fh; 0142h non documentato e non letto.",
     "doubts": [
       "[scritture] Unità dei tempi di integrazione e dei filtri non indicate.",
       "[scritture] 0010h ha la stessa descrizione di 000Fh (refuso; per analogia con CC/CA probabilmente minimi RMS).",
       "[scritture] Cambiare i bit 11-12 di 0006h modifica il formato dei float (e delle letture della mappa).",
       "[scritture] Il registro comandi è indicato con funzioni 03h/10h: usata function 16 anche se a 1 registro.",
-      "[scritture] Indirizzo nodo: intervallo non indicato (1-247 assunto dallo standard)."
+      "[scritture] Indirizzo nodo: intervallo non indicato (1-247 assunto dallo standard).",
+      "La produzione legge identità e temperature 2 registri più avanti del documento (MACHINE_ID @2, INTERNAL_TEMP @290, RTD_TEMP @292, RTD_RESISTANCE @294): seguito il documento; se un dispositivo reale confermasse lo scostamento andrebbe chiarito (firmware diverso o errore di configurazione).",
+      "Tempi di integrazione di medie/massimi/minimi senza unità (vedi doubts delle scritture): le medie/massimi/minimi letti dipendono da quei parametri.",
+      "Temperatura RTD (0122h) e resistenza NTC (0128h): significato dipendente dal tipo di sonda impostato nei bit 9-10 di 0006h."
     ]
   }
 }

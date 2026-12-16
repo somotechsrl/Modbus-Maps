@@ -621,3 +621,17 @@ Dal confronto con la produzione IOTGate, verificati campo per campo sui document
 modelli supportati elencati da SMA e dalle lunghezze fisse (1, 11, 12 portano il 103 a 40185,
 confermato dalla produzione); da 40237 in poi da confermare sul dispositivo. La catena della
 produzione IOTGate (101, 102, 103 consecutivi, serie 700) non è quella di un dispositivo.
+
+## 17. Mappe mancanti attive (16 dicembre 2026)
+
+- Contrel EMU-3ea (505 campi) ed EMU-2it (27) completate dai protocolli IM192 e IM186: le mappe
+  di produzione «qen-emu-*» sono gli stessi dispositivi (stessi indirizzi). EMU-3ea legge circa
+  1000 registri per ciclo (un terzo per il registro eventi). La produzione EMU-2it è spostata
+  di 2 registri rispetto al documento.
+- Nuova `circutor-cvm-e3-mini`: la mappa di produzione «contrel-cvm-e3-pv» è un Circutor
+  CVM-E3-MINI (manuale M170B01-03, cap. 7.3), 94 campi, funzione 4, blocchi ≤ 40 registri.
+- SMA SunSpec: un inverter reale espone la catena 1 → 103 a 40070 senza i modelli 11/12.
+  `sma-sunspec` segue il dispositivo (verificata); la catena dedotta con 11/12 (103 a 40185,
+  120-160) è la mappa distinta `sma-sunspec-net`, in bozza. La mappa di verifica passa a 40070.
+- contrel-emm-pv resta in bozza (probabile EMM-h-M: usare contrel-emm-h-m); «qen-qe» senza
+  costruttore né documento: non pubblicabile.

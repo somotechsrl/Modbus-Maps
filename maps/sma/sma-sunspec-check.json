@@ -9,19 +9,19 @@
   "role": "check",
   "source": "https://files.sma.de/downloads/SMA-Modbus-general-TI-en-10.pdf",
   "reads": [
-    {"function": 3, "registers": "40185:40"}
+    {"function": 3, "registers": "40070:40"}
   ],
   "decoder": {
     "kind": "inverter",
     "model": "SunSpec",
     "fields": [
-      {"name": "sunspec_model_id", "regs": [40185], "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "sunspec_model_length", "regs": [40186], "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "voltage_l1", "regs": [40195], "type": "unsigned", "factor": 1, "unit": "V"},
-      {"name": "voltage_sf", "regs": [40198], "type": "signed", "factor": 1, "unit": null},
-      {"name": "power_active", "regs": [40199], "type": "signed", "factor": 1, "unit": "W"},
-      {"name": "power_active_sf", "regs": [40200], "type": "signed", "factor": 1, "unit": null},
-      {"name": "status", "regs": [40223], "type": "unsigned", "factor": 1, "unit": null}
+      {"name": "sunspec_model_id", "regs": [40070], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "sunspec_model_length", "regs": [40071], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "voltage_l1", "regs": [40080], "type": "unsigned", "factor": 1, "unit": "V"},
+      {"name": "voltage_sf", "regs": [40083], "type": "signed", "factor": 1, "unit": null},
+      {"name": "power_active", "regs": [40084], "type": "signed", "factor": 1, "unit": "W"},
+      {"name": "power_active_sf", "regs": [40085], "type": "signed", "factor": 1, "unit": null},
+      {"name": "status", "regs": [40108], "type": "unsigned", "factor": 1, "unit": null}
     ]
   },
   "provenance": {
@@ -65,7 +65,7 @@
       }
     ],
     "verification": "documento",
-    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. ID atteso 101/102/103 e L=50 confermano posizione e tipo del modello; W con W_SF e St danno misura viva e stato. Il modello Common (Mn/Md/SN) sta a 40004-40067, fuori da questo blocco. Indirizzi dedotti (modello 1 L=66): se ID ≠ 101-103, leggere 40000:4 per verificare SunS e L del modello 1.",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. ID atteso 101/102/103 e L=50 confermano posizione e tipo del modello; W con W_SF e St danno misura viva e stato. Il modello Common (Mn/Md/SN) sta a 40004-40067, fuori da questo blocco. Indirizzi dedotti (modello 1 L=66): se ID ≠ 101-103, leggere 40000:4 per verificare SunS e L del modello 1. Spostata a 40070 (2026-12-16) come sma-sunspec: catena 1 → 103 verificata su un dispositivo.",
     "doubts": [
       "I valori SunSpec del decoder sono grezzi: il pacchetto non applica i fattori di scala dinamici (*_SF), letti come campi separati; il valore reale è grezzo × 10^SF.",
       "Indirizzo del modello 103 (40185) dedotto dalla catena 1, 11, 12, 103 con modello 1 di 66 registri: la verifica di model_id = 103 e model_length = 50 lo conferma sul dispositivo. Unit ID predefinito 126."
