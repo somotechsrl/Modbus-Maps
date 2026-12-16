@@ -1,0 +1,41 @@
+{
+  "name": "sunmeter-default-check",
+  "directory": "sunmeter/default-check",
+  "family": "sunmeter",
+  "firm": "Sunmeter",
+  "model": "Sunmeter (verifica)",
+  "description": "Mappa di verifica del funzionamento del solarimetro Sunmeter SM1-485: irraggiamento, temperatura del modulo e stato in una sola lettura. Solo collaudo, non telemetria.",
+  "status": "active",
+  "modbus": {
+    "function": 3,
+    "registers": "256:3",
+    "source": "PVLogger legacy catalog",
+    "decoder": {
+      "kind": "meter",
+      "model": "SM1-485",
+      "fields": [
+        {"name": "irradiance", "regs": [256], "type": "unsigned", "factor": 1, "unit": "W/m²"},
+        {"name": "module_temperature", "regs": [257], "type": "signed", "factor": 0.25, "unit": "°C"},
+        {"name": "status", "regs": [258], "type": "unsigned", "factor": 1, "unit": null}
+      ]
+    }
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/sunmeter/sunmeter-default.json",
+        "commit": "498637fa8299ef641c42d59a9f5d8b39bec180eb"
+      }
+    ],
+    "documents": [
+      {
+        "title": "SunMeter SM1-485 PRO Certified – User manual (copia pubblicata da un distributore) (copia pubblica non ufficiale)",
+        "url": "https://ahlsell.se/external-assets/Documents/90/31/AssetDocument76859031.pdf",
+        "sha256": "04afadae0db831360bd70468ac5de6ac86cdddf96d43610721bb5255ad36b60e"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. Coincide con il primo blocco della mappa: irraggiamento, temperatura e stato. L'identità (seriale e firmware) è nel blocco 32768:5, non contiguo."
+  }
+}

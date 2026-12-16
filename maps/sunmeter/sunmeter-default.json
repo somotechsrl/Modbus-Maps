@@ -55,5 +55,6 @@
       "Documento pubblicato da un distributore, non dal costruttore (sito originale non trovato).",
       "Il manuale cita il programma SMConfig scaricabile dal sito FIMER: possibile legame con la linea di prodotti ex ABB/FIMER, non verificato."
     ]
-  }
+  },
+  "check": "sunmeter-default-check"
 }

@@ -76,5 +76,6 @@
       "Incoerenza del documento: 50B0h descrive le energie con LMH=1 come «100k Wh», la tabella pag. 10 come 100·Wh; la nota sul riavvolgimento (1 000 000 000 × 100·Wh = 100 000 000 kWh) conferma la tabella e quindi factor 100 Wh.",
       "Blocco float A00h: ordine delle parole ancora non indicato (dubbio non risolto)."
     ]
-  }
+  },
+  "check": "contrel-ems-check"
 }

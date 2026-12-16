@@ -67,5 +67,6 @@
       "Il decoder PVPortal usa per il seriale 1092-1098 (codice prodotto + 6 registri) mentre la mappa legge 1093:7, conforme al documento.",
       "Proposta del cross-check, non applicata: Aggiungere 1156:7 (frequenza di rete e potenze di uscita/PCC), usato dal decoder legacy ma non letto; facoltativi 1028 (stato) e 1670:2 (energia totale)."
     ]
-  }
+  },
+  "check": "zucchetti-zcs-hybrid-check"
 }
