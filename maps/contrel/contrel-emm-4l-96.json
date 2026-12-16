@@ -91,9 +91,9 @@
     {"name": "reset_hour_counter", "function": 6, "regs": [42], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 1, "label": "reset"}], "description": "Azzeramento contaore totale: scrivere 1 (doc. pag. 4)"},
     {"name": "x_reset_on_off_events", "function": 6, "regs": [43], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 1, "label": "reset"}], "description": "Azzera la lista eventi ON/OFF: scrivere 1 (doc. pag. 4)"},
     {"name": "x_reset_min_reactive_power", "function": 6, "regs": [44], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 1, "label": "reset"}], "description": "Azzera i minimi di potenza reattiva: scrivere 1 (doc. pag. 4)"},
-    {"name": "x_pulse_duration", "function": 6, "regs": [57], "type": "unsigned", "factor": 0.1, "unit": "s", "min": 0.1, "max": 2.0, "description": "Durata impulso, 0,1-2,0 s (doc. pag. 4)"},
-    {"name": "x_pulse_weight", "function": 6, "regs": [58], "type": "unsigned", "factor": 0.01, "unit": null, "min": 0.01, "max": 99.99, "description": "Peso impulso, 0,01-99,99 (doc. pag. 4)"},
-    {"name": "x_reset_max_current", "function": 6, "regs": [64], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 1, "label": "reset"}], "description": "Azzera i massimi di corrente: scrivere 1 (doc. pag. 4)"},
+    {"name": "pulse_duration", "function": 6, "regs": [57], "type": "unsigned", "factor": 0.1, "unit": "s", "min": 0.1, "max": 2.0, "description": "Durata impulso, 0,1-2,0 s (doc. pag. 4)"},
+    {"name": "pulse_weight", "function": 6, "regs": [58], "type": "unsigned", "factor": 0.01, "unit": null, "min": 0.01, "max": 99.99, "description": "Peso impulso, 0,01-99,99 (doc. pag. 4)"},
+    {"name": "reset_max_current", "function": 6, "regs": [64], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 1, "label": "reset"}], "description": "Azzera i massimi di corrente: scrivere 1 (doc. pag. 4)"},
     {"name": "x_byte_order", "function": 6, "regs": [70], "type": "unsigned", "factor": 1, "unit": null, "values": [{"value": 0, "label": "mid little endian (CDAB)"}, {"value": 1, "label": "big endian (ABCD)"}], "description": "Ordinamento dei byte delle misure; default 0 (doc. pag. 4)"}
   ],
   "provenance": {

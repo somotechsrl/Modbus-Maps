@@ -24,7 +24,7 @@
     ]
   },
   "writes": [
-    {"name": "x_manual_reset", "function": 16, "regs": [10752, 10753], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 2570, "label": "reset"}], "description": "Ripristino remoto trip/allarme: scrivere 0A0Ah (2570) sull'intera lunghezza di 2 parole (ELR-3AN pag. 6; ELR-51AS pag. 5)"},
+    {"name": "reset_trip", "function": 16, "regs": [10752, 10753], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 2570, "label": "reset"}], "description": "Ripristino remoto trip/allarme: scrivere 0A0Ah (2570) sull'intera lunghezza di 2 parole (ELR-3AN pag. 6; ELR-51AS pag. 5)"},
     {"name": "test", "function": 16, "regs": [10784, 10785], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 20560, "label": "test"}], "description": "Test remoto: scrivere 5050h (20560) su 2 parole (ELR-3AN pag. 6; ELR-51AS pag. 5)"}
   ],
   "provenance": {

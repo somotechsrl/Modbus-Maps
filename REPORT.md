@@ -547,3 +547,12 @@ setup). Scale portate all'unità canonica con `factor`, `min` e `max` (kW → W,
 Restano `x_`, per prudenza: rapporti TA/TV Contrel con unità non documentata, ritardi di
 risposta senza unità, e il secondo registro quando un apparecchio offre due registri per la
 stessa grandezza (per esempio Huawei limite in kW e in W).
+
+Aggiornamento: aggiunte al vocabolario le famiglie di scrittura più comuni (120 nomi e 54
+schemi in tutto): configurazione di uscite e ingressi digitali (`digital_output_<n>_mode`,
+`_delay`, `_pulse_weight`…, `digital_input_<n>_mode`, `_contact_type`…), soglie programmabili
+(`setpoint_<n>_…`), allarmi (`alarm_<n>_…`), contatori (`counter_<n>_…`), soglie per sonda
+(`temperature_trip_threshold_<n>`, `current_leakage_trip_threshold_<n>`), peso e durata
+dell'impulso, formato dati, ventilazione, display, curva Q(U) e timeout del controllo remoto.
+560 scritture `x_` portate al nome canonico (ms, min e mA convertiti); restano `x_` 420
+scritture realmente specifiche o con unità non documentata.

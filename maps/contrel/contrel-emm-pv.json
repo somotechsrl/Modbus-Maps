@@ -17,7 +17,7 @@
     {"name": "reset_all", "function": 16, "regs": [4534, 4535], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 297162154, "label": "reset"}], "description": "Azzeramento di tutti i valori: 11B6h + 55AAh (doc. pag. 11)"},
     {"name": "ct_ratio", "function": 16, "regs": [4512, 4513], "type": "ulong", "factor": 1, "unit": null, "min": 1, "max": 2000, "description": "Rapporto TA, 1-2000, default 1 (doc. pag. 11, PARAMETRI SETUP)"},
     {"name": "vt_ratio", "function": 16, "regs": [4514, 4515], "type": "ulong", "factor": 0.1, "unit": null, "min": 0.1, "max": 400, "description": "Rapporto TV: grezzo 1-4000 = 0,1-400,0, default 1 (doc. pag. 11)"},
-    {"name": "x_pulse_weight", "function": 16, "regs": [4516, 4517], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 1, "label": "0.01 kWh-kvarh/pulse"}, {"value": 2, "label": "0.1 kWh-kvarh/pulse"}, {"value": 3, "label": "1 kWh-kvarh/pulse"}, {"value": 4, "label": "10 kWh-kvarh/pulse"}], "description": "Uscita statica a impulsi: kWh-kvarh per impulso (doc. pag. 11)"},
+    {"name": "pulse_weight", "function": 16, "regs": [4516, 4517], "type": "ulong", "factor": 1, "unit": null, "values": [{"value": 1, "label": "0.01 kWh-kvarh/pulse"}, {"value": 2, "label": "0.1 kWh-kvarh/pulse"}, {"value": 3, "label": "1 kWh-kvarh/pulse"}, {"value": 4, "label": "10 kWh-kvarh/pulse"}], "description": "Uscita statica a impulsi: kWh-kvarh per impulso (doc. pag. 11)"},
     {"name": "ct_neutral_ratio", "function": 16, "regs": [4518, 4519], "type": "ulong", "factor": 1, "unit": null, "min": 1, "max": 2000, "description": "Rapporto TA corrente di neutro, 1-2000, default 1 (doc. pag. 11)"}
   ],
   "provenance": {
