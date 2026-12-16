@@ -560,3 +560,5 @@ scritture realmente specifiche o con unità non documentata.
 Set inglese: `config/fields.en.json`, file separato dall'italiano (nessuna voce bilingue),
 con gli stessi nomi, unità e ordine; tradotte descrizioni, classi e regole. `build.py --check`
 verifica l'allineamento dei due set; asset di release `fields.en.json`.
+File rinominati: `config/fields_it.json` (italiano, `"language": "it"`) e `config/fields_en.json`
+(inglese); asset di release con gli stessi nomi.

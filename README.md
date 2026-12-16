@@ -115,9 +115,9 @@ Non sono ammessi altri campi nelle sezioni: la validazione rifiuta le chiavi sco
 
 ### Vocabolario comune dei campi
 
-`config/fields.json` è il riferimento per i nomi dei campi decodificati: ogni voce ha nome
+`config/fields_it.json` è il riferimento per i nomi dei campi decodificati: ogni voce ha nome
 canonico, unità canonica, classe d'uso e descrizione. Il set inglese è un file separato,
-`config/fields.en.json` (`"language": "en"`), con gli stessi nomi, unità e ordine: cambiano
+`config/fields_en.json` (`"language": "en"`), con gli stessi nomi, unità e ordine: cambiano
 solo descrizioni, classi e regole, e `build.py` rifiuta i due file se non sono allineati; gli schemi con `{n}` coprono ingressi,
 stringhe, canali e fasce. È allineato ai nomi standard di IOTGate (prima la grandezza, poi la
 specifica: `power_active_l1`, `energy_active_import_total`, `voltage_l1_l2`,
@@ -186,12 +186,12 @@ e restano nel catalogo di NoWireOS-U, finché non sarà definito un modello per 
      `"bundle":"catalog-v2.json"`.
 2. Tag `vAAAA.MM.GG` (seconda release dello stesso giorno: `vAAAA.MM.GG.2`, poi `.3`…).
 3. Release GitHub pubblica sul tag con **esattamente** i quattro asset dei pacchetti più i due
-   set del vocabolario, `config/fields.json` (italiano; lo stesso contenuto è in
-   `catalog-v2.json`) e `config/fields.en.json` (inglese), solo consultazione:
+   set del vocabolario, `config/fields_it.json` (italiano; lo stesso contenuto è in
+   `catalog-v2.json`) e `config/fields_en.json` (inglese), solo consultazione:
 
    ```sh
    gh release create v2026.12.16 dist/manifest.json dist/catalog.json \
-       dist/manifest-v2.json dist/catalog-v2.json config/fields.json config/fields.en.json \
+       dist/manifest-v2.json dist/catalog-v2.json config/fields_it.json config/fields_en.json \
        --repo somotechsrl/Modbus-Maps --title "Mappe Modbus 2026.12.16" --notes-file NOTE.md
    ```
 

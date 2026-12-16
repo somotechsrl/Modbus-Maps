@@ -30,8 +30,8 @@ ROOT = Path(__file__).resolve().parents[1]
 MAPS = ROOT / 'maps'
 DIST = ROOT / 'dist'
 FORBIDDEN_PATTERNS = ROOT / 'config/forbidden-patterns.txt'
-VOCABULARY = ROOT / 'config/fields.json'
-VOCABULARY_EN = ROOT / 'config/fields.en.json'   # set inglese, file separato
+VOCABULARY = ROOT / 'config/fields_it.json'
+VOCABULARY_EN = ROOT / 'config/fields_en.json'   # set inglese, file separato
 PRIVATE_WORDS_VARIABLE = 'MODBUS_MAPS_PRIVATE_WORDS'
 SCAN_SKIP_DIRS = {'.git', 'dist', '__pycache__'}
 SCAN_SUFFIXES = {'.json', '.md', '.py', '.txt', '.yml', '.yaml', '.toml', '.cfg', '.sh', ''}
@@ -212,7 +212,7 @@ def _strings(value):
 
 
 class Vocabulary:
-    """Common names of the decoded fields (config/fields.json) and their canonical unit."""
+    """Common names of the decoded fields (config/fields_it.json) and their canonical unit."""
 
     def __init__(self, document: dict):
         if document.get('schema_version') != 1:
@@ -314,7 +314,7 @@ def validate_writes(writes, vocabulary: Vocabulary | None = None) -> None:
             try:
                 unit = vocabulary.write_unit(label)
             except KeyError:
-                raise MapError(f'{label}: scrittura fuori vocabolario (config/fields.json «writes»; proprie: x_…)') from None
+                raise MapError(f'{label}: scrittura fuori vocabolario (config/fields_it.json «writes»; proprie: x_…)') from None
             if unit is not ... and write['unit'] != unit:
                 raise MapError(f'{label}: unità {write["unit"]!r}, attesa {unit!r} (riportare la scala con factor)')
         function, kind, regs = write['function'], write['type'], write['regs']
@@ -426,7 +426,7 @@ def validate_map(entry: dict, blocked: list[re.Pattern], path: Path | None = Non
                 try:
                     unit = vocabulary.unit(label)
                 except KeyError:
-                    raise MapError(f'{label}: nome fuori vocabolario (config/fields.json; campi propri: x_…)') from None
+                    raise MapError(f'{label}: nome fuori vocabolario (config/fields_it.json; campi propri: x_…)') from None
                 if unit is not ... and field['unit'] != unit:
                     raise MapError(f'{label}: unità {field["unit"]!r}, attesa {unit!r} (riportare la scala con factor)')
             if 'function' in field:

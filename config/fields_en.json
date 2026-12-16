@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "language": "en",
-  "description": "Common vocabulary of decoded fields: canonical name, canonical unit and usage class. Aligned with the IOTGate standard names (quantity first, then the qualifier). Same names and units as fields.json (Italian set).",
+  "description": "Common vocabulary of decoded fields: canonical name, canonical unit and usage class. Aligned with the IOTGate standard names (quantity first, then the qualifier). Same names and units as fields_it.json (Italian set).",
   "rules": [
     "Phases: suffix _l1, _l2, _l3; line voltages _l1_l2, _l2_l3, _l3_l1.",
     "{n} is an integer from 1 without leading zeros (input, string, channel, band).",

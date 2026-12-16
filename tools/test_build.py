@@ -222,7 +222,7 @@ class ValidationTest(unittest.TestCase):
         broken = json.loads(build.VOCABULARY_EN.read_text(encoding='utf-8'))
         broken['fields'][0]['unit'] = 'kW'
         with tempfile.TemporaryDirectory() as folder:
-            path = Path(folder) / 'fields.en.json'
+            path = Path(folder) / 'fields_en.json'
             path.write_text(json.dumps(broken), encoding='utf-8')
             with self.assertRaises(build.MapError):
                 build.check_translation(build.load_vocabulary(), path)

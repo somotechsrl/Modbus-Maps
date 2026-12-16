@@ -1,5 +1,6 @@
 {
   "schema_version": 1,
+  "language": "it",
   "description": "Vocabolario comune dei campi decodificati: nome canonico, unità canonica e classe d’uso. Allineato ai nomi standard di IOTGate (prima la grandezza, poi la specifica).",
   "rules": [
     "Fasi: suffisso _l1, _l2, _l3; tensioni concatenate _l1_l2, _l2_l3, _l3_l1.",
