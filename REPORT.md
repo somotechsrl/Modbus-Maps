@@ -570,3 +570,13 @@ descrizioni e regola che distinguono `energy_active_import/export` (contatore al
 di misura) da `energy_grid_import/export` (punto di scambio visto da inverter o accumulo);
 regola sull'unità solo fisica (null per testi, codici e stati; istanti in secondi epoch Unix).
 `cos_phi` resta distinto da `power_factor` (sfasamento contro fattore di potenza vero).
+
+## 12. Higeco GWC: primo decoder a layout (16 dicembre 2026)
+
+Nuova mappa `higeco-gwc` (`higeco/gwc`), unione anonimizzata dei due export della mappa Modbus
+del gateway (firmware 26.9.28): N inverter (profilo A, 23 grandezze, 46 registri; profilo B, 43
+grandezze, 86 registri), protezione di interfaccia (10 grandezze) e contatore (62 grandezze),
+float a 2 registri con word alta per prima. Il formato 2 ammette ora `decoder.layout` e
+`decoder.blocks` (regs relativi al blocco, firma del blocco di ancoraggio), validati da
+`build.py`; la mappa è solo nel pacchetto v2. Regola di riconoscimento come nel decoder condiviso
+di NoWireOS-U. Dubbi nella provenance: unità di M005, ore di funzionamento, gradi indicati °C.

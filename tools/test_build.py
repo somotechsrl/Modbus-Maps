@@ -263,6 +263,36 @@ class ValidationTest(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(build.MapError):
                 build.validate_writes([dict(limit, **change)], vocabulary)
 
+    def test_layout_decoder(self):
+        field = lambda name, offset: {'name': name, 'regs': [offset, offset + 1], 'type': 'float_abcd', 'factor': 1, 'unit': None}
+        entry = sample(reads=[{'function': 3, 'registers': '0:2000', 'extent': 'auto'}], decoder={
+            'kind': 'gateway',
+            'layout': {'type': 'acme-area', 'inverters': ['inv'], 'tail': ['meter'], 'anchor': 'meter'},
+            'blocks': {'inv': {'kind': 'inverter', 'description': 'Inverter', 'size': 4,
+                               'fields': [field('status_1', 0), field('status_2', 2)]},
+                       'meter': {'kind': 'meter', 'description': 'Contatore', 'size': 2,
+                                 'signature': {'bus_address': [1, 247]}, 'fields': [field('bus_address', 0)]}}})
+        self.check(entry)
+        build.validate_map(entry, self.blocked, vocabulary=build.load_vocabulary())
+        self.assertEqual(json.loads(build.bundle([entry]))['maps'], [])     # extension: v2 only
+        self.assertEqual(build.v1_excluded([entry]), ['acme-meter'])
+        self.assertEqual(json.loads(build.bundle_v2([entry]))['maps'][0]['decoder']['layout']['anchor'], 'meter')
+        for path, value in (('decoder.blocks.inv.fields.1.regs', [3, 4]),       # beyond the block size
+                            ('decoder.blocks.inv.fields.1.regs', [1, 2]),       # overlapping fields
+                            ('decoder.layout.anchor', 'inv'),                   # anchor without signature
+                            ('decoder.layout.tail', ['meter', 'inv']),          # block named twice
+                            ('decoder.blocks.meter.signature', {'missing': [0, 1]}),
+                            ('decoder.fields', [field('v', 0)]),                # layout and fields together
+                            ('reads', [{'function': 3, 'registers': '0:10'}, {'function': 1, 'registers': '0:8'}])):
+            bad = copy.deepcopy(entry)
+            target = bad
+            *parents, key = path.split('.')
+            for parent in parents:
+                target = target[int(parent)] if parent.isdigit() else target[parent]
+            target[key] = value
+            with self.subTest(path=path), self.assertRaises(build.MapError):
+                self.check(bad)
+
     def test_several_reads(self):
         entry = sample(reads=[{'function': 3, 'registers': '4096:4'}, {'function': 1, 'registers': '0:8'}])
         with self.assertRaises(build.MapError):            # field without function, several reads

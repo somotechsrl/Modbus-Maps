@@ -8,7 +8,7 @@
   nessun file né nella cronologia. L'elenco privato dei nomi vietati sta fuori dal
   repository (`~/.config/modbus-maps/private-words.txt` o `MODBUS_MAPS_PRIVATE_WORDS`).
 - Una mappa per file in `maps/<family>/<name>.json`, con `provenance`. Solo chiavi ammesse
-  nel pacchetto (vedi README). Le estensioni (decoder a layout) restano escluse.
+  nel pacchetto (vedi README). I decoder a layout (`decoder.layout`/`blocks`) vanno solo nel pacchetto v2 (README).
 - Prima di ogni commit: `python3 -I tools/test_build.py` e `python3 -I tools/build.py --check`.
   Per una release: `python3 -I tools/build.py --release`, tag `vAAAA.MM.GG[.N]`, asset
   `dist/manifest.json`, `dist/catalog.json` (formato 1) e `dist/manifest-v2.json`,

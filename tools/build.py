@@ -54,7 +54,9 @@ V1_OPTIONAL_KEYS = ('check', 'aliases')
 MAP_KEYS = set(V2_PACKAGE_KEYS) | {'provenance'}
 READ_KEYS = {'function', 'registers', 'extent'}
 MODBUS_KEYS = {'function', 'registers', 'source', 'extent', 'decoder'}
-DECODER_KEYS = {'kind', 'class_name', 'model', 'rated_power_w', 'fields'}
+DECODER_KEYS = {'kind', 'class_name', 'model', 'rated_power_w', 'fields', 'layout', 'blocks'}
+LAYOUT_KEYS = {'type', 'inverters', 'tail', 'anchor'}
+BLOCK_KEYS = {'kind', 'description', 'size', 'signature', 'fields'}
 FIELD_KEYS = {'name', 'function', 'regs', 'type', 'factor', 'unit'}
 VOCABULARY_KEYS = {'name', 'unit', 'class', 'description'}
 WRITE_KEYS = {'name', 'function', 'regs', 'type', 'factor', 'unit', 'min', 'max', 'values',
@@ -291,6 +293,107 @@ def _number(value) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool) and value == value
 
 
+def validate_fields(fields, read: dict, vocabulary: Vocabulary | None = None, size: int | None = None) -> None:
+    """Decoder fields: absolute registers covered by the reads, or offsets inside a block of ``size``."""
+    if not isinstance(fields, list) or not fields:
+        raise MapError('decoder.fields vuoto')
+    names, used = set(), set()
+    for field in fields:
+        _keys(field, FIELD_KEYS, 'campo decoder')
+        label = field.get('name')
+        _text(label, 120, 'nome campo')
+        if label in names:
+            raise MapError(f'campo duplicato: {label}')
+        names.add(label)
+        _text(field.get('unit'), 32, f'{label}.unit', required=False)
+        if 'unit' not in field or 'factor' not in field:
+            raise MapError(f'{label}: factor e unit (anche null) obbligatori')
+        if vocabulary is not None:
+            try:
+                unit = vocabulary.unit(label)
+            except KeyError:
+                raise MapError(f'{label}: nome fuori vocabolario (config/fields_it.json; campi propri: x_…)') from None
+            if unit is not ... and field['unit'] != unit:
+                raise MapError(f'{label}: unità {field["unit"]!r}, attesa {unit!r} (riportare la scala con factor)')
+        if 'function' in field:
+            function = field['function']
+            if isinstance(function, bool) or function not in read:
+                raise MapError(f'{label}: function {function!r} non presente in reads')
+        elif len(read) == 1:
+            function = next(iter(read))
+        else:
+            raise MapError(f'{label}: con più letture indicare function')
+        kind = field.get('type')
+        factor = field['factor']
+        if isinstance(factor, bool) or not isinstance(factor, (int, float)) or factor != factor:
+            raise MapError(f'{label}: factor non numerico')
+        regs = field.get('regs')
+        if not isinstance(regs, list) or not 1 <= len(regs) <= 64 or \
+                not all(isinstance(r, int) and not isinstance(r, bool) and 0 <= r <= 65535 for r in regs) \
+                or len(set(regs)) != len(regs):
+            raise MapError(f'{label}: regs non validi')
+        if function in (1, 2):
+            if kind != 'bool' or len(regs) != 1:
+                raise MapError(f'{label}: bobine e ingressi (funzioni 1, 2) sono «bool» a un indirizzo')
+        elif kind not in TYPES:
+            raise MapError(f'{label}: tipo sconosciuto {kind!r}')
+        elif TYPES[kind] is not None and len(regs) != TYPES[kind]:
+            raise MapError(f'{label}: {kind} richiede {TYPES[kind]} registri, trovati {len(regs)}')
+        if size is None:
+            uncovered = [r for r in regs if r not in read[function]]
+            if uncovered:
+                raise MapError(f'{label}: registri {uncovered} non letti dai blocchi della funzione {function}')
+        else:
+            if max(regs) >= size:
+                raise MapError(f'{label}: offset {max(regs)} oltre la dimensione del blocco ({size})')
+            if used & set(regs):
+                raise MapError(f'{label}: registri sovrapposti a un altro campo del blocco')
+            used |= set(regs)
+
+
+def validate_layout(decoder: dict, read: dict, vocabulary: Vocabulary | None = None) -> None:
+    """Area decoder: a repeated block (one of ``inverters``) then the ``tail`` blocks, from offset 0.
+
+    The repeat count is recognised at run time by the ``signature`` of the ``anchor`` block;
+    field registers are offsets inside their block.
+    """
+    if 'fields' in decoder:
+        raise MapError('decoder: layout e fields sono alternativi')
+    if len(read) != 1 or next(iter(read)) not in (3, 4):
+        raise MapError('decoder.layout: una sola lettura, funzione 3 o 4')
+    layout, blocks = decoder['layout'], decoder.get('blocks')
+    if not isinstance(layout, dict):
+        raise MapError('decoder.layout non valido')
+    _keys(layout, LAYOUT_KEYS, 'decoder.layout')
+    _text(layout.get('type'), 60, 'layout.type')
+    if not isinstance(blocks, dict) or not blocks:
+        raise MapError('decoder.blocks vuoto')
+    repeated, tail = layout.get('inverters'), layout.get('tail')
+    if not isinstance(repeated, list) or not repeated or not isinstance(tail, list) or not tail:
+        raise MapError('layout: inverters e tail devono essere liste non vuote')
+    named = repeated + tail
+    if len(set(named)) != len(named) or set(named) != set(blocks):
+        raise MapError('layout: ogni blocco va nominato una sola volta in inverters o tail')
+    anchor = layout.get('anchor')
+    if anchor not in tail or not (blocks[anchor].get('signature')):
+        raise MapError('layout.anchor deve essere un blocco di tail con signature')
+    for name, block in blocks.items():
+        if not isinstance(block, dict):
+            raise MapError(f'blocco {name}: non valido')
+        _keys(block, BLOCK_KEYS, f'blocco {name}')
+        _text(block.get('kind'), 60, f'{name}.kind')
+        _text(block.get('description'), 500, f'{name}.description')
+        size = block.get('size')
+        if isinstance(size, bool) or not isinstance(size, int) or not 1 <= size <= 65535:
+            raise MapError(f'blocco {name}: size non valido')
+        validate_fields(block.get('fields'), read, vocabulary, size)
+        fields = {field['name'] for field in block['fields']}
+        for key, bounds in (block.get('signature') or {}).items():
+            if key not in fields or not isinstance(bounds, list) or len(bounds) != 2 or \
+                    not all(_number(value) for value in bounds) or bounds[0] > bounds[1]:
+                raise MapError(f'blocco {name}: signature {key!r} non valida ([minimo, massimo] di un campo)')
+
+
 def validate_writes(writes, vocabulary: Vocabulary | None = None) -> None:
     """Writable points: value_raw = value / factor, written with the given function."""
     if not isinstance(writes, list) or not writes:
@@ -408,54 +511,10 @@ def validate_map(entry: dict, blocked: list[re.Pattern], path: Path | None = Non
         power = decoder.get('rated_power_w')
         if power is not None and (isinstance(power, bool) or not isinstance(power, (int, float))):
             raise MapError('decoder.rated_power_w non numerico')
-        fields = decoder.get('fields')
-        if not isinstance(fields, list) or not fields:
-            raise MapError('decoder.fields vuoto')
-        names = set()
-        for field in fields:
-            _keys(field, FIELD_KEYS, 'campo decoder')
-            label = field.get('name')
-            _text(label, 120, 'nome campo')
-            if label in names:
-                raise MapError(f'campo duplicato: {label}')
-            names.add(label)
-            _text(field.get('unit'), 32, f'{label}.unit', required=False)
-            if 'unit' not in field or 'factor' not in field:
-                raise MapError(f'{label}: factor e unit (anche null) obbligatori')
-            if vocabulary is not None:
-                try:
-                    unit = vocabulary.unit(label)
-                except KeyError:
-                    raise MapError(f'{label}: nome fuori vocabolario (config/fields_it.json; campi propri: x_…)') from None
-                if unit is not ... and field['unit'] != unit:
-                    raise MapError(f'{label}: unità {field["unit"]!r}, attesa {unit!r} (riportare la scala con factor)')
-            if 'function' in field:
-                function = field['function']
-                if isinstance(function, bool) or function not in read:
-                    raise MapError(f'{label}: function {function!r} non presente in reads')
-            elif len(read) == 1:
-                function = next(iter(read))
-            else:
-                raise MapError(f'{label}: con più letture indicare function')
-            kind = field.get('type')
-            factor = field['factor']
-            if isinstance(factor, bool) or not isinstance(factor, (int, float)) or factor != factor:
-                raise MapError(f'{label}: factor non numerico')
-            regs = field.get('regs')
-            if not isinstance(regs, list) or not 1 <= len(regs) <= 64 or \
-                    not all(isinstance(r, int) and not isinstance(r, bool) and 0 <= r <= 65535 for r in regs) \
-                    or len(set(regs)) != len(regs):
-                raise MapError(f'{label}: regs non validi')
-            if function in (1, 2):
-                if kind != 'bool' or len(regs) != 1:
-                    raise MapError(f'{label}: bobine e ingressi (funzioni 1, 2) sono «bool» a un indirizzo')
-            elif kind not in TYPES:
-                raise MapError(f'{label}: tipo sconosciuto {kind!r}')
-            elif TYPES[kind] is not None and len(regs) != TYPES[kind]:
-                raise MapError(f'{label}: {kind} richiede {TYPES[kind]} registri, trovati {len(regs)}')
-            uncovered = [r for r in regs if r not in read[function]]
-            if uncovered:
-                raise MapError(f'{label}: registri {uncovered} non letti dai blocchi della funzione {function}')
+        if 'layout' in decoder:
+            validate_layout(decoder, read, vocabulary)
+        else:
+            validate_fields(decoder.get('fields'), read, vocabulary)
 
     if 'writes' in entry:
         validate_writes(entry['writes'], vocabulary)
@@ -568,8 +627,8 @@ def check_links(maps: list[dict]) -> list[str]:
 
 
 def to_v1(entry: dict) -> dict | None:
-    """Entry of the first package format, or None if it cannot be expressed (several read functions)."""
-    if len(entry['reads']) != 1:
+    """Entry of the first package format, or None if it cannot be expressed (several reads, layout)."""
+    if len(entry['reads']) != 1 or 'layout' in entry.get('decoder', {}):
         return None
     read = entry['reads'][0]
     modbus = {'function': read['function'], 'registers': read['registers']}
@@ -669,7 +728,7 @@ def main() -> int:
             print(f'{len(maps)} mappe valide, {len(published)} nel pacchetto v2 ({aliases} alias, '
                   f'{writes} scritture), {len(published) - len(excluded)} nel v1')
             if excluded:
-                print(f'escluse dal v1 (più funzioni di lettura): {", ".join(excluded)}')
+                print(f'escluse dal v1 (più letture o decoder a layout): {", ".join(excluded)}')
             return 0
             return 0
         manifest_path, _ = build(args.output, args.source_commit or git_commit(), args.release)

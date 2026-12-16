@@ -170,9 +170,21 @@ questo collegamento e non deducono nulla dal nome.
 5. Commit e pull request. Le scritture vanno solo in `writes`, documentate dal costruttore
    (pagina o sezione nella `description`), mai in `reads`.
 
-Le mappe che richiedono codice dedicato del decoder (per esempio `decoder.layout` del
-gateway Higeco GWC) sono **estensioni**: per ora sono escluse dal repository e dal pacchetto
-e restano nel catalogo di NoWireOS-U, finché non sarà definito un modello per descriverle.
+### Decoder a layout (estensioni)
+
+Alcuni gateway espongono un'area la cui composizione dipende dall'impianto (per esempio
+Higeco GWC: N inverter, poi protezione e contatore). Il decoder la descrive con `layout` e
+`blocks` al posto di `fields`:
+
+- `layout`: `type` (motore che la interpreta), `inverters` (blocchi alternativi ripetuti N volte
+  dal registro 0), `tail` (blocchi che seguono, in ordine), `anchor` (blocco di `tail` con
+  `signature`, usato per riconoscere profilo e N);
+- `blocks.<nome>`: `kind`, `description`, `size` (registri), `signature` facoltativa
+  (`{campo: [minimo, massimo]}`, valori interi attesi) e `fields` con `regs` **relativi al blocco**.
+
+Una sola lettura (funzione 3 o 4, di solito `"extent": "auto"`). Queste mappe sono solo nel
+pacchetto v2: il v1 non le può esprimere. I consumatori che non hanno il motore del layout
+indicato da `type` le riconoscono dalla presenza di `decoder.layout` e le saltano.
 
 ## Release
 
