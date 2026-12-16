@@ -481,9 +481,11 @@ di campi. Dettagli, blocco per blocco, nelle `notes` e nei `doubts` di ogni file
 ## 8. Definizioni uniche e alias (2026-12-16)
 
 Una mappa, una definizione: i doppioni sono stati uniti e i nomi precedenti sono diventati
-`aliases` della definizione canonica (file sorgente rimossi, storia in Git). Nel pacchetto ogni
-alias è ancora presente come voce di compatibilità (`alias_of`), così le configurazioni dei
-datalogger e i profili di Fieldbus-Toolkit che usano il nome vecchio continuano a funzionare.
+`aliases` della definizione canonica (file sorgente rimossi, storia in Git). Dalla release
+`v2026.12.16.5` il pacchetto contiene solo le definizioni canoniche: le voci di compatibilità
+(`alias_of`) della `v2026.12.16.4` sono state tolte e i consumatori risolvono i nomi
+precedenti tramite `aliases` (Fieldbus-Toolkit dalla 0.1.12). NoWireOS-U e IOTGate non
+risolvono ancora gli alias: un datalogger configurato con un nome precedente non lo trova più.
 
 | Definizione canonica | Alias | Motivo |
 |---|---|---|
@@ -498,5 +500,3 @@ profili diversi (`contrel-ctt4`/`ctt8`, `huawei-default`/`-2023`/`minimal-2023`,
 `contrel-emm-simplified`, `siel-csp-12`/`siel-dsp-soleil`) e mappe di check con la stessa
 richiesta ma significato diverso (per esempio `4096:16` su EMM, EMC, EMM-dc, EMS-D3).
 
-Consumatori: quando sapranno risolvere `aliases`/`alias_of` (per esempio migrando i profili al
-nome canonico), le voci di compatibilità si potranno togliere dal pacchetto.

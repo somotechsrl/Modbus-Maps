@@ -37,10 +37,9 @@ SCAN_SUFFIXES = {'.json', '.md', '.py', '.txt', '.yml', '.yaml', '.toml', '.cfg'
 SCHEMA_VERSION = 1
 PACKAGE_KEYS = ('name', 'directory', 'family', 'firm', 'model', 'description', 'modbus', 'status')
 # Optional link from a full map to its quick-check map (published as well) and former
-# names of the same definition (aliases), so that one map has one definition only.
+# names of the same definition (aliases), so that one map has one definition only:
+# consumers resolve a former name through ``aliases`` (no duplicate entries in the bundle).
 OPTIONAL_KEYS = ('check', 'aliases')
-# Generated in the bundle only: compatibility entry of an alias -> canonical name.
-ALIAS_OF = 'alias_of'
 MAP_KEYS = set(PACKAGE_KEYS) | set(OPTIONAL_KEYS) | {'provenance'}
 MODBUS_KEYS = {'function', 'registers', 'source', 'extent', 'decoder'}
 DECODER_KEYS = {'kind', 'class_name', 'model', 'rated_power_w', 'fields'}
@@ -376,24 +375,9 @@ def check_links(maps: list[dict]) -> list[str]:
     return errors
 
 
-def alias_entry(entry: dict, alias: str) -> dict:
-    """Compatibility entry of an alias: the canonical definition under the former name.
-
-    Consumers that do not resolve ``aliases`` yet keep finding the configured name;
-    ``alias_of`` names the canonical map.
-    """
-    copy = {key: entry[key] for key in (*PACKAGE_KEYS, 'check') if key in entry}
-    family = entry['family']
-    copy.update(name=alias, directory=f'{family}/{alias.removeprefix(family + "-")}', **{ALIAS_OF: entry['name']})
-    return copy
-
-
 def bundle(maps: list[dict]) -> bytes:
-    published = []
-    for entry in maps:
-        if entry['status'] in PUBLISHED:
-            published.append({key: entry[key] for key in (*PACKAGE_KEYS, *OPTIONAL_KEYS) if key in entry})
-            published += [alias_entry(entry, alias) for alias in entry.get('aliases', [])]
+    published = [{key: entry[key] for key in (*PACKAGE_KEYS, *OPTIONAL_KEYS) if key in entry}
+                 for entry in maps if entry['status'] in PUBLISHED]
     published.sort(key=lambda item: item['name'])
     return canonical({'schema_version': SCHEMA_VERSION, 'maps': published})
 
@@ -449,7 +433,7 @@ def main() -> int:
         if args.check:
             published = [entry for entry in maps if entry['status'] in PUBLISHED]
             aliases = sum(len(entry.get('aliases', [])) for entry in published)
-            print(f'{len(maps)} mappe valide, {len(published)} nel pacchetto (+{aliases} alias di compatibilità)')
+            print(f'{len(maps)} mappe valide, {len(published)} nel pacchetto ({aliases} alias)')
             return 0
         manifest_path, _ = build(args.output, args.source_commit or git_commit(), args.release)
     except MapError as error:
