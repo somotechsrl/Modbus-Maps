@@ -587,3 +587,16 @@ Su richiesta di NoWireOS-U, le 45 mappe di check rapido hanno `"role": "check"` 
 pacchetto v2; il v1 non cambia). `build.py` verifica che ogni mappa indicata da `check` abbia il
 ruolo e che ogni mappa con il ruolo sia indicata da almeno una mappa, anche in bozza (per esempio
 solis-hybrid-check, indicata da solis-hybrid).
+
+## 14. Differenze dal confronto con la produzione IOTGate (16 dicembre 2026)
+
+Verificate sui documenti dei costruttori, non copiate dalla produzione:
+- Contrel EMC, EMM, EMM-h/m, EMS-D3: fattore di potenza e cosφ ±1000 (fattore 0,001, come EMS
+  IM145.1 per gli stessi registri); potenze attive e reattive lette con segno (slong).
+- Temperature con segno in tutte le mappe (14 campi; SunSpec: int16 con 0x8000 non implementato).
+- Sunway TG: temperatura IGBT a 0,01 °C (M064 ±32000 = ±320,0 °C); aggiunto M002 fattore di potenza.
+- ABB PRO-33: frequenza al registro 5 (il 7 è la potenza); aggiunti potenza apparente, reattiva,
+  CosPhi ed energia totale dai Data I/O di fabbrica.
+- Solis (solis-default): la mappa coincide con il documento (3004 potenza, 3041 temperatura,
+  3042 frequenza); la produzione IOTGate è spostata di +1 su tutta la mappa.
+- Le altre differenze di fattore erano solo di unità (produzione in kW/kWh, mappe in W/Wh).

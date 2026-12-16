@@ -22,7 +22,7 @@
       {"name": "energy_active_total", "regs": [40094], "type": "unsigned", "factor": 1, "unit": "Wh"},
       {"name": "current_dc", "regs": [40097], "type": "unsigned", "factor": 1, "unit": "A"},
       {"name": "power_dc", "regs": [40101], "type": "unsigned", "factor": 1, "unit": "W"},
-      {"name": "temperature", "regs": [40104], "type": "unsigned", "factor": 1, "unit": "°C"},
+      {"name": "temperature", "regs": [40104], "type": "signed", "factor": 1, "unit": "°C"},
       {"name": "current_sf", "regs": [40076], "type": "signed", "factor": 1, "unit": null},
       {"name": "power_active_sf", "regs": [40085], "type": "signed", "factor": 1, "unit": null},
       {"name": "frequency_sf", "regs": [40087], "type": "signed", "factor": 1, "unit": null},
@@ -62,7 +62,7 @@
       }
     ],
     "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.ABBPvsXXX (associazione: test PVPortal): 14 definizioni, 14 esprimibili come campi decoder, 13 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». La mappa è lo schema SolarEdge spostato di +1, coerente con un Common di 66 registri. Energia letta a metà e stato assente. Scritture (2026-12-16): nessuna documentata. Il solo DA del modello SunSpec 1 (40068) risulterebbe scrivibile dalla specifica SunSpec, ma nessun documento del costruttore lo conferma: non incluso.",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.ABBPvsXXX (associazione: test PVPortal): 14 definizioni, 14 esprimibili come campi decoder, 13 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». La mappa è lo schema SolarEdge spostato di +1, coerente con un Common di 66 registri. Energia letta a metà e stato assente. Scritture (2026-12-16): nessuna documentata. Il solo DA del modello SunSpec 1 (40068) risulterebbe scrivibile dalla specifica SunSpec, ma nessun documento del costruttore lo conferma: non incluso. Temperature lette con segno (2026-12-16, confronto con IOTGate): i punti di temperatura SunSpec (TmpCab, TmpSnk, TmpTrns, TmpOt) sono int16, valore non implementato 0x8000.",
     "doubts": [
       "Nessun documento ufficiale pubblico: la posizione del modello 103 (ID a 40070, modello 1 con L=66) è dedotta dalla mappa stessa (identica a SolarEdge con +1) e confermata solo da un'integrazione open source di terze parti per inverter di stringa ABB/FIMER (modello 103 all'offset 70 dalla base 40000), non specifica per PVS.",
       "Gli inverter PVS-50/60 e PVS-100/120 possono esporre SunSpec tramite scheda/logger diversi (VSN300/VSN700 con base 0 o 40000): la base va verificata leggendo «SunS».",

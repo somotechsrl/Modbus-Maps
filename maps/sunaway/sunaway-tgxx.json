@@ -16,13 +16,14 @@
     "model": "Santerno Sunway TG",
     "fields": [
       {"name": "frequency", "regs": [1651], "type": "signed", "factor": 0.01, "unit": "Hz"},
+      {"name": "power_factor", "regs": [1652], "type": "signed", "factor": 0.01, "unit": null},
       {"name": "power_active", "regs": [1653], "type": "signed", "factor": 100, "unit": "W"},
       {"name": "power_reactive", "regs": [1654], "type": "signed", "factor": 100, "unit": "var"},
       {"name": "power_apparent", "regs": [1655], "type": "signed", "factor": 100, "unit": "VA"},
       {"name": "voltage_dc", "regs": [1660], "type": "unsigned", "factor": 0.1, "unit": "V"},
       {"name": "current_dc", "regs": [1661], "type": "unsigned", "factor": 0.1, "unit": "A"},
       {"name": "power_dc", "regs": [1662], "type": "signed", "factor": 100, "unit": "W"},
-      {"name": "x_temperature_igbt", "regs": [1714], "type": "signed", "factor": 0.1, "unit": "°C"},
+      {"name": "x_temperature_igbt", "regs": [1714], "type": "signed", "factor": 0.01, "unit": "°C"},
       {"name": "status_inverter", "regs": [1739], "type": "unsigned", "factor": 1, "unit": null},
       {"name": "x_active_alarm", "regs": [1740], "type": "unsigned", "factor": 1, "unit": null},
       {"name": "energy_active_total", "regs": [3296, 3295], "type": "ulong", "factor": 100, "unit": "Wh"}
@@ -75,7 +76,7 @@
       }
     ],
     "verification": "documento",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.TgXX (associazione: nome): 63 definizioni, 7 esprimibili come campi decoder, 7 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». Manuale ufficiale Santerno, versione software 1.72. Il nome commerciale corretto è «Sunway TG» di Elettronica Santerno (oggi Enertronica Santerno); il nome tecnico della mappa non va cambiato, ma firm/description potrebbero essere corretti. Scritture (2026-12-16, da «Elettronica Santerno - 15R0710B300 SUNWAY TG and TG TE Programming R05 EN (Software Version 1.72)»): Manuale di programmazione Santerno Sunway TG, colonne «Modbus Address» delle tabelle P/R/I (§2.5, §4.x, §5.7.3). La mappa usa gli indirizzi del manuale senza conversione (1651 frequenza M001, 1660 tensione FV M010, 1739 stato M089): stessa convenzione qui. Memoria (§5.8, pag. 153): le scritture vanno in RAM e sono applicate subito ma si perdono al riavvio se non salvate con I012 = 5 (persistent=false); i parametri «R» (seriale) richiedono salvataggio e riavvio; i «C» solo a inverter fermo. Scrittura da seriale sempre abilitata (P000, pag. 63). Esclusi: soglie di protezione di rete, curve e tabelle GPC P301-P315/P321-P335, valori di ripristino P300s-P320s, preset contatori, ripristino backup/fabbrica (I012 = 2/11), password P267.",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.TgXX (associazione: nome): 63 definizioni, 7 esprimibili come campi decoder, 7 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». Manuale ufficiale Santerno, versione software 1.72. Il nome commerciale corretto è «Sunway TG» di Elettronica Santerno (oggi Enertronica Santerno); il nome tecnico della mappa non va cambiato, ma firm/description potrebbero essere corretti. Scritture (2026-12-16, da «Elettronica Santerno - 15R0710B300 SUNWAY TG and TG TE Programming R05 EN (Software Version 1.72)»): Manuale di programmazione Santerno Sunway TG, colonne «Modbus Address» delle tabelle P/R/I (§2.5, §4.x, §5.7.3). La mappa usa gli indirizzi del manuale senza conversione (1651 frequenza M001, 1660 tensione FV M010, 1739 stato M089): stessa convenzione qui. Memoria (§5.8, pag. 153): le scritture vanno in RAM e sono applicate subito ma si perdono al riavvio se non salvate con I012 = 5 (persistent=false); i parametri «R» (seriale) richiedono salvataggio e riavvio; i «C» solo a inverter fermo. Scrittura da seriale sempre abilitata (P000, pag. 63). Esclusi: soglie di protezione di rete, curve e tabelle GPC P301-P315/P321-P335, valori di ripristino P300s-P320s, preset contatori, ripristino backup/fabbrica (I012 = 2/11), password P267. Correzioni (2026-12-16, confronto con IOTGate): M064 temperatura IGBT ±32000 = ±320,0 °C → fattore 0,01 (manuale, 1714); aggiunto M002 fattore di potenza (1652, 0÷1.00 → 0,01).",
     "doubts": [
       "«Sunaway TGXX» corrisponde con ogni probabilità a Elettronica Santerno Sunway TG / TG TE (stesse misure Mxxx agli stessi indirizzi): identificazione dedotta.",
       "Base dell'indirizzo (0 o 1) non dichiarata nel manuale di programmazione; la mappa legacy presuppone PDU = indirizzo.",
@@ -86,7 +87,8 @@
       "[scritture] P319 usa una codifica a «V» (900 → 0,90 anticipo, 1100 → 0,90 ritardo): il fattore 0,001 dà 0,9-1,1 e non il cos φ reale; trattare come valore grezzo.",
       "[scritture] Nel riepilogo di pag. 21 P341-P348 hanno indirizzi diversi da quelli di pag. 76: non usati.",
       "[scritture] Pagine ricavate dal piè di pagina del testo estratto; possibile scarto di una pagina.",
-      "[scritture] Non verificato se P318-P320 restino in RAM o vadano salvati: il §5.8 vale per tutti i parametri."
+      "[scritture] Non verificato se P318-P320 restino in RAM o vadano salvati: il §5.8 vale per tutti i parametri.",
+      "M002 fattore di potenza: intervallo «0÷1 / 0÷1.00» senza segno esplicito; letto signed a 0,01 come in produzione."
     ]
   }
 }

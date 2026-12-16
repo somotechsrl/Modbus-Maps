@@ -17,7 +17,7 @@
     "fields": [
       {"name": "power_active", "regs": [18], "type": "unsigned", "factor": 100.0, "unit": "W"},
       {"name": "x_eac", "regs": [29, 30], "type": "ulong", "factor": 1.0, "unit": "Wh"},
-      {"name": "temperature", "regs": [19], "type": "unsigned", "factor": 1.0, "unit": "°C"},
+      {"name": "temperature", "regs": [19], "type": "signed", "factor": 1.0, "unit": "°C"},
       {"name": "frequency", "regs": [24], "type": "unsigned", "factor": 0.1, "unit": "Hz"},
       {"name": "energy_active_total", "regs": [27, 28], "type": "ulong", "factor": 1.0, "unit": "Wh"},
       {"name": "voltage_dc_mppt_1", "regs": [21], "type": "unsigned", "factor": 1.0, "unit": "V"},
@@ -50,7 +50,7 @@
     ],
     "documents": [],
     "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.Xantrex (associazione: nome): 28 definizioni, 9 esprimibili come campi decoder, 9 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Nessun documento ufficiale o copia affidabile della mappa Modbus Xantrex GT trovato; le fonti disponibili riguardano il protocollo ASCII/Xanbus o la successiva linea Conext. Scritture (2026-12-16): nessuna documentata. Nessun documento: provenance.documents è vuoto (mappa ereditata dal catalogo legacy PVLogger).",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.Xantrex (associazione: nome): 28 definizioni, 9 esprimibili come campi decoder, 9 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Nessun documento ufficiale o copia affidabile della mappa Modbus Xantrex GT trovato; le fonti disponibili riguardano il protocollo ASCII/Xanbus o la successiva linea Conext. Scritture (2026-12-16): nessuna documentata. Nessun documento: provenance.documents è vuoto (mappa ereditata dal catalogo legacy PVLogger). Temperature lette con segno (2026-12-16, confronto con IOTGate): una temperatura sotto zero letta senza segno diventerebbe un valore enorme, mentre i valori reali restano entro il campo con segno.",
     "doubts": [
       "I manuali Xantrex GT (serie commerciali GT30-GT500) citano la comunicazione Modbus RS485 ma la mappa dei registri non risulta pubblicata in rete.",
       "Il fattore 0,1 per la frequenza nel decoder legacy è insolito e non verificabile.",

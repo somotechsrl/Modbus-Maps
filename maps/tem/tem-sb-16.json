@@ -15,7 +15,7 @@
     "class_name": "Loader.ModBus.TemSB16",
     "model": "SB-16",
     "fields": [
-      {"name": "temperature", "regs": [32], "type": "unsigned", "factor": 1.0, "unit": "°C"},
+      {"name": "temperature", "regs": [32], "type": "signed", "factor": 1.0, "unit": "°C"},
       {"name": "voltage_dc", "regs": [33], "type": "unsigned", "factor": 1.0, "unit": "V"},
       {"name": "current_dc_string_1", "regs": [16], "type": "unsigned", "factor": 0.001, "unit": "A"},
       {"name": "current_dc_string_2", "regs": [17], "type": "unsigned", "factor": 0.001, "unit": "A"},
@@ -57,7 +57,7 @@
     ],
     "documents": [],
     "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.TemSB16 (associazione: nome): 37 definizioni, 37 esprimibili come campi decoder, 37 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Ricerche su sito costruttore, cataloghi e copie pubbliche senza esito. Scritture (2026-12-16): nessuna documentata. Mappa legacy senza documento del costruttore in provenance: nessuna scrittura.",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.TemSB16 (associazione: nome): 37 definizioni, 37 esprimibili come campi decoder, 37 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Ricerche su sito costruttore, cataloghi e copie pubbliche senza esito. Scritture (2026-12-16): nessuna documentata. Mappa legacy senza documento del costruttore in provenance: nessuna scrittura. Temperature lette con segno (2026-12-16, confronto con IOTGate): una temperatura sotto zero letta senza segno diventerebbe un valore enorme, mentre i valori reali restano entro il campo con segno.",
     "doubts": [
       "Nessun documento pubblico trovato per TEM SB-16; costruttore non identificato con certezza.",
       "Il decoder PVPortal usa Temp sul registro 32 e Udc sul 33, che sono anche indici di corrente (Idc seq 17–18 su 32–33): associazione incoerente da verificare.",

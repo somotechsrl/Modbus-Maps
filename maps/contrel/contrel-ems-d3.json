@@ -26,7 +26,7 @@
       {"name": "current_l1", "regs": [4112, 4113], "type": "ulong", "factor": 0.001, "unit": "A"},
       {"name": "current_l2", "regs": [4114, 4115], "type": "ulong", "factor": 0.001, "unit": "A"},
       {"name": "current_l3", "regs": [4116, 4117], "type": "ulong", "factor": 0.001, "unit": "A"},
-      {"name": "power_factor", "regs": [4118, 4119], "type": "slong", "factor": 1, "unit": null},
+      {"name": "power_factor", "regs": [4118, 4119], "type": "slong", "factor": 0.001, "unit": null},
       {"name": "power_apparent", "regs": [4134, 4135], "type": "ulong", "factor": 1, "unit": "VA"},
       {"name": "power_active", "regs": [4142, 4143], "type": "slong", "factor": 1, "unit": "W"},
       {"name": "power_active_l1", "regs": [4144, 4145], "type": "slong", "factor": 1, "unit": "W"},
@@ -35,7 +35,7 @@
       {"name": "power_reactive", "regs": [4150, 4151], "type": "slong", "factor": 1, "unit": "var"},
       {"name": "frequency", "regs": [4158, 4159], "type": "ulong", "factor": 0.001, "unit": "Hz"},
       {"name": "current_n", "regs": [4160, 4161], "type": "ulong", "factor": 0.001, "unit": "A"},
-      {"name": "temperature", "regs": [4162, 4163], "type": "ulong", "factor": 1, "unit": "°C"}
+      {"name": "temperature", "regs": [4162, 4163], "type": "slong", "factor": 1, "unit": "°C"}
     ]
   },
   "writes": [
@@ -103,7 +103,7 @@
       }
     ],
     "verification": "documento",
-    "notes": "Modelli: EMS-D3. Parametri seriali predefiniti non indicati dal documento. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Campi a campione (voltage_system 0,1 V, current_l1, power_factor_system, active_power_system, frequency, temperature) corretti. SHA-256 ricalcolato: coincide. Scritture (2026-12-16, da «EMS-D3 power meter - Modbus communication protocol IM145.3-IU v0.1»): Indirizzi HEX/DEC del documento = PDU a base zero (mappa: 4096 = 1000H). Setup con funzioni 03h/10h, comandi solo 10h (massimo 4 registri), ogni voce di 2 parole; ordine parole come le letture (ulong). Esclusi 11BAh 'Ripristina parametri setup' e 11BCh 'Ripristina sistema'. Esclusi pagina di default e tempi di display (1130h-1134h).",
+    "notes": "Modelli: EMS-D3. Parametri seriali predefiniti non indicati dal documento. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Campi a campione (voltage_system 0,1 V, current_l1, power_factor_system, active_power_system, frequency, temperature) corretti. SHA-256 ricalcolato: coincide. Scritture (2026-12-16, da «EMS-D3 power meter - Modbus communication protocol IM145.3-IU v0.1»): Indirizzi HEX/DEC del documento = PDU a base zero (mappa: 4096 = 1000H). Setup con funzioni 03h/10h, comandi solo 10h (massimo 4 registri), ogni voce di 2 parole; ordine parole come le letture (ulong). Esclusi 11BAh 'Ripristina parametri setup' e 11BCh 'Ripristina sistema'. Esclusi pagina di default e tempi di display (1130h-1134h). Correzioni (2026-12-16, confronto con IOTGate): fattore di potenza e cosφ come interi ±1000 (fattore 0,001), come dichiarato per gli stessi registri 1016H-1024H dal protocollo EMS IM145.1 v1.3 e usato da produzione e decoder legacy; potenze attive e reattive lette con segno (slong): il documento le indica «Unsigned», ma i valori reali restano sotto 2^31 W e un eventuale valore negativo (immissione) letto senza segno diventerebbe circa 4,29·10^9. Temperature lette con segno (2026-12-16, confronto con IOTGate): una temperatura sotto zero letta senza segno diventerebbe un valore enorme, mentre i valori reali restano entro il campo con segno.",
     "doubts": [
       "Energie stampate come «10*kWh»: non è chiaro se il passo sia 10 kWh o 0,1 kWh; scala lasciata grezza.",
       "Energie 10C0h «10*kWh» (signed in BI-DIR): dubbio non risolto, non lette dalla mappa.",
@@ -112,7 +112,8 @@
       "[scritture] Soglie DO/contaore: massimo 99999999,9 senza scala né unità: valore grezzo, scala non documentata (possibile ×0,1).",
       "[scritture] Ritardo DO 0-900: unità non indicata (probabilmente s).",
       "[scritture] Primario TA/TV: unità non indicate nel registro (A/V dedotte).",
-      "[scritture] Il comando remoto delle uscite richiede la funzione DO = comando remoto (6 trifase / 5 monofase)."
+      "[scritture] Il comando remoto delle uscite richiede la funzione DO = comando remoto (6 trifase / 5 monofase).",
+      "[fattore di potenza] Il documento del modello non indica la scala del fattore di potenza: ±1000 da EMS IM145.1, produzione e decoder legacy."
     ]
   }
 }

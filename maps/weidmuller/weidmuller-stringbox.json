@@ -16,7 +16,7 @@
     "class_name": "Loader.ModBus.WeidmullerSB",
     "model": "Stringbox",
     "fields": [
-      {"name": "temperature", "regs": [17], "type": "unsigned", "factor": 0.1, "unit": "°C"},
+      {"name": "temperature", "regs": [17], "type": "signed", "factor": 0.1, "unit": "°C"},
       {"name": "voltage_dc", "regs": [15], "type": "unsigned", "factor": 1.0, "unit": "V"},
       {"name": "current_dc_string_1", "regs": [1], "type": "unsigned", "factor": 0.001, "unit": "A"},
       {"name": "current_dc_string_2", "regs": [2], "type": "unsigned", "factor": 0.001, "unit": "A"},
@@ -74,7 +74,7 @@
       }
     ],
     "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.WeidmullerSB (associazione: nome (anche weidmuller-stringbox-16?)): 42 definizioni, 42 esprimibili come campi decoder, 42 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «discrepanze». Weidmüller PV Stringbox con unità di monitoraggio Transclinic 8i+/14i+ (14 ingressi). Il documento ufficiale raccomanda una sola lettura con funzione 0x04 dei registri 1–35. Scritture (2026-12-16): nessuna documentata. Annex B (pag. 105-109) contiene solo input register con funzione 4: nessun registro scrivibile. Il manuale Solar SMS RS485 presente in provenance (soglie THR_UV/THR_UC e maschera ingressi scrivibili con 06) riguarda un altro dispositivo con tabella diversa e non è stato usato per non mescolare versioni.",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.WeidmullerSB (associazione: nome (anche weidmuller-stringbox-16?)): 42 definizioni, 42 esprimibili come campi decoder, 42 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «discrepanze». Weidmüller PV Stringbox con unità di monitoraggio Transclinic 8i+/14i+ (14 ingressi). Il documento ufficiale raccomanda una sola lettura con funzione 0x04 dei registri 1–35. Scritture (2026-12-16): nessuna documentata. Annex B (pag. 105-109) contiene solo input register con funzione 4: nessun registro scrivibile. Il manuale Solar SMS RS485 presente in provenance (soglie THR_UV/THR_UC e maschera ingressi scrivibili con 06) riguarda un altro dispositivo con tabella diversa e non è stato usato per non mescolare versioni. Temperature lette con segno (2026-12-16, confronto con IOTGate): una temperatura sotto zero letta senza segno diventerebbe un valore enorme, mentre i valori reali restano entro il campo con segno.",
     "doubts": [
       "Il decoder PVPortal (Idc su PDU 1–14, Udc su PDU 15, Temp su PDU 17 ×0,1) coincide con lo schema dei valori istantanei della guida Transclinic Xi+ 2011 (copia non ufficiale), registri che nella guida ufficiale 2016 risultano lacune non documentate: il dispositivo installato è con ogni probabilità un Transclinic 8i+/14i+, ma va confermato sul campo.",
       "La mappa legacy legge con la funzione 3; il documento ufficiale indica solo la funzione 0x04. Non è dimostrato se il firmware risponda alle misure anche con la funzione 3: verificare sul dispositivo prima di cambiare funzione.",

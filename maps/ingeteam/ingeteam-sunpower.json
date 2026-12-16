@@ -19,7 +19,7 @@
       {"name": "current_dc", "regs": [9], "type": "unsigned", "factor": 1.0, "unit": "A"},
       {"name": "power_active", "regs": [18], "type": "signed", "factor": 10.0, "unit": "W"},
       {"name": "frequency", "regs": [19], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
-      {"name": "temperature", "regs": [71], "type": "unsigned", "factor": 1.0, "unit": "°C"},
+      {"name": "temperature", "regs": [71], "type": "signed", "factor": 1.0, "unit": "°C"},
       {"name": "voltage_dc_mppt_1", "regs": [8], "type": "unsigned", "factor": 1.0, "unit": "V"},
       {"name": "current_dc_mppt_1", "regs": [9], "type": "unsigned", "factor": 1.0, "unit": "A"},
       {"name": "x_status_reg73", "regs": [73], "type": "unsigned", "factor": 1, "unit": null}
@@ -45,7 +45,7 @@
     ],
     "documents": [],
     "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.IngeteamSunPower (associazione: nome): 28 definizioni, 7 esprimibili come campi decoder, 7 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Cercati documenti Ingeteam per INGECON SUN Power: trovate solo mappe di serie più recenti con indirizzi diversi (es. 0x1001…, 30001…), non applicabili. Scritture (2026-12-16): nessuna documentata. Nessun documento: provenance.documents è vuoto (mappa ereditata dal catalogo legacy PVLogger). Nella cartella dei documenti ci sono due testi Ingeteam (AAA0030IMB03 «Unit commands specification» e ABH2010IMB02 «Input registers INGECON SUN STORAGE 1PLAY») non collegati a questa mappa: non usati.",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.IngeteamSunPower (associazione: nome): 28 definizioni, 7 esprimibili come campi decoder, 7 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Cercati documenti Ingeteam per INGECON SUN Power: trovate solo mappe di serie più recenti con indirizzi diversi (es. 0x1001…, 30001…), non applicabili. Scritture (2026-12-16): nessuna documentata. Nessun documento: provenance.documents è vuoto (mappa ereditata dal catalogo legacy PVLogger). Nella cartella dei documenti ci sono due testi Ingeteam (AAA0030IMB03 «Unit commands specification» e ABH2010IMB02 «Input registers INGECON SUN STORAGE 1PLAY») non collegati a questa mappa: non usati. Temperature lette con segno (2026-12-16, confronto con IOTGate): una temperatura sotto zero letta senza segno diventerebbe un valore enorme, mentre i valori reali restano entro il campo con segno.",
     "doubts": [
       "La mappa Modbus della serie storica INGECON SUN Power (nomi allarmi ALARMA_*) non risulta pubblicata: l'archivio documentale Ingeteam pubblico copre solo serie recenti (1Play/3Play, Storage, EMS).",
       "Il decoder legacy legge gli allarmi dal registro 67, non coperto dai blocchi attuali.",
