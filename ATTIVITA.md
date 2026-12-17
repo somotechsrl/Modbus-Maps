@@ -6,6 +6,23 @@ per progetto». Voci più recenti in alto, in forma estesa; nessun segreto.
 
 ## Voci
 
+### 2026-12-17 — Confronto delle generazioni Huawei e prova di aggiornamento
+
+Confrontate le specifiche SUN2000 del 2017, 2021 e 2023 e SUN2000MB del
+2024 con le mappe di `62a3178`. Su indicazione dell’utente adottati codice
+firmware quando univoco, altrimenti revisione Modbus e data esplicita del
+documento. Conservati quattro nomi storici come alias in entrambi i formati.
+Separati i profili storici e MB in sola lettura, aggiunto il controllo storico,
+corretti i campi delle stringhe, identificazione ed energie del contatore e
+aggiornati i due vocabolari. Dettagli delle variazioni nel §20 di REPORT.md.
+
+Superati 34 test. Verificate le scritture rispetto al catalogo precedente e
+simulato in isolamento il caricamento Linux con NoWireOS-U `6a9d3b8`.
+Tre vecchi nomi usano profili incorporati e uno non viene risolto. Prima
+del rilascio restano da verificare la migrazione dei nomi e delle variabili
+nei consumatori e la compatibilità sui dispositivi reali. Nessun intervento
+sui consumatori, nessuna distribuzione.
+
 ### 2026-12-17 — Ricerca dei mapping mancanti e integrazione nel vocabolario
 
 Ricercate le tabelle dei registri nelle fonti pubbliche e confrontate con i

@@ -1,24 +1,24 @@
 {
-  "name": "huawei-default",
+  "name": "huawei-sun2000-modbus-i02-doc-2021-08-12",
   "directory": "huawei/default",
   "family": "huawei",
   "firm": "HUAWEI",
-  "model": "SUN2000/SUN5000",
-  "description": "Mappa unificata per inverter Huawei legacy, 2019 e 2023",
+  "model": "SUN2000 · Modbus Issue 02 · doc. 2021-08-12",
+  "description": "SUN2000 · Modbus Issue 02 · doc. 2021-08-12. Fino a 24 stringhe PV, misure AC trifase, stato, energie e potenza al punto di scambio. Verificare modello e firmware nella tabella 1-1.",
   "status": "active",
   "check": "huawei-sun2000-check",
-  "source": "https://support.huawei.com/enterprise/en/doc/EDOC1100480329",
+  "source": "https://community.symcon.de/uploads/short-url/g80bOFCOJbpY2zKvpaA30EdGNDK.pdf",
   "reads": [
-    {"function": 3, "registers": "30015:20 30070:13 32000 32002 32003:2 32008 32009 32010 32016:79 32106:2 32114:2 32153:10 32214:4 32262:12 32283:5 32290:2 32294:2 32298:10 37113:2"}
+    {"function": 3, "registers": "30015:20 30070:13 32000 32002 32003:2 32008 32009 32010 32016:79 32106:2 32114:2 37113:2"}
   ],
   "decoder": {
     "kind": "inverter",
-    "model": "SUN2000",
+    "model": "SUN2000 · Modbus Issue 02 · doc. 2021-08-12",
     "fields": [
       {"name": "device_serial", "regs": [30015, 30016, 30017, 30018, 30019, 30020, 30021, 30022, 30023, 30024], "type": "string", "factor": 1, "unit": null},
-      {"name": "device_model_code", "regs": [30025, 30026, 30027, 30028, 30029, 30030, 30031, 30032, 30033, 30034], "type": "string", "factor": 1, "unit": null},
-      {"name": "x_model_id", "regs": [30070], "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "x_pv_string_count", "regs": [30071], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "device_part_number", "regs": [30025, 30026, 30027, 30028, 30029, 30030, 30031, 30032, 30033, 30034], "type": "string", "factor": 1, "unit": null},
+      {"name": "device_model_code", "regs": [30070], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "pv_string_count", "regs": [30071], "type": "unsigned", "factor": 1, "unit": null},
       {"name": "mppt_count", "regs": [30072], "type": "unsigned", "factor": 1, "unit": null},
       {"name": "power_installed", "regs": [30073, 30074], "type": "ulong", "factor": 1, "unit": "W"},
       {"name": "x_power_active_max", "regs": [30075, 30076], "type": "ulong", "factor": 1, "unit": "W"},
@@ -31,22 +31,22 @@
       {"name": "alarm_1", "regs": [32008], "type": "unsigned", "factor": 1, "unit": null},
       {"name": "alarm_2", "regs": [32009], "type": "unsigned", "factor": 1, "unit": null},
       {"name": "alarm_3", "regs": [32010], "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "voltage_dc_mppt_1", "regs": [32016], "type": "signed", "factor": 0.1, "unit": "V"},
-      {"name": "current_dc_mppt_1", "regs": [32017], "type": "signed", "factor": 0.01, "unit": "A"},
-      {"name": "voltage_dc_mppt_2", "regs": [32018], "type": "signed", "factor": 0.1, "unit": "V"},
-      {"name": "current_dc_mppt_2", "regs": [32019], "type": "signed", "factor": 0.01, "unit": "A"},
-      {"name": "voltage_dc_mppt_3", "regs": [32020], "type": "signed", "factor": 0.1, "unit": "V"},
-      {"name": "current_dc_mppt_3", "regs": [32021], "type": "signed", "factor": 0.01, "unit": "A"},
-      {"name": "voltage_dc_mppt_4", "regs": [32022], "type": "signed", "factor": 0.1, "unit": "V"},
-      {"name": "current_dc_mppt_4", "regs": [32023], "type": "signed", "factor": 0.01, "unit": "A"},
-      {"name": "voltage_dc_mppt_5", "regs": [32024], "type": "signed", "factor": 0.1, "unit": "V"},
-      {"name": "current_dc_mppt_5", "regs": [32025], "type": "signed", "factor": 0.01, "unit": "A"},
-      {"name": "voltage_dc_mppt_6", "regs": [32026], "type": "signed", "factor": 0.1, "unit": "V"},
-      {"name": "current_dc_mppt_6", "regs": [32027], "type": "signed", "factor": 0.01, "unit": "A"},
-      {"name": "voltage_dc_mppt_7", "regs": [32028], "type": "signed", "factor": 0.1, "unit": "V"},
-      {"name": "current_dc_mppt_7", "regs": [32029], "type": "signed", "factor": 0.01, "unit": "A"},
-      {"name": "voltage_dc_mppt_8", "regs": [32030], "type": "signed", "factor": 0.1, "unit": "V"},
-      {"name": "current_dc_mppt_8", "regs": [32031], "type": "signed", "factor": 0.01, "unit": "A"},
+      {"name": "voltage_dc_string_1", "regs": [32016], "type": "signed", "factor": 0.1, "unit": "V"},
+      {"name": "current_dc_string_1", "regs": [32017], "type": "signed", "factor": 0.01, "unit": "A"},
+      {"name": "voltage_dc_string_2", "regs": [32018], "type": "signed", "factor": 0.1, "unit": "V"},
+      {"name": "current_dc_string_2", "regs": [32019], "type": "signed", "factor": 0.01, "unit": "A"},
+      {"name": "voltage_dc_string_3", "regs": [32020], "type": "signed", "factor": 0.1, "unit": "V"},
+      {"name": "current_dc_string_3", "regs": [32021], "type": "signed", "factor": 0.01, "unit": "A"},
+      {"name": "voltage_dc_string_4", "regs": [32022], "type": "signed", "factor": 0.1, "unit": "V"},
+      {"name": "current_dc_string_4", "regs": [32023], "type": "signed", "factor": 0.01, "unit": "A"},
+      {"name": "voltage_dc_string_5", "regs": [32024], "type": "signed", "factor": 0.1, "unit": "V"},
+      {"name": "current_dc_string_5", "regs": [32025], "type": "signed", "factor": 0.01, "unit": "A"},
+      {"name": "voltage_dc_string_6", "regs": [32026], "type": "signed", "factor": 0.1, "unit": "V"},
+      {"name": "current_dc_string_6", "regs": [32027], "type": "signed", "factor": 0.01, "unit": "A"},
+      {"name": "voltage_dc_string_7", "regs": [32028], "type": "signed", "factor": 0.1, "unit": "V"},
+      {"name": "current_dc_string_7", "regs": [32029], "type": "signed", "factor": 0.01, "unit": "A"},
+      {"name": "voltage_dc_string_8", "regs": [32030], "type": "signed", "factor": 0.1, "unit": "V"},
+      {"name": "current_dc_string_8", "regs": [32031], "type": "signed", "factor": 0.01, "unit": "A"},
       {"name": "voltage_dc_string_9", "regs": [32032], "type": "signed", "factor": 0.1, "unit": "V"},
       {"name": "current_dc_string_9", "regs": [32033], "type": "signed", "factor": 0.01, "unit": "A"},
       {"name": "voltage_dc_string_10", "regs": [32034], "type": "signed", "factor": 0.1, "unit": "V"},
@@ -167,28 +167,19 @@
     "verification": "non verificato",
     "doubts": [
       "Il documento ufficiale indicato (EDOC1100480329) non è scaricabile automaticamente: le verifiche usano copie pubbliche di documenti Huawei ospitate da forum, non l'area download ufficiale.",
-      "I blocchi 32153:10, 32214:4, 32262:12, 32283:5, 32290:2, 32294:2 e 32298:10 sembrano riferiti alla mappa dei SUN2000 legacy, per cui non è stato trovato alcun documento pubblico; sui modelli recenti hanno significato diverso o non sono definiti.",
-      "Non è documentato se gli inverter recenti rispondano con eccezione 02 ai registri non definiti (32283–32299): se così fosse, l'intera richiesta fallirebbe. Da verificare sul dispositivo.",
-      "La mappa non legge l'energia totale (32106, U32 kWh gain 100) né quella giornaliera (32114), pur essendo documentate da tutte le versioni.",
-      "Unire nella stessa mappa due generazioni con significati opposti per gli stessi indirizzi (32153, 32262) impedisce un decoder univoco.",
-      "Proposta del cross-check, non applicata: Separare la mappa legacy (blocchi 32153 e da 32214 in poi) in una mappa dedicata, da documentare con il documento dei SUN2000 legacy; in alternativa, per i modelli recenti, allineare a huawei-default-2023 aggiungendo 32106:2 (energia totale) e 32114:2 (energia giornaliera). Se si mantiene 32153, portarlo a 32153:11 per non spezzare il valore a 32 bit 32162–32163 (secondo i documenti recenti).",
-      "[scritture] La mappa unisce SUN2000 legacy, 2019 e 2023: per i SUN2000 legacy non esiste documento pubblico e le scritture potrebbero non valere.",
       "[scritture] Shutdown 40201: valore da scrivere non specificato (l'esempio di pag. 82 scrive 0 su 40200).",
       "[scritture] Segnali marcati * (40037, 40038, 40198) supportati solo da alcuni modelli.",
-      "Documento usato: Issue 02 (2021), lo stesso scelto per le scritture di questa mappa; i campi aggiunti hanno definizioni identiche in Issue 05 (indirizzi, tipi, gain). La mappa unisce anche i SUN2000 legacy, per cui non c'è documento pubblico: non è verificabile che i legacy rispondano a 30070–30082, 32032–32063 e 32066–32094 (IOTGate li legge in produzione con questa mappa, indizio ma non prova).",
       "Stringhe PV: il documento dice che il numero di stringhe da leggere è dato da 30071; non indica se su modelli con meno di 24 stringhe i registri eccedenti rispondano 0 o con eccezione. La lettura unica 32016:79 fallirebbe interamente in caso di eccezione: alternativa prudente «32016:16 32032:32 32064:31».",
       "32091/32093 (avvio/arresto): il documento li definisce «Epoch seconds, local time» (non UTC); nessun nome del vocabolario per questi istanti, usati x_startup_time/x_shutdown_time.",
-      "30070 Model ID: chiamato x_model_id perché device_model_code è già usato per PN (30025). Valutare lo scambio: Model ID → device_model_code e PN → x_part_number (il PN è un codice articolo, il Model ID il codice del modello, tab. 1.1).",
-      "30071 numero di stringhe PV: nessun nome nel vocabolario (esiste solo mppt_count): proposto x_pv_string_count; valutare una voce comune pv_string_count.",
       "30075/30077/30079/30081: nomi x_ propri (Pmax, Smax, Qmax immessa/assorbita); valutare voci di vocabolario. 30073 Pn → power_installed (potenza nominale di targa).",
       "32066 è «tensione di rete» per uscite monofase/bifase (L/N, L1/L2/N, L1/L2) e «tensione concatenata A-B» per trifase; 32067–32071 e 32074–32077 non validi in quei modi. Analogamente 32072 è la corrente di rete in monofase. Nomi scelti per il caso trifase.",
       "32078 «Peak active power of current day»: mappato su power_active_peak, il cui testo nel vocabolario non dice «del giorno»: indicarlo nelle note o creare una voce dedicata.",
       "32089 «Device status» mappato su status (codici 0x0000–0xA000 del documento); status_1..status_3 restano le parole a bit 32000–32004.",
-      "I legacy (blocchi 32153 e da 32214) conservati invariati nelle letture: in V3.0 32214–32231 è energia DC per MPPT, significato diverso (già nei dubbi della mappa)."
+      "Non dedurre il profilo dalla sola versione firmware. Il codice V200R002C00 ricorre anche nella documentazione del 2017 con indirizzi differenti."
     ],
-    "notes": "Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «discrepanze». Le parti in comune con huawei-default-2023 (32000–32085, 37113) sono confermate dal documento Issue 05 e dalle versioni V3.0 e SUN2000MB. 30015:20 legge SN e PN. Il resto della mappa riflette la mappa dei SUN2000 legacy, non documentata pubblicamente. Il decoder proposto copre solo i registri documentati. Scritture (2026-12-16, da «Huawei Solar Inverter Modbus Interface Definitions, Issue 02 (2021-08-12) (copia pubblica non ufficiale)»): Indirizzi del documento = indirizzi PDU a base zero, come nella mappa (es. SN 30015, 32000 letti dalla mappa coincidono col documento). Funzioni ammesse dal documento: 0x06 e 0x10 (par. 6.3.1); i valori a 32 bit (U32/I32, big-endian, parola alta per prima) si scrivono con 0x10. factor = 1/gain del documento, unità del documento (kW, kvar). Esclusi deliberatamente: curve MLD 40133/40154/40175 (struttura di 21 registri descritta in 5.2, non esprimibile con un tipo semplice), codice di rete 42000 (parametro normativo di protezione). Documento scelto: Issue 02 (2021), l'unico documento della provenance proprio di questa mappa (generazione 2019-2021); Issue 05 contiene gli stessi registri agli stessi indirizzi più 42405 (failsafe) e 45086, qui non riportati per non mescolare le versioni. Il documento non indica persistenza. Campi aggiunti dal confronto con le mappe di produzione IOTGate (2026-12-16), ciascuno verificato su «Huawei Solar Inverter Modbus Interface Definitions, Issue 02 (2021-08-12)», tab. 3-1 «Inverter Equipment Register definitions» (pagg. 10–16): 30070–30082 (Model ID, numero stringhe PV e MPPT, Pn/Pmax/Smax/Qmax), stringhe PV9–PV24 con la formula PVn tensione 32014+2n, corrente 32015+2n (n = 1..24), grandezze di rete 32066–32094 (tensioni, correnti, picco giornaliero, potenza reattiva, rendimento, temperatura interna, isolamento, stato, codice guasto, orari di avvio/arresto), energia totale 32106 e giornaliera 32114. Conversioni: kW/kVA/kvar gain 1000 → factor 1 in W/VA/var; kWh gain 100 → factor 10 Wh; MΩ gain 1000 → factor 1000 Ω; I32/U32 parola alta per prima. 32016–32031 rinominati da *_dc_mppt_n a *_dc_string_n: il documento li definisce come stringhe PV. Letture estese a blocchi contigui interamente documentati (32016:79 = PV1–PV24 e 32064–32094; 30070:13). I segnali presenti solo nel documento V3.0 (30068, 30083–30111, 30206–30217, 30366–30369, 32095, 32108–32119 tranne 32114, 32172–32191, 32212–32231) non sono stati aggiunti: appartengono a un'altra versione del protocollo. Revisione 2026-12-17. Blocchi grezzi conservati per compatibilità con le letture preesistenti, senza attribuire significati non verificati.",
-    "raw_blocks": [
-      {"function": 3, "registers": "32153:10 32214:4 32262:12 32283:5 32290:2 32294:2 32298:10"}
-    ]
-  }
+    "notes": "Riferimento principale Huawei Solar Inverter Modbus Interface Definitions, Issue 02 (2021-08-12) (copia pubblica non ufficiale). Le stringhe PV usano 32014 + 2n e 32015 + 2n. 30070 è il codice numerico del modello, 30071 il numero di stringhe. Scritture (2026-12-16, da «Huawei Solar Inverter Modbus Interface Definitions, Issue 02 (2021-08-12) (copia pubblica non ufficiale)»): Indirizzi del documento = indirizzi PDU a base zero, come nella mappa (es. SN 30015, 32000 letti dalla mappa coincidono col documento). Funzioni ammesse dal documento: 0x06 e 0x10 (par. 6.3.1); i valori a 32 bit (U32/I32, big-endian, parola alta per prima) si scrivono con 0x10. factor = 1/gain del documento, unità del documento (kW, kvar). Esclusi deliberatamente: curve MLD 40133/40154/40175 (struttura di 21 registri descritta in 5.2, non esprimibile con un tipo semplice), codice di rete 42000 (parametro normativo di protezione). Issue 05 contiene gli stessi registri agli stessi indirizzi più 42405 (failsafe) e 45086, qui non riportati per non mescolare le versioni. Il documento non indica persistenza. La precedente huawei-default interrogava anche blocchi privi di decoder (32153:10 32214:4 32262:12 32283:5 32290:2 32294:2 32298:10). Esclusi perché estranei alla tabella Issue 02. Il profilo storico V200R002 e il profilo V3.0 sono separati. La compatibilità dei dispositivi precedentemente configurati resta da controllare."
+  },
+  "aliases": [
+    "huawei-default"
+  ]
 }

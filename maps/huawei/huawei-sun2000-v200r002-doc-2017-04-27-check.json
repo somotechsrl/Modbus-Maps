@@ -1,0 +1,50 @@
+{
+  "name": "huawei-sun2000-v200r002-doc-2017-04-27-check",
+  "directory": "huawei/sun2000-v200r002-doc-2017-04-27-check",
+  "family": "huawei",
+  "firm": "HUAWEI",
+  "model": "SUN2000 V200R002 · doc. 2017-04-27 · verifica",
+  "description": "Verifica della tabella storica a 32283–32295. Confrontare frequenza, stato e potenza attiva con il display.",
+  "status": "active",
+  "source": "https://www.photovoltaikforum.com/core/attachment/87214-sun2000-v200r002-modbus-interface-definitions-pdf/",
+  "reads": [
+    {"function": 3, "registers": "32283:13"}
+  ],
+  "decoder": {
+    "kind": "inverter",
+    "model": "SUN2000 V200R002 · doc. 2017-04-27 · verifica",
+    "fields": [
+      {"name": "frequency", "regs": [32283], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+      {"name": "power_factor", "regs": [32284], "type": "signed", "factor": 0.001, "unit": null},
+      {"name": "efficiency", "regs": [32285], "type": "unsigned", "factor": 0.01, "unit": "%"},
+      {"name": "temperature_cabinet", "regs": [32286], "type": "signed", "factor": 0.1, "unit": "°C"},
+      {"name": "status", "regs": [32287], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "power_active_peak", "regs": [32288, 32289], "type": "long", "factor": 1, "unit": "W"},
+      {"name": "power_active", "regs": [32290, 32291], "type": "long", "factor": 1, "unit": "W"},
+      {"name": "power_reactive", "regs": [32292, 32293], "type": "long", "factor": 1, "unit": "var"},
+      {"name": "power_dc", "regs": [32294, 32295], "type": "ulong", "factor": 1, "unit": "W"}
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/huawei/huawei-default.json",
+        "commit": "62a31781171870b432c9450f15700e03f41b0006"
+      }
+    ],
+    "documents": [
+      {
+        "title": "Huawei SUN2000 V200R002 MODBUS Interface Definitions, Issue 05, 2017-04-27 (copia pubblica)",
+        "url": "https://www.photovoltaikforum.com/core/attachment/87214-sun2000-v200r002-modbus-interface-definitions-pdf/",
+        "sha256": "4af57dfe3bd50f59cac9ae162a0b7876cea0900fe76d06d2efc470b8a7adcc42"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Tabella 2-1, punti 26–34. Il successo della richiesta non identifica da solo il firmware.",
+    "doubts": [
+      "Firmware V200R002C00/C01 o successivo secondo il documento. Verificare anche la tabella attiva, alcuni modelli compaiono in più revisioni."
+    ]
+  },
+  "role": "check"
+}
