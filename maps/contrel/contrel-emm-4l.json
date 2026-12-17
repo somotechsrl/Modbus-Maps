@@ -81,13 +81,16 @@
       }
     ],
     "verification": "documento",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Proposta Contrel: IM457 (fuori produzione): ordine delle parole non indicato; mappa legacy mantenuta senza decoder. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Tutti i blocchi corrispondono al documento IM457 (file IM180). Ordine delle parole: l’esempio di risposta mostra 0131h = 0000h 08EFh (228,7 V), quindi parola alta per prima. Scritture (2026-12-16, da «EMM-4L digital multimeter - Modbus communication protocol IM457-IU v0.1 (file IM180)»): Indirizzi esadecimali = PDU a base zero (mappa: frequenza a 304 = 0130h). Setup con funzioni 03h, 06h e 10h (10h fino a 4 registri): 06 per i registri singoli, 16 per il primario TV a 2 parole. Ordine parole: parola alta per prima (esempio di risposta del documento, già usato dalla mappa). Esclusi password 0005h e parametri a default 0062h.",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Proposta Contrel: IM457 (fuori produzione): ordine delle parole non indicato; mappa legacy mantenuta senza decoder. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Tutti i blocchi corrispondono al documento IM457 (file IM180). Ordine delle parole: l’esempio di risposta mostra 0131h = 0000h 08EFh (228,7 V), quindi parola alta per prima. Scritture (2026-12-16, da «EMM-4L digital multimeter - Modbus communication protocol IM457-IU v0.1 (file IM180)»): Indirizzi esadecimali = PDU a base zero (mappa: frequenza a 304 = 0130h). Setup con funzioni 03h, 06h e 10h (10h fino a 4 registri): 06 per i registri singoli, 16 per il primario TV a 2 parole. Ordine parole: parola alta per prima (esempio di risposta del documento, già usato dalla mappa). Esclusi password 0005h e parametri a default 0062h. Revisione 2026-12-17. Blocchi grezzi conservati per compatibilità con le letture preesistenti, senza attribuire significati non verificati.",
     "doubts": [
       "Scala del fattore di potenza non indicata (unità «-»): valore grezzo.",
       "Unità della CO2 «Kg*1000» ambigua (grammi o kg×1000): non decodificata.",
       "Il documento indica che per indirizzi fuori tabella lo strumento risponde con tutti zeri, non con eccezione.",
       "[scritture] Scala del coefficiente CO2 (×0,001) dedotta da 00.000-60.000 con default 0.638 in registro singolo: non dichiarata.",
       "[scritture] Il documento non indica se i parametri vadano in memoria non volatile."
+    ],
+    "raw_blocks": [
+      {"function": 3, "registers": "401:2 405:2"}
     ]
   }
 }

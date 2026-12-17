@@ -1,0 +1,61 @@
+{
+  "name": "tem-sb-16-check",
+  "directory": "tem/sb-16-check",
+  "family": "tem",
+  "firm": "TEM",
+  "model": "SB-16 (verifica)",
+  "description": "Verifica di comunicazione per tem-sb-16. Stessi indirizzi e scale della telemetria. Solo collaudo.",
+  "status": "active",
+  "role": "check",
+  "reads": [
+    {"function": 3, "registers": "16:16"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "SB-16",
+    "fields": [
+      {"name": "current_dc_string_1", "regs": [16], "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "current_dc_string_2", "regs": [17], "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "current_dc_string_3", "regs": [18], "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "current_dc_string_4", "regs": [19], "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "current_dc_string_5", "regs": [20], "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "current_dc_string_6", "regs": [21], "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "current_dc_string_7", "regs": [22], "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "current_dc_string_8", "regs": [23], "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "current_dc_string_9", "regs": [24], "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "current_dc_string_10", "regs": [25], "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "current_dc_string_11", "regs": [26], "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "current_dc_string_12", "regs": [27], "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "current_dc_string_13", "regs": [28], "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "current_dc_string_14", "regs": [29], "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "current_dc_string_15", "regs": [30], "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "current_dc_string_16", "regs": [31], "type": "unsigned", "factor": 0.001, "unit": "A"}
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "NoWireOS-U",
+        "path": "shared/drivers/catalog.json",
+        "commit": "00d92944148de954e228d99d0bcd9f0c48059043"
+      },
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "fieldbus_toolkit/catalog.json",
+        "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
+      },
+      {
+        "project": "PVPortal",
+        "path": "pvportal/native_drivers/generated_modbus.json",
+        "commit": "b4aec03062a9202d859cc6ef6c67a2826f9467a6"
+      }
+    ],
+    "documents": [],
+    "verification": "non verificato",
+    "notes": "Blocco derivato da tem-sb-16. Verifica la risposta alla lettura, senza attestare la compatibilità di tutti i campi o dei comandi.",
+    "doubts": [
+      "Richiesta breve da confermare sul dispositivo."
+    ]
+  },
+  "source": "PVLogger legacy catalog"
+}

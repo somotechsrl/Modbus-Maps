@@ -138,5 +138,6 @@
       "Numero di serie 0x5AA-0x5B0: il documento elenca 7 registri senza formato; assunto testo ASCII (string, 7 parole). Da collaudare prima di usarlo in una mappa di verifica (non creata).",
       "Contatore di impulsi (counter_1) significativo solo con ingresso digitale configurato come contatore; ordine delle parole del Uint[64] non indicato, assunto parola alta per prima."
     ]
-  }
+  },
+  "check": "circutor-cvm-e3-mini-check"
 }

@@ -38,6 +38,40 @@ def sample(**changes):
 class RepositoryTest(unittest.TestCase):
     """The maps of the repository are valid and the bundle is deterministic."""
 
+    def test_documented_control_profiles(self):
+        maps = {m['name']: m for _, m in build.load_maps()}
+        period = next(w for w in maps['seneca-s604']['writes'] if w['name'] == 'demand_period')
+        self.assertEqual(period['unit'], 's')
+        self.assertEqual(period['factor'], 60)
+        self.assertEqual([x['value'] / period['factor'] for x in period['values']], [5, 10, 15, 30, 45, 60])
+        for name, regs, kind in [('fronius-dm', [40083], 'signed'),
+                                 ('fronius-dm-float', [40091, 40092], 'float_dcba')]:
+            for entry in (maps[name], maps[maps[name]['check']]):
+                power = next(f for f in entry['decoder']['fields'] if f['name'] == 'power_active')
+                self.assertEqual((power['regs'], power['type']), (regs, kind))
+        self.assertNotIn('writes', maps['fronius-dm-float'])
+        self.assertEqual([w['regs'] for w in maps['fronius-dm']['writes']
+                          if w['name'] == 'power_active_limit_percent'], [[40232]])
+
+    def test_audited_measurements(self):
+        maps = {m['name']: m for _, m in build.load_maps()}
+        for name, field, regs, kind, scale, unit in (
+                ('solis-default', 'power_factor', [3059], 'signed', 0.001, None),
+                ('abb-pro33', 'power_apparent', [6], 'unsigned', 100, 'VA'),
+                ('contrel-elr-1ch', 'x_thd', [264, 265], 'ulong', 0.01, '%'),
+                ('weidmuller-stringbox', 'temperature_average', [34], 'signed', 0.1, '°C'),
+                ('zucchetti-zcs-0140', 'frequency', [14], 'unsigned', 0.01, 'Hz')):
+            for entry in (maps[name], maps[maps[name]['check']]):
+                point = next(f for f in entry['decoder']['fields'] if f['name'] == field)
+                self.assertEqual((point['regs'], point['type'], point['factor'], point['unit']),
+                                 (regs, kind, scale, unit))
+        for name in ('weidmuller-stringbox', 'weidmuller-stringbox-16', 'solarlog-modbus'):
+            self.assertEqual(maps[name]['reads'][0]['function'], 4)
+        channels = maps['tem-sb-16']['decoder']['fields']
+        self.assertEqual([f['regs'] for f in channels], [[i] for i in range(16, 32)])
+        delta = next(w for w in maps['kostal-piko']['writes'] if w['name'] == 'x_delta_cos_phi_setpoint')
+        self.assertEqual([delta[k] / delta['factor'] for k in ('min', 'max')], [-26214, 26214])
+
     def test_all_maps_are_valid(self):
         maps = build.validate()
         self.assertEqual(len({entry['name'] for entry in maps}), len(maps))
@@ -112,6 +146,81 @@ class ValidationTest(unittest.TestCase):
 
     def check(self, entry):
         build.validate_map(entry, self.blocked)
+
+    def test_numeric_fields_must_have_finite_nonzero_scale(self):
+        for factor in (0, float('nan'), float('inf'), -float('inf')):
+            with self.subTest(factor=factor), self.assertRaises(build.MapError):
+                self.check(sample(**{'decoder.fields.0.factor': factor}))
+
+    def test_duplicate_json_keys_are_rejected_before_formatting(self):
+        with tempfile.TemporaryDirectory() as root:
+            folder = Path(root) / 'acme'
+            folder.mkdir()
+            (folder / 'bad.json').write_text('{"decoder":{"fields":[],"fields":[]}}')
+            with self.assertRaisesRegex(build.MapError, 'duplicata'):
+                build.load_maps(Path(root))
+
+    def test_checks_compare_fields_and_allow_separate_identity(self):
+        full = sample(check='quick')
+        quick = sample(name='quick', role='check')
+        for change in (dict(factor=1), dict(unit='%'), dict(type='long'),
+                       dict(regs=[4097, 4096]), dict(name='other')):
+            bad = copy.deepcopy(quick)
+            bad['decoder']['fields'][0].update(change)
+            with self.subTest(change=change):
+                self.assertTrue(build.check_links([full, bad]))
+        other = sample(name='quick', role='check', **{'reads.0.function': 4})
+        self.assertTrue(build.check_links([full, other]))
+        quick['decoder']['fields'][0].update(name='identity', regs=[4098, 4099])
+        self.assertFalse(build.check_links([full, quick]))
+        quick['decoder']['fields'][0].update(name='v', regs=[4096, 4097], type='slong')
+        full['decoder']['fields'][0]['type'] = 'long'
+        self.assertFalse(build.check_links([full, quick]))
+
+    def test_quick_check_is_one_read_only_request(self):
+        for change in ({'reads.0.registers': '4096:2 4098:2'}, {'reads.0.registers': '4096:126'},
+                       {'reads.0.extent': 'auto'}, {'writes': []}):
+            with self.subTest(change=change), self.assertRaisesRegex(build.MapError, 'check'):
+                self.check(sample(role='check', **change))
+
+    def test_shared_fields_and_raw_blocks_require_exact_declarations(self):
+        with self.assertRaisesRegex(build.MapError, 'sovrapposti'):
+            self.check(sample(**{'reads.0.registers': '4096:4 4099:2'}))
+        entry = sample()
+        fields = entry['decoder']['fields']
+        fields.append(dict(fields[0], name='v2'))
+        with self.assertRaisesRegex(build.MapError, 'shared_fields'):
+            self.check(entry)
+        entry['provenance']['shared_fields'] = [['v', 'v2']]
+        self.check(entry)
+        self.assertNotIn('shared_fields', build.bundle_v2([entry]).decode())
+        for change in (dict(regs=[4097, 4098]), dict(unit='A'), dict(factor=1)):
+            fields[1] = dict(fields[0], name='v2', **change)
+            with self.assertRaisesRegex(build.MapError, 'incompatibile'):
+                self.check(entry)
+        entry = sample(**{'reads.0.registers': '4096:4 4100:3'})
+        with self.assertRaisesRegex(build.MapError, 'raw_blocks'):
+            self.check(entry)
+        entry['provenance']['raw_blocks'] = [{'function': 3, 'registers': '4100:3'}]
+        self.check(entry)
+        entry['reads'][0]['registers'] = '4096:4'
+        with self.assertRaisesRegex(build.MapError, 'raw_blocks'):
+            self.check(entry)
+
+    def test_scaled_writes_and_register_spaces(self):
+        w = dict(name='period', function=16, regs=[1, 2], type='ulong', factor=60, unit='s',
+                 description='Integration', values=[dict(value=300, label='5 min')])
+        coil = dict(name='reset', function=5, regs=[2], type='bool', factor=1, unit=None,
+                    description='Reset')
+        build.validate_writes([w, coil])
+        build.validate_writes([dict(w, factor=0.1, min=0.3)])
+        for bad in (dict(w, values=[dict(value=5, label='5 min')]), dict(w, min=360),
+                    dict(w, max=240), dict(w, min=-60), dict(w, max=2**32 * 60),
+                    dict(w, factor=float('inf')), dict(coil, max=2)):
+            with self.subTest(bad=bad), self.assertRaises(build.MapError):
+                build.validate_writes([bad])
+        with self.assertRaisesRegex(build.MapError, 'sovrapposte'):
+            build.validate_writes([w, dict(coil, function=6, type='unsigned')])
 
     def test_sample_is_valid(self):
         self.check(sample())

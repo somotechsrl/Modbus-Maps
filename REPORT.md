@@ -635,3 +635,56 @@ produzione IOTGate (101, 102, 103 consecutivi, serie 700) non è quella di un di
   120-160) è la mappa distinta `sma-sunspec-net`, in bozza. La mappa di verifica passa a 40070.
 - contrel-emm-pv resta in bozza (probabile EMM-h-M: usare contrel-emm-h-m); «qen-qe» senza
   costruttore né documento: non pubblicabile.
+
+## 18. Correzioni del 17 dicembre 2026
+
+Seguito dell'[audit iniziale](AUDIT-2026-12-17.md). Il catalogo conta 78 mappe operative,
+76 verifiche rapide e 8 bozze. Tutte le mappe operative indicano un check. Il v2 contiene
+154 mappe e 1280 scritture, il v1 ne contiene 153 senza scritture. Il decoder a layout di
+Higeco rimane esclusivo del v2. Il suo check legge soltanto due parole grezze. Anche
+i check di Ingeteam Sunstring, Setecna e Tecnint verificano solo la comunicazione.
+
+### Compatibilità e collaudo
+
+- **Fronius Datamanager.** Il vecchio decoder float sotto il nome `fronius-dm` è stato
+  sostituito dal profilo int+SF dichiarato. Prima di aggiornare controllare a 40069
+  ID e lunghezza. Con 111–113 e lunghezza 60 selezionare `fronius-dm-float`, solo lettura.
+  Con 101–103 e lunghezza 50 usare `fronius-dm`. Per i comandi verificare anche 123 e 24
+  a 40227–40228 e le scale dinamiche a 40250–40252. L'applicazione deve interpretarle
+  e verificare il profilo prima di scrivere. Il catalogo non può imporlo sul dispositivo.
+  Verificati hash, offset e dimensioni delle definizioni SunSpec
+  [103](https://raw.githubusercontent.com/sunspec/models/master/json/model_103.json),
+  [113](https://raw.githubusercontent.com/sunspec/models/master/json/model_113.json) e
+  [123](https://raw.githubusercontent.com/sunspec/models/master/json/model_123.json)
+  con le basi del [manuale Datamanager](https://manuals.fronius.com/html/4204102049/en-US.html).
+- **Seneca S604.** Le opzioni di `demand_period` ora sono espresse in secondi.
+  Nel [manuale MI00394-3-EN](https://www.seneca.it/media/3675/mi00394-3-en.pdf),
+  indirizzo esadecimale 2040, i codici corrispondono a 5, 10, 15, 30, 45 e 60 minuti.
+  Gli ultimi due non sono disponibili con finestra mobile. Per Kostal Piko i limiti
+  del delta cos φ corrispondono esattamente a ±26214 passi.
+- **Solar-Log e Weidmüller.** Letture passate da FC03 a FC04. Provare la richiesta
+  su ciascun firmware prima di aggiornare. Le medie Transclinic sono campi distinti
+  dai valori istantanei legacy da confermare. Il MODEL_ID del 16i+ è `device_model_code`.
+  Riferimenti nelle rispettive mappe, tabella compact e allegati Modbus Transclinic.
+- **TEM SB-16.** Restano 16 correnti. Le parole 32 e 33 sono disponibili grezze in
+  attesa di identificare temperatura, tensione o ulteriori canali.
+- **ZCS 0140.** Rimosso il duplicato MPPT2 a 12. Il registro 11 rimane grezzo.
+  Le tensioni PV usano 0,1 V e la frequenza a 14 usa 0,01 Hz, secondo le integrazioni
+  secondarie citate in provenance. Manca la conferma del costruttore per la variante.
+  ZCS Hybrid V3 ha un proprio check a 1412–1417.
+- **Solis, ABB, Contrel e Huawei.** Allineati la scala del fattore di potenza Solis
+  (0,001, da confermare per l'ambiguità documentale), il tipo senza segno della potenza
+  apparente ABB, l'unità percentuale THD, i nomi dei campi di verifica e le varianti
+  equivalenti dei tipi interi. Per Astrid Array rimossa la sovrapposizione a 221–223.
+- **Blocchi grezzi.** Conservata la copertura dei blocchi legacy senza decoder.
+  Ora le condivisioni e i blocchi grezzi dei decoder statici sono dichiarati e
+  verificati. La mancanza di `persistent` non permette di dedurre la persistenza.
+
+Le prove automatiche verificano i dati e i pacchetti locali. Nessun comando inviato
+ai dispositivi. Le 25 mappe operative classificate «non verificato» mantengono tale
+stato. Un check derivato da una mappa non certifica l'apparato.
+
+Con i sorgenti di `a82985c` il generatore aggiornato riproduce lo SHA-256 v1 iniziale
+`19335c3e6361452b576cdb72cee602b5ed17b0b7499cb2746737353d96012d0c`.
+Le modifiche ai dati producono le versioni locali `29b78d4bcb5cc36a` (v1) e
+`19aa7e8e961f958d` (v2).

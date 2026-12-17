@@ -47,11 +47,21 @@
     ],
     "documents": [],
     "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.Omron (associazione: nome): 10 definizioni, 6 esprimibili come campi decoder, 6 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Nessun documento verificabile; serie probabile Omron KP (KPG/KPL/KPV). Scritture (2026-12-16): nessuna documentata. Nessun documento: provenance.documents è vuoto (mappa ereditata dal catalogo legacy PVLogger). Nella cartella omron c'è una pagina HTML non collegata alla mappa: non usata.",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.Omron (associazione: nome): 10 definizioni, 6 esprimibili come campi decoder, 6 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Nessun documento verificabile; serie probabile Omron KP (KPG/KPL/KPV). Scritture (2026-12-16): nessuna documentata. Nessun documento: provenance.documents è vuoto (mappa ereditata dal catalogo legacy PVLogger). Nella cartella omron c'è una pagina HTML non collegata alla mappa: non usata. Revisione 2026-12-17. Blocchi grezzi conservati per compatibilità con le letture preesistenti, senza attribuire significati non verificati.",
     "doubts": [
       "Esiste un manuale «Grid Connect Photovoltaic Inverter KPG/KPL Communication Manual» (CompoWay/F e Modbus RTU), ma solo su siti di terze parti non accessibili; nessuna copia sul sito Omron.",
       "Gli indirizzi 0x5Axx/0x7Axx suggeriscono una derivazione dalle aree variabili CompoWay/F: deduzione non verificata.",
       "Decoder ripreso il 2026-12-16 dalla classe lato server Loader.ModBus.Omron di PVPortal (stessa semantica: parole in ordine di significatività, adjust = factor), non da un documento del costruttore. Non riportati: soglie trigger/min/max (valori fuori scala non filtrati), descrizioni dei bit di allarme (le parole di allarme sono campi grezzi «<nome>_reg<registro>»). Unità dedotte dai nomi PVPortal."
+    ],
+    "shared_fields": [
+      [
+        "power_dc",
+        "power_dc_mppt_1"
+      ]
+    ],
+    "raw_blocks": [
+      {"function": 3, "registers": "31237:1"}
     ]
-  }
+  },
+  "check": "omron-default-check"
 }

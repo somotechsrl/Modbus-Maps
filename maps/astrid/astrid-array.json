@@ -8,7 +8,7 @@
   "status": "active",
   "source": "PVLogger legacy catalog",
   "reads": [
-    {"function": 3, "registers": "21:15 41:4 46:4 121:20 191:6 201:6 211:13 221:10 241:20"}
+    {"function": 3, "registers": "21:15 41:4 46:4 121:20 191:6 201:6 211:10 221:10 241:20"}
   ],
   "decoder": {
     "kind": "meter",
@@ -61,11 +61,15 @@
     ],
     "documents": [],
     "verification": "non verificato",
-    "notes": "Testo «description» corretto: «Astrif Array Monitor Stringbox» → «Astrid Array Monitor Stringbox». Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.Astrid.ArrayMonitor (associazione: nome): 72 definizioni, 30 esprimibili come campi decoder, 30 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Ricerche senza esito; richiedere il protocollo al costruttore. Scritture (2026-12-16): nessuna documentata. Mappa legacy senza documento del costruttore in provenance: nessuna scrittura.",
+    "notes": "Testo «description» corretto: «Astrif Array Monitor Stringbox» → «Astrid Array Monitor Stringbox». Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.Astrid.ArrayMonitor (associazione: nome): 72 definizioni, 30 esprimibili come campi decoder, 30 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Ricerche senza esito; richiedere il protocollo al costruttore. Scritture (2026-12-16): nessuna documentata. Mappa legacy senza documento del costruttore in provenance: nessuna scrittura. Revisione 2026-12-17. Rimossa la seconda lettura di 221–223 mantenendo la copertura originaria. Revisione 2026-12-17. Blocchi grezzi conservati per compatibilità con le letture preesistenti, senza attribuire significati non verificati.",
     "doubts": [
       "Nessun documento pubblico per Astrid Array Monitor; costruttore non identificato in rete.",
       "Incoerenza interna: PVPortal legge allarmi dal registro 200, non coperto dai blocchi 191:6 e 201:6.",
       "Decoder ripreso il 2026-12-16 dalla classe lato server Loader.ModBus.Astrid.ArrayMonitor di PVPortal (stessa semantica: parole in ordine di significatività, adjust = factor), non da un documento del costruttore. Non riportati: soglie trigger/min/max (valori fuori scala non filtrati), descrizioni dei bit di allarme (le parole di allarme sono campi grezzi «<nome>_reg<registro>»), definizioni escluse (registri non letti dai blocchi: 11; callback reg2String: 1). Unità dedotte dai nomi PVPortal."
+    ],
+    "raw_blocks": [
+      {"function": 3, "registers": "41:4 46:4 191:6 211:10 221:10 241:20"}
     ]
-  }
+  },
+  "check": "astrid-array-check"
 }

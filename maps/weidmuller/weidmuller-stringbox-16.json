@@ -9,13 +9,13 @@
   "check": "weidmuller-stringbox-16-check",
   "source": "PVLogger legacy catalog",
   "reads": [
-    {"function": 3, "registers": "1000:23"}
+    {"function": 4, "registers": "1000:23"}
   ],
   "decoder": {
     "kind": "meter",
     "model": "Transclinic 16i+",
     "fields": [
-      {"name": "sunspec_model_id", "regs": [1000], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "device_model_code", "regs": [1000], "type": "unsigned", "factor": 1, "unit": null},
       {"name": "hardware_revision", "regs": [1001], "type": "unsigned", "factor": 1, "unit": null},
       {"name": "firmware_revision", "regs": [1002], "type": "unsigned", "factor": 1, "unit": null},
       {"name": "temperature", "regs": [1003], "type": "signed", "factor": 0.1, "unit": "°C"},
@@ -66,13 +66,10 @@
       }
     ],
     "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «discrepanze». Weidmüller Transclinic 16i+ (anche 16i+ 1k5 / 1k5 H): tabella ufficiale in inglese nell'allegato B del manuale multilingue. Scritture (2026-12-16, da «Weidmüller Transclinic 16i+ / 16i+ 1k5 / 16i+ 1k5 H – Manuale d'istruzioni multilingue (2020860000/03/11.2017), Annex B: Modbus register table»): Il documento dichiara (note Annex B) che l'indirizzo in tabella è trasmesso nel PDU diminuito di uno; la mappa legge HW_VERS (doc 1002) a 1001: applicata conversione doc - 1. THR_UV, THR_UC, MSK_INPUT_EN sono holding register con funzione 6 indicata dal documento. HW_VERS_CFG (doc 1001, holding con funzione 4) è di sola lettura.",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «discrepanze». Weidmüller Transclinic 16i+ (anche 16i+ 1k5 / 1k5 H): tabella ufficiale in inglese nell'allegato B del manuale multilingue. Scritture (2026-12-16, da «Weidmüller Transclinic 16i+ / 16i+ 1k5 / 16i+ 1k5 H – Manuale d'istruzioni multilingue (2020860000/03/11.2017), Annex B: Modbus register table»): Il documento dichiara (note Annex B) che l'indirizzo in tabella è trasmesso nel PDU diminuito di uno; la mappa legge HW_VERS (doc 1002) a 1001: applicata conversione doc - 1. THR_UV, THR_UC, MSK_INPUT_EN sono holding register con funzione 6 indicata dal documento. HW_VERS_CFG (doc 1001, holding con funzione 4) è di sola lettura. Revisione 2026-12-17. FC04 come da tabella del costruttore. Confermare la compatibilità del firmware installato prima della migrazione da FC03. MODEL_ID identifica il prodotto Transclinic.",
     "doubts": [
-      "La mappa legacy usa la funzione 3: verificare sul campo se il dispositivo risponde anche con 3 prima di cambiare funzione.",
       "HW_VERS/FW_VERS codificati come numero decimale (65535 = 6.55.35): non esprimibile come fattore, campo riportato grezzo.",
       "Associazione del nome «stringbox-16» al Transclinic 16i+ dedotta dalla coincidenza del blocco 1000:23 con la tabella ufficiale.",
-      "Proposta del cross-check, non applicata: Funzione da 3 a 4; facoltativamente blocco 1000:24 per includere FLG_UC (registro 1024). Applicare dopo verifica sul campo.",
-      "Decoder aggiunto il 2026-12-16 dal documento ufficiale, che prescrive la funzione 4: la mappa resta con la funzione 3 già in uso; la disposizione dei registri è la stessa, da confermare sul dispositivo (vedi weidmuller-stringbox-16-check).",
       "[scritture] La tabella in inglese è in fondo al manuale multilingue; colonne dei tipi tagliate nel testo estratto (UINT confermato nella tabella dei codici funzione).",
       "[scritture] Massimo 1000 V per THR_UV anche sulla versione 1k5 (1500 V): il documento non lo distingue.",
       "[scritture] Persistenza delle soglie non documentata.",

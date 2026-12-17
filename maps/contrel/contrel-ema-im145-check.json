@@ -1,0 +1,53 @@
+{
+  "name": "contrel-ema-im145-check",
+  "directory": "contrel/ema-im145-check",
+  "family": "contrel",
+  "firm": "Contrel",
+  "model": "EMA prima generazione (IM145) (verifica)",
+  "description": "Verifica di comunicazione per contrel-ema-im145. Stessi indirizzi e scale della telemetria. Solo collaudo.",
+  "status": "active",
+  "role": "check",
+  "reads": [
+    {"function": 3, "registers": "4096:16"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "EMA prima generazione (IM145)",
+    "fields": [
+      {"name": "voltage", "regs": [4096, 4097, 4098, 4099], "type": "uint64", "factor": 0.001, "unit": "V"},
+      {"name": "voltage_l1", "regs": [4100, 4101, 4102, 4103], "type": "uint64", "factor": 0.001, "unit": "V"},
+      {"name": "voltage_l2", "regs": [4104, 4105, 4106, 4107], "type": "uint64", "factor": 0.001, "unit": "V"},
+      {"name": "voltage_l3", "regs": [4108, 4109, 4110, 4111], "type": "uint64", "factor": 0.001, "unit": "V"}
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "PVPortal",
+        "path": "scratch/lib-php-v3/Classes/SCADA/v3/PV/Loader/ModBus/ContrelEma.class.php",
+        "commit": null,
+        "sha256": "e5df6d1ca552402bc548606459e406852bbdcd6063d9a296e83645648bba30a0"
+      },
+      {
+        "project": "PVPortal",
+        "path": "scratch/lib-php-v3/Classes/SCADA/v3/MS/Loader/ModBus/Contrel/EMA.class.php",
+        "commit": null,
+        "sha256": "edcb3cf0379fdccc934e7fbc7effddcd56eea4efdec0e094722e7e4baee87b80"
+      }
+    ],
+    "documents": [
+      {
+        "title": "EMA Electrical multifunction analyzer recorder - Communication protocol ASCII/Modbus-RTU IM145-U v6.6 (firmware X.11.25)",
+        "url": "https://web.archive.org/web/20240801140639id_/http://contrel.it/data/products/protocol/ModbusProtocolEMAIM145-Uv6.6.pdf",
+        "original_url": "http://contrel.it/data/products/protocol/ModbusProtocolEMAIM145-Uv6.6.pdf",
+        "sha256": "5068688ceec958ce557e5f732de7762b109aac95cbc0fd352544abed3ce2ca00"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Blocco derivato da contrel-ema-im145. Verifica la risposta alla lettura, senza attestare la compatibilità di tutti i campi o dei comandi.",
+    "doubts": [
+      "Richiesta breve da confermare sul dispositivo."
+    ]
+  },
+  "source": "EMA Electrical multifunction analyzer recorder - Communication protocol ASCII/Modbus-RTU IM145-U v6.6 (firmware X.11.25), http://contrel.it/data/products/protocol/ModbusProtocolEMAIM145-Uv6.6.pdf"
+}

@@ -9,7 +9,7 @@
   "check": "weidmuller-stringbox-check",
   "source": "PVLogger legacy catalog",
   "reads": [
-    {"function": 3, "registers": "0:37"}
+    {"function": 4, "registers": "0:37"}
   ],
   "decoder": {
     "kind": "meter",
@@ -31,7 +31,25 @@
       {"name": "current_dc_string_11", "regs": [11], "type": "unsigned", "factor": 0.001, "unit": "A"},
       {"name": "current_dc_string_12", "regs": [12], "type": "unsigned", "factor": 0.001, "unit": "A"},
       {"name": "current_dc_string_13", "regs": [13], "type": "unsigned", "factor": 0.001, "unit": "A"},
-      {"name": "current_dc_string_14", "regs": [14], "type": "unsigned", "factor": 0.001, "unit": "A"}
+      {"name": "current_dc_string_14", "regs": [14], "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "current_dc_average_string_1", "regs": [18], "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "current_dc_average_string_2", "regs": [19], "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "current_dc_average_string_3", "regs": [20], "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "current_dc_average_string_4", "regs": [21], "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "current_dc_average_string_5", "regs": [22], "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "current_dc_average_string_6", "regs": [23], "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "current_dc_average_string_7", "regs": [24], "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "current_dc_average_string_8", "regs": [25], "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "current_dc_average_string_9", "regs": [26], "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "current_dc_average_string_10", "regs": [27], "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "current_dc_average_string_11", "regs": [28], "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "current_dc_average_string_12", "regs": [29], "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "current_dc_average_string_13", "regs": [30], "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "current_dc_average_string_14", "regs": [31], "type": "unsigned", "factor": 0.001, "unit": "A"},
+      {"name": "voltage_dc_average", "regs": [32], "type": "unsigned", "factor": 1, "unit": "V"},
+      {"name": "temperature_average", "regs": [34], "type": "signed", "factor": 0.1, "unit": "°C"},
+      {"name": "hardware_revision", "regs": [35], "type": "unsigned", "factor": 0.01, "unit": null},
+      {"name": "firmware_revision", "regs": [36], "type": "unsigned", "factor": 0.01, "unit": null}
     ]
   },
   "provenance": {
@@ -74,13 +92,11 @@
       }
     ],
     "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.WeidmullerSB (associazione: nome (anche weidmuller-stringbox-16?)): 42 definizioni, 42 esprimibili come campi decoder, 42 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «discrepanze». Weidmüller PV Stringbox con unità di monitoraggio Transclinic 8i+/14i+ (14 ingressi). Il documento ufficiale raccomanda una sola lettura con funzione 0x04 dei registri 1–35. Scritture (2026-12-16): nessuna documentata. Annex B (pag. 105-109) contiene solo input register con funzione 4: nessun registro scrivibile. Il manuale Solar SMS RS485 presente in provenance (soglie THR_UV/THR_UC e maschera ingressi scrivibili con 06) riguarda un altro dispositivo con tabella diversa e non è stato usato per non mescolare versioni. Temperature lette con segno (2026-12-16, confronto con IOTGate): una temperatura sotto zero letta senza segno diventerebbe un valore enorme, mentre i valori reali restano entro il campo con segno.",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.WeidmullerSB (associazione: nome (anche weidmuller-stringbox-16?)): 42 definizioni, 42 esprimibili come campi decoder, 42 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «discrepanze». Weidmüller PV Stringbox con unità di monitoraggio Transclinic 8i+/14i+ (14 ingressi). Il documento ufficiale raccomanda una sola lettura con funzione 0x04 dei registri 1–35. Scritture (2026-12-16): nessuna documentata. Annex B (pag. 105-109) contiene solo input register con funzione 4: nessun registro scrivibile. Il manuale Solar SMS RS485 presente in provenance (soglie THR_UV/THR_UC e maschera ingressi scrivibili con 06) riguarda un altro dispositivo con tabella diversa e non è stato usato per non mescolare versioni. Temperature lette con segno (2026-12-16, confronto con IOTGate): una temperatura sotto zero letta senza segno diventerebbe un valore enorme, mentre i valori reali restano entro il campo con segno. Revisione 2026-12-17. FC04 come da tabella del costruttore. Confermare la compatibilità del firmware installato prima della migrazione da FC03. Revisione 2026-12-17. Annex, registri 19–33 e 35–37 (PDU 18–32 e 34–36). Le medie sono distinte dai valori istantanei legacy, che rimangono da confermare.",
     "doubts": [
       "Il decoder PVPortal (Idc su PDU 1–14, Udc su PDU 15, Temp su PDU 17 ×0,1) coincide con lo schema dei valori istantanei della guida Transclinic Xi+ 2011 (copia non ufficiale), registri che nella guida ufficiale 2016 risultano lacune non documentate: il dispositivo installato è con ogni probabilità un Transclinic 8i+/14i+, ma va confermato sul campo.",
-      "La mappa legacy legge con la funzione 3; il documento ufficiale indica solo la funzione 0x04. Non è dimostrato se il firmware risponda alle misure anche con la funzione 3: verificare sul dispositivo prima di cambiare funzione.",
       "Formato di VERS_HW/VERS_FW indicato come «00,01–99,99» senza unità: fattore 0,01 dedotto.",
       "Il successore Weidmüller Solar SMS usa una tabella diversa (registri 1–44: MODEL_ID, HW_VERS, FW_VERS, TEMP, PV_VOLT, PV_CURRENT_01–32, flag): non è compatibile con il decoder PVPortal e non sembra il dispositivo di questa mappa.",
-      "Proposta del cross-check, non applicata: Funzione da 3 a 4 (input register), blocco 0:37 invariato; il decoder proposto vale solo con funzione 4. Applicare dopo verifica sul campo della risposta con funzione 4.",
       "Decoder ripreso il 2026-12-16 dalla classe lato server Loader.ModBus.WeidmullerSB di PVPortal (stessa semantica: parole in ordine di significatività, adjust = factor), non da un documento del costruttore. Non riportati: soglie trigger/min/max (valori fuori scala non filtrati), descrizioni dei bit di allarme (le parole di allarme sono campi grezzi «<nome>_reg<registro>»). Unità dedotte dai nomi PVPortal.",
       "[scritture] Se il dispositivo installato fosse in realtà un Solar SMS, le scritture andrebbero prese dal relativo manuale (registri 41-44), non applicabili a questa mappa."
     ]

@@ -62,5 +62,6 @@
       "Registro 9 solo da firmware 2.01; secondo il documento i registri opzionali non supportati restituiscono 0, ma su firmware anteriori il registro potrebbe non esistere (eccezione 02): per questo non è accorpato al blocco 7-8.",
       "Nome temperature_2 (pattern temperature_{n}) perché la temperatura esterna n. 1 al registro 8 è già temperature_ambient."
     ]
-  }
+  },
+  "check": "ingburo-sirs485-check"
 }

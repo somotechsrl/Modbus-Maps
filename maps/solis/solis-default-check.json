@@ -16,9 +16,9 @@
     "model": "Default Modbus",
     "fields": [
       {"name": "status", "regs": [3043], "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "power_reactive", "regs": [3055, 3056], "type": "long", "factor": 1, "unit": "var"},
-      {"name": "power_apparent", "regs": [3057, 3058], "type": "long", "factor": 1, "unit": "VA"},
-      {"name": "power_factor", "regs": [3059], "type": "signed", "factor": 0.01, "unit": null},
+      {"name": "power_reactive", "regs": [3055, 3056], "type": "slong", "factor": 1, "unit": "var"},
+      {"name": "power_apparent", "regs": [3057, 3058], "type": "slong", "factor": 1, "unit": "VA"},
+      {"name": "power_factor", "regs": [3059], "type": "signed", "factor": 0.001, "unit": null},
       {"name": "x_serial_1", "regs": [3060], "type": "unsigned", "factor": 1, "unit": null},
       {"name": "x_serial_2", "regs": [3061], "type": "unsigned", "factor": 1, "unit": null},
       {"name": "x_serial_3", "regs": [3062], "type": "unsigned", "factor": 1, "unit": null},
@@ -41,6 +41,6 @@
       }
     ],
     "verification": "documento",
-    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. PDU 3043–3063: stato inverter, potenza reattiva e apparente, fattore di potenza e numero di serie (3060–3063, cifre esadecimali in ordine inverso per nibble secondo l'esempio del documento). Alternativa con identità di prodotto: 2999:17 (modello, versioni, Pac, energie) ma senza stato."
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. PDU 3043–3063: stato inverter, potenza reattiva e apparente, fattore di potenza e numero di serie (3060–3063, cifre esadecimali in ordine inverso per nibble secondo l'esempio del documento). Alternativa con identità di prodotto: 2999:17 (modello, versioni, Pac, energie) ma senza stato. Revisione 2026-12-17. Adottata la scala della telemetria per 3059. La tabella riporta 0,010 in contrasto con gli esempi analoghi e i dati di esercizio, da confermare sul dispositivo."
   }
 }

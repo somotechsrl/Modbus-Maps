@@ -1,0 +1,62 @@
+{
+  "name": "zucchetti-zcs-hybrid-v3-check",
+  "directory": "zucchetti/zcs-hybrid-v3-check",
+  "family": "zucchetti",
+  "firm": "Zucchetti",
+  "model": "ZCS Hybrid Inverter V3 (verifica)",
+  "description": "Verifica di comunicazione per zucchetti-zcs-hybrid-v3. Stessi indirizzi e scale della telemetria. Solo collaudo.",
+  "status": "active",
+  "role": "check",
+  "reads": [
+    {"function": 3, "registers": "1412:6"}
+  ],
+  "decoder": {
+    "kind": "inverter",
+    "model": "ZCS Hybrid Inverter V3",
+    "fields": [
+      {"name": "voltage_dc_mppt_1", "regs": [1412], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "current_dc_mppt_1", "regs": [1413], "type": "unsigned", "factor": 0.01, "unit": "A"},
+      {"name": "power_dc_mppt_1", "regs": [1414], "type": "unsigned", "factor": 10, "unit": "W"},
+      {"name": "voltage_dc_mppt_2", "regs": [1415], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "current_dc_mppt_2", "regs": [1416], "type": "unsigned", "factor": 0.01, "unit": "A"},
+      {"name": "power_dc_mppt_2", "regs": [1417], "type": "unsigned", "factor": 10, "unit": "W"}
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "NoWireOS-U",
+        "path": "shared/drivers/catalog.json",
+        "commit": "00d92944148de954e228d99d0bcd9f0c48059043"
+      },
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "fieldbus_toolkit/catalog.json",
+        "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
+      },
+      {
+        "project": "PVPortal",
+        "path": "pvportal/native_drivers/generated_modbus.json",
+        "commit": "b4aec03062a9202d859cc6ef6c67a2826f9467a6"
+      }
+    ],
+    "documents": [
+      {
+        "title": "SofarSolar Modbus Communication Protocol (首航Modbus通讯协议) V1.2, 2020 - documento del costruttore OEM (Sofar) ripubblicato su un forum comunitario (copia pubblica non ufficiale)",
+        "url": "https://community.jeedom.com/uploads/short-url/iYlPDAz5JyuRMlRd6TS8qHnc987.pdf",
+        "sha256": "802bd74d7697d529552578e1bf4df77807bee47d0dc186bd3d580b6b244d354b"
+      },
+      {
+        "title": "ZCS Azzurro - Communication with ZCS devices rev1 (dichiara che la mappa Modbus si ottiene solo tramite ticket)",
+        "url": "https://www.zcsazzurro.com/uploads/documetazione/Communication-with-ZCS-devices_rev1.pdf",
+        "sha256": "2523174a9ab5500039fc9bfa1ef9bd3d659839ebf733f4f139c87d5c041e308b"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Blocco derivato da zucchetti-zcs-hybrid-v3. Verifica la risposta alla lettura, senza attestare la compatibilità di tutti i campi o dei comandi.",
+    "doubts": [
+      "Richiesta breve da confermare sul dispositivo."
+    ]
+  },
+  "source": "PVLogger legacy catalog"
+}

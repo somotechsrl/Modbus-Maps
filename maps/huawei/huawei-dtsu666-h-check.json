@@ -1,0 +1,72 @@
+{
+  "name": "huawei-dtsu666-h-check",
+  "directory": "huawei/dtsu666-h-check",
+  "family": "huawei",
+  "firm": "HUAWEI",
+  "model": "DTSU666-H (verifica)",
+  "description": "Verifica di comunicazione per huawei-dtsu666-h. Stessi indirizzi e scale della telemetria. Solo collaudo.",
+  "status": "active",
+  "role": "check",
+  "reads": [
+    {"function": 3, "registers": "2102:14"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "DTSU666-H",
+    "fields": [
+      {"name": "voltage_l1", "regs": [2110, 2111], "type": "float_dcba", "factor": 1, "unit": "V"},
+      {"name": "voltage_l2", "regs": [2112, 2113], "type": "float_dcba", "factor": 1, "unit": "V"},
+      {"name": "voltage_l3", "regs": [2114, 2115], "type": "float_dcba", "factor": 1, "unit": "V"},
+      {"name": "current_l1", "regs": [2102, 2103], "type": "float_dcba", "factor": 1, "unit": "A"},
+      {"name": "current_l2", "regs": [2104, 2105], "type": "float_dcba", "factor": 1, "unit": "A"},
+      {"name": "current_l3", "regs": [2106, 2107], "type": "float_dcba", "factor": 1, "unit": "A"}
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "NoWireOS-U",
+        "path": "shared/drivers/catalog.json",
+        "commit": "00d92944148de954e228d99d0bcd9f0c48059043"
+      },
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "fieldbus_toolkit/catalog.json",
+        "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
+      },
+      {
+        "project": "PVPortal",
+        "path": "pvportal/native_drivers/modbus.py",
+        "commit": "b4aec03062a9202d859cc6ef6c67a2826f9467a6"
+      }
+    ],
+    "documents": [
+      {
+        "title": "Sniffer SUN2000–DTSU666-H, flusso Node-RED flows-dtsu666h.json (fonte attuale della mappa, non ufficiale)",
+        "url": "https://github.com/Vuko791/sun2000-dtsu666h-sniffer",
+        "sha256": "a84689eb121c0062684acfbdea360f169cb50377823f30d85c5e7624fe273a47"
+      },
+      {
+        "title": "Huawei DTSU666-H 100 A and 250 A Smart Power Sensor User Manual, Issue 02 (2019-08-30) — rimanda al documento «Huawei Inverter Matching Meter Modbus Interface Definition Description» V100 (2018-01-29), tabella 2.1 (Float), non trovato (copia pubblica non ufficiale)",
+        "url": "https://cdn.shopify.com/s/files/1/0257/3103/9284/files/DTSU666-H_100_A_and_250_A_Smart_Power_Sensor_User_Manual-30-08-2019.pdf",
+        "sha256": "4e0d98c0cf06ab4443a72b650e630d538ac7b7c414889c20976639e3e2b033b3"
+      },
+      {
+        "title": "evcc, template huawei-meter.yaml (non ufficiale)",
+        "url": "https://github.com/evcc-io/evcc/blob/master/templates/definition/meter/huawei-meter.yaml",
+        "sha256": "352fe118ef63d8c96792a40f86f95c424804fbc73222f00eee961f8be5a9fb70"
+      },
+      {
+        "title": "SensorsIot/Modbus_Proxy, dtsu666.h (non ufficiale)",
+        "url": "https://github.com/SensorsIot/Modbus_Proxy/blob/main/Modbus_Proxy/src/dtsu666.h",
+        "sha256": "acb113de577e3b154ff71346ad70ca886c43dbc629a5065f170e7fe38de038b6"
+      }
+    ],
+    "verification": "non verificato",
+    "notes": "Blocco derivato da huawei-dtsu666-h. Verifica la risposta alla lettura, senza attestare la compatibilità di tutti i campi o dei comandi.",
+    "doubts": [
+      "Richiesta breve da confermare sul dispositivo."
+    ]
+  },
+  "source": "https://github.com/Vuko791/sun2000-dtsu666h-sniffer"
+}

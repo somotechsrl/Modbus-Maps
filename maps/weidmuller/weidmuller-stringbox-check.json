@@ -4,7 +4,7 @@
   "family": "weidmuller",
   "firm": "Weidmuller",
   "model": "Stringbox (verifica)",
-  "description": "Mappa di verifica del funzionamento (Stringbox): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "description": "Verifica FC04 delle medie di tensione e temperatura e delle versioni hardware e firmware.",
   "status": "active",
   "role": "check",
   "source": "PVLogger legacy catalog",
@@ -15,8 +15,8 @@
     "kind": "meter",
     "model": "Stringbox",
     "fields": [
-      {"name": "voltage_dc", "regs": [32], "type": "unsigned", "factor": 1, "unit": "V"},
-      {"name": "temperature", "regs": [34], "type": "signed", "factor": 0.1, "unit": "°C"},
+      {"name": "voltage_dc_average", "regs": [32], "type": "unsigned", "factor": 1, "unit": "V"},
+      {"name": "temperature_average", "regs": [34], "type": "signed", "factor": 0.1, "unit": "°C"},
       {"name": "hardware_revision", "regs": [35], "type": "unsigned", "factor": 0.01, "unit": null},
       {"name": "firmware_revision", "regs": [36], "type": "unsigned", "factor": 0.01, "unit": null}
     ]
@@ -51,9 +51,6 @@
       }
     ],
     "verification": "documento",
-    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. Registri 33–37 (PDU 32–36): tensione di stringa, temperatura e versioni HW/FW; il registro 34 è una lacuna ma il documento dichiara che le lacune non generano eccezione. Il modello non ha registri di identità né di stato oltre agli ingressi digitali (registro 1).",
-    "doubts": [
-      "Il documento ufficiale prescrive la funzione 4, la mappa di produzione usa la 3: questa mappa di verifica serve anche a provare la funzione 4 sul dispositivo."
-    ]
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. Registri 33–37 (PDU 32–36): tensione di stringa, temperatura e versioni HW/FW; il registro 34 è una lacuna ma il documento dichiara che le lacune non generano eccezione. Il modello non ha registri di identità né di stato oltre agli ingressi digitali (registro 1). Revisione 2026-12-17. FC04 come da tabella del costruttore. Confermare la compatibilità del firmware installato prima della migrazione da FC03."
   }
 }

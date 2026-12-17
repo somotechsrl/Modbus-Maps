@@ -1,0 +1,55 @@
+{
+  "name": "energyteam-gsl-check",
+  "directory": "energyteam/gsl-check",
+  "family": "energyteam",
+  "firm": "EnergyTeam",
+  "model": "GSL (verifica)",
+  "description": "Verifica di comunicazione per energyteam-gsl. Stessi indirizzi e scale della telemetria. Solo collaudo.",
+  "status": "active",
+  "role": "check",
+  "reads": [
+    {"function": 3, "registers": "0:10"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "GSL",
+    "fields": [
+      {"name": "irradiance", "regs": [1], "type": "signed", "factor": 1.0, "unit": "W/m²"},
+      {"name": "temperature_ambient", "regs": [2], "type": "signed", "factor": 0.1, "unit": "°C"},
+      {"name": "temperature_internal", "regs": [3], "type": "signed", "factor": 0.1, "unit": "°C"},
+      {"name": "temperature", "regs": [3], "type": "signed", "factor": 0.1, "unit": "°C"}
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "NoWireOS-U",
+        "path": "shared/drivers/catalog.json",
+        "commit": "00d92944148de954e228d99d0bcd9f0c48059043"
+      },
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "fieldbus_toolkit/catalog.json",
+        "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
+      },
+      {
+        "project": "PVPortal",
+        "path": "pvportal/native_drivers/generated_modbus.json",
+        "commit": "b4aec03062a9202d859cc6ef6c67a2826f9467a6"
+      }
+    ],
+    "documents": [],
+    "verification": "non verificato",
+    "notes": "Blocco derivato da energyteam-gsl. Verifica la risposta alla lettura, senza attestare la compatibilità di tutti i campi o dei comandi.",
+    "doubts": [
+      "Richiesta breve da confermare sul dispositivo."
+    ],
+    "shared_fields": [
+      [
+        "temperature_internal",
+        "temperature"
+      ]
+    ]
+  },
+  "source": "PVLogger legacy catalog"
+}

@@ -106,9 +106,9 @@ Regole (controllate da `tools/build.py`):
 | `fields[]` | chiavi ammesse: `name`, `function`, `regs`, `type`, `factor`, `unit` (anche `null`). `name` dal **vocabolario comune** (sotto) e `unit` uguale alla sua unità canonica. `function` è obbligatoria solo con più letture (con una sola si sottintende). `regs` elenca ogni parola in ordine di significatività (anche non contigue) e deve essere coperto dai blocchi letti con quella funzione. Con le funzioni 1 e 2 il campo è `bool` a un solo indirizzo. |
 | `type` | semantica di IOTGate `modbus_postprocessor`: `unsigned`, `signed` (1 parola); `ulong`, `long`/`slong` (2 parole, alta per prima), `ulong_cdab`, `long_cdab`, `slong_cdab` (bassa per prima); `uint64`, `int64` (4 parole); `float_abcd`, `float_badc`, `float_cdab`, `float_dcba` (attenzione: IEEE-754 con parola alta per prima è `float_dcba`, con parola bassa per prima `float_badc`); `string` (n parole ASCII). |
 | `role` | facoltativo, solo `"check"`: marca esplicitamente una **mappa di check rapido**, indipendentemente dal nome. Obbligatorio per ogni mappa indicata da un `check` e ammesso solo se almeno una mappa la indica; una mappa con `role` non ha a sua volta un `check`. Solo nel pacchetto v2. |
-| `check` | facoltativo: nome della **mappa di check rapido** del dispositivo (una lettura breve di identità o stato e una misura viva, solo collaudo). Deve esistere, non avere a sua volta un `check` ed essere nel pacchetto se lo è la mappa completa. Più mappe complete possono condividere la stessa mappa di check. Entra nel pacchetto; Fieldbus-Toolkit la usa con «Check rapido». |
+| `check` | facoltativo: nome della **mappa di check rapido** del dispositivo (una sola richiesta di lettura, solo collaudo). Deve esistere, non avere a sua volta un `check` ed essere nel pacchetto se lo è la mappa completa. Più mappe complete possono condividere la stessa mappa di check. Entra nel pacchetto; Fieldbus-Toolkit la usa con «Check rapido». |
 | `aliases` | facoltativo, solo per un **cambio di nome della stessa mappa** (stesso modello, stessa versione). Mai per unire modelli o versioni diverse: ognuno è un driver distinto. Ogni alias è unico, non è il nome di un'altra mappa e non si usa in `check`. Oggi nessuna mappa lo usa. |
-| `writes` | facoltativo: **registri e bobine scrivibili** (setpoint, limiti, comandi), separati da `reads`, che resta di sola lettura. Ogni voce: `name`, `function` (5 bobina singola, 6 registro singolo, 16 più registri), `regs` (indirizzi contigui a base zero), `type` (come sopra; `bool` per la funzione 5), `factor` e `unit` (valore scritto = valore / `factor`), `description`; facoltativi `min`/`max` in unità ingegneristiche, `values` (elenco `{"value", "label"}` per i codici ammessi) e `persistent` (`true` se finisce in memoria non volatile: non scriverlo ciclicamente). Entra nel pacchetto; i motori di lettura lo ignorano. |
+| `writes` | facoltativo: **registri e bobine scrivibili** (setpoint, limiti, comandi), separati da `reads`, che resta di sola lettura. Ogni voce: `name`, `function` (5 bobina singola, 6 registro singolo, 16 più registri), `regs` (indirizzi contigui a base zero), `type` (come sopra; `bool` per la funzione 5), `factor` e `unit` (valore scritto = valore / `factor`), `description`; facoltativi `min`/`max` in unità ingegneristiche, `values` (elenco `{"value", "label"}` per i valori ammessi in unità ingegneristiche) e `persistent` (`true` se finisce in memoria non volatile: non scriverlo ciclicamente). Entra nel pacchetto; i motori di lettura lo ignorano. |
 | `provenance` | non entra nel pacchetto. `verification`: `documento`, `simulatore`, `dispositivo` o `non verificato`. Fonti con `commit` (o `commit: null` e `sha256` se il file non era versionato). |
 | testi | nessun dato di impianto, cliente o persona, nessun indirizzo o host (vedi sopra). |
 
@@ -135,7 +135,10 @@ Le scritture hanno una sezione propria del vocabolario (`writes` e `write_patter
 comandi, configurazione, comunicazione, orologio, batteria), con le stesse regole: per esempio
 `power_active_limit_percent` (%), `power_grid_export_limit` (W), `power_reactive_setpoint` (var),
 `reset_energy`, `ct_primary` (A), `baud_rate_port_<n>`; tempi in secondi. Con le scale si
-convertono anche `min` e `max`.
+convertono anche `min`, `max` e `values[].value`. La codifica divide una sola volta per
+`factor`. Per esempio 300 s con fattore 60 corrispondono al codice 5. Limiti e opzioni
+devono essere rappresentabili dal tipo, senza arrotondare i codici interi. In assenza
+di `persistent` la persistenza è sconosciuta. Non dedurre che la scrittura sia ciclica.
 
 `tools/build.py` rifiuta nomi fuori vocabolario e unità diverse da quella canonica. Un nome
 nuovo si aggiunge prima al vocabolario, con descrizione e unità; il vocabolario è incluso nel
@@ -154,12 +157,33 @@ I consumatori passano al formato 2 ciascuno nel proprio repository.
 
 ### Mappe di verifica (`-check`)
 
-Per molti dispositivi esiste anche una mappa `<nome>-check`: una sola richiesta documentata,
-breve, con identità o stato e una misura viva. Serve a collaudare la comunicazione con il
-dispositivo (indirizzo, funzione, ordine delle parole) prima di usare la mappa di
-telemetria; `sunspec-common-check` vale per qualsiasi dispositivo SunSpec.
-La mappa completa indica la propria mappa di verifica con `check`: i consumatori seguono
-questo collegamento e non deducono nulla dal nome.
+Il collegamento `check` indica il collaudo appropriato. Il consumatore segue questo
+collegamento senza dedurlo dal nome. Un check contiene una sola richiesta fissa di
+massimo 125 indirizzi, senza scritture. Può leggere identità o stato, una misura, oppure
+solo parole grezze se il significato dipende dal layout o manca un decoder. Una risposta
+conferma la comunicazione per quel blocco. Verificare anche modello, firmware e profilo
+prima dei comandi. `sunspec-common-check` verifica l'intestazione comune SunSpec.
+
+La funzione deve appartenere alla mappa completa. A parità di nome o di parole usate
+nei decoder, il validatore confronta nome, indirizzi ordinati, funzione, tipo, scala e
+unità. I tipi `long` e `slong` sono equivalenti anche nella variante `_cdab`.
+Il check può includere registri di identificazione assenti dalla telemetria.
+
+### Controlli di coerenza dei sorgenti
+
+Il validatore rifiuta chiavi JSON ripetute, blocchi sovrapposti nella stessa funzione,
+fattori nulli o non finiti e scritture sovrapposte nello stesso spazio di indirizzi.
+FC06 e FC16 condividono i registri di mantenimento. FC05 usa lo spazio delle bobine.
+
+Per i decoder statici, dichiarare in `provenance` le seguenti informazioni quando presenti.
+Entrambe restano fuori dai pacchetti e devono coincidere con il contenuto della mappa.
+
+- `shared_fields` elenca gruppi di nomi nell'ordine dei campi, per esempio
+  `[["power_dc","power_dc_mppt_1"]]`. Sono ammesse solo interpretazioni identiche
+  per funzione, parole, ordine, tipo, scala e unità.
+- `raw_blocks` elenca per funzione i blocchi interamente privi di campi, nello stesso
+  ordine e formato delle letture, per esempio `[{"function":3,"registers":"41:4 46:4"}]`.
+  Le mappe interamente grezze e quelle a layout non richiedono questa dichiarazione.
 
 ## Aggiungere o correggere una mappa
 

@@ -9,7 +9,7 @@
   "check": "solarlog-modbus-check",
   "source": "PVLogger legacy catalog",
   "reads": [
-    {"function": 3, "registers": "3500:32"}
+    {"function": 4, "registers": "3500:32"}
   ],
   "decoder": {
     "kind": "inverter",
@@ -60,13 +60,11 @@
       }
     ],
     "verification": "documento",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.Solarlog (associazione: nome): 2 definizioni, 2 esprimibili come campi decoder, 2 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «discrepanze». Il blocco copre esattamente l'area «compact» documentata. Scritture (2026-12-16): nessuna documentata. Il documento elenca le funzioni 06/16 tra quelle implementate ma dichiara che l'interfaccia non serve a configurare il Solar-Log o i dispositivi collegati (configurazione solo via web, pag. 4) e le tabelle riportano solo registri con funzione 04: nessuna scrittura documentata.",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. PVPortal decodifica questa mappa con Loader.ModBus.Solarlog (associazione: nome): 2 definizioni, 2 esprimibili come campi decoder, 2 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «discrepanze». Il blocco copre esattamente l'area «compact» documentata. Scritture (2026-12-16): nessuna documentata. Il documento elenca le funzioni 06/16 tra quelle implementate ma dichiara che l'interfaccia non serve a configurare il Solar-Log o i dispositivi collegati (configurazione solo via web, pag. 4) e le tabelle riportano solo registri con funzione 04: nessuna scrittura documentata. Revisione 2026-12-17. FC04 come da tabella del costruttore. Confermare la compatibilità del firmware installato prima della migrazione da FC03.",
     "doubts": [
-      "Funzione: il documento elenca solo la funzione 04; se la mappa con funzione 3 funziona sul campo, il firmware accetta anche la 3, ma non è documentato.",
       "Base dell'indirizzo dedotta dal decoder PVPortal in produzione, non da una trama d'esempio.",
       "Dal firmware 6.4.2 l'interfaccia Modbus TCP Free è disattivata di default e va abilitata manualmente.",
-      "Per i valori a 32 bit si usa ulong_cdab con regs in ordine di indirizzo (parola bassa al primo registro), come per le altre mappe del repository.",
-      "Proposta del cross-check, non applicata: Cambiare «modbus.function» da 3 a 4 come da documento, dopo verifica su un dispositivo reale (la mappa attuale con funzione 3 potrebbe essere già funzionante)."
+      "Per i valori a 32 bit si usa ulong_cdab con regs in ordine di indirizzo (parola bassa al primo registro), come per le altre mappe del repository."
     ]
   }
 }

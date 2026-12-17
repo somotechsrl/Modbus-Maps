@@ -38,9 +38,6 @@
       }
     ],
     "verification": "documento",
-    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. lastUpdateTime (0 = nessun dato ancora) funge da stato, Pac/Pdc e Uac/Udc sono le misure vive; nessun registro di identità nell'area «compact».",
-    "doubts": [
-      "Il documento consente solo la funzione 4, la mappa di produzione usa la 3: questa mappa di verifica prova la funzione documentata."
-    ]
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. lastUpdateTime (0 = nessun dato ancora) funge da stato, Pac/Pdc e Uac/Udc sono le misure vive; nessun registro di identità nell'area «compact». Revisione 2026-12-17. FC04 come da tabella del costruttore. Confermare la compatibilità del firmware installato prima della migrazione da FC03."
   }
 }

@@ -18,7 +18,7 @@
       {"name": "current_leakage", "regs": [256, 257], "type": "ulong", "factor": 0.001, "unit": "A"},
       {"name": "x_leakage_current_filtered", "regs": [258, 259], "type": "ulong", "factor": 0.001, "unit": "A"},
       {"name": "x_max_current", "regs": [260, 261], "type": "ulong", "factor": 0.001, "unit": "A"},
-      {"name": "x_thd", "regs": [264, 265], "type": "ulong", "factor": 0.01, "unit": null},
+      {"name": "x_thd", "regs": [264, 265], "type": "ulong", "factor": 0.01, "unit": "%"},
       {"name": "x_crest_factor", "regs": [266, 267], "type": "ulong", "factor": 0.001, "unit": null},
       {"name": "status", "regs": [268, 269], "type": "ulong", "factor": 1, "unit": null}
     ]
@@ -50,7 +50,7 @@
       }
     ],
     "verification": "documento",
-    "notes": "Modelli: ELR-3AN, ELR-51AS. Parametri seriali predefiniti non indicati dal documento. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Tutti i 6 campi corretti (scale mA→0,001 A, %×100→0,01, millesimi→0,001). SHA-256 di IM190.3 ricalcolato: coincide; IM190.4 da copia locale con SHA-256 uguale all’inventario. Scritture (2026-12-16, da «ELR-3AN IM190.3-U v1.1 e ELR-51AS IM190.4-U v0.1 (solo registri comuni ai due documenti)»): Indirizzi HEX/DEC del documento = PDU a base zero (mappa: corrente a 256 = 100h). Scrittura con funzione 10h, parametro intero (2 parole) obbligatorio. Ordine parole come nelle letture della mappa (ulong). I registri di setup differiscono tra i due modelli e NON sono stati uniti: ELR-3AN usa Trip Setup 2100h-2110h (filtro 0-4, reset mode 0-2, soglia 20-30000 mA, ritardo, isteresi, fail safe, richiusure) e Alarm Setup 2180h-2188h; ELR-51AS usa Setup Input 2000h-200Eh (filtro 0/1, trip mA, ritardi, warning, isteresi, fail safe). Per scriverli serve una mappa per modello.",
+    "notes": "Modelli: ELR-3AN, ELR-51AS. Parametri seriali predefiniti non indicati dal documento. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Tutti i 6 campi corretti (scale mA→0,001 A, %×100→0,01, millesimi→0,001). SHA-256 di IM190.3 ricalcolato: coincide; IM190.4 da copia locale con SHA-256 uguale all’inventario. Scritture (2026-12-16, da «ELR-3AN IM190.3-U v1.1 e ELR-51AS IM190.4-U v0.1 (solo registri comuni ai due documenti)»): Indirizzi HEX/DEC del documento = PDU a base zero (mappa: corrente a 256 = 100h). Scrittura con funzione 10h, parametro intero (2 parole) obbligatorio. Ordine parole come nelle letture della mappa (ulong). I registri di setup differiscono tra i due modelli e NON sono stati uniti: ELR-3AN usa Trip Setup 2100h-2110h (filtro 0-4, reset mode 0-2, soglia 20-30000 mA, ritardo, isteresi, fail safe, richiusure) e Alarm Setup 2180h-2188h; ELR-51AS usa Setup Input 2000h-200Eh (filtro 0/1, trip mA, ritardi, warning, isteresi, fail safe). Per scriverli serve una mappa per modello. Revisione 2026-12-17. THD in percentuale come nella verifica rapida.",
     "doubts": [
       "Blocco float 200h escluso: ordine delle parole non indicato.",
       "Blocco float 200h: ordine delle parole non indicato (non risolto).",

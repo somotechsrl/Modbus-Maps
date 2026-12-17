@@ -35,5 +35,6 @@
       "Nessun documento pubblico trovato per Tecnint HTE EMS-SAU-MBS.",
       "PVPortal legge correnti con segno (absSignedWord, mA) sui registri 1–8 e 4130–4137: la scelta tra le due serie e la funzione non sono documentate."
     ]
-  }
+  },
+  "check": "tecnint-ems-sau-mbs-check"
 }

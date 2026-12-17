@@ -197,5 +197,6 @@
       "[scritture] Tempo di media 1-99: unità non indicata.",
       "[scritture] Persistenza: la nota dice che i valori restano finché la logica non li ricalcola; non indicata memoria non volatile."
     ]
-  }
+  },
+  "check": "contrel-ema-im145-check"
 }

@@ -60,5 +60,6 @@
       "[scritture] Non documentato se le impostazioni siano non volatili né se l'indirizzo cambi subito o al riavvio.",
       "[scritture] Manuale non ufficiale; costruttore del modulo generico non identificato."
     ]
-  }
+  },
+  "check": "sztyft-md02-check"
 }
