@@ -3,6 +3,7 @@
 
     python3 tools/build.py                 # valida e scrive dist/catalog.json e dist/manifest.json
     python3 tools/build.py --check         # valida soltanto
+    python3 tools/build.py --compare latest  # confronta con l'ultimo tag locale
     python3 tools/build.py --format        # riscrive le mappe nel formato canonico
 
 The repository and its releases are public: every file of the repository is scanned
@@ -19,16 +20,22 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
 import math
 import os
 import re
 import subprocess
 import sys
+import tarfile
 from fractions import Fraction
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tools'))
+import compatibility
+from compatibility import canonical
+
 MAPS = ROOT / 'maps'
 DIST = ROOT / 'dist'
 FORBIDDEN_PATTERNS = ROOT / 'config/forbidden-patterns.txt'
@@ -92,12 +99,6 @@ MAX_REQUEST = 125
 
 class MapError(ValueError):
     pass
-
-
-def canonical(value: object) -> bytes:
-    """Same serialization as NoWireOS-U export_modbus_bundle.canonical."""
-    return (json.dumps(value, ensure_ascii=False, sort_keys=True,
-                       separators=(',', ':')) + '\n').encode('utf-8')
 
 
 def pretty(entry: dict) -> str:
@@ -778,12 +779,14 @@ def bundle(maps: list[dict]) -> bytes:
     return canonical({'schema_version': SCHEMA_VERSION, 'maps': published})
 
 
-def bundle_v2(maps: list[dict]) -> bytes:
+def bundle_v2(maps: list[dict], vocabulary: dict | None = None) -> bytes:
     """Package v2 (catalog-v2.json): several reads, decoder and writes."""
     published = [{key: entry[key] for key in V2_PACKAGE_KEYS if key in entry}
                  for entry in maps if entry['status'] in PUBLISHED]
     published.sort(key=lambda item: item['name'])
-    return canonical({'schema_version': SCHEMA_V2, 'vocabulary': load_vocabulary().document, 'maps': published})
+    if vocabulary is None:
+        vocabulary = load_vocabulary().document
+    return canonical({'schema_version': SCHEMA_V2, 'vocabulary': vocabulary, 'maps': published})
 
 
 def manifest(payload: bytes, source_commit: str | None = None, name: str = 'catalog.json') -> bytes:
@@ -809,13 +812,102 @@ def git_commit() -> str | None:
     return None if dirty else result.stdout.strip()
 
 
-def build(output: Path = DIST, source_commit: str | None = None,
-          require_words: bool = False) -> tuple[Path, Path]:
-    maps = validate(require_words=require_words)
+def catalogs(maps, vocabulary=None):
+    return {'catalog.json': bundle(maps), 'catalog-v2.json': bundle_v2(maps, vocabulary)}
+
+
+def _git(*args):
+    try:
+        return subprocess.run(['git', '-C', str(ROOT), *args], capture_output=True,
+                              timeout=30, check=True).stdout
+    except (OSError, subprocess.SubprocessError) as error:
+        raise MapError(f'Git non disponibile o riferimento non valido ({args[0]})') from error
+
+
+def baseline(ref):
+    """Read data only. Never run code or extract files from an older revision."""
+    if ref == 'latest':
+        tags = _git('tag', '--sort=-version:refname', '--list', 'v*').decode().splitlines()
+        ref = next((t for t in tags if re.fullmatch(r'v[0-9]{4}\.[0-9]{2}\.[0-9]{2}(?:\.[0-9]+)?', t)), None)
+        if not ref:
+            raise MapError('nessun tag di release locale per il confronto')
+        ref = 'refs/tags/' + ref
+    commit = _git('rev-parse', '--verify', '--end-of-options', ref + '^{commit}').decode().strip()
+    data = _git('archive', '--format=tar', commit, 'maps', 'config/fields_it.json')
+    maps = []
+    try:
+        with tarfile.open(fileobj=io.BytesIO(data)) as archive:
+            def read(member):
+                if not member.isfile():
+                    raise MapError('file storico non regolare')
+                return json.load(archive.extractfile(member), object_pairs_hook=unique_keys)
+            vocabulary = read(archive.getmember('config/fields_it.json'))
+            for member in archive:
+                if re.fullmatch(r'maps/[^/]+/[^/]+\.json', member.name):
+                    maps.append(read(member))
+        if not maps or not all('reads' in m for m in maps):
+            raise MapError('riferimento privo di mappe in formato sorgente v2')
+        return ref, commit, catalogs(maps, vocabulary)
+    except (KeyError, TypeError, ValueError, tarfile.TarError) as error:
+        raise MapError(f'catalogo storico non leggibile: {ref}') from error
+
+
+def audit(payloads, reference, release=False):
+    ref, commit, previous = baseline(reference)
+    print(f'Confronto con {ref} ({commit[:12]})')
+    report = {'schema_version': 1, 'source_commit': commit, 'catalogs': {}}
+    blocked = False
+    for name, payload in payloads.items():
+        result = compatibility.compare(json.loads(previous[name]), json.loads(payload))
+        report['catalogs'][name] = result
+        changes = result['changes']
+        counts = [sum(c['level'] == level for c in changes) for level in ('red', 'yellow', 'green')]
+        print(f'{name}: {counts[0]} incompatibili, {counts[1]} da verificare, {counts[2]} aggiunte')
+        print(f"  Voci che bloccano la release: {sum(c['blocks_release'] for c in changes)}")
+        for change in changes:
+            if change['blocks_release']:
+                blocked = True
+                print(f"  {change['name']} — {', '.join(change['reasons'][:5])}")
+    if blocked and release:
+        raise MapError('release bloccata: conservare le definizioni e i nomi pubblicati. '
+                       'Generare il rapporto con --compare latest')
+    report['blocks_release'] = blocked
+    return report, previous
+
+
+def write_catalogs(output, payloads, source_commit=None):
     output.mkdir(parents=True, exist_ok=True)
-    for suffix, payload in (('', bundle(maps)), ('-v2', bundle_v2(maps))):
-        (output / f'catalog{suffix}.json').write_bytes(payload)
-        (output / f'manifest{suffix}.json').write_bytes(manifest(payload, source_commit, f'catalog{suffix}.json'))
+    versions = {}
+    for name, payload in payloads.items():
+        versions[name] = compatibility.index(json.loads(payload))
+        (output / name).write_bytes(payload)
+        (output / name.replace('catalog', 'manifest')).write_bytes(manifest(payload, source_commit, name))
+    (output / 'map-versions.json').write_bytes(canonical({'schema_version': 1, 'catalogs': versions}))
+
+
+def build(output: Path = DIST, source_commit: str | None = None,
+          require_words: bool = False, *, compare=None, check=False) -> tuple[Path, Path]:
+    maps = validate(require_words=require_words)
+    payloads = catalogs(maps)
+    comparison = None
+    if require_words or compare:
+        comparison = audit(payloads, 'latest' if require_words else compare, require_words)
+    if check:
+        published = [entry for entry in maps if entry['status'] in PUBLISHED]
+        aliases = sum(len(entry.get('aliases', [])) for entry in published)
+        writes = sum(len(entry.get('writes', [])) for entry in published)
+        excluded = v1_excluded(maps)
+        print(f'{len(maps)} mappe valide, {len(published)} nel pacchetto v2 ({aliases} alias, '
+              f'{writes} scritture), {len(published) - len(excluded)} nel v1')
+        if excluded:
+            print(f'escluse dal v1 (più letture o decoder a layout): {", ".join(excluded)}')
+    else:
+        write_catalogs(output, payloads, source_commit)
+        if comparison:
+            report, previous = comparison
+            commit = report['source_commit']
+            write_catalogs(output / 'history' / commit, previous, commit)
+            (output / 'compatibility.json').write_bytes(canonical(report))
     return output / 'manifest.json', output / 'catalog.json'
 
 
@@ -825,28 +917,22 @@ def main() -> int:
     parser.add_argument('--format', action='store_true', help='riscrive le mappe in formato canonico')
     parser.add_argument('--output', type=Path, default=DIST)
     parser.add_argument('--release', action='store_true',
-                        help="richiede l'elenco privato delle parole vietate (obbligatorio per le release)")
+                        help="verifica elenco privato e immutabilità delle mappe dell'ultimo tag")
     parser.add_argument('--source-commit', help='commit da registrare nel manifest (predefinito: HEAD se pulito)')
+    parser.add_argument('--compare', metavar='REF', help='confronta con un tag, commit o latest')
     args = parser.parse_args()
+    if args.release and args.compare is not None:
+        parser.error('--release usa sempre il tag più recente')
     try:
         if args.format:
             for path, entry in load_maps():
                 path.write_text(pretty(entry), encoding='utf-8')
         if not private_words_path().is_file():
             print(f'AVVISO: elenco privato delle parole vietate assente ({private_words_path()})', file=sys.stderr)
-        maps = validate(require_words=args.release)
+        manifest_path, _ = build(args.output, args.source_commit or git_commit(), args.release,
+                                 compare=args.compare, check=args.check)
         if args.check:
-            published = [entry for entry in maps if entry['status'] in PUBLISHED]
-            aliases = sum(len(entry.get('aliases', [])) for entry in published)
-            writes = sum(len(entry.get('writes', [])) for entry in published)
-            excluded = v1_excluded(maps)
-            print(f'{len(maps)} mappe valide, {len(published)} nel pacchetto v2 ({aliases} alias, '
-                  f'{writes} scritture), {len(published) - len(excluded)} nel v1')
-            if excluded:
-                print(f'escluse dal v1 (più letture o decoder a layout): {", ".join(excluded)}')
             return 0
-            return 0
-        manifest_path, _ = build(args.output, args.source_commit or git_commit(), args.release)
     except MapError as error:
         print(f'ERRORE\n{error}', file=sys.stderr)
         return 1
