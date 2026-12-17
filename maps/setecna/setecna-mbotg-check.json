@@ -4,7 +4,7 @@
   "family": "setecna",
   "firm": "Setecna",
   "model": "MBOTG (verifica)",
-  "description": "Verifica di comunicazione per setecna-mbotg. Lettura grezza, senza interpretazione dei valori.",
+  "description": "Verifica rapida MB-OTG. Allarme, riscaldamento, acqua calda sanitaria e fiamma.",
   "status": "active",
   "role": "check",
   "reads": [
@@ -25,15 +25,26 @@
     ],
     "documents": [
       {
-        "title": "Setecna MB-OTG Gateway Modbus-to-OpenTherm – Technical manual Rev. 01 (copia su sito terzo) (copia pubblica non ufficiale)",
-        "url": "https://manualshive.com/en/manual/setecna/mb-otg/1247255?page=8"
+        "title": "Setecna MB-OTG, manuale tecnico r02, pagina 8",
+        "url": "https://www.setecna.it/wp-content/uploads/2021/02/MB-OTG_ManualeTecnico_ITA_r02.pdf",
+        "sha256": "013a97591c796e5e98e7885a90c19a8b4670b684e3767d6315f1899df05147a1"
       }
     ],
-    "verification": "non verificato",
-    "notes": "Blocco derivato da setecna-mbotg. Verifica la risposta alla lettura, senza attestare la compatibilità di tutti i campi o dei comandi.",
+    "verification": "documento",
+    "notes": "FC01, indirizzi Modbus 0–3, bit di lettura 0–3 dell’ID OpenTherm 0. Solo stati. Il decoder booleano è disponibile nel formato 2.",
     "doubts": [
-      "Richiesta breve da confermare sul dispositivo."
+      "Verificare sul dispositivo quali stati OpenTherm sono supportati."
     ]
   },
-  "source": "PVLogger legacy catalog"
+  "source": "https://www.setecna.it/wp-content/uploads/2021/02/MB-OTG_ManualeTecnico_ITA_r02.pdf",
+  "decoder": {
+    "kind": "gateway",
+    "model": "MB-OTG",
+    "fields": [
+      {"name": "alarm_active", "regs": [0], "type": "bool", "factor": 1, "unit": null},
+      {"name": "heating_active", "regs": [1], "type": "bool", "factor": 1, "unit": null},
+      {"name": "domestic_hot_water_active", "regs": [2], "type": "bool", "factor": 1, "unit": null},
+      {"name": "flame_active", "regs": [3], "type": "bool", "factor": 1, "unit": null}
+    ]
+  }
 }

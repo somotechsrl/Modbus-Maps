@@ -28,7 +28,21 @@
       {"name": "power_active", "regs": [50536, 50537], "type": "long", "factor": 10, "unit": "W"},
       {"name": "power_reactive", "regs": [50538, 50539], "type": "long", "factor": 10, "unit": "var"},
       {"name": "power_apparent", "regs": [50540, 50541], "type": "ulong", "factor": 10, "unit": "VA"},
-      {"name": "power_factor", "regs": [50542, 50543], "type": "long", "factor": 0.001, "unit": null}
+      {"name": "power_factor", "regs": [50542, 50543], "type": "long", "factor": 0.001, "unit": null},
+      {"name": "power_active_l1", "regs": [50544, 50545], "type": "long", "factor": 10, "unit": "W"},
+      {"name": "power_active_l2", "regs": [50546, 50547], "type": "long", "factor": 10, "unit": "W"},
+      {"name": "power_active_l3", "regs": [50548, 50549], "type": "long", "factor": 10, "unit": "W"},
+      {"name": "power_reactive_l1", "regs": [50550, 50551], "type": "long", "factor": 10, "unit": "var"},
+      {"name": "power_reactive_l2", "regs": [50552, 50553], "type": "long", "factor": 10, "unit": "var"},
+      {"name": "power_reactive_l3", "regs": [50554, 50555], "type": "long", "factor": 10, "unit": "var"},
+      {"name": "power_apparent_l1", "regs": [50556, 50557], "type": "ulong", "factor": 10, "unit": "VA"},
+      {"name": "power_apparent_l2", "regs": [50558, 50559], "type": "ulong", "factor": 10, "unit": "VA"},
+      {"name": "power_apparent_l3", "regs": [50560, 50561], "type": "ulong", "factor": 10, "unit": "VA"},
+      {"name": "power_factor_l1", "regs": [50562, 50563], "type": "long", "factor": 0.001, "unit": null},
+      {"name": "power_factor_l2", "regs": [50564, 50565], "type": "long", "factor": 0.001, "unit": null},
+      {"name": "power_factor_l3", "regs": [50566, 50567], "type": "long", "factor": 0.001, "unit": null},
+      {"name": "energy_active_import_partial", "regs": [50780, 50781], "type": "ulong", "factor": 1000, "unit": "Wh"},
+      {"name": "energy_reactive_import_partial", "regs": [50782, 50783], "type": "ulong", "factor": 1000, "unit": "varh"}
     ]
   },
   "writes": [
@@ -67,6 +81,14 @@
         "title": "BTicino F3N200 PM Multifunction meter – Modbus table v1.01 (tabella OEM con la stessa struttura Socomec C550/C650) (copia pubblica non ufficiale)",
         "url": "https://dar.bticino.it/asset/Documents/IDP000024_EN_v1.01.pdf",
         "sha256": "15a586205dccbac66f21c677f96981d0e57308eca5101a5ff03bd0934e60f360"
+      },
+      {
+        "title": "Socomec COUNTIS E50/E53 – tabelle Modbus C550 e C650 (HTML)",
+        "url": "https://emea.socomec.com/sites/default/files/2024-09/COUNTIS-E50_E53-E50R_E53R-MODBUS---ACTIVE-ENERGY-METERS_COMMUNICATION-TABLE_2017-08_CMT_EN_1.html"
+      },
+      {
+        "title": "Socomec COUNTIS E43 – tabelle Modbus C550 e C650 (HTML)",
+        "url": "https://www.socomec.fr/sites/default/files/2025-01/COUNTIS-E43-MODBUS---ACTIVE-ENERGY-METERS_COMMUNICATION-TABLE_2025-01_CMT201266_EN.html"
       }
     ],
     "verification": "documento",
@@ -82,12 +104,10 @@
       "[scritture] La famiglia Countis comprende modelli con tabelle diverse; reset e setup potrebbero non esistere o essere a indirizzi diversi.",
       "[scritture] Esistono due gruppi con tipo rete e TA (0x8E00 «Table setup» e 0xE000 «Network Settings»): non è chiaro quale sia operativo.",
       "[scritture] Range del primario TA non indicato.",
-      "[scritture] relay_state presumibilmente scrivibile solo se l'uscita è assegnata a «Command» (0x8E06 = 3): deduzione."
+      "[scritture] relay_state presumibilmente scrivibile solo se l'uscita è assegnata a «Command» (0x8E06 = 3): deduzione.",
+      "La tabella E43 riserva 50512 e la E50/E53 riserva 50534. Non trasferire indiscriminatamente i punti fra modelli. Confermare la direzione di conteggio e l’ordine delle parole sul dispositivo."
     ],
-    "notes": "Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». Il documento ufficiale indicato nella mappa non è leggibile da qui; i dati di verifica provengono da una tabella OEM con la stessa struttura e dagli estratti della tabella COUNTIS P44. Decoder proposto solo come bozza da confermare. Scritture (2026-12-16, da «BTicino F3N200 PM Multifunction meter – Modbus table v1.01 (tabella OEM con la stessa struttura Socomec C550/C650) (copia pubblica non ufficiale)»): Le tabelle Socomec ufficiali (COUNTIS P34/P44 HTML) non sono leggibili (pagina anti-bot): usata l'unica tabella in provenance leggibile, OEM BTicino F3N200. Indirizzi presi dalla colonna «Register Address (Dec)», a base zero, coerente con la mappa (C550 = 50512). Funzioni dichiarate 6,16 per i parametri e solo 6 per 0xE200. Procedura NOTE 4: scrivere la configurazione, confermare con 0xA1 in 0xE200, poi riavviare con 0xB2. Non inclusi: duplicati del blocco «Table setup» 0x8E00-0x8E02 (tipo rete, TA) a favore di «Network Settings» 0xE000-0xE002 collegati alla procedura di memorizzazione; uscita impulsi, contaore e allarmi 0x8E06-0x8E0F. Revisione 2026-12-17. Blocchi grezzi conservati per compatibilità con le letture preesistenti, senza attribuire significati non verificati.",
-    "raw_blocks": [
-      {"function": 3, "registers": "50768:65"}
-    ]
+    "notes": "Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». Il documento ufficiale indicato nella mappa non è leggibile da qui; i dati di verifica provengono da una tabella OEM con la stessa struttura e dagli estratti della tabella COUNTIS P44. Decoder proposto solo come bozza da confermare. Scritture (2026-12-16, da «BTicino F3N200 PM Multifunction meter – Modbus table v1.01 (tabella OEM con la stessa struttura Socomec C550/C650) (copia pubblica non ufficiale)»): Le tabelle Socomec ufficiali (COUNTIS P34/P44 HTML) non sono leggibili (pagina anti-bot): usata l'unica tabella in provenance leggibile, OEM BTicino F3N200. Indirizzi presi dalla colonna «Register Address (Dec)», a base zero, coerente con la mappa (C550 = 50512). Funzioni dichiarate 6,16 per i parametri e solo 6 per 0xE200. Procedura NOTE 4: scrivere la configurazione, confermare con 0xA1 in 0xE200, poi riavviare con 0xB2. Non inclusi: duplicati del blocco «Table setup» 0x8E00-0x8E02 (tipo rete, TA) a favore di «Network Settings» 0xE000-0xE002 collegati alla procedura di memorizzazione; uscita impulsi, contaore e allarmi 0x8E06-0x8E0F. Integrazione del 17 dicembre 2026. Aggiunti i soli punti concordanti fra tabella OEM e tabelle COUNTIS E43 ed E50/E53 per i blocchi C550 e C650. Energia positiva interpretata come import. Verificare che il modello esponga entrambi i blocchi. Le tabelle E non confermano le scritture del profilo legacy."
   },
   "check": "socomec-countis-check"
 }

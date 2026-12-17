@@ -72,6 +72,43 @@ class RepositoryTest(unittest.TestCase):
         delta = next(w for w in maps['kostal-piko']['writes'] if w['name'] == 'x_delta_cos_phi_setpoint')
         self.assertEqual([delta[k] / delta['factor'] for k in ('min', 'max')], [-26214, 26214])
 
+    def test_documented_register_mappings(self):
+        maps = {m['name']: m for _, m in build.load_maps()}
+        vocabulary = build.load_vocabulary()
+        for name, key, start, kind, scale in (
+                ('contrel-emm-4l', 'energy_apparent_total', 401, 'ulong', 100),
+                ('contrel-emm-simplified', 'power_apparent_l3', 4140, 'ulong', 1),
+                ('seneca-s604', 'energy_apparent_import_total', 1148, 'uint64', 0.1),
+                ('seneca-s604', 'energy_reactive_net_total', 1240, 'int64', 0.1),
+                ('socomec-countis', 'energy_active_import_partial', 50780, 'ulong', 1000),
+                ('huawei-sun2000-v3', 'energy_active_yesterday', 32162, 'ulong', 10),
+                ('huawei-sun2000-v3', 'energy_dc_mppt_2_total', 32214, 'ulong', 10),
+                ('huawei-sun2000-v3', 'status_string_8', 32307, 'unsigned', 1)):
+            with self.subTest(name=name, key=key):
+                field = next(x for x in maps[name]['decoder']['fields'] if x['name'] == key)
+                self.assertEqual(field['regs'], list(range(start, start + build.TYPES[kind])))
+                self.assertEqual((field['type'], field['factor'], field['unit']),
+                                 (kind, scale, vocabulary.unit(key)))
+        v3 = maps['huawei-sun2000-v3']
+        self.assertNotIn('writes', v3)
+        self.assertNotIn(32269, {r for f in v3['decoder']['fields'] for r in f['regs']})
+        for name in ('seneca-s604', 'huawei-sun2000-v3'):
+            entry = maps[name]
+            expected = {r for start, count in build.parse_registers(entry['reads'][0]['registers'])
+                        for r in range(start, start + count)}
+            self.assertEqual({r for f in entry['decoder']['fields'] for r in f['regs']}, expected)
+
+    def test_opentherm_coils_are_v2_only(self):
+        entries = [m for _, m in build.load_maps() if m['name'] in ('setecna-mbotg', 'setecna-mbotg-check')]
+        self.assertEqual(len(entries), 2)
+        names = ['alarm_active', 'heating_active', 'domestic_hot_water_active', 'flame_active']
+        for item in json.loads(build.bundle_v2(entries))['maps']:
+            self.assertEqual(item['reads'], [{'function': 1, 'registers': '0:4'}])
+            self.assertEqual([(f['name'], f['regs'], f['type']) for f in item['decoder']['fields']],
+                             [(key, [i], 'bool') for i, key in enumerate(names)])
+        for item in json.loads(build.bundle(entries))['maps']:
+            self.assertNotIn('decoder', item['modbus'])
+
     def test_all_maps_are_valid(self):
         maps = build.validate()
         self.assertEqual(len({entry['name'] for entry in maps}), len(maps))

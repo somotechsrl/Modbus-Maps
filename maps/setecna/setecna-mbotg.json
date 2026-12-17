@@ -4,9 +4,9 @@
   "family": "setecna",
   "firm": "Setecna",
   "model": "MBOTG",
-  "description": "Setecna Opentherm to Modbus Gateway",
+  "description": "Gateway Modbus OpenTherm MB-OTG. Allarme, riscaldamento, acqua calda sanitaria e fiamma.",
   "status": "active",
-  "source": "PVLogger legacy catalog",
+  "source": "https://www.setecna.it/wp-content/uploads/2021/02/MB-OTG_ManualeTecnico_ITA_r02.pdf",
   "reads": [
     {"function": 1, "registers": "0:4"}
   ],
@@ -25,18 +25,26 @@
     ],
     "documents": [
       {
-        "title": "Setecna MB-OTG Gateway Modbus-to-OpenTherm – Technical manual Rev. 01 (copia su sito terzo) (copia pubblica non ufficiale)",
-        "url": "https://manualshive.com/en/manual/setecna/mb-otg/1247255?page=8"
+        "title": "Setecna MB-OTG, manuale tecnico r02, pagina 8",
+        "url": "https://www.setecna.it/wp-content/uploads/2021/02/MB-OTG_ManualeTecnico_ITA_r02.pdf",
+        "sha256": "013a97591c796e5e98e7885a90c19a8b4670b684e3767d6315f1899df05147a1"
       }
     ],
-    "verification": "non verificato",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». La mappa legge i 4 coil di stato principali della caldaia. Scritture (2026-12-16): nessuna documentata. Documento non scaricato/non disponibile localmente (copia su sito terzo non scaricabile, senza SHA-256): nessuna scrittura verificabile.",
+    "verification": "documento",
+    "notes": "FC01, indirizzi Modbus 0–3, bit di lettura 0–3 dell’ID OpenTherm 0. Solo stati. Il decoder booleano è disponibile nel formato 2.",
     "doubts": [
-      "Documento ufficiale Setecna non trovato; la copia su manualshive non è scaricabile da qui e non ha SHA-256.",
-      "Numerazione dei coil (0 o 1) non confermata da esempi di trama.",
-      "I registri holding (funzione 3) del gateway, per esempio temperature di mandata, non sono letti dalla mappa: la funzione 1 limita la mappa ai soli bit di stato.",
-      "[scritture] Il gateway probabilmente espone setpoint OpenTherm scrivibili (es. temperatura di mandata), ma senza testo del documento non sono stati riportati."
+      "Verificare sul dispositivo quali stati OpenTherm sono supportati."
     ]
   },
-  "check": "setecna-mbotg-check"
+  "check": "setecna-mbotg-check",
+  "decoder": {
+    "kind": "gateway",
+    "model": "MB-OTG",
+    "fields": [
+      {"name": "alarm_active", "regs": [0], "type": "bool", "factor": 1, "unit": null},
+      {"name": "heating_active", "regs": [1], "type": "bool", "factor": 1, "unit": null},
+      {"name": "domestic_hot_water_active", "regs": [2], "type": "bool", "factor": 1, "unit": null},
+      {"name": "flame_active", "regs": [3], "type": "bool", "factor": 1, "unit": null}
+    ]
+  }
 }

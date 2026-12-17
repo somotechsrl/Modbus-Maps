@@ -17,10 +17,25 @@
     "fields": [
       {"name": "voltage", "regs": [4096, 4097], "type": "ulong", "factor": 1, "unit": "V"},
       {"name": "voltage_l1", "regs": [4098, 4099], "type": "ulong", "factor": 1, "unit": "V"},
+      {"name": "voltage_l2", "regs": [4100, 4101], "type": "ulong", "factor": 1, "unit": "V"},
+      {"name": "voltage_l3", "regs": [4102, 4103], "type": "ulong", "factor": 1, "unit": "V"},
+      {"name": "voltage_l1_l2", "regs": [4104, 4105], "type": "ulong", "factor": 1, "unit": "V"},
+      {"name": "voltage_l2_l3", "regs": [4106, 4107], "type": "ulong", "factor": 1, "unit": "V"},
+      {"name": "voltage_l3_l1", "regs": [4108, 4109], "type": "ulong", "factor": 1, "unit": "V"},
+      {"name": "current", "regs": [4110, 4111], "type": "ulong", "factor": 0.001, "unit": "A"},
       {"name": "current_l1", "regs": [4112, 4113], "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "current_l2", "regs": [4114, 4115], "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "current_l3", "regs": [4116, 4117], "type": "ulong", "factor": 0.001, "unit": "A"},
       {"name": "power_apparent", "regs": [4134, 4135], "type": "ulong", "factor": 1, "unit": "VA"},
+      {"name": "power_apparent_l1", "regs": [4136, 4137], "type": "ulong", "factor": 1, "unit": "VA"},
+      {"name": "power_apparent_l2", "regs": [4138, 4139], "type": "ulong", "factor": 1, "unit": "VA"},
+      {"name": "power_apparent_l3", "regs": [4140, 4141], "type": "ulong", "factor": 1, "unit": "VA"},
       {"name": "energy_active_total", "regs": [4158, 4159], "type": "ulong", "factor": 100, "unit": "Wh"},
+      {"name": "energy_reactive_total", "regs": [4160, 4161], "type": "ulong", "factor": 100, "unit": "varh"},
+      {"name": "energy_active_partial", "regs": [4162, 4163], "type": "ulong", "factor": 100, "unit": "Wh"},
+      {"name": "energy_reactive_partial", "regs": [4164, 4165], "type": "ulong", "factor": 100, "unit": "varh"},
       {"name": "frequency", "regs": [4166, 4167], "type": "ulong", "factor": 0.001, "unit": "Hz"},
+      {"name": "current_n", "regs": [4168, 4169], "type": "ulong", "factor": 0.001, "unit": "A"},
       {"name": "temperature", "regs": [4246, 4247], "type": "slong", "factor": 1, "unit": "°C"},
       {"name": "operating_hours", "regs": [4248, 4249], "type": "ulong", "factor": 0.1, "unit": "h"}
     ]
@@ -61,7 +76,7 @@
       }
     ],
     "verification": "dispositivo",
-    "notes": "Proposta Contrel: Verificata sul µD3 fisico: resta finché la mappa corretta di contrel-emm non è collaudata sullo stesso dispositivo. Verificata il 2026-12-02 su EMM µD3, Modbus RTU 9600 8N1. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». Il collaudo su dispositivo resta la verifica più forte; il documento conferma 4096:22, 4158:12 e 4246:4. Scritture (2026-12-16, da «EMM-h IM150-IU v0.95 e EMM-h-M IM160-U v0.6 (solo scritture identiche nei due documenti)»): Indirizzi esadecimali = PDU a base zero (mappa: 4096 = 1000h). Solo funzione 10h (massimo 4 registri consecutivi); ogni voce è di 2 parole, ordine parole come le letture della mappa (ulong). Comandi di reset: valore a 32 bit = parola alta uguale all'indirizzo del comando + parola bassa 55AAh, come da tabella COMANDI. La mappa cita entrambi i documenti: riportate solo le scritture presenti con gli stessi indirizzi e valori in IM150 e IM160 (pag. 11 in entrambi). Il comando remoto delle uscite DO1/DO2 (11A8h/11AAh) esiste solo in IM150 ed è escluso. Temperature lette con segno (2026-12-16, confronto con IOTGate): una temperatura sotto zero letta senza segno diventerebbe un valore enorme, mentre i valori reali restano entro il campo con segno. Revisione 2026-12-17. Blocchi grezzi conservati per compatibilità con le letture preesistenti, senza attribuire significati non verificati.",
+    "notes": "Proposta Contrel: Verificata sul µD3 fisico: resta finché la mappa corretta di contrel-emm non è collaudata sullo stesso dispositivo. Verificata il 2026-12-02 su EMM µD3, Modbus RTU 9600 8N1. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». Il collaudo su dispositivo resta la verifica più forte; il documento conferma 4096:22, 4158:12 e 4246:4. Scritture (2026-12-16, da «EMM-h IM150-IU v0.95 e EMM-h-M IM160-U v0.6 (solo scritture identiche nei due documenti)»): Indirizzi esadecimali = PDU a base zero (mappa: 4096 = 1000h). Solo funzione 10h (massimo 4 registri consecutivi); ogni voce è di 2 parole, ordine parole come le letture della mappa (ulong). Comandi di reset: valore a 32 bit = parola alta uguale all'indirizzo del comando + parola bassa 55AAh, come da tabella COMANDI. La mappa cita entrambi i documenti: riportate solo le scritture presenti con gli stessi indirizzi e valori in IM150 e IM160 (pag. 11 in entrambi). Il comando remoto delle uscite DO1/DO2 (11A8h/11AAh) esiste solo in IM150 ed è escluso. Temperature lette con segno (2026-12-16, confronto con IOTGate): una temperatura sotto zero letta senza segno diventerebbe un valore enorme, mentre i valori reali restano entro il campo con segno. Revisione 2026-12-17. Blocchi grezzi conservati per compatibilità con le letture preesistenti, senza attribuire significati non verificati. Integrazione da IM150 v0.95. I nuovi campi sono verificati sul documento, senza collaudo aggiuntivo. Energie 4158–4165 valide per configurazione totale/parziale. In modalità tariffaria indicano invece le fasce 1 e 2.",
     "doubts": [
       "4174:12 non è documentato in IM150; corrisponde alle energie per fase della serie EMM-h-M (IM160, modalità BI-DIR).",
       "4133:10 divide cos φ3 e la potenza attiva trifase alle estremità: i soli registri 4134–4141 (potenze apparenti) sono interpretabili.",
