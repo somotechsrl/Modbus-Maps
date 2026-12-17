@@ -6,6 +6,16 @@ per progetto». Voci più recenti in alto, in forma estesa; nessun segreto.
 
 ## Voci
 
+### 2026-12-17 — Ricerca dei mapping mancanti e integrazione nel vocabolario
+
+Ricercate le tabelle dei registri nelle fonti pubbliche e confrontate con i
+decoder di `14deacd`. Aggiunti 82 campi alle mappe esistenti, aggiornato il
+check Setecna e introdotto il profilo Huawei SUN2000 V3.0 di sola lettura con
+138 campi. Estesi i vocabolari italiano e inglese di 30 voci ciascuno.
+Verificati 33 test, validazione di 163 sorgenti e invariabilità delle letture
+e scritture preesistenti. I riferimenti e i casi non risolti sono nel §19 di
+REPORT.md. Nessun collaudo fisico, aggiornamento dei consumatori o pubblicazione.
+
 ### 2026-12-17 — Correzioni dopo l’audit e controlli permanenti
 
 Su richiesta dell’utente, riesaminate le anomalie del rapporto al commit `a82985c`.

@@ -19,26 +19,49 @@
       {"name": "voltage_l1", "regs": [305, 306], "type": "ulong", "factor": 0.1, "unit": "V"},
       {"name": "voltage_l2", "regs": [307, 308], "type": "ulong", "factor": 0.1, "unit": "V"},
       {"name": "voltage_l3", "regs": [309, 310], "type": "ulong", "factor": 0.1, "unit": "V"},
+      {"name": "voltage_ln_average", "regs": [311, 312], "type": "ulong", "factor": 0.1, "unit": "V"},
       {"name": "voltage_l1_l2", "regs": [313, 314], "type": "ulong", "factor": 0.1, "unit": "V"},
       {"name": "voltage_l2_l3", "regs": [315, 316], "type": "ulong", "factor": 0.1, "unit": "V"},
       {"name": "voltage_l3_l1", "regs": [317, 318], "type": "ulong", "factor": 0.1, "unit": "V"},
+      {"name": "voltage_ll_average", "regs": [319, 320], "type": "ulong", "factor": 0.1, "unit": "V"},
       {"name": "current_l1", "regs": [321, 322], "type": "ulong", "factor": 0.001, "unit": "A"},
       {"name": "current_l2", "regs": [323, 324], "type": "ulong", "factor": 0.001, "unit": "A"},
       {"name": "current_l3", "regs": [325, 326], "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "current_average", "regs": [327, 328], "type": "ulong", "factor": 0.001, "unit": "A"},
       {"name": "current_n", "regs": [329, 330], "type": "ulong", "factor": 0.001, "unit": "A"},
       {"name": "power_active_l1", "regs": [331, 332], "type": "long", "factor": 1, "unit": "W"},
       {"name": "power_active_l2", "regs": [333, 334], "type": "long", "factor": 1, "unit": "W"},
       {"name": "power_active_l3", "regs": [335, 336], "type": "long", "factor": 1, "unit": "W"},
       {"name": "power_active", "regs": [337, 338], "type": "long", "factor": 1, "unit": "W"},
+      {"name": "power_reactive_l1", "regs": [339, 340], "type": "long", "factor": 1, "unit": "var"},
+      {"name": "power_reactive_l2", "regs": [341, 342], "type": "long", "factor": 1, "unit": "var"},
+      {"name": "power_reactive_l3", "regs": [343, 344], "type": "long", "factor": 1, "unit": "var"},
       {"name": "power_reactive", "regs": [345, 346], "type": "long", "factor": 1, "unit": "var"},
+      {"name": "power_apparent_l1", "regs": [347, 348], "type": "ulong", "factor": 1, "unit": "VA"},
+      {"name": "power_apparent_l2", "regs": [349, 350], "type": "ulong", "factor": 1, "unit": "VA"},
+      {"name": "power_apparent_l3", "regs": [351, 352], "type": "ulong", "factor": 1, "unit": "VA"},
       {"name": "power_apparent", "regs": [353, 354], "type": "ulong", "factor": 1, "unit": "VA"},
       {"name": "power_factor_average", "regs": [358], "type": "signed", "factor": 1, "unit": null},
+      {"name": "voltage_unbalance", "regs": [359], "type": "unsigned", "factor": 0.1, "unit": "%"},
+      {"name": "current_unbalance", "regs": [360], "type": "unsigned", "factor": 0.1, "unit": "%"},
       {"name": "energy_active_import_total", "regs": [385, 386], "type": "ulong", "factor": 100, "unit": "Wh"},
       {"name": "energy_active_export_total", "regs": [387, 388], "type": "ulong", "factor": 100, "unit": "Wh"},
+      {"name": "energy_active_total", "regs": [389, 390], "type": "ulong", "factor": 100, "unit": "Wh"},
+      {"name": "energy_active_net_total", "regs": [391, 392], "type": "long", "factor": 100, "unit": "Wh"},
       {"name": "energy_reactive_import_total", "regs": [393, 394], "type": "ulong", "factor": 100, "unit": "varh"},
       {"name": "energy_reactive_export_total", "regs": [395, 396], "type": "ulong", "factor": 100, "unit": "varh"},
+      {"name": "energy_reactive_total", "regs": [397, 398], "type": "ulong", "factor": 100, "unit": "varh"},
+      {"name": "energy_reactive_net_total", "regs": [399, 400], "type": "long", "factor": 100, "unit": "varh"},
+      {"name": "energy_apparent_total", "regs": [401, 402], "type": "ulong", "factor": 100, "unit": "VAh"},
       {"name": "operating_hours", "regs": [408, 409], "type": "ulong", "factor": 0.016666666667, "unit": "h"},
+      {"name": "running_hours", "regs": [410, 411], "type": "ulong", "factor": 0.016666666666666666, "unit": "h"},
+      {"name": "thd_voltage_l1", "regs": [671], "type": "unsigned", "factor": 0.1, "unit": "%"},
+      {"name": "thd_voltage_l2", "regs": [672], "type": "unsigned", "factor": 0.1, "unit": "%"},
+      {"name": "thd_voltage_l3", "regs": [673], "type": "unsigned", "factor": 0.1, "unit": "%"},
       {"name": "thd_voltage_average", "regs": [674], "type": "unsigned", "factor": 0.1, "unit": "%"},
+      {"name": "thd_current_l1", "regs": [675], "type": "unsigned", "factor": 0.1, "unit": "%"},
+      {"name": "thd_current_l2", "regs": [676], "type": "unsigned", "factor": 0.1, "unit": "%"},
+      {"name": "thd_current_l3", "regs": [677], "type": "unsigned", "factor": 0.1, "unit": "%"},
       {"name": "thd_current_average", "regs": [678], "type": "unsigned", "factor": 0.1, "unit": "%"}
     ]
   },
@@ -81,7 +104,7 @@
       }
     ],
     "verification": "documento",
-    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Proposta Contrel: IM457 (fuori produzione): ordine delle parole non indicato; mappa legacy mantenuta senza decoder. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Tutti i blocchi corrispondono al documento IM457 (file IM180). Ordine delle parole: l’esempio di risposta mostra 0131h = 0000h 08EFh (228,7 V), quindi parola alta per prima. Scritture (2026-12-16, da «EMM-4L digital multimeter - Modbus communication protocol IM457-IU v0.1 (file IM180)»): Indirizzi esadecimali = PDU a base zero (mappa: frequenza a 304 = 0130h). Setup con funzioni 03h, 06h e 10h (10h fino a 4 registri): 06 per i registri singoli, 16 per il primario TV a 2 parole. Ordine parole: parola alta per prima (esempio di risposta del documento, già usato dalla mappa). Esclusi password 0005h e parametri a default 0062h. Revisione 2026-12-17. Blocchi grezzi conservati per compatibilità con le letture preesistenti, senza attribuire significati non verificati.",
+    "notes": "Mappa ereditata dal catalogo legacy PVLogger, senza documento del costruttore collegato. Proposta Contrel: IM457 (fuori produzione): ordine delle parole non indicato; mappa legacy mantenuta senza decoder. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». Tutti i blocchi corrispondono al documento IM457 (file IM180). Ordine delle parole: l’esempio di risposta mostra 0131h = 0000h 08EFh (228,7 V), quindi parola alta per prima. Scritture (2026-12-16, da «EMM-4L digital multimeter - Modbus communication protocol IM457-IU v0.1 (file IM180)»): Indirizzi esadecimali = PDU a base zero (mappa: frequenza a 304 = 0130h). Setup con funzioni 03h, 06h e 10h (10h fino a 4 registri): 06 per i registri singoli, 16 per il primario TV a 2 parole. Ordine parole: parola alta per prima (esempio di risposta del documento, già usato dalla mappa). Esclusi password 0005h e parametri a default 0062h. Integrazione del 17 dicembre 2026. IM457-IU v0.1, pag. 5. Misure per fase, medie, sbilanciamenti, energie totali e nette, ore di marcia e THD. I fattori di potenza di fase 355–357 restano grezzi in assenza di scala.",
     "doubts": [
       "Scala del fattore di potenza non indicata (unità «-»): valore grezzo.",
       "Unità della CO2 «Kg*1000» ambigua (grammi o kg×1000): non decodificata.",
@@ -90,7 +113,7 @@
       "[scritture] Il documento non indica se i parametri vadano in memoria non volatile."
     ],
     "raw_blocks": [
-      {"function": 3, "registers": "401:2 405:2"}
+      {"function": 3, "registers": "405:2"}
     ]
   }
 }

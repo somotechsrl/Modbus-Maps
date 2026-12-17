@@ -688,3 +688,20 @@ Con i sorgenti di `a82985c` il generatore aggiornato riproduce lo SHA-256 v1 ini
 `19335c3e6361452b576cdb72cee602b5ed17b0b7499cb2746737353d96012d0c`.
 Le modifiche ai dati producono le versioni locali `29b78d4bcb5cc36a` (v1) e
 `19aa7e8e961f958d` (v2).
+
+## 19. Mapping delle variabili da documentazione pubblica (17 dicembre 2026)
+
+Confronto con `14deacd`. Aggiunti 82 campi di telemetria ai blocchi esistenti e 138 in un profilo Huawei distinto. Il conteggio esclude le copie dei quattro stati nel check Setecna. Ogni nuovo campo segue il vocabolario comune, ampliato con 30 voci o schemi in ciascuna lingua. Nessuna nuova scrittura e nessuna variazione delle richieste delle mappe esistenti.
+
+| Mappa | Campi aggiunti | Riscontro |
+|---|---:|---|
+| [Setecna MB-OTG](maps/setecna/setecna-mbotg.json) | 4 | Manuale r02 p. 8, bobine FC01 0–3. Allarme, riscaldamento, sanitario e fiamma. Il formato 1 continua a esporre la sola lettura. |
+| [Seneca S604](maps/seneca/seneca-s604.json) | 26 | MI00394-3-EN. Completate le 128 parole lette, inclusi saldi e contatori. Import ed export attivi passano da int64 a uint64. Confermare i saldi negativi e i contatori opzionali sul modello effettivo. |
+| [Contrel EMM-4L](maps/contrel/contrel-emm-4l.json) | 23 | IM457-IU p. 5. Medie, potenze, sbilanciamenti, energie, ore di marcia e THD. Restano grezzi 355–357 e 405–406 per incertezza sulla scala. |
+| [Contrel EMM semplificato](maps/contrel/contrel-emm-simplified.json) | 15 | IM150 v0.95. Campi completi per le parole disponibili. Escluse le mezze misure a 4133 e 4142 e il blocco 4174–4185 del diverso profilo IM160. Verificare la modalità tariffaria. |
+| [Socomec COUNTIS](maps/socomec/socomec-countis.json) | 14 | Misure di fase e contatori parziali positivi condivisi dalle tabelle C550 e C650 consultate. Il nome generico non identifica una variante. La presenza dei blocchi e la direzione dell'energia richiedono conferma. |
+| [Huawei SUN2000 V3.0](maps/huawei/huawei-sun2000-v3.json) | 138 | Issue 01, cap. 3. Nuovo profilo trifase in sola lettura con MPPT, stati di stringa, allarmi e statistiche. Le 196 parole sono associate a campi. Verificare firmware, ingressi e disponibilità dei blocchi. |
+
+I riferimenti si trovano nella provenance delle mappe. Le fonti Huawei V3.0 e Contrel IM150 sono state ricontrollate per SHA-256. Per le tabelle HTML COUNTIS la consultazione non ha fornito un file originale da verificare per hash. La V3.0 non identifica il protocollo di `huawei-default`. In particolare il dato a 32162 richiede anche 32163 e il registro 32269 non è elencato nella tabella V3.0.
+
+Nessuna tabella pubblica sufficientemente precisa per completare Tecnint EMS-SAU-MBS e Ingeteam SunString, entrambi ancora privi di decoder. Restano da identificare anche i registri grezzi Astrid, Ingeteam SunPower, Omron e TEM, il profilo applicativo del PLC Elsist e la variante ZCS 0140. Le verifiche sui documenti e sui cataloghi locali non sostituiscono il collaudo con valori reali.
