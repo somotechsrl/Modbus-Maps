@@ -6,6 +6,25 @@ per progetto». Voci più recenti in alto, in forma estesa; nessun segreto.
 
 ## Voci
 
+### 2026-12-17 — Versioni per mappa e controllo delle release
+
+Su richiesta dell’utente avviata la fase 1, con criterio uniforme per tutti
+i produttori. Aggiunti indice locale per formato con nomi, alias e SHA-256,
+ricerca esatta della versione nello storico, confronto fra cataloghi e blocco
+prima della scrittura degli asset se una voce pubblicata cambia o scompare.
+Il tag di rilascio di riferimento è scelto automaticamente. Nessuna deroga
+per i profili rinominati. Le procedure sono nel README.
+
+Rispetto al tag locale `v2026.12.16.17` (`f11583f`) il candidato di `b3633ce`
+aggiunge 36 profili e modifica 49 voci nel v1 e 51 nel v2. Nel v2 25 variazioni
+riguardano solo il collegamento al check. Verificati il blocco della release,
+la risoluzione esatta di tutte le 121 e 122 voci precedenti nello storico
+locale, i 40 test e gli hash invariati dei cataloghi candidati. Nessun
+confronto con dispositivi reali o asset remoti. Prima della distribuzione
+separare le varianti dalle mappe pubblicate e predisporre nei consumatori
+il salvataggio della definizione installata. Nessuna modifica ai consumatori,
+nessun tag, push o pubblicazione.
+
 ### 2026-12-17 — Confronto delle generazioni Huawei e prova di aggiornamento
 
 Confrontate le specifiche SUN2000 del 2017, 2021 e 2023 e SUN2000MB del

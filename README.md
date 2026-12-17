@@ -211,6 +211,52 @@ Una sola lettura (funzione 3 o 4, di solito `"extent": "auto"`). Queste mappe so
 pacchetto v2: il v1 non le può esprimere. I consumatori che non hanno il motore del layout
 indicato da `type` le riconoscono dalla presenza di `decoder.layout` e le saltano.
 
+## Versioni delle mappe e compatibilità
+
+Una configurazione esistente deve continuare a usare la stessa definizione.
+Per esempio, per recuperare la vecchia `huawei-default` occorre la versione
+della mappa effettivamente installata. Nel catalogo candidato il solo alias
+punta al nuovo profilo Issue 02. La scelta di quella versione richiede una
+migrazione esplicita. Il repository da solo non cambia le configurazioni.
+
+- `python3 -I tools/build.py` genera anche `dist/map-versions.json`. Per ogni
+  formato, `names` associa nomi e alias al nome principale, `versions` associa
+  il nome principale allo SHA-256 completo della singola voce pubblicata.
+  Si usa la stessa serializzazione canonica UTF-8 del catalogo, con newline
+  finale. Il formato e lo SHA-256 del catalogo identificano anche il contesto
+  delle mappe di check e del vocabolario.
+- `python3 -I tools/build.py --compare latest` confronta entrambi i formati
+  con il tag di release locale più recente. Per un audit si può indicare
+  anche un tag o commit specifico con sorgenti v2. Il comando ricostruisce
+  i cataloghi di riferimento con il generatore corrente dai dati Git in
+  `dist/history/<commit>/`, senza eseguire il codice del tag. Verificare
+  gli hash rispetto ai manifest distribuiti prima di una migrazione.
+  `dist/compatibility.json` registra i due hash di catalogo, i motivi e
+  `blocks_release`. Il rapporto vale solo per gli hash indicati.
+- `tools/compatibility.py` offre `resolve(document, name, sha256, history=...)`.
+  Con una versione richiesta cerca una corrispondenza esatta nello stesso
+  formato e solleva `KeyError` se manca. Senza versione consulta soltanto il
+  catalogo corrente. Per configurazioni senza hash occorre acquisire prima
+  la definizione installata. In caso di dubbio mantenere il catalogo locale.
+- `python3 -I tools/build.py --release --check` esegue il controllo vincolante
+  senza scrivere file. Aggiornare i tag locali prima del controllo e creare
+  il nuovo tag solo dopo il suo superamento. Anche `--release` verifica
+  automaticamente l’ultimo tag. Senza riferimento valido la release si ferma.
+
+| Livello | Significato |
+|---|---|
+| Verde | Nuovo profilo o campi aggiuntivi |
+| Giallo | Cambio di nome, alias, ordine, metadati o descrizione del vocabolario |
+| Rosso | Rimozione, alias perso, fusione, cambio operativo, unità o classe del vocabolario modificata |
+
+Il livello descrive la differenza. Per ogni produttore il rilascio blocca
+qualsiasi modifica alla voce già pubblicata, anche un campo aggiunto, e
+ogni voce rossa. Conservare il profilo precedente e aggiungere la variante
+con nome distinto. Un nome già occupato non può anche essere alias di una
+variante. Indice, storico e rapporto restano locali e fuori dagli asset.
+La verifica strutturale richiede comunque un riscontro sul significato fisico
+delle misure e sulle versioni effettivamente installate.
+
 ## Release
 
 1. Su `main` pulito: `python3 tools/build.py --release` genera

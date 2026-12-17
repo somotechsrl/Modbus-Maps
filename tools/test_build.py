@@ -3,16 +3,20 @@
 
     python3 -I tools/test_build.py
 """
+import contextlib
 import copy
+import io
 import hashlib
 import json
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build  # noqa: E402
+import compatibility  # noqa: E402
 
 
 def sample(**changes):
@@ -162,7 +166,7 @@ class RepositoryTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as first, tempfile.TemporaryDirectory() as second:
             build.build(Path(first), 'abcdef1')
             build.build(Path(second), 'abcdef1')
-            for name in ('catalog.json', 'manifest.json', 'catalog-v2.json', 'manifest-v2.json'):
+            for name in ('catalog.json', 'manifest.json', 'catalog-v2.json', 'manifest-v2.json', 'map-versions.json'):
                 self.assertEqual((Path(first) / name).read_bytes(), (Path(second) / name).read_bytes())
             payload = (Path(first) / 'catalog.json').read_bytes()
             manifest = json.loads((Path(first) / 'manifest.json').read_text())
@@ -220,6 +224,93 @@ def forbidden():
         return build.load_forbidden(words=Path(handle.name), require_words=True)
     finally:
         Path(handle.name).unlink()
+
+
+class CompatibilityTest(unittest.TestCase):
+    def compare(self, before, after, pack=build.bundle_v2):
+        return compatibility.compare(json.loads(pack(before)), json.loads(pack(after)))['changes']
+
+    def test_exact_revision_and_alias_lookup(self):
+        for pack in (build.bundle, build.bundle_v2):
+            doc = json.loads(pack([sample(aliases=['former'])]))
+            info = compatibility.index(doc)
+            entry = doc['maps'][0]
+            key = info['versions'][entry['name']]
+            self.assertEqual(key, hashlib.sha256(build.canonical(entry)).hexdigest())
+            self.assertIs(compatibility.resolve(doc, 'former', key), entry)
+            self.assertIs(compatibility.resolve(doc, entry['name']), entry)
+            snapshot = copy.deepcopy(doc)
+            entry['description'] += ' updated'
+            pinned = compatibility.resolve(doc, 'former', key, history=[snapshot])
+            self.assertEqual(pinned, snapshot['maps'][0])
+            self.assertIs(compatibility.resolve(doc, 'former', history=[snapshot]), entry)
+            with self.assertRaises(KeyError):
+                compatibility.resolve(doc, 'former', key)
+            with self.assertRaises(KeyError):
+                compatibility.resolve(doc, 'unknown')
+
+    def test_additions_and_identity(self):
+        old = sample()
+        new = copy.deepcopy(old)
+        new['decoder']['fields'].append(dict(new['decoder']['fields'][0], name='v2', regs=[4098, 4099]))
+        for pack in (build.bundle, build.bundle_v2):
+            self.assertEqual(self.compare([old], [old], pack), [])
+            result = self.compare([old], [new, sample(name='second')], pack)
+            self.assertEqual([x['level'] for x in result], ['green', 'green'])
+            self.assertEqual(result[0]['reasons'], ['added:v2'])
+            self.assertEqual([x['blocks_release'] for x in result], [True, False])
+
+    def test_rename_alias_loss_and_merge(self):
+        old = sample(aliases=['former'])
+        renamed = sample(name='next', aliases=['acme-meter', 'former'])
+        result = self.compare([old], [renamed])
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]['level'], 'yellow')
+        self.assertIn('rename', result[0]['reasons'])
+        renamed['aliases'].remove('former')
+        self.assertIn('lost_alias:former', self.compare([old], [renamed])[0]['reasons'])
+        result = self.compare([sample(), sample(name='next')], [renamed])
+        self.assertEqual([x['level'] for x in result], ['red', 'red'])
+        self.assertEqual(self.compare([old], [])[0]['level'], 'red')
+
+    def test_operational_changes(self):
+        for key, value in [('name', 'renamed'), ('regs', [4098, 4099]), ('unit', 'A'),
+                           ('type', 'slong'), ('factor', 1)]:
+            for pack in (build.bundle, build.bundle_v2):
+                new = sample(**{'decoder.fields.0.' + key: value})
+                self.assertEqual(self.compare([sample()], [new], pack)[0]['level'], 'red')
+        for change in [{'reads.0.function': 4}, {'check': 'new-check'}, {'writes': [{'name': 'set'}]},
+                       {'decoder.layout': {'type': 'new'}}]:
+            self.assertEqual(self.compare([sample()], [sample(**change)])[0]['level'], 'red')
+        multi = sample()
+        multi['reads'].append({'function': 4, 'registers': '1'})
+        self.assertEqual(self.compare([sample()], [multi], build.bundle)[0]['reasons'], ['missing'])
+
+    def test_vocabulary_changes(self):
+        doc = json.loads(build.bundle_v2([]))
+        changed = copy.deepcopy(doc)
+        changed['vocabulary']['fields'][0]['unit'] = 'changed'
+        self.assertEqual(compatibility.compare(doc, changed)['changes'][0]['level'], 'red')
+
+    def test_release_stops_before_writing(self):
+        previous = build.catalogs([sample()])
+        ref = patch.object(build, 'baseline', return_value=('tag', 'abcdef1', previous))
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()), ref as baseline:
+            out = Path(tmp) / 'dist'
+            for new in [sample(name='new', aliases=['acme-meter']), sample(description='updated'),
+                        sample(**{'decoder.fields.0.factor': 1})]:
+                with patch.object(build, 'validate', return_value=[new]):
+                    with self.assertRaisesRegex(build.MapError, 'release bloccata'):
+                        build.build(out, require_words=True)
+                    self.assertFalse(out.exists())
+                    baseline.assert_called_with('latest')
+            with patch.object(build, 'validate', return_value=[sample()]):
+                build.build(out, require_words=True)
+                for name, payload in previous.items():
+                    self.assertEqual((out / 'history' / 'abcdef1' / name).read_bytes(), payload)
+                    self.assertEqual((out / name).read_bytes(), payload)
+                self.assertEqual(json.loads((out / 'compatibility.json').read_bytes())
+                                 ['catalogs']['catalog.json']['changes'], [])
 
 
 class ValidationTest(unittest.TestCase):
