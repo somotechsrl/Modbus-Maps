@@ -15,14 +15,14 @@
     "kind": "meter",
     "model": "CTT-8",
     "fields": [
-      {"name": "x_absolute_temperature_channel_1", "regs": [640], "type": "signed", "factor": 1, "unit": "°C"},
-      {"name": "x_absolute_temperature_channel_2", "regs": [641], "type": "signed", "factor": 1, "unit": "°C"},
-      {"name": "x_absolute_temperature_channel_3", "regs": [642], "type": "signed", "factor": 1, "unit": "°C"},
-      {"name": "x_absolute_temperature_channel_4", "regs": [643], "type": "signed", "factor": 1, "unit": "°C"},
-      {"name": "x_absolute_temperature_channel_5", "regs": [644], "type": "signed", "factor": 1, "unit": "°C"},
-      {"name": "x_absolute_temperature_channel_6", "regs": [645], "type": "signed", "factor": 1, "unit": "°C"},
-      {"name": "x_absolute_temperature_channel_7", "regs": [646], "type": "signed", "factor": 1, "unit": "°C"},
-      {"name": "x_absolute_temperature_channel_8", "regs": [647], "type": "signed", "factor": 1, "unit": "°C"}
+      {"name": "x_absolute_instantaneous_temperature_channel_1", "regs": [640], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_absolute_instantaneous_temperature_channel_2", "regs": [641], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_absolute_instantaneous_temperature_channel_3", "regs": [642], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_absolute_instantaneous_temperature_channel_4", "regs": [643], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_absolute_instantaneous_temperature_channel_5", "regs": [644], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_absolute_instantaneous_temperature_channel_6", "regs": [645], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_absolute_instantaneous_temperature_channel_7", "regs": [646], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_absolute_instantaneous_temperature_channel_8", "regs": [647], "type": "signed", "factor": 1, "unit": "°C"}
     ]
   },
   "provenance": {

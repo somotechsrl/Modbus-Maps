@@ -1,0 +1,40 @@
+{
+  "name": "solax-x3-check",
+  "directory": "solax/x3-check",
+  "family": "solax",
+  "firm": "SolaX",
+  "model": "X3-MEGA G2 / X3-FORTH (verifica)",
+  "description": "Verifica di comunicazione per solax-x3. Stessi indirizzi e scale della telemetria. Solo collaudo.",
+  "status": "active",
+  "role": "check",
+  "reads": [
+    {"function": 4, "registers": "0:2"}
+  ],
+  "decoder": {
+    "kind": "inverter",
+    "model": "X3-MEGA G2 / X3-FORTH",
+    "fields": [
+      {"name": "x_protocol_identifier", "regs": [0, 1], "type": "string", "factor": 1, "unit": null}
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "IOTGate",
+        "path": "workers/import_solax_modbus_maps.py",
+        "commit": "f1f6f71bcd03ff03c3322dc536ed607eddc47545"
+      }
+    ],
+    "documents": [
+      {
+        "title": "SolaX X3-MEGA G2/X3-FORTH Modbus-RTU V1.1 (2023-05-16)"
+      }
+    ],
+    "verification": "non verificato",
+    "notes": "Blocco derivato da solax-x3. Verifica la risposta alla lettura, senza attestare la compatibilità di tutti i campi o dei comandi.",
+    "doubts": [
+      "Richiesta breve da confermare sul dispositivo."
+    ]
+  },
+  "source": "SolaX X3-MEGA G2/X3-FORTH Modbus-RTU V1.1 (2023-05-16)"
+}

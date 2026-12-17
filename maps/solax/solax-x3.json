@@ -188,5 +188,6 @@
       "I protocolli pubblici SolaX per ibridi X1/X3 (V3.x) usano indirizzi diversi (per esempio 0x006A per la tensione di rete) e non sono applicabili a X3-MEGA G2/X3-FORTH.",
       "Il blocco 768:100 (100 registri) va provato sul dispositivo per il limite per richiesta."
     ]
-  }
+  },
+  "check": "solax-x3-check"
 }

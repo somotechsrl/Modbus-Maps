@@ -7,7 +7,7 @@
   "description": "Mappa di verifica del funzionamento (Datamanager (Modbus)): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
   "status": "active",
   "role": "check",
-  "source": "https://manuals.fronius.com/html/4204102649/en-US.html",
+  "source": "https://manuals.fronius.com/html/4204102049/en-US.html",
   "reads": [
     {"function": 3, "registers": "40069:40"}
   ],
@@ -34,11 +34,6 @@
       }
     ],
     "documents": [
-      {
-        "title": "Fronius GEN24 – Modbus TCP and RTU, operating instructions (HTML, 42,0410,2649), URL attualmente in mappa",
-        "url": "https://manuals.fronius.com/html/4204102649/en-US.html",
-        "sha256": "4b329150c8dd4383fb9bedbac0e46335094a7aa89034c39b2b6068ac19a36a89"
-      },
       {
         "title": "Fronius Datamanager – Modbus TCP and RTU, operating instructions (HTML, 42,0410,2049)",
         "url": "https://manuals.fronius.com/html/4204102049/en-US.html",

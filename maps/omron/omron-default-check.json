@@ -1,0 +1,57 @@
+{
+  "name": "omron-default-check",
+  "directory": "omron/default-check",
+  "family": "omron",
+  "firm": "Omron",
+  "model": "Inverter (verifica)",
+  "description": "Verifica di comunicazione per omron-default. Stessi indirizzi e scale della telemetria. Solo collaudo.",
+  "status": "active",
+  "role": "check",
+  "reads": [
+    {"function": 3, "registers": "23041:19"}
+  ],
+  "decoder": {
+    "kind": "inverter",
+    "model": "Inverter",
+    "fields": [
+      {"name": "power_dc", "regs": [23045], "type": "unsigned", "factor": 1.0, "unit": "W"},
+      {"name": "power_active", "regs": [23059], "type": "unsigned", "factor": 1.0, "unit": "W"},
+      {"name": "voltage_dc_mppt_1", "regs": [23041], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "power_dc_mppt_1", "regs": [23045], "type": "unsigned", "factor": 1.0, "unit": "W"},
+      {"name": "current_dc_mppt_1", "regs": [23043], "type": "unsigned", "factor": 0.1, "unit": "A"},
+      {"name": "frequency", "regs": [23053], "type": "unsigned", "factor": 0.01, "unit": "Hz"}
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "NoWireOS-U",
+        "path": "shared/drivers/catalog.json",
+        "commit": "00d92944148de954e228d99d0bcd9f0c48059043"
+      },
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "fieldbus_toolkit/catalog.json",
+        "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
+      },
+      {
+        "project": "PVPortal",
+        "path": "pvportal/native_drivers/generated_modbus.json",
+        "commit": "b4aec03062a9202d859cc6ef6c67a2826f9467a6"
+      }
+    ],
+    "documents": [],
+    "verification": "non verificato",
+    "notes": "Blocco derivato da omron-default. Verifica la risposta alla lettura, senza attestare la compatibilità di tutti i campi o dei comandi.",
+    "doubts": [
+      "Richiesta breve da confermare sul dispositivo."
+    ],
+    "shared_fields": [
+      [
+        "power_dc",
+        "power_dc_mppt_1"
+      ]
+    ]
+  },
+  "source": "PVLogger legacy catalog"
+}

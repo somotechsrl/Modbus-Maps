@@ -1,0 +1,87 @@
+{
+  "name": "fronius-dm-float",
+  "directory": "fronius/dm-float",
+  "family": "fronius",
+  "firm": "Fronius",
+  "model": "Datamanager 2.0 float",
+  "description": "Datamanager float, modelli SunSpec 111–113 di lunghezza 60 a 40069. Solo lettura.",
+  "status": "active",
+  "source": "https://manuals.fronius.com/html/4204102049/en-US.html",
+  "reads": [
+    {"function": 3, "registers": "40000:69 40069:62"}
+  ],
+  "decoder": {
+    "kind": "inverter",
+    "model": "Datamanager 2.0 float",
+    "fields": [
+      {"name": "sunspec_id", "regs": [40000, 40001], "type": "ulong", "factor": 1, "unit": null},
+      {"name": "x_m1_id", "regs": [40002], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_m1_length", "regs": [40003], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "device_manufacturer", "regs": [40004, 40005, 40006, 40007, 40008, 40009, 40010, 40011, 40012, 40013, 40014, 40015, 40016, 40017, 40018, 40019], "type": "string", "factor": 1, "unit": null},
+      {"name": "device_model", "regs": [40020, 40021, 40022, 40023, 40024, 40025, 40026, 40027, 40028, 40029, 40030, 40031, 40032, 40033, 40034, 40035], "type": "string", "factor": 1, "unit": null},
+      {"name": "x_m1_opt", "regs": [40036, 40037, 40038, 40039, 40040, 40041, 40042, 40043], "type": "string", "factor": 1, "unit": null},
+      {"name": "firmware_revision", "regs": [40044, 40045, 40046, 40047, 40048, 40049, 40050, 40051], "type": "string", "factor": 1, "unit": null},
+      {"name": "device_serial", "regs": [40052, 40053, 40054, 40055, 40056, 40057, 40058, 40059, 40060, 40061, 40062, 40063, 40064, 40065, 40066, 40067], "type": "string", "factor": 1, "unit": null},
+      {"name": "bus_address", "regs": [40068], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "sunspec_model_id", "regs": [40069], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "sunspec_model_length", "regs": [40070], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "power_active", "regs": [40091, 40092], "type": "float_dcba", "factor": 1, "unit": "W"},
+      {"name": "frequency", "regs": [40093, 40094], "type": "float_dcba", "factor": 1, "unit": "Hz"},
+      {"name": "energy_active_total", "regs": [40101, 40102], "type": "float_dcba", "factor": 1, "unit": "Wh"},
+      {"name": "current_dc", "regs": [40103, 40104], "type": "float_dcba", "factor": 1, "unit": "A"},
+      {"name": "voltage_dc", "regs": [40105, 40106], "type": "float_dcba", "factor": 1, "unit": "V"},
+      {"name": "power_dc", "regs": [40107, 40108], "type": "float_dcba", "factor": 1, "unit": "W"},
+      {"name": "temperature_cabinet", "regs": [40109, 40110], "type": "float_dcba", "factor": 1, "unit": "°C"},
+      {"name": "temperature_heatsink", "regs": [40111, 40112], "type": "float_dcba", "factor": 1, "unit": "°C"},
+      {"name": "status", "regs": [40117], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_status_vendor", "regs": [40118], "type": "unsigned", "factor": 1, "unit": null}
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "NoWireOS-U",
+        "path": "shared/drivers/catalog.json",
+        "commit": "00d92944148de954e228d99d0bcd9f0c48059043"
+      },
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "fieldbus_toolkit/catalog.json",
+        "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
+      },
+      {
+        "project": "PVPortal",
+        "path": "pvportal/native_drivers/generated_modbus.json",
+        "commit": "b4aec03062a9202d859cc6ef6c67a2826f9467a6"
+      }
+    ],
+    "documents": [
+      {
+        "title": "Fronius Datamanager – Modbus TCP and RTU, operating instructions (HTML, 42,0410,2049)",
+        "url": "https://manuals.fronius.com/html/4204102049/en-US.html",
+        "sha256": "4826bb323578de08fb88938a941b4a9c0bb1868a7dee1c5b7a6853c928235bb1"
+      },
+      {
+        "title": "SunSpec Information Model 1 (Common), definizione JSON ufficiale",
+        "url": "https://raw.githubusercontent.com/sunspec/models/master/json/model_1.json",
+        "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+      },
+      {
+        "title": "SunSpec Information Model 103 (inverter trifase int+SF), definizione JSON ufficiale",
+        "url": "https://raw.githubusercontent.com/sunspec/models/master/json/model_103.json",
+        "sha256": "5b5dd26a9cb8058e32c1f70f5c3a9681d326cbb37068d1f3b9765b5188fe7455"
+      },
+      {
+        "title": "SunSpec Information Model 113 (inverter trifase float), definizione JSON ufficiale",
+        "url": "https://raw.githubusercontent.com/sunspec/models/master/json/model_113.json",
+        "sha256": "d66b811a52f97b81ebc3d47c1685073d570e7c9ae183d3d0aad92ea0d3a37e7f"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Profilo float secondo il modello SunSpec 113, ID a 40069. Il modello 123 ha base diversa dal profilo int+SF. Nessun comando trasferito. Revisione 2026-12-17.",
+    "doubts": [
+      "Verificare ID e lunghezza prima della decodifica. Alcune misure possono non essere implementate."
+    ]
+  },
+  "check": "fronius-dm-float-check"
+}

@@ -51,6 +51,21 @@
       "Esiste una scheda catalogo Siel CSP12 su DirectIndustry (accesso negato all'automazione), senza evidenza di tabella registri.",
       "PVPortal usa 2000 Udc, 2001 Idc ×0,1, 2002 Pdc ×100 e bitfield di stato/fusibili su 2003–2004 (maschere a due bit non esprimibili come campi semplici): non verificabile.",
       "Decoder ripreso il 2026-12-16 dalla classe lato server Loader.ModBus.SielCSP12 di PVPortal (stessa semantica: parole in ordine di significatività, adjust = factor), non da un documento del costruttore. Non riportati: soglie trigger/min/max (valori fuori scala non filtrati), descrizioni dei bit di allarme (le parole di allarme sono campi grezzi «<nome>_reg<registro>»). Unità dedotte dai nomi PVPortal."
+    ],
+    "shared_fields": [
+      [
+        "x_status_reg2003",
+        "x_error_reg2003"
+      ],
+      [
+        "x_status_reg2004",
+        "x_error_reg2004"
+      ],
+      [
+        "x_status_reg2005",
+        "x_error_reg2005"
+      ]
     ]
-  }
+  },
+  "check": "siel-csp-12-check"
 }

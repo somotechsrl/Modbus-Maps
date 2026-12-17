@@ -20,10 +20,12 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import re
 import subprocess
 import sys
+from fractions import Fraction
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -65,7 +67,7 @@ WRITE_KEYS = {'name', 'function', 'regs', 'type', 'factor', 'unit', 'min', 'max'
               'persistent', 'description'}
 # 5 = write single coil, 6 = write single register, 16 = write multiple registers.
 WRITE_FUNCTIONS = {5, 6, 16}
-PROVENANCE_KEYS = {'sources', 'documents', 'verification', 'notes', 'doubts'}
+PROVENANCE_KEYS = {'sources', 'documents', 'verification', 'notes', 'doubts', 'shared_fields', 'raw_blocks'}
 SOURCE_KEYS = {'project', 'path', 'commit', 'url', 'sha256'}
 DOCUMENT_KEYS = {'title', 'url', 'original_url', 'sha256'}
 VERIFICATION = {'documento', 'simulatore', 'dispositivo', 'non verificato'}
@@ -273,10 +275,19 @@ class Vocabulary:
         raise KeyError(name)
 
 
+def unique_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise MapError(f'chiave JSON duplicata: {key}')
+        result[key] = value
+    return result
+
+
 def load_vocabulary(path: Path = VOCABULARY) -> Vocabulary:
     try:
-        return Vocabulary(json.loads(path.read_text(encoding='utf-8')))
-    except (OSError, json.JSONDecodeError) as error:
+        return Vocabulary(json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=unique_keys))
+    except (OSError, json.JSONDecodeError, MapError) as error:
         raise MapError(f'vocabolario {path.name} non leggibile: {error}') from None
 
 
@@ -291,8 +302,9 @@ def check_translation(base: Vocabulary, path: Path = VOCABULARY_EN) -> Vocabular
             raise MapError(f'{path.name}: {key} non allineato a {VOCABULARY.name}: {diff[:5]}')
     return other
 
+
 def _number(value) -> bool:
-    return isinstance(value, (int, float)) and not isinstance(value, bool) and value == value
+    return type(value) is int or (isinstance(value, float) and math.isfinite(value))
 
 
 def validate_fields(fields, read: dict, vocabulary: Vocabulary | None = None, size: int | None = None) -> None:
@@ -319,7 +331,7 @@ def validate_fields(fields, read: dict, vocabulary: Vocabulary | None = None, si
                 raise MapError(f'{label}: unità {field["unit"]!r}, attesa {unit!r} (riportare la scala con factor)')
         if 'function' in field:
             function = field['function']
-            if isinstance(function, bool) or function not in read:
+            if type(function) is not int or function not in read:
                 raise MapError(f'{label}: function {function!r} non presente in reads')
         elif len(read) == 1:
             function = next(iter(read))
@@ -327,8 +339,8 @@ def validate_fields(fields, read: dict, vocabulary: Vocabulary | None = None, si
             raise MapError(f'{label}: con più letture indicare function')
         kind = field.get('type')
         factor = field['factor']
-        if isinstance(factor, bool) or not isinstance(factor, (int, float)) or factor != factor:
-            raise MapError(f'{label}: factor non numerico')
+        if not _number(factor) or factor == 0:
+            raise MapError(f'{label}: factor non numerico o nullo')
         regs = field.get('regs')
         if not isinstance(regs, list) or not 1 <= len(regs) <= 64 or \
                 not all(isinstance(r, int) and not isinstance(r, bool) and 0 <= r <= 65535 for r in regs) \
@@ -396,11 +408,28 @@ def validate_layout(decoder: dict, read: dict, vocabulary: Vocabulary | None = N
                 raise MapError(f'blocco {name}: signature {key!r} non valida ([minimo, massimo] di un campo)')
 
 
+def validate_write_value(write, value):
+    """Use exact decimal ratios so that a legal step such as 0.3 / 0.1 passes."""
+    kind = write['type']
+    raw = Fraction(str(value)) / Fraction(str(write['factor']))
+    if kind.startswith('float'):
+        valid = abs(raw) <= (2**24 - 1) * 2**104
+    elif kind == 'string':
+        valid = False
+    else:
+        bits = 1 if kind == 'bool' else 16 * len(write['regs'])
+        unsigned = kind == 'bool' or kind.startswith('u')
+        low = 0 if unsigned else -(2 ** (bits - 1))
+        valid = raw.denominator == 1 and low <= raw < low + 2**bits
+    if not valid:
+        raise MapError(f"{write['name']}: {value} non rappresentabile con {kind} e factor {write['factor']}")
+
+
 def validate_writes(writes, vocabulary: Vocabulary | None = None) -> None:
     """Writable points: value_raw = value / factor, written with the given function."""
     if not isinstance(writes, list) or not writes:
         raise MapError('writes deve essere una lista non vuota')
-    names = set()
+    names, occupied = set(), set()
     for write in writes:
         if not isinstance(write, dict):
             raise MapError('writes: voce non valida')
@@ -423,7 +452,7 @@ def validate_writes(writes, vocabulary: Vocabulary | None = None) -> None:
             if unit is not ... and write['unit'] != unit:
                 raise MapError(f'{label}: unità {write["unit"]!r}, attesa {unit!r} (riportare la scala con factor)')
         function, kind, regs = write['function'], write['type'], write['regs']
-        if isinstance(function, bool) or function not in WRITE_FUNCTIONS:
+        if type(function) is not int or function not in WRITE_FUNCTIONS:
             raise MapError(f'{label}: function di scrittura ammesse 5, 6, 16')
         if not isinstance(regs, list) or not 1 <= len(regs) <= 64 or \
                 not all(isinstance(r, int) and not isinstance(r, bool) and 0 <= r <= 65535 for r in regs) \
@@ -438,11 +467,17 @@ def validate_writes(writes, vocabulary: Vocabulary | None = None) -> None:
             raise MapError(f'{label}: {kind} richiede {TYPES[kind]} registri, trovati {len(regs)}')
         elif function == 6 and len(regs) != 1:
             raise MapError(f'{label}: la funzione 6 scrive un solo registro (usare 16)')
+        addresses = {(function == 5, r) for r in regs}  # FC06 and FC16 share holding registers
+        if occupied & addresses:
+            raise MapError(f'{label}: scritture sovrapposte')
+        occupied.update(addresses)
         if not _number(write['factor']) or write['factor'] == 0:
             raise MapError(f'{label}: factor non numerico o nullo')
         for key in ('min', 'max'):
             if key in write and not _number(write[key]):
                 raise MapError(f'{label}: {key} non numerico')
+            if key in write:
+                validate_write_value(write, write[key])
         if 'min' in write and 'max' in write and write['min'] > write['max']:
             raise MapError(f'{label}: min maggiore di max')
         if 'persistent' in write and not isinstance(write['persistent'], bool):
@@ -457,7 +492,48 @@ def validate_writes(writes, vocabulary: Vocabulary | None = None) -> None:
                         or item['value'] in seen:
                     raise MapError(f'{label}: values richiede voci uniche {{"value", "label"}}')
                 _text(item['label'], 120, f'{label}.values.label')
-                seen.add(item['value'])
+                value = item['value']
+                validate_write_value(write, value)
+                if not write.get('min', value) <= value <= write.get('max', value):
+                    raise MapError(f'{label}: valore fuori dai limiti')
+                seen.add(value)
+
+def field_signature(entry, field):
+    function = field.get('function', entry['reads'][0]['function'])
+    kind = field['type']
+    if kind in ('slong', 'slong_cdab'):
+        kind = kind[1:]
+    return function, tuple(field['regs']), kind, field['factor'], field['unit']
+
+
+def validate_coverage(entry):
+    """Source-only declarations must exactly match intentional reuse and raw blocks."""
+    fields = entry.get('decoder', {}).get('fields', [])
+    used, groups, raw = {}, {}, []
+    for field in fields:
+        signature = field_signature(entry, field)
+        function, regs = signature[:2]
+        for address in regs:
+            previous = used.setdefault((function, address), signature)
+            if previous != signature:
+                raise MapError(f"{field['name']}: decodifica incompatibile al registro {address}")
+        groups.setdefault(signature, []).append(field['name'])
+    shared = [names for names in groups.values() if len(names) > 1]
+    if entry['provenance'].get('shared_fields', []) != shared:
+        raise MapError(f'provenance.shared_fields deve indicare le sole condivisioni effettive: {shared}')
+    if fields:
+        for read in entry['reads']:
+            function = read['function']
+            tokens = []
+            for token in read['registers'].split():
+                first, count = parse_registers(token)[0]
+                if not any((function, r) in used for r in range(first, first + count)):
+                    tokens.append(token)
+            if tokens:
+                raw.append({'function': function, 'registers': ' '.join(tokens)})
+    if entry['provenance'].get('raw_blocks', []) != raw:
+        raise MapError(f'provenance.raw_blocks deve indicare i blocchi senza campi: {raw}')
+
 
 def validate_map(entry: dict, blocked: list[re.Pattern], path: Path | None = None,
                  vocabulary: Vocabulary | None = None) -> None:
@@ -507,15 +583,20 @@ def validate_map(entry: dict, blocked: list[re.Pattern], path: Path | None = Non
             raise MapError(f'funzione {function} ripetuta in reads: riunire i blocchi')
         if 'extent' in item and item['extent'] != 'auto':
             raise MapError('extent ammesso solo «auto»')
-        read[function] = {address for first, count in parse_registers(item.get('registers'))
-                          for address in range(first, first + count)}
+        blocks = parse_registers(item.get('registers'))
+        read[function] = {address for first, count in blocks for address in range(first, first + count)}
+        if len(read[function]) != sum(count for _, count in blocks):
+            raise MapError(f'blocchi sovrapposti nella funzione {function}')
+        if entry.get('role') == 'check' and (len(reads) != 1 or len(blocks) != 1 or
+                blocks[0][1] > MAX_REQUEST or 'extent' in item or 'writes' in entry):
+            raise MapError('check: ammessa una sola richiesta breve, senza scritture')
     if 'decoder' in entry:
         decoder = entry['decoder']
         _keys(decoder, DECODER_KEYS, 'decoder')
         for key in ('kind', 'class_name', 'model'):
             _text(decoder.get(key), 120, f'decoder.{key}', required=False)
         power = decoder.get('rated_power_w')
-        if power is not None and (isinstance(power, bool) or not isinstance(power, (int, float))):
+        if power is not None and not _number(power):
             raise MapError('decoder.rated_power_w non numerico')
         if 'layout' in decoder:
             validate_layout(decoder, read, vocabulary)
@@ -527,6 +608,7 @@ def validate_map(entry: dict, blocked: list[re.Pattern], path: Path | None = Non
 
     provenance = entry['provenance']
     _keys(provenance, PROVENANCE_KEYS, 'provenance')
+    validate_coverage(entry)
     if provenance.get('verification') not in VERIFICATION:
         raise MapError('provenance.verification non valido')
     sources = provenance.get('sources')
@@ -565,8 +647,8 @@ def load_maps(root: Path = MAPS) -> list[tuple[Path, dict]]:
     result = []
     for path in sorted(root.glob('*/*.json')):
         try:
-            result.append((path, json.loads(path.read_text(encoding='utf-8'))))
-        except json.JSONDecodeError as error:
+            result.append((path, json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=unique_keys)))
+        except (json.JSONDecodeError, MapError) as error:
             raise MapError(f'{path.relative_to(root.parent)}: JSON non valido: {error}') from None
     stray = [p for p in root.rglob('*') if p.is_file() and p.suffix == '.json' and p.parent.parent != root]
     if stray:
@@ -603,6 +685,25 @@ def validate(root: Path = MAPS, forbidden: list[re.Pattern] | None = None, check
     return maps
 
 
+def compare_check(entry, target):
+    """A check can include identity registers absent from the telemetry."""
+    prefix = f"{entry['name']} → {target['name']}"
+    if target['reads'][0]['function'] not in {r['function'] for r in entry['reads']}:
+        return [f'{prefix}: funzione di lettura diversa']
+    fields = entry.get('decoder', {}).get('fields', [])
+    signatures = {field['name']: field_signature(entry, field) for field in fields}
+    occupied = {(fc, address) for fc, regs, *_ in signatures.values() for address in regs}
+    errors = []
+    for field in target.get('decoder', {}).get('fields', []):
+        name = field['name']
+        signature = field_signature(target, field)
+        fc, regs = signature[:2]
+        overlaps = any((fc, address) in occupied for address in regs)
+        if (name in signatures or overlaps) and signatures.get(name) != signature:
+            errors.append(f'{prefix}: campo {name} incoerente con la telemetria')
+    return errors
+
+
 def check_links(maps: list[dict]) -> list[str]:
     """``check`` names an existing quick-check map, published whenever the full map is."""
     by_name = {entry['name']: entry for entry in maps}
@@ -631,6 +732,8 @@ def check_links(maps: list[dict]) -> list[str]:
             errors.append(f'{entry["name"]}: la mappa di check {target["name"]!r} non ha role «check»')
         elif entry['status'] in PUBLISHED and target['status'] not in PUBLISHED:
             errors.append(f'{entry["name"]}: la mappa di check {target["name"]!r} non è nel pacchetto')
+        else:
+            errors.extend(compare_check(entry, target))
     referenced = {entry.get('check') for entry in maps}
     for entry in maps:
         if entry.get('role') == 'check' and entry['name'] not in referenced:

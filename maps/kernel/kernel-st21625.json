@@ -68,5 +68,6 @@
       "Temperatura: la produzione IOTGate la colloca a 41 (fattore 100, senza unità), PVPortal a 44: due sorgenti discordanti, nessun documento.",
       "Fattore di Udc @40: ×1000 in produzione IOTGate contro ×1 V nella mappa; serve una lettura reale per decidere."
     ]
-  }
+  },
+  "check": "kernel-st21625-check"
 }

@@ -1,0 +1,76 @@
+{
+  "name": "zucchetti-zcs-0140-check",
+  "directory": "zucchetti/zcs-0140-check",
+  "family": "zucchetti",
+  "firm": "Zucchetti",
+  "model": "ZCS string inverter (legacy map 0/8192) (verifica)",
+  "description": "Verifica di comunicazione per zucchetti-zcs-0140. Stessi indirizzi e scale della telemetria. Solo collaudo.",
+  "status": "active",
+  "role": "check",
+  "reads": [
+    {"function": 3, "registers": "0:32"}
+  ],
+  "decoder": {
+    "kind": "inverter",
+    "model": "ZCS string inverter (legacy map 0/8192)",
+    "fields": [
+      {"name": "power_active", "regs": [12], "type": "unsigned", "factor": 10.0, "unit": "W"},
+      {"name": "frequency", "regs": [14], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+      {"name": "energy_active_total", "regs": [21, 22], "type": "ulong", "factor": 1000.0, "unit": "Wh"},
+      {"name": "x_error_reg0", "regs": [0], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_error_reg1", "regs": [1], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_error_reg2", "regs": [2], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_error_reg3", "regs": [3], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_error_reg4", "regs": [4], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_error_reg5", "regs": [5], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "voltage_dc_mppt_1", "regs": [6], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "current_dc_mppt_1", "regs": [7], "type": "unsigned", "factor": 0.01, "unit": "A"},
+      {"name": "power_dc_mppt_1", "regs": [10], "type": "unsigned", "factor": 10.0, "unit": "W"},
+      {"name": "voltage_dc_mppt_2", "regs": [8], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "current_dc_mppt_2", "regs": [9], "type": "unsigned", "factor": 0.01, "unit": "A"}
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "NoWireOS-U",
+        "path": "shared/drivers/catalog.json",
+        "commit": "00d92944148de954e228d99d0bcd9f0c48059043"
+      },
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "fieldbus_toolkit/catalog.json",
+        "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
+      },
+      {
+        "project": "PVPortal",
+        "path": "pvportal/native_drivers/generated_modbus.json",
+        "commit": "b4aec03062a9202d859cc6ef6c67a2826f9467a6"
+      }
+    ],
+    "documents": [
+      {
+        "title": "ZCS Azzurro - Communication with ZCS devices rev1 (dichiara che la mappa Modbus si ottiene solo tramite ticket)",
+        "url": "https://www.zcsazzurro.com/uploads/documetazione/Communication-with-ZCS-devices_rev1.pdf",
+        "sha256": "2523174a9ab5500039fc9bfa1ef9bd3d659839ebf733f4f139c87d5c041e308b"
+      },
+      {
+        "title": "home_assistant_solarman, inverter_definitions/sofar_lsw3.yaml (integrazione open source, non ufficiale)",
+        "url": "https://raw.githubusercontent.com/StephanJoubert/home_assistant_solarman/main/custom_components/solarman/inverter_definitions/sofar_lsw3.yaml",
+        "sha256": "58a7f7b542455c6c8eeff66b814afb09d564ee65fb8e3c18cbc5189c9fe9a382"
+      },
+      {
+        "title": "homeassistant-solax-modbus, plugin_sofar_old.py (integrazione open source, non ufficiale)",
+        "url": "https://raw.githubusercontent.com/wills106/homeassistant-solax-modbus/main/custom_components/solax_modbus/plugin_sofar_old.py",
+        "sha256": "417b5710addc48b7b6b3d62bec27aa082313f0fbbe2d8495da346c5952d6e208"
+      }
+    ],
+    "verification": "non verificato",
+    "notes": "Blocco derivato da zucchetti-zcs-0140. Verifica la risposta alla lettura, senza attestare la compatibilità di tutti i campi o dei comandi.",
+    "doubts": [
+      "Richiesta breve da confermare sul dispositivo.",
+      "Scale dedotte dalle integrazioni non ufficiali per il profilo con potenza AC a 12 e frequenza a 14. Verificare su dispositivo, non estendere alle varianti con frequenza a 17."
+    ]
+  },
+  "source": "PVLogger legacy catalog"
+}

@@ -6,6 +6,17 @@ per progetto». Voci più recenti in alto, in forma estesa; nessun segreto.
 
 ## Voci
 
+### 2026-12-17 — Correzioni dopo l’audit e controlli permanenti
+
+Su richiesta dell’utente, riesaminate le anomalie del rapporto al commit `a82985c`.
+Separati i profili Fronius, corretti periodo Seneca, limiti Kostal, funzioni FC04,
+scale, unità e collegamenti. Escluse le interpretazioni ambigue TEM e ZCS mantenendo
+le letture grezze. Aggiunti 31 check e i controlli comuni documentati nel README.
+Verificati 31 test, 162 sorgenti e la riproducibilità del v1 originale con il nuovo
+generatore sui dati precedenti. Risultati e limiti nel §18 di REPORT.md.
+Nessuna prova su apparati, modifica dei consumatori, pubblicazione o push.
+Restano da confermare sul campo profili, scale dedotte e compatibilità dei firmware.
+
 ### 2026-12-17 — Audit di coerenza delle mappe
 
 Esaminati i 130 sorgenti alla revisione `c369c8c`, i vocabolari e i due pacchetti locali. I 23 test e la validazione sono passati. I cataloghi rigenerati in memoria coincidono con quelli locali. Il rapporto `AUDIT-2026-12-17.md` elenca le differenze fra telemetria e verifiche rapide, le sovrapposizioni e i limiti delle scritture. Restano prioritari il profilo Fronius DM e la conversione del periodo Seneca S604. Nessuna modifica alle mappe, nessuna prova su dispositivi o nuova consultazione dei manuali, nessuna pubblicazione.

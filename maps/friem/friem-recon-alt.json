@@ -79,5 +79,6 @@
       "Struttura a blocchi di 7 registri per inverter virtuale (Uac ×0,1, Iac ×0,1, Fac ×0,01, Pac ×100, Udc ×0,1, Idc ×0,1 secondo PVPortal) non verificabile; il registro +4 di ogni blocco è letto ma non decodificato.",
       "Decoder ripreso il 2026-12-16 dalla classe lato server Loader.ModBus.FriemRecon di PVPortal (stessa semantica: parole in ordine di significatività, adjust = factor), non da un documento del costruttore. Non riportati: soglie trigger/min/max (valori fuori scala non filtrati), descrizioni dei bit di allarme (le parole di allarme sono campi grezzi «<nome>_reg<registro>»). Unità dedotte dai nomi PVPortal."
     ]
-  }
+  },
+  "check": "friem-recon-alt-check"
 }

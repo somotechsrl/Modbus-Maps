@@ -62,5 +62,6 @@
       "[scritture] Manuale non ufficiale; costruttore del modulo generico non identificato.",
       "[scritture] Si presume che sztyft-sht20 sia lo stesso trasmettitore XY-MD02 (come da provenance): verificare il modello installato."
     ]
-  }
+  },
+  "check": "sztyft-sht20-check"
 }

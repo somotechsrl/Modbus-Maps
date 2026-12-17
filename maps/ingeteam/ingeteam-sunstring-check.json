@@ -1,0 +1,39 @@
+{
+  "name": "ingeteam-sunstring-check",
+  "directory": "ingeteam/sunstring-check",
+  "family": "ingeteam",
+  "firm": "Ingeteam",
+  "model": "IngeCon SunString (verifica)",
+  "description": "Verifica di comunicazione per ingeteam-sunstring. Lettura grezza, senza interpretazione dei valori.",
+  "status": "active",
+  "role": "check",
+  "reads": [
+    {"function": 3, "registers": "1:16"}
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "project": "NoWireOS-U",
+        "path": "shared/drivers/catalog.json",
+        "commit": "00d92944148de954e228d99d0bcd9f0c48059043"
+      },
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "fieldbus_toolkit/catalog.json",
+        "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
+      },
+      {
+        "project": "PVPortal",
+        "path": "pvportal/native_drivers/generated_modbus.json",
+        "commit": "b4aec03062a9202d859cc6ef6c67a2826f9467a6"
+      }
+    ],
+    "documents": [],
+    "verification": "non verificato",
+    "notes": "Blocco derivato da ingeteam-sunstring. Verifica la risposta alla lettura, senza attestare la compatibilità di tutti i campi o dei comandi.",
+    "doubts": [
+      "Richiesta breve da confermare sul dispositivo."
+    ]
+  },
+  "source": "PVLogger legacy catalog"
+}

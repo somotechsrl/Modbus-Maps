@@ -73,5 +73,6 @@
       "La fonte attuale (pdfcoffee) non è ufficiale e non era raggiungibile da questo ambiente."
     ],
     "notes": "Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «nessun documento». Nessun documento ufficiale reperito. Il decoder esistente concorda con l'elenco secondario per tutti i campi 768–857 (Pac composto da 854 alta e 781 bassa). Identità (512–519, 528–532) non verificabile. Scritture (2026-12-16): nessuna documentata. Documento non disponibile: la copia citata (pdfcoffee) non è stata scaricata e nei documenti del gruppo non c'è un protocollo GoodWe (i file nella cartella goodwe sono protocolli di altri costruttori). Inoltre il titolo indica la sola sezione «running data» (letture). Temperature lette con segno (2026-12-16, confronto con IOTGate): una temperatura sotto zero letta senza segno diventerebbe un valore enorme, mentre i valori reali restano entro il campo con segno."
-  }
+  },
+  "check": "goodwe-gw30k-mt-check"
 }

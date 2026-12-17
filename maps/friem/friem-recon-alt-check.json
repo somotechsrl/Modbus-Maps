@@ -1,0 +1,51 @@
+{
+  "name": "friem-recon-alt-check",
+  "directory": "friem/recon-alt-check",
+  "family": "friem",
+  "firm": "Friem",
+  "model": "Recon 30 Alternate (verifica)",
+  "description": "Verifica di comunicazione per friem-recon-alt. Stessi indirizzi e scale della telemetria. Solo collaudo.",
+  "status": "active",
+  "role": "check",
+  "reads": [
+    {"function": 3, "registers": "100:7"}
+  ],
+  "decoder": {
+    "kind": "inverter",
+    "model": "Recon 30 Alternate",
+    "fields": [
+      {"name": "voltage_unit_1", "regs": [100], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "current_unit_1", "regs": [101], "type": "unsigned", "factor": 0.1, "unit": "A"},
+      {"name": "frequency_unit_1", "regs": [102], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+      {"name": "power_active_unit_1", "regs": [103], "type": "unsigned", "factor": 100.0, "unit": "W"},
+      {"name": "voltage_dc_unit_1", "regs": [105], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "current_dc_unit_1", "regs": [106], "type": "unsigned", "factor": 0.1, "unit": "A"}
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "NoWireOS-U",
+        "path": "shared/drivers/catalog.json",
+        "commit": "00d92944148de954e228d99d0bcd9f0c48059043"
+      },
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "fieldbus_toolkit/catalog.json",
+        "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
+      },
+      {
+        "project": "PVPortal",
+        "path": "pvportal/native_drivers/generated_modbus.json",
+        "commit": "b4aec03062a9202d859cc6ef6c67a2826f9467a6"
+      }
+    ],
+    "documents": [],
+    "verification": "non verificato",
+    "notes": "Blocco derivato da friem-recon-alt. Verifica la risposta alla lettura, senza attestare la compatibilità di tutti i campi o dei comandi.",
+    "doubts": [
+      "Richiesta breve da confermare sul dispositivo."
+    ]
+  },
+  "source": "PVPortal Loader.ModBus.FriemRecon"
+}

@@ -1,0 +1,57 @@
+{
+  "name": "ingburo-sirs485-check",
+  "directory": "ingburo/sirs485-check",
+  "family": "ingburo",
+  "firm": "IngBuro",
+  "model": "Si-RS485 (verifica)",
+  "description": "Verifica di comunicazione per ingburo-sirs485. Stessi indirizzi e scale della telemetria. Solo collaudo.",
+  "status": "active",
+  "role": "check",
+  "reads": [
+    {"function": 4, "registers": "0"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "Si-RS485",
+    "fields": [
+      {"name": "irradiance", "regs": [0], "type": "unsigned", "factor": 0.1, "unit": "W/m²"}
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "NoWireOS-U",
+        "path": "shared/drivers/catalog.json",
+        "commit": "00d92944148de954e228d99d0bcd9f0c48059043"
+      },
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "fieldbus_toolkit/catalog.json",
+        "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
+      },
+      {
+        "project": "PVPortal",
+        "path": "pvportal/native_drivers/modbus.py",
+        "commit": "b4aec03062a9202d859cc6ef6c67a2826f9467a6"
+      }
+    ],
+    "documents": [
+      {
+        "title": "IMT Technology – Modbus Specification for Irradiance Sensors Si-RS485…-MB (firmware 2.03, gennaio 2026)",
+        "url": "https://imt-technology.com/fileadmin/docs/de/produkte/Si-RS485_Modbus_SPEC_EN.pdf",
+        "sha256": "9d5928289883ec15b04ae1e9e5e595c39d43ecd9bafb0131cd35b6a0101fa960"
+      },
+      {
+        "title": "IMT Technology – Si-Sensor RS485 instruction manual",
+        "url": "https://imt-technology.com/fileadmin/docs/en/products/Si-Sensor-RS485_IM_EN.pdf",
+        "sha256": "04ac2e651fd762652e61f1fa1979003dfe15aa76572f5832355f9e2b1b24ea9c"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Blocco derivato da ingburo-sirs485. Verifica la risposta alla lettura, senza attestare la compatibilità di tutti i campi o dei comandi.",
+    "doubts": [
+      "Richiesta breve da confermare sul dispositivo."
+    ]
+  },
+  "source": "PVLogger legacy catalog"
+}

@@ -1,0 +1,41 @@
+{
+  "name": "higeco-gwc-check",
+  "directory": "higeco/gwc-check",
+  "family": "higeco",
+  "firm": "Higeco",
+  "model": "GWC (verifica di comunicazione)",
+  "description": "Lettura grezza delle prime due parole. Verifica solo la risposta del gateway, senza identificare il profilo o il numero di inverter.",
+  "status": "active",
+  "role": "check",
+  "source": "Export della mappa Modbus del gateway Higeco GWC (firmware 26.9.28), due configurazioni di impianto, 2026-11-10",
+  "reads": [
+    {"function": 3, "registers": "0:2"}
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "project": "Higeco GWC",
+        "path": "export mappa Modbus, firmware 26.9.28, configurazione 6 inverter profilo A",
+        "commit": null,
+        "sha256": "1d4a90ef0bb290b3a8af907961223420bf0c85aee8a03449baa5916adc0e4692"
+      },
+      {
+        "project": "Higeco GWC",
+        "path": "export mappa Modbus, firmware 26.9.28, configurazione 3 inverter profilo B",
+        "commit": null,
+        "sha256": "6420ef2ef47f54177ee8ef87a07a47af12df4bdb3d0ada28c244b85c5486e152"
+      },
+      {
+        "project": "NoWireOS-U",
+        "path": "shared/drivers/higeco_gwc.py",
+        "commit": "ff54fa99807cd9b694f644e7a5fc70e6f30a9408"
+      }
+    ],
+    "documents": [],
+    "verification": "non verificato",
+    "notes": "Primo punto di entrambi i profili, con significato diverso. Nessuna decodifica prima del riconoscimento del layout.",
+    "doubts": [
+      "Verificare la richiesta breve sul gateway."
+    ]
+  }
+}

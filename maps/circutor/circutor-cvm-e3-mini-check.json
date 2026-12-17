@@ -1,0 +1,62 @@
+{
+  "name": "circutor-cvm-e3-mini-check",
+  "directory": "circutor/cvm-e3-mini-check",
+  "family": "circutor",
+  "firm": "Circutor",
+  "model": "CVM-E3-MINI (verifica)",
+  "description": "Verifica di comunicazione per circutor-cvm-e3-mini. Stessi indirizzi e scale della telemetria. Solo collaudo.",
+  "status": "active",
+  "role": "check",
+  "reads": [
+    {"function": 4, "registers": "4096:40"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "CVM-E3-MINI",
+    "fields": [
+      {"name": "voltage_l1", "regs": [4096, 4097], "type": "ulong", "factor": 0.1, "unit": "V"},
+      {"name": "current_l1", "regs": [4098, 4099], "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "power_active_l1", "regs": [4100, 4101], "type": "slong", "factor": 1, "unit": "W"},
+      {"name": "x_power_reactive_inductive_l1", "regs": [4102, 4103], "type": "ulong", "factor": 1, "unit": "var"},
+      {"name": "x_power_reactive_capacitive_l1", "regs": [4104, 4105], "type": "ulong", "factor": 1, "unit": "var"},
+      {"name": "power_apparent_l1", "regs": [4106, 4107], "type": "ulong", "factor": 1, "unit": "VA"},
+      {"name": "power_factor_l1", "regs": [4108, 4109], "type": "slong", "factor": 0.01, "unit": null},
+      {"name": "cos_phi_l1", "regs": [4110, 4111], "type": "slong", "factor": 0.01, "unit": null},
+      {"name": "voltage_l2", "regs": [4112, 4113], "type": "ulong", "factor": 0.1, "unit": "V"},
+      {"name": "current_l2", "regs": [4114, 4115], "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "power_active_l2", "regs": [4116, 4117], "type": "slong", "factor": 1, "unit": "W"},
+      {"name": "x_power_reactive_inductive_l2", "regs": [4118, 4119], "type": "ulong", "factor": 1, "unit": "var"},
+      {"name": "x_power_reactive_capacitive_l2", "regs": [4120, 4121], "type": "ulong", "factor": 1, "unit": "var"},
+      {"name": "power_apparent_l2", "regs": [4122, 4123], "type": "ulong", "factor": 1, "unit": "VA"},
+      {"name": "power_factor_l2", "regs": [4124, 4125], "type": "slong", "factor": 0.01, "unit": null},
+      {"name": "cos_phi_l2", "regs": [4126, 4127], "type": "slong", "factor": 0.01, "unit": null},
+      {"name": "voltage_l3", "regs": [4128, 4129], "type": "ulong", "factor": 0.1, "unit": "V"},
+      {"name": "current_l3", "regs": [4130, 4131], "type": "ulong", "factor": 0.001, "unit": "A"},
+      {"name": "power_active_l3", "regs": [4132, 4133], "type": "slong", "factor": 1, "unit": "W"},
+      {"name": "x_power_reactive_inductive_l3", "regs": [4134, 4135], "type": "ulong", "factor": 1, "unit": "var"}
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "IOTGate",
+        "path": "mappa di produzione contrel-cvm-e3-pv (confronto 2026-12-16)",
+        "commit": null,
+        "sha256": "8cd6b82d88088761589c1a52a3c5777045cbd078b08df2b0e6d1aca840cffa30"
+      }
+    ],
+    "documents": [
+      {
+        "title": "CVM-E3-MINI Power analyzer - Instruction manual M170B01-03-25B (07/25)",
+        "url": "https://docs.circutor.com/docs/M170B01-03.pdf",
+        "sha256": "240ed9998d722494843642971a86f39cfa9d86332ce9795c1ba960c4c975bd69"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Blocco derivato da circutor-cvm-e3-mini. Verifica la risposta alla lettura, senza attestare la compatibilità di tutti i campi o dei comandi.",
+    "doubts": [
+      "Richiesta breve da confermare sul dispositivo."
+    ]
+  },
+  "source": "CVM-E3-MINI Power analyzer - Instruction manual M170B01-03-25B (07/25), https://docs.circutor.com/docs/M170B01-03.pdf"
+}

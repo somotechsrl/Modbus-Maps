@@ -1,0 +1,62 @@
+{
+  "name": "socomec-countis-check",
+  "directory": "socomec/countis-check",
+  "family": "socomec",
+  "firm": "Socomec",
+  "model": "Countis (verifica)",
+  "description": "Verifica di comunicazione per socomec-countis. Stessi indirizzi e scale della telemetria. Solo collaudo.",
+  "status": "active",
+  "role": "check",
+  "reads": [
+    {"function": 3, "registers": "50512:16"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "Countis",
+    "fields": [
+      {"name": "operating_hours", "regs": [50512, 50513], "type": "ulong", "factor": 0.01, "unit": "h"},
+      {"name": "voltage_l1_l2", "regs": [50514, 50515], "type": "ulong", "factor": 0.01, "unit": "V"},
+      {"name": "voltage_l2_l3", "regs": [50516, 50517], "type": "ulong", "factor": 0.01, "unit": "V"},
+      {"name": "voltage_l3_l1", "regs": [50518, 50519], "type": "ulong", "factor": 0.01, "unit": "V"},
+      {"name": "voltage_l1", "regs": [50520, 50521], "type": "ulong", "factor": 0.01, "unit": "V"},
+      {"name": "voltage_l2", "regs": [50522, 50523], "type": "ulong", "factor": 0.01, "unit": "V"},
+      {"name": "voltage_l3", "regs": [50524, 50525], "type": "ulong", "factor": 0.01, "unit": "V"},
+      {"name": "frequency", "regs": [50526, 50527], "type": "ulong", "factor": 0.01, "unit": "Hz"}
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "NoWireOS-U",
+        "path": "shared/drivers/catalog.json",
+        "commit": "00d92944148de954e228d99d0bcd9f0c48059043"
+      },
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "fieldbus_toolkit/catalog.json",
+        "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
+      }
+    ],
+    "documents": [
+      {
+        "title": "Socomec COUNTIS P34 – Communication table (HTML, 2025-12-11)",
+        "url": "https://media.socomec.com/files/live/sites/extranet/files/openLibrary/llmlbo/Communication_table/Cross/COUNTIS-P-COM-tables_/COUNTIS-P34-COM-tables_COMMUNICATION-TABLE_2025-12-11-17-08-52_English_PLURI.html"
+      },
+      {
+        "title": "Socomec COUNTIS P44-4QCT – Modbus tables (HTML, 2025-12-11)",
+        "url": "https://www.socomec.co.in/sites/default/files/2025-12/COUNTIS-P44-4QCT-COM-tables_COMMUNICATION-TABLE_2025-12-11-17-09-41_English_PLURI.html"
+      },
+      {
+        "title": "BTicino F3N200 PM Multifunction meter – Modbus table v1.01 (tabella OEM con la stessa struttura Socomec C550/C650) (copia pubblica non ufficiale)",
+        "url": "https://dar.bticino.it/asset/Documents/IDP000024_EN_v1.01.pdf",
+        "sha256": "15a586205dccbac66f21c677f96981d0e57308eca5101a5ff03bd0934e60f360"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Blocco derivato da socomec-countis. Verifica la risposta alla lettura, senza attestare la compatibilità di tutti i campi o dei comandi.",
+    "doubts": [
+      "Richiesta breve da confermare sul dispositivo."
+    ]
+  },
+  "source": "https://media.socomec.com/files/live/sites/extranet/files/openLibrary/llmlbo/Communication_table/Cross/COUNTIS-P-COM-tables_/COUNTIS-P34-COM-tables_COMMUNICATION-TABLE_2025-12-11-17-08-52_English_PLURI.html"
+}

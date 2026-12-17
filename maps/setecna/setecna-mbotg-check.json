@@ -1,0 +1,39 @@
+{
+  "name": "setecna-mbotg-check",
+  "directory": "setecna/mbotg-check",
+  "family": "setecna",
+  "firm": "Setecna",
+  "model": "MBOTG (verifica)",
+  "description": "Verifica di comunicazione per setecna-mbotg. Lettura grezza, senza interpretazione dei valori.",
+  "status": "active",
+  "role": "check",
+  "reads": [
+    {"function": 1, "registers": "0:4"}
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "project": "NoWireOS-U",
+        "path": "shared/drivers/catalog.json",
+        "commit": "00d92944148de954e228d99d0bcd9f0c48059043"
+      },
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "fieldbus_toolkit/catalog.json",
+        "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
+      }
+    ],
+    "documents": [
+      {
+        "title": "Setecna MB-OTG Gateway Modbus-to-OpenTherm – Technical manual Rev. 01 (copia su sito terzo) (copia pubblica non ufficiale)",
+        "url": "https://manualshive.com/en/manual/setecna/mb-otg/1247255?page=8"
+      }
+    ],
+    "verification": "non verificato",
+    "notes": "Blocco derivato da setecna-mbotg. Verifica la risposta alla lettura, senza attestare la compatibilità di tutti i campi o dei comandi.",
+    "doubts": [
+      "Richiesta breve da confermare sul dispositivo."
+    ]
+  },
+  "source": "PVLogger legacy catalog"
+}

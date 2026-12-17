@@ -231,5 +231,6 @@
       "M028 (direzione del vento) e gli angoli di fase del contatore sono indicati in °C nell’export: trattati come gradi d’angolo.",
       "Rapporti TA (x_ct_1, x_ct_2) e codici di configurazione del contatore senza unità documentata."
     ]
-  }
+  },
+  "check": "higeco-gwc-check"
 }

@@ -1,0 +1,68 @@
+{
+  "name": "xantrex-default-check",
+  "directory": "xantrex/default-check",
+  "family": "xantrex",
+  "firm": "Xantrex",
+  "model": "Xantrex (verifica)",
+  "description": "Verifica di comunicazione per xantrex-default. Stessi indirizzi e scale della telemetria. Solo collaudo.",
+  "status": "active",
+  "role": "check",
+  "reads": [
+    {"function": 3, "registers": "1:33"}
+  ],
+  "decoder": {
+    "kind": "inverter",
+    "model": "Xantrex",
+    "fields": [
+      {"name": "power_active", "regs": [18], "type": "unsigned", "factor": 100.0, "unit": "W"},
+      {"name": "x_eac", "regs": [29, 30], "type": "ulong", "factor": 1.0, "unit": "Wh"},
+      {"name": "temperature", "regs": [19], "type": "signed", "factor": 1.0, "unit": "°C"},
+      {"name": "frequency", "regs": [24], "type": "unsigned", "factor": 0.1, "unit": "Hz"},
+      {"name": "energy_active_total", "regs": [27, 28], "type": "ulong", "factor": 1.0, "unit": "Wh"},
+      {"name": "voltage_dc_mppt_1", "regs": [21], "type": "unsigned", "factor": 1.0, "unit": "V"},
+      {"name": "current_dc_mppt_1", "regs": [22], "type": "unsigned", "factor": 1.0, "unit": "A"},
+      {"name": "voltage_dc", "regs": [21], "type": "unsigned", "factor": 1.0, "unit": "V"},
+      {"name": "current_dc", "regs": [22], "type": "unsigned", "factor": 1.0, "unit": "A"},
+      {"name": "x_status_reg2", "regs": [2], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_status_reg4", "regs": [4], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_status_reg5", "regs": [5], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_error_reg3", "regs": [3], "type": "unsigned", "factor": 1, "unit": null}
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "NoWireOS-U",
+        "path": "shared/drivers/catalog.json",
+        "commit": "00d92944148de954e228d99d0bcd9f0c48059043"
+      },
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "fieldbus_toolkit/catalog.json",
+        "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
+      },
+      {
+        "project": "PVPortal",
+        "path": "pvportal/native_drivers/generated_modbus.json",
+        "commit": "b4aec03062a9202d859cc6ef6c67a2826f9467a6"
+      }
+    ],
+    "documents": [],
+    "verification": "non verificato",
+    "notes": "Blocco derivato da xantrex-default. Verifica la risposta alla lettura, senza attestare la compatibilità di tutti i campi o dei comandi.",
+    "doubts": [
+      "Richiesta breve da confermare sul dispositivo."
+    ],
+    "shared_fields": [
+      [
+        "voltage_dc_mppt_1",
+        "voltage_dc"
+      ],
+      [
+        "current_dc_mppt_1",
+        "current_dc"
+      ]
+    ]
+  },
+  "source": "PVLogger legacy catalog"
+}

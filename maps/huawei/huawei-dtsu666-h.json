@@ -82,5 +82,6 @@
       "Decoder ripreso il 2026-12-16 dalla classe lato server Loader.ModBus.HuaweiDTSU666H di PVPortal (stessa semantica: parole in ordine di significatività, adjust = factor), non da un documento del costruttore. Non riportati: soglie trigger/min/max (valori fuori scala non filtrati), descrizioni dei bit di allarme (le parole di allarme sono campi grezzi «<nome>_reg<registro>»). Unità dedotte dai nomi PVPortal.",
       "[scritture] Il documento Huawei di definizione Modbus del contatore non è stato trovato; il protocollo Chint DTSU666 generico (docs/huawei/chint) riguarda un altro dispositivo/indirizzamento e non è nella provenance."
     ]
-  }
+  },
+  "check": "huawei-dtsu666-h-check"
 }

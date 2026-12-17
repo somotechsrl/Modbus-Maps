@@ -35,5 +35,6 @@
       "Nessuna mappa Modbus pubblica per INGECON SUN String Control / SunString.",
       "Le correnti codificate in singoli byte non sono esprimibili con i tipi decoder attuali."
     ]
-  }
+  },
+  "check": "ingeteam-sunstring-check"
 }

@@ -3,28 +3,76 @@
   "directory": "fronius/dm",
   "family": "fronius",
   "firm": "Fronius",
-  "model": "Datamanager (Modbus)",
-  "description": "Datamanager 2.0 via SunSpec Modbus (profilo int+SF)",
+  "model": "Datamanager 2.0 int+SF",
+  "description": "Datamanager int+SF. Verificare ID 101–103 e lunghezza 50 a 40069, modello 123 a 40227 e scale dinamiche prima dei comandi.",
   "status": "active",
   "check": "fronius-dm-check",
-  "source": "https://manuals.fronius.com/html/4204102649/en-US.html",
+  "source": "https://manuals.fronius.com/html/4204102049/en-US.html",
   "reads": [
-    {"function": 3, "registers": "40000:109 40109:8 40117:14"}
+    {"function": 3, "registers": "40000:69 40069:52 40227:26"}
   ],
   "decoder": {
     "kind": "inverter",
-    "class_name": "Loader.ModBus.FroniusDM",
-    "model": "Datamanager (Modbus)",
+    "model": "Datamanager 2.0 int+SF",
     "fields": [
-      {"name": "power_active", "regs": [40091, 40092], "type": "float_dcba", "factor": 1.0, "unit": "W"},
-      {"name": "frequency", "regs": [40093, 40094], "type": "float_dcba", "factor": 1.0, "unit": "Hz"},
-      {"name": "power_dc", "regs": [40107, 40108], "type": "float_dcba", "factor": 1.0, "unit": "W"},
-      {"name": "temperature", "regs": [40109, 40110], "type": "float_dcba", "factor": 1.0, "unit": "°C"},
-      {"name": "current_dc_mppt_1", "regs": [40103, 40104], "type": "float_dcba", "factor": 1.0, "unit": "A"},
-      {"name": "voltage_dc_mppt_1", "regs": [40105, 40106], "type": "float_dcba", "factor": 1.0, "unit": "V"},
-      {"name": "power_dc_mppt_1", "regs": [40107, 40108], "type": "float_dcba", "factor": 1.0, "unit": "W"},
-      {"name": "x_status_reg40117", "regs": [40117], "type": "unsigned", "factor": 1, "unit": null},
-      {"name": "x_error_reg40117", "regs": [40117], "type": "unsigned", "factor": 1, "unit": null}
+      {"name": "sunspec_id", "regs": [40000, 40001], "type": "ulong", "factor": 1, "unit": null},
+      {"name": "x_m1_id", "regs": [40002], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_m1_length", "regs": [40003], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "device_manufacturer", "regs": [40004, 40005, 40006, 40007, 40008, 40009, 40010, 40011, 40012, 40013, 40014, 40015, 40016, 40017, 40018, 40019], "type": "string", "factor": 1, "unit": null},
+      {"name": "device_model", "regs": [40020, 40021, 40022, 40023, 40024, 40025, 40026, 40027, 40028, 40029, 40030, 40031, 40032, 40033, 40034, 40035], "type": "string", "factor": 1, "unit": null},
+      {"name": "x_m1_opt", "regs": [40036, 40037, 40038, 40039, 40040, 40041, 40042, 40043], "type": "string", "factor": 1, "unit": null},
+      {"name": "firmware_revision", "regs": [40044, 40045, 40046, 40047, 40048, 40049, 40050, 40051], "type": "string", "factor": 1, "unit": null},
+      {"name": "device_serial", "regs": [40052, 40053, 40054, 40055, 40056, 40057, 40058, 40059, 40060, 40061, 40062, 40063, 40064, 40065, 40066, 40067], "type": "string", "factor": 1, "unit": null},
+      {"name": "bus_address", "regs": [40068], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "sunspec_model_id", "regs": [40069], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "sunspec_model_length", "regs": [40070], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "current", "regs": [40071], "type": "unsigned", "factor": 1, "unit": "A"},
+      {"name": "current_l1", "regs": [40072], "type": "unsigned", "factor": 1, "unit": "A"},
+      {"name": "current_l2", "regs": [40073], "type": "unsigned", "factor": 1, "unit": "A"},
+      {"name": "current_l3", "regs": [40074], "type": "unsigned", "factor": 1, "unit": "A"},
+      {"name": "current_sf", "regs": [40075], "type": "signed", "factor": 1, "unit": null},
+      {"name": "voltage_l1_l2", "regs": [40076], "type": "unsigned", "factor": 1, "unit": "V"},
+      {"name": "voltage_l2_l3", "regs": [40077], "type": "unsigned", "factor": 1, "unit": "V"},
+      {"name": "voltage_l3_l1", "regs": [40078], "type": "unsigned", "factor": 1, "unit": "V"},
+      {"name": "voltage_l1", "regs": [40079], "type": "unsigned", "factor": 1, "unit": "V"},
+      {"name": "voltage_l2", "regs": [40080], "type": "unsigned", "factor": 1, "unit": "V"},
+      {"name": "voltage_l3", "regs": [40081], "type": "unsigned", "factor": 1, "unit": "V"},
+      {"name": "voltage_sf", "regs": [40082], "type": "signed", "factor": 1, "unit": null},
+      {"name": "power_active", "regs": [40083], "type": "signed", "factor": 1, "unit": "W"},
+      {"name": "power_active_sf", "regs": [40084], "type": "signed", "factor": 1, "unit": null},
+      {"name": "frequency", "regs": [40085], "type": "unsigned", "factor": 1, "unit": "Hz"},
+      {"name": "frequency_sf", "regs": [40086], "type": "signed", "factor": 1, "unit": null},
+      {"name": "power_apparent", "regs": [40087], "type": "signed", "factor": 1, "unit": "VA"},
+      {"name": "power_apparent_sf", "regs": [40088], "type": "signed", "factor": 1, "unit": null},
+      {"name": "power_reactive", "regs": [40089], "type": "signed", "factor": 1, "unit": "var"},
+      {"name": "power_reactive_sf", "regs": [40090], "type": "signed", "factor": 1, "unit": null},
+      {"name": "power_factor", "regs": [40091], "type": "signed", "factor": 0.01, "unit": null},
+      {"name": "power_factor_sf", "regs": [40092], "type": "signed", "factor": 1, "unit": null},
+      {"name": "energy_active_total", "regs": [40093, 40094], "type": "ulong", "factor": 1, "unit": "Wh"},
+      {"name": "energy_active_total_sf", "regs": [40095], "type": "signed", "factor": 1, "unit": null},
+      {"name": "current_dc", "regs": [40096], "type": "unsigned", "factor": 1, "unit": "A"},
+      {"name": "current_dc_sf", "regs": [40097], "type": "signed", "factor": 1, "unit": null},
+      {"name": "voltage_dc", "regs": [40098], "type": "unsigned", "factor": 1, "unit": "V"},
+      {"name": "voltage_dc_sf", "regs": [40099], "type": "signed", "factor": 1, "unit": null},
+      {"name": "power_dc", "regs": [40100], "type": "signed", "factor": 1, "unit": "W"},
+      {"name": "power_dc_sf", "regs": [40101], "type": "signed", "factor": 1, "unit": null},
+      {"name": "temperature_cabinet", "regs": [40102], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "temperature_heatsink", "regs": [40103], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "x_m103_tmptrns", "regs": [40104], "type": "signed", "factor": 1, "unit": "°C"},
+      {"name": "temperature_sf", "regs": [40106], "type": "signed", "factor": 1, "unit": null},
+      {"name": "status", "regs": [40107], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_status_vendor", "regs": [40108], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "event_flags", "regs": [40109, 40110], "type": "ulong", "factor": 1, "unit": null},
+      {"name": "x_m103_evt2", "regs": [40111, 40112], "type": "ulong", "factor": 1, "unit": null},
+      {"name": "x_m103_evtvnd1", "regs": [40113, 40114], "type": "ulong", "factor": 1, "unit": null},
+      {"name": "x_m103_evtvnd2", "regs": [40115, 40116], "type": "ulong", "factor": 1, "unit": null},
+      {"name": "x_m103_evtvnd3", "regs": [40117, 40118], "type": "ulong", "factor": 1, "unit": null},
+      {"name": "x_m103_evtvnd4", "regs": [40119, 40120], "type": "ulong", "factor": 1, "unit": null},
+      {"name": "x_m123_id", "regs": [40227], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_m123_length", "regs": [40228], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_m123_wmaxlimpct_sf", "regs": [40250], "type": "signed", "factor": 1, "unit": null},
+      {"name": "x_m123_outpfset_sf", "regs": [40251], "type": "signed", "factor": 1, "unit": null},
+      {"name": "x_m123_varpct_sf", "regs": [40252], "type": "signed", "factor": 1, "unit": null}
     ]
   },
   "writes": [
@@ -66,11 +114,6 @@
     ],
     "documents": [
       {
-        "title": "Fronius GEN24 – Modbus TCP and RTU, operating instructions (HTML, 42,0410,2649), URL attualmente in mappa",
-        "url": "https://manuals.fronius.com/html/4204102649/en-US.html",
-        "sha256": "4b329150c8dd4383fb9bedbac0e46335094a7aa89034c39b2b6068ac19a36a89"
-      },
-      {
         "title": "Fronius Datamanager – Modbus TCP and RTU, operating instructions (HTML, 42,0410,2049)",
         "url": "https://manuals.fronius.com/html/4204102049/en-US.html",
         "sha256": "4826bb323578de08fb88938a941b4a9c0bb1868a7dee1c5b7a6853c928235bb1"
@@ -89,25 +132,25 @@
         "title": "SunSpec Information Model 113 (inverter trifase float), definizione JSON ufficiale",
         "url": "https://raw.githubusercontent.com/sunspec/models/master/json/model_113.json",
         "sha256": "d66b811a52f97b81ebc3d47c1685073d570e7c9ae183d3d0aad92ea0d3a37e7f"
+      },
+      {
+        "title": "SunSpec Information Model 123 (Immediate Controls), definizione JSON ufficiale",
+        "url": "https://raw.githubusercontent.com/sunspec/models/master/json/model_123.json",
+        "sha256": "bceda31f15c184034c2c8c2bb80c54e4e45c6bacd54b4fccab837b3651e6364a"
       }
     ],
     "verification": "documento",
-    "notes": "PVPortal decodifica questa mappa con Loader.ModBus.FroniusDM (associazione: nome): 10 definizioni, 8 esprimibili come campi decoder, 8 coperte dalle letture; decoder PVPortal non riportato nel pacchetto (soglie, allarmi a bit, post-elaborazioni e associazione da confermare). Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «parziale». I blocchi sono coerenti con il profilo int+SF. Alternativa senza fattori di scala: registri Fronius F_Site_Power (500-501, W) e F_Site_Energy_Total (510-513, Wh), totali d'impianto del Datamanager (tipo e ordine delle parole da verificare sulle tabelle). Scritture (2026-12-16, da «Fronius Datamanager – Modbus TCP and RTU, operating instructions (HTML, 42,0410,2049)»): Indirizzi per il profilo int+SF dichiarato dalla mappa: il documento (sez. Immediate Control Model (123)) fissa l'indirizzo iniziale del modello 123 a 40227 (int+SF; 40237 con float). Conversione: gli indirizzi iniziali del documento sono già PDU (catena 40002 modello 1 L=65, 40069 modello 103, 40121 mod. 120, 40149 mod. 121, 40181 mod. 122, 40227 mod. 123, 40253 mod. 160, tutti coerenti), e gli offset Fronius sono a base 1 con ID=1: PDU = inizio + offset - 1. Verifica: l'esempio Modbus scrive WMaxLimPct (float) all'indirizzo 0x9D32 = 40242 = 40237 + 6 - 1. Con il profilo float tutti gli indirizzi del modello 123 vanno aumentati di 10. Registri Fronius 212-216 numerati a base 1 («Registers begin at 1», sez. Register addresses): PDU = registro - 1. Funzioni 0x06 e 0x10 supportate; con 0x10 si possono scrivere insieme WMaxLimPct..WMaxLim_Ena (5 registri 40232-40236, es. 8000,0,0,0,1 per 80% senza tempi). Requisito: «Inverter control via Modbus» abilitato nell'interfaccia web, altrimenti eccezione; la priorità di controllo può rifiutare i comandi; se l'uscita Modbus è disattivata i comandi vengono annullati. Esclusi: RmpTms (offset non indicati, supportati solo da certe versioni; 40235 per la potenza attiva è implicito nell'esempio a 5 registri), F_Store_Data/F_Delete_Data e modelli 120/121 (solo valori di targa visualizzati, senza effetto sul funzionamento), impostazioni Modbus (indirizzo, baud, parità, porta: solo da interfaccia web, non accessibili via Modbus).",
+    "notes": "Profilo int+SF, modello SunSpec 103 a 40069. Scritture (2026-12-16, da «Fronius Datamanager – Modbus TCP and RTU, operating instructions (HTML, 42,0410,2049)»): Indirizzi per il profilo int+SF dichiarato dalla mappa: il documento (sez. Immediate Control Model (123)) fissa l'indirizzo iniziale del modello 123 a 40227 (int+SF; 40237 con float). Conversione: gli indirizzi iniziali del documento sono già PDU (catena 40002 modello 1 L=65, 40069 modello 103, 40121 mod. 120, 40149 mod. 121, 40181 mod. 122, 40227 mod. 123, 40253 mod. 160, tutti coerenti), e gli offset Fronius sono a base 1 con ID=1: PDU = inizio + offset - 1. Verifica: l'esempio Modbus scrive WMaxLimPct (float) all'indirizzo 0x9D32 = 40242 = 40237 + 6 - 1. Con il profilo float tutti gli indirizzi del modello 123 vanno aumentati di 10. Registri Fronius 212-216 numerati a base 1 («Registers begin at 1», sez. Register addresses): PDU = registro - 1. Funzioni 0x06 e 0x10 supportate; con 0x10 si possono scrivere insieme WMaxLimPct..WMaxLim_Ena (5 registri 40232-40236, es. 8000,0,0,0,1 per 80% senza tempi). Requisito: «Inverter control via Modbus» abilitato nell'interfaccia web, altrimenti eccezione; la priorità di controllo può rifiutare i comandi; se l'uscita Modbus è disattivata i comandi vengono annullati. Esclusi: RmpTms (offset non indicati, supportati solo da certe versioni; 40235 per la potenza attiva è implicito nell'esempio a 5 registri), F_Store_Data/F_Delete_Data e modelli 120/121 (solo valori di targa visualizzati, senza effetto sul funzionamento), impostazioni Modbus (indirizzo, baud, parità, porta: solo da interfaccia web, non accessibili via Modbus). Revisione 2026-12-17. Decodifica int+SF secondo il modello 103. Gli ID 111–113 richiedono la mappa separata fronius-dm-float. Confermare ID 123 e lunghezza 24, scale 40250–40252 e disponibilità del modello prima dei comandi. I fattori dinamici vanno applicati dal consumatore.",
     "doubts": [
       "Il Datamanager usa per impostazione predefinita il tipo «float» (modelli 111/112/113): la mappa (int+SF) funziona solo se l'installatore ha impostato int+SF. Con float i registri letti esistono ma i valori sono float32 in posizioni diverse (W a 40091-40092, St a 40117).",
       "Le tabelle dei registri dei modelli sono nel file separato «SunSpec Maps, State Codes and Events» (non scaricato): gli indirizzi dei punti derivano dalla definizione SunSpec del modello 103 e dalle posizioni documentate (40001, 40005 Mn, 40121/40131 Nameplate). Fronius segnala come «Not supported» alcuni punti: TmpCab/TmpSnk/DCA/DCV potrebbero restituire valori non implementati.",
-      "L'URL della mappa punta al manuale GEN24 (4204102649), non al Datamanager: per «Datamanager 2.0» va usato 4204102049. Fronius avverte che gli indirizzi possono cambiare: cercare il modello e usare gli offset.",
       "Gli inverter monofase espongono il modello 101: stessa disposizione dei punti.",
       "I decoder del pacchetto non applicano i fattori di scala SunSpec dinamici: le grandezze sono riportate grezze (factor 1) e i registri *_SF sono campi signed separati con unità null; il valore reale è grezzo × 10^SF e deve essere calcolato dal consumatore.",
       "Valori non implementati SunSpec: 0x8000 (int16), 0xFFFF (uint16), 0x00000000 (acc32) e 0x8000 negli SF; di notte molti inverter restituiscono questi valori.",
-      "Proposta del cross-check, non applicata: Correggere l'URL del documento in https://manuals.fronius.com/html/4204102049/en-US.html. Blocchi facoltativamente riducibili a 40000:109 (eventi e Nameplate non servono al decoder).",
-      "Decoder ripreso il 2026-12-16 dalla classe lato server Loader.ModBus.FroniusDM di PVPortal (stessa semantica: parole in ordine di significatività, adjust = factor), non da un documento del costruttore. Non riportati: soglie trigger/min/max (valori fuori scala non filtrati), descrizioni dei bit di allarme (le parole di allarme sono campi grezzi «<nome>_reg<registro>»). Unità dedotte dai nomi PVPortal.",
-      "[scritture] Le tabelle dei registri (file separato «SunSpec Maps, State Codes and Events», QR-link/0006) non sono state scaricate: tipi (uint16/int16) e offset 0-based derivano dagli offset citati nel manuale e dalla definizione SunSpec del modello 123 (non presente tra i documenti scaricati).",
       "[scritture] Il manuale è incoerente sulla numerazione (chiama «register 40242» l'indirizzo PDU 0x9D32 e somma l'offset senza -1 nell'esempio WRtg): adottata la lettura coerente con i byte dell'esempio di scrittura.",
       "[scritture] Registri F_ 214/215 a base zero dedotti da «Registers begin at 1»: da confermare sul dispositivo (la mappa non legge registri F_).",
       "[scritture] Fattori di scala SunSpec dinamici: factor 1 (valori grezzi); l'esempio del manuale usa 8000 per 80% (SF -2) e anche «30 per 30%»: leggere sempre gli SF.",
-      "[scritture] WMaxLimPct sotto 10% può portare in standby secondo la versione software.",
-      "[scritture] La mappa decodifica campi float_dcba pur dichiarando int+SF: verificare il profilo effettivo (F_ModelType) prima di scrivere sul modello 123."
+      "[scritture] WMaxLimPct sotto 10% può portare in standby secondo la versione software."
     ]
   }
 }

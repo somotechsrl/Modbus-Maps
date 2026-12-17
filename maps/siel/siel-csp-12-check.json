@@ -1,0 +1,68 @@
+{
+  "name": "siel-csp-12-check",
+  "directory": "siel/csp-12-check",
+  "family": "siel",
+  "firm": "Siel",
+  "model": "CSP-12 (verifica)",
+  "description": "Verifica di comunicazione per siel-csp-12. Stessi indirizzi e scale della telemetria. Solo collaudo.",
+  "status": "active",
+  "role": "check",
+  "reads": [
+    {"function": 3, "registers": "2000:6"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "CSP-12",
+    "fields": [
+      {"name": "current_dc_mppt_1", "regs": [2001], "type": "unsigned", "factor": 0.1, "unit": "A"},
+      {"name": "power_dc_mppt_1", "regs": [2002], "type": "unsigned", "factor": 100.0, "unit": "W"},
+      {"name": "voltage_dc_mppt_1", "regs": [2000], "type": "unsigned", "factor": 1.0, "unit": "V"},
+      {"name": "x_status_reg2003", "regs": [2003], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_error_reg2003", "regs": [2003], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_status_reg2004", "regs": [2004], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_error_reg2004", "regs": [2004], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_status_reg2005", "regs": [2005], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "x_error_reg2005", "regs": [2005], "type": "unsigned", "factor": 1, "unit": null}
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "NoWireOS-U",
+        "path": "shared/drivers/catalog.json",
+        "commit": "00d92944148de954e228d99d0bcd9f0c48059043"
+      },
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "fieldbus_toolkit/catalog.json",
+        "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
+      },
+      {
+        "project": "PVPortal",
+        "path": "pvportal/native_drivers/generated_modbus.json",
+        "commit": "b4aec03062a9202d859cc6ef6c67a2826f9467a6"
+      }
+    ],
+    "documents": [],
+    "verification": "non verificato",
+    "notes": "Blocco derivato da siel-csp-12. Verifica la risposta alla lettura, senza attestare la compatibilità di tutti i campi o dei comandi.",
+    "doubts": [
+      "Richiesta breve da confermare sul dispositivo."
+    ],
+    "shared_fields": [
+      [
+        "x_status_reg2003",
+        "x_error_reg2003"
+      ],
+      [
+        "x_status_reg2004",
+        "x_error_reg2004"
+      ],
+      [
+        "x_status_reg2005",
+        "x_error_reg2005"
+      ]
+    ]
+  },
+  "source": "PVLogger legacy catalog"
+}

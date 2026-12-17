@@ -37,5 +37,6 @@
       "I registri holding (funzione 3) del gateway, per esempio temperature di mandata, non sono letti dalla mappa: la funzione 1 limita la mappa ai soli bit di stato.",
       "[scritture] Il gateway probabilmente espone setpoint OpenTherm scrivibili (es. temperatura di mandata), ma senza testo del documento non sono stati riportati."
     ]
-  }
+  },
+  "check": "setecna-mbotg-check"
 }

@@ -1,0 +1,53 @@
+{
+  "name": "sztyft-md02-check",
+  "directory": "sztyft/md02-check",
+  "family": "sztyft",
+  "firm": "SZYFT",
+  "model": "MD02 (verifica)",
+  "description": "Verifica di comunicazione per sztyft-md02. Stessi indirizzi e scale della telemetria. Solo collaudo.",
+  "status": "active",
+  "role": "check",
+  "reads": [
+    {"function": 4, "registers": "1:2"}
+  ],
+  "decoder": {
+    "kind": "meter",
+    "model": "MD02",
+    "fields": [
+      {"name": "temperature", "regs": [1], "type": "signed", "factor": 0.1, "unit": "°C"},
+      {"name": "humidity", "regs": [2], "type": "unsigned", "factor": 0.1, "unit": "%"}
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "NoWireOS-U",
+        "path": "shared/drivers/catalog.json",
+        "commit": "00d92944148de954e228d99d0bcd9f0c48059043"
+      },
+      {
+        "project": "Fieldbus-Toolkit",
+        "path": "fieldbus_toolkit/catalog.json",
+        "commit": "a2c9fefb13616b839d390254c0b8d8cf3afe8054"
+      }
+    ],
+    "documents": [
+      {
+        "title": "XY-MD02 Temperature and humidity transmitter SHT20 – Modbus RS485 manual (copia pubblicata da un sito universitario) (copia pubblica non ufficiale)",
+        "url": "https://iot-kmutnb.github.io/blogs/sensors/xy-md02/xy-md02_manual-2.pdf",
+        "sha256": "3dd90d79a170634151a7586d4308e028ffefa7732e5b5b59e809ae10ce04c96a"
+      },
+      {
+        "title": "XY-MD02 manual (scheda prodotto, copia di un distributore) (copia pubblica non ufficiale)",
+        "url": "https://knowledgebase.grenton.com/hubfs/xy-md02-manual.pdf",
+        "sha256": "9a556c577751c602ed73c87161b8da1d4243c49ab1c634cb143db119ec308440"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Blocco derivato da sztyft-md02. Verifica la risposta alla lettura, senza attestare la compatibilità di tutti i campi o dei comandi.",
+    "doubts": [
+      "Richiesta breve da confermare sul dispositivo."
+    ]
+  },
+  "source": "PVLogger legacy catalog"
+}

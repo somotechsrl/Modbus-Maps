@@ -15,7 +15,7 @@
     "kind": "meter",
     "model": "Stringbox",
     "fields": [
-      {"name": "sunspec_model_id", "regs": [1000], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "device_model_code", "regs": [1000], "type": "unsigned", "factor": 1, "unit": null},
       {"name": "hardware_revision", "regs": [1001], "type": "unsigned", "factor": 1, "unit": null},
       {"name": "firmware_revision", "regs": [1002], "type": "unsigned", "factor": 1, "unit": null},
       {"name": "temperature", "regs": [1003], "type": "signed", "factor": 0.1, "unit": "°C"},
@@ -38,9 +38,8 @@
       }
     ],
     "verification": "documento",
-    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. Registri 1001–1005: identità (MODEL_ID, versioni HW/FW), temperatura e tensione di stringa. Il primo registro di stato (FLG_EV, 1022) richiederebbe un blocco di 22 registri.",
+    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. Registri 1001–1005: identità (MODEL_ID, versioni HW/FW), temperatura e tensione di stringa. Il primo registro di stato (FLG_EV, 1022) richiederebbe un blocco di 22 registri. Revisione 2026-12-17. FC04 come da tabella del costruttore. Confermare la compatibilità del firmware installato prima della migrazione da FC03. MODEL_ID identifica il prodotto Transclinic.",
     "doubts": [
-      "Il documento ufficiale prescrive la funzione 4, la mappa di produzione usa la 3: questa mappa di verifica serve anche a provare la funzione 4 sul dispositivo.",
       "HW_VERS/FW_VERS codificati come numero decimale (65535 = 6.55.35): valore riportato grezzo."
     ]
   }

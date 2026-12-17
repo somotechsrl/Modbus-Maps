@@ -6,7 +6,6 @@
   "model": "ZCS Hybrid Inverter V3",
   "description": "ZCS Azzurro hybrid V3 - legacy register map, exact product series not certified",
   "status": "active",
-  "check": "zucchetti-zcs-hybrid-check",
   "source": "PVLogger legacy catalog",
   "reads": [
     {"function": 3, "registers": "1093:7 1412:48 1284 1287 1292 1300 1308"}
@@ -97,5 +96,6 @@
       "[scritture] La colonna dopo il livello d'accesso (valori 0/1) non è interpretabile con certezza.",
       "[scritture] Nessun documento specifico per la variante «V3»: la corrispondenza dei registri di scrittura con questa generazione non è dimostrata."
     ]
-  }
+  },
+  "check": "zucchetti-zcs-hybrid-v3-check"
 }
