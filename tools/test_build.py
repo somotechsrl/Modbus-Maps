@@ -35,6 +35,9 @@ def sample(**changes):
     return entry
 
 
+HUAWEI_V3 = 'huawei-sun2000-modbus-v3-0-i01-doc-2023-01-17'
+
+
 class RepositoryTest(unittest.TestCase):
     """The maps of the repository are valid and the bundle is deterministic."""
 
@@ -81,18 +84,18 @@ class RepositoryTest(unittest.TestCase):
                 ('seneca-s604', 'energy_apparent_import_total', 1148, 'uint64', 0.1),
                 ('seneca-s604', 'energy_reactive_net_total', 1240, 'int64', 0.1),
                 ('socomec-countis', 'energy_active_import_partial', 50780, 'ulong', 1000),
-                ('huawei-sun2000-v3', 'energy_active_yesterday', 32162, 'ulong', 10),
-                ('huawei-sun2000-v3', 'energy_dc_mppt_2_total', 32214, 'ulong', 10),
-                ('huawei-sun2000-v3', 'status_string_8', 32307, 'unsigned', 1)):
+                (HUAWEI_V3, 'energy_active_yesterday', 32162, 'ulong', 10),
+                (HUAWEI_V3, 'energy_dc_mppt_2_total', 32214, 'ulong', 10),
+                (HUAWEI_V3, 'status_string_8', 32307, 'unsigned', 1)):
             with self.subTest(name=name, key=key):
                 field = next(x for x in maps[name]['decoder']['fields'] if x['name'] == key)
                 self.assertEqual(field['regs'], list(range(start, start + build.TYPES[kind])))
                 self.assertEqual((field['type'], field['factor'], field['unit']),
                                  (kind, scale, vocabulary.unit(key)))
-        v3 = maps['huawei-sun2000-v3']
+        v3 = maps[HUAWEI_V3]
         self.assertNotIn('writes', v3)
         self.assertNotIn(32269, {r for f in v3['decoder']['fields'] for r in f['regs']})
-        for name in ('seneca-s604', 'huawei-sun2000-v3'):
+        for name in ('seneca-s604', HUAWEI_V3):
             entry = maps[name]
             expected = {r for start, count in build.parse_registers(entry['reads'][0]['registers'])
                         for r in range(start, start + count)}
@@ -108,6 +111,48 @@ class RepositoryTest(unittest.TestCase):
                              [(key, [i], 'bool') for i, key in enumerate(names)])
         for item in json.loads(build.bundle(entries))['maps']:
             self.assertNotIn('decoder', item['modbus'])
+
+    def test_huawei_profiles(self):
+        maps = {m['name']: m for _, m in build.load_maps()}
+        expected = {
+            'huawei-default': 'huawei-sun2000-modbus-i02-doc-2021-08-12',
+            'huawei-default-2023': 'huawei-sun2000-modbus-i05-doc-2023-02-16',
+            'huawei-minimal-2023': 'huawei-sun2000-modbus-i05-doc-2023-02-16-minimal',
+            'huawei-sun2000-v3': HUAWEI_V3,
+        }
+        for bundle in (build.bundle, build.bundle_v2):
+            items = json.loads(bundle(list(maps.values())))['maps']
+            aliases = {a: m['name'] for m in items for a in m.get('aliases', [])}
+            self.assertTrue(expected.keys().isdisjoint(m['name'] for m in items))
+            for alias, name in expected.items():
+                self.assertEqual(aliases.get(alias), name)
+
+        i02, i05, minimal, v3 = (maps[n] for n in expected.values())
+        legacy = maps['huawei-sun2000-v200r002-doc-2017-04-27']
+        mb = maps['huawei-sun2000mb-v200r023c10-doc-2024-02-01']
+        self.assertEqual([len(m.get('writes', [])) for m in
+                          (i02, i05, minimal, v3, legacy, mb)], [17, 19, 19, 0, 0, 0])
+        self.assertNotEqual(legacy['check'], i05['check'])
+
+        def by_start(m):
+            return {f['regs'][0]: f for f in m['decoder']['fields']}
+
+        early, late = by_start(i02), by_start(i05)
+        self.assertEqual(set(early) - set(late), {30015, 30025})
+        for reg, field in late.items():
+            self.assertEqual(early[reg], field)
+        for i in range(1, 9):
+            self.assertEqual(late[32014 + 2*i]['name'], f'voltage_dc_string_{i}')
+            self.assertEqual(late[32015 + 2*i]['name'], f'current_dc_string_{i}')
+        self.assertEqual(by_start(minimal)[37119]['name'], 'energy_grid_export_total')
+        self.assertEqual(by_start(minimal)[37121]['name'], 'energy_grid_import_total')
+        self.assertNotIn('32262', i02['reads'][0]['registers'])
+        for reg, old, new in [(32262, 'voltage_dc_string_1', 'alarm_external_power_8'),
+                              (32306, 'energy_active_total', 'status_string_7')]:
+            self.assertEqual(by_start(legacy)[reg]['name'], old)
+            self.assertEqual(by_start(v3)[reg]['name'], new)
+        self.assertEqual(by_start(legacy)[32290]['name'], 'power_active')
+        self.assertEqual(late[32080]['name'], 'power_active')
 
     def test_all_maps_are_valid(self):
         maps = build.validate()

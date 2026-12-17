@@ -3,8 +3,8 @@
   "directory": "huawei/sun2000-check",
   "family": "huawei",
   "firm": "HUAWEI",
-  "model": "SUN2000 (verifica)",
-  "description": "Mappa di verifica del funzionamento (SUN2000/SUN5000 (profilo essenziale)): una sola lettura documentata con identità o stato e una misura viva. Solo collaudo, non telemetria.",
+  "model": "SUN2000 · verifica a 32080",
+  "description": "Verifica della telemetria a 32080–32089. Non identifica il firmware. Per la tabella V200R002 del 2017 usare il check a 32283.",
   "status": "active",
   "role": "check",
   "source": "https://support.huawei.com/enterprise/en/doc/EDOC1100480329",
@@ -13,7 +13,7 @@
   ],
   "decoder": {
     "kind": "inverter",
-    "model": "SUN2000/SUN5000 (profilo essenziale)",
+    "model": "SUN2000 · verifica a 32080",
     "fields": [
       {"name": "power_active", "regs": [32080, 32081], "type": "long", "factor": 1, "unit": "W"},
       {"name": "power_reactive", "regs": [32082, 32083], "type": "slong", "factor": 1, "unit": "var"},
@@ -55,6 +55,6 @@
       }
     ],
     "verification": "documento",
-    "notes": "Mappa minima di collaudo derivata dal cross-check del 2026-12-16. Blocco contiguo documentato in tutte le versioni consultate (32080–32089, nessun valore a 32 bit spezzato): potenza attiva viva, frequenza, temperatura e stato del dispositivo (32089, enumerazione). L'identità (modello 30000:15, stringa) non è contigua alle misure: se serve una seconda richiesta, 30000:15 restituisce il modello dalla targa."
+    "notes": "Una richiesta per potenza, frequenza, temperatura e stato nei profili con potenza attiva a 32080. Verificare anche il modello e la revisione della tabella prima di qualsiasi comando."
   }
 }

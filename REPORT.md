@@ -700,8 +700,29 @@ Confronto con `14deacd`. Aggiunti 82 campi di telemetria ai blocchi esistenti e 
 | [Contrel EMM-4L](maps/contrel/contrel-emm-4l.json) | 23 | IM457-IU p. 5. Medie, potenze, sbilanciamenti, energie, ore di marcia e THD. Restano grezzi 355–357 e 405–406 per incertezza sulla scala. |
 | [Contrel EMM semplificato](maps/contrel/contrel-emm-simplified.json) | 15 | IM150 v0.95. Campi completi per le parole disponibili. Escluse le mezze misure a 4133 e 4142 e il blocco 4174–4185 del diverso profilo IM160. Verificare la modalità tariffaria. |
 | [Socomec COUNTIS](maps/socomec/socomec-countis.json) | 14 | Misure di fase e contatori parziali positivi condivisi dalle tabelle C550 e C650 consultate. Il nome generico non identifica una variante. La presenza dei blocchi e la direzione dell'energia richiedono conferma. |
-| [Huawei SUN2000 V3.0](maps/huawei/huawei-sun2000-v3.json) | 138 | Issue 01, cap. 3. Nuovo profilo trifase in sola lettura con MPPT, stati di stringa, allarmi e statistiche. Le 196 parole sono associate a campi. Verificare firmware, ingressi e disponibilità dei blocchi. |
+| [Huawei SUN2000 V3.0](maps/huawei/huawei-sun2000-modbus-v3-0-i01-doc-2023-01-17.json) | 138 | Issue 01, cap. 3. Nuovo profilo trifase in sola lettura con MPPT, stati di stringa, allarmi e statistiche. Le 196 parole sono associate a campi. Verificare firmware, ingressi e disponibilità dei blocchi. |
 
 I riferimenti si trovano nella provenance delle mappe. Le fonti Huawei V3.0 e Contrel IM150 sono state ricontrollate per SHA-256. Per le tabelle HTML COUNTIS la consultazione non ha fornito un file originale da verificare per hash. La V3.0 non identifica il protocollo di `huawei-default`. In particolare il dato a 32162 richiede anche 32163 e il registro 32269 non è elencato nella tabella V3.0.
 
 Nessuna tabella pubblica sufficientemente precisa per completare Tecnint EMS-SAU-MBS e Ingeteam SunString, entrambi ancora privi di decoder. Restano da identificare anche i registri grezzi Astrid, Ingeteam SunPower, Omron e TEM, il profilo applicativo del PLC Elsist e la variante ZCS 0140. Le verifiche sui documenti e sui cataloghi locali non sostituiscono il collaudo con valori reali.
+
+## 20. Profili Huawei e compatibilità
+
+La data dopo `doc` è quella della specifica Modbus. La versione installata va verificata sul dispositivo. Quando la tabella riguarda più firmware il nome riporta la revisione del documento. Le fonti sono in `provenance` nei file collegati.
+
+| Profilo principale | Alias precedente |
+|---|---|
+| [huawei-sun2000-modbus-i02-doc-2021-08-12](maps/huawei/huawei-sun2000-modbus-i02-doc-2021-08-12.json) | `huawei-default` |
+| [huawei-sun2000-modbus-i05-doc-2023-02-16](maps/huawei/huawei-sun2000-modbus-i05-doc-2023-02-16.json) | `huawei-default-2023` |
+| [huawei-sun2000-modbus-i05-doc-2023-02-16-minimal](maps/huawei/huawei-sun2000-modbus-i05-doc-2023-02-16-minimal.json) | `huawei-minimal-2023` |
+| [huawei-sun2000-modbus-v3-0-i01-doc-2023-01-17](maps/huawei/huawei-sun2000-modbus-v3-0-i01-doc-2023-01-17.json) | `huawei-sun2000-v3` |
+| [huawei-sun2000-v200r002-doc-2017-04-27](maps/huawei/huawei-sun2000-v200r002-doc-2017-04-27.json) | Nuovo, sola lettura |
+| [huawei-sun2000mb-v200r023c10-doc-2024-02-01](maps/huawei/huawei-sun2000mb-v200r023c10-doc-2024-02-01.json) | Nuovo, sola lettura |
+
+I profili completi Issue 02 e Issue 05 coincidono per tutti gli 87 campi decodificati comuni. Issue 02 legge anche seriale e codice prodotto. Issue 05 comprende due scritture aggiuntive a 42405 e 45086. Nessuna scrittura preesistente è cambiata rispetto a `62a3178`.
+
+La tabella del 2017 usa 32290 per la potenza attiva, le successive usano 32080. A 32262 e 32306 la tabella del 2017 espone tensione PV1 ed energia totale, la V3.0 espone un allarme e lo stato della stringa 7. Anche una famiglia firmware presente in più manuali non garantisce da sola la compatibilità. Tenere separato il controllo storico. Dal profilo 2021 sono stati tolti sette blocchi grezzi privi di decoder e non giustificati dalla relativa tabella. Verificare eventuali usi delle parole grezze.
+
+Gli alias riguardano solo i nomi delle mappe. Nei profili completi 2021 e 2023 le tensioni e correnti PV1–PV8 usano ora `dc_string` al posto di `dc_mppt`. Il codice prodotto a 30025 usa `device_part_number`, il modello a 30070 usa `device_model_code` e il conteggio a 30071 usa `pv_string_count`. Nel profilo minimo 37119 indica energia immessa (`energy_grid_export_total`) e 37121 energia prelevata (`energy_grid_import_total`). Prima della distribuzione controllare le associazioni delle serie storiche e il verso del contatore.
+
+Simulazione locale di aggiornamento v2 con NoWireOS-U Linux (`6a9d3b8`) dal catalogo di `62a3178`. I quattro nomi nuovi vengono caricati. I primi tre alias della tabella selezionano invece le definizioni incorporate e il quarto resta irrisolto. Su ESP il codice può conservare come orfana una copia già configurata. Fieldbus-Toolkit (`449dc46`) gestisce gli alias. Verificare la risoluzione dei nomi nelle versioni distribuite e provare la migrazione delle configurazioni prima del rilascio. Nessun test su dispositivi fisici.

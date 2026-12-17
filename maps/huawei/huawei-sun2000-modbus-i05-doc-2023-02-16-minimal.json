@@ -1,19 +1,19 @@
 {
-  "name": "huawei-minimal-2023",
+  "name": "huawei-sun2000-modbus-i05-doc-2023-02-16-minimal",
   "directory": "huawei/minimal-2023",
   "family": "huawei",
   "firm": "HUAWEI",
-  "model": "Huawei Minimal 2023",
-  "description": "Profilo minimo Huawei 2023: potenza DC e AC dell'inverter e contatore collegato all'inverter (registri 37100–37122)",
+  "model": "SUN2000 · Modbus Issue 05 · doc. 2023-02-16 · minimo",
+  "description": "Profilo minimo Issue 05. Potenza DC e AC più contatore dietro inverter. Potenza di rete positiva in immissione. Richiede il blocco 37100–37122.",
   "status": "active",
   "check": "huawei-sun2000-check",
-  "source": "https://support.huawei.com/enterprise/en/doc/EDOC1100480329",
+  "source": "https://forum.iobroker.net/assets/uploads/files/1699119419919-solar-inverter-modbus-interface-definitions-v5.pdf",
   "reads": [
     {"function": 3, "registers": "32064:2 32080:2 37100:23"}
   ],
   "decoder": {
     "kind": "inverter",
-    "model": "SUN2000",
+    "model": "SUN2000 · Modbus Issue 05 · doc. 2023-02-16 · minimo",
     "fields": [
       {"name": "power_dc", "regs": [32064, 32065], "type": "long", "factor": 1, "unit": "W"},
       {"name": "power_active", "regs": [32080, 32081], "type": "long", "factor": 1, "unit": "W"},
@@ -28,8 +28,8 @@
       {"name": "x_meter_reactive_power", "regs": [37115, 37116], "type": "long", "factor": 1, "unit": "var"},
       {"name": "x_meter_power_factor", "regs": [37117], "type": "signed", "factor": 0.001, "unit": null},
       {"name": "x_meter_frequency", "regs": [37118], "type": "signed", "factor": 0.01, "unit": "Hz"},
-      {"name": "energy_active_import_total", "regs": [37119, 37120], "type": "long", "factor": 10, "unit": "Wh"},
-      {"name": "energy_active_export_total", "regs": [37121, 37122], "type": "long", "factor": 10, "unit": "Wh"}
+      {"name": "energy_grid_export_total", "regs": [37119, 37120], "type": "long", "factor": 10, "unit": "Wh"},
+      {"name": "energy_grid_import_total", "regs": [37121, 37122], "type": "long", "factor": 10, "unit": "Wh"}
     ]
   },
   "writes": [
@@ -83,14 +83,17 @@
       }
     ],
     "verification": "documento",
-    "notes": "Chiavi del catalogo NoWireOS-U non previste dal pacchetto e non riportate: publish_as='huawei-default-2023'. Cross-check con i documenti pubblici dei costruttori (2026-12-16): verdetto «confermata». La descrizione cita solo potenza DC e potenza AC, ma il blocco 37100:23 legge l'intero contatore collegato all'inverter (tensioni, correnti, potenze, frequenza, energie bidirezionali). Scritture (2026-12-16, da «Huawei Solar Inverter Modbus Interface Definitions, Issue 05 (2023-02-16) (copia pubblica non ufficiale)»): Indirizzi del documento = indirizzi PDU a base zero, come nella mappa (es. SN 30015, 32000 letti dalla mappa coincidono col documento). Funzioni ammesse dal documento: 0x06 e 0x10 (par. 6.3.1); i valori a 32 bit (U32/I32, big-endian, parola alta per prima) si scrivono con 0x10. factor = 1/gain del documento, unità del documento (kW, kvar). Esclusi deliberatamente: curve MLD 40133/40154/40175 (struttura di 21 registri descritta in 5.2, non esprimibile con un tipo semplice), codice di rete 42000 (parametro normativo di protezione), TLS 43098 e WLAN 45052 (rete/sicurezza), registri batteria/accumulo e controllo carica-scarica (47000-47755, 47589, 47674-47677, 47954-47956), EMMA 48020, Backup Box 48089-48090: la mappa è di sola telemetria inverter senza accumulo. Il documento non indica se i parametri vengano salvati in memoria non volatile: 'persistent' omesso. Stesso documento e stesse scritture di huawei-default-2023 (stessa generazione di inverter; la mappa elenca Issue 05 e Issue 02: scelto Issue 05, coerente col nome «2023»). I registri del contatore 37100-37122 sono di sola lettura.",
+    "notes": "Scritture (2026-12-16, da «Huawei Solar Inverter Modbus Interface Definitions, Issue 05 (2023-02-16) (copia pubblica non ufficiale)»): Indirizzi del documento = indirizzi PDU a base zero, come nella mappa (es. SN 30015, 32000 letti dalla mappa coincidono col documento). Funzioni ammesse dal documento: 0x06 e 0x10 (par. 6.3.1); i valori a 32 bit (U32/I32, big-endian, parola alta per prima) si scrivono con 0x10. factor = 1/gain del documento, unità del documento (kW, kvar). Esclusi deliberatamente: curve MLD 40133/40154/40175 (struttura di 21 registri descritta in 5.2, non esprimibile con un tipo semplice), codice di rete 42000 (parametro normativo di protezione), TLS 43098 e WLAN 45052 (rete/sicurezza), registri batteria/accumulo e controllo carica-scarica (47000-47755, 47589, 47674-47677, 47954-47956), EMMA 48020, Backup Box 48089-48090: la mappa è di sola telemetria inverter senza accumulo. Il documento non indica se i parametri vengano salvati in memoria non volatile: 'persistent' omesso. Tabella 3-3. 37119 indica energia immessa in rete, 37121 energia prelevata. Il punto di vista è quello del sistema fotovoltaico.",
     "doubts": [
       "Documento ufficiale EDOC1100480329 non scaricabile automaticamente: verifica su copie pubbliche (forum) dei documenti Huawei Issue 05 e Issue 02, concordi.",
-      "Segni ed energie: secondo il documento, la potenza positiva indica immissione in rete; «positive active electricity» (37119) è l'energia immessa dall'inverter in rete e «reverse» (37121) quella prelevata dalla rete. I nomi dei campi di output vanno scelti con attenzione.",
+      "Verificare il verso dei trasformatori di corrente. Secondo Huawei, 37113 positivo indica immissione in rete.",
       "Il documento non dice cosa restituiscano i registri 37100–37122 se nessun contatore è collegato (attesi stato 0 e valori nulli, da verificare).",
       "[scritture] La mappa elenca anche Issue 02 (2021): le scritture comuni hanno gli stessi indirizzi, ma 42405 e 45086 esistono solo in Issue 05.",
       "[scritture] Shutdown 40201: valore da scrivere non specificato.",
       "[scritture] Segnali marcati * (40037, 40038, 40198) supportati solo da alcuni modelli."
     ]
-  }
+  },
+  "aliases": [
+    "huawei-minimal-2023"
+  ]
 }

@@ -1,0 +1,91 @@
+{
+  "name": "huawei-sun2000-v200r002-doc-2017-04-27",
+  "directory": "huawei/sun2000-v200r002-doc-2017-04-27",
+  "family": "huawei",
+  "firm": "HUAWEI",
+  "model": "SUN2000 V200R002 · doc. 2017-04-27",
+  "description": "Tabella storica SUN2000 V200R002C00/C01. Solo lettura. Verificare frequenza a 32283, stato a 32287 e potenza a 32290.",
+  "status": "active",
+  "source": "https://www.photovoltaikforum.com/core/attachment/87214-sun2000-v200r002-modbus-interface-definitions-pdf/",
+  "reads": [
+    {"function": 3, "registers": "32003:10 32262:34 32298:10 32314:4 32323 32345:2 32349:2 32353:2 32357:2 33022:6 33070:2"}
+  ],
+  "decoder": {
+    "kind": "inverter",
+    "model": "SUN2000 V200R002 · doc. 2017-04-27",
+    "fields": [
+      {"name": "device_serial", "regs": [32003, 32004, 32005, 32006, 32007, 32008, 32009, 32010, 32011, 32012], "type": "string", "factor": 1, "unit": null},
+      {"name": "voltage_dc_string_1", "regs": [32262], "type": "signed", "factor": 0.1, "unit": "V"},
+      {"name": "current_dc_string_1", "regs": [32263], "type": "signed", "factor": 0.1, "unit": "A"},
+      {"name": "voltage_dc_string_2", "regs": [32264], "type": "signed", "factor": 0.1, "unit": "V"},
+      {"name": "current_dc_string_2", "regs": [32265], "type": "signed", "factor": 0.1, "unit": "A"},
+      {"name": "voltage_dc_string_3", "regs": [32266], "type": "signed", "factor": 0.1, "unit": "V"},
+      {"name": "current_dc_string_3", "regs": [32267], "type": "signed", "factor": 0.1, "unit": "A"},
+      {"name": "voltage_dc_string_4", "regs": [32268], "type": "signed", "factor": 0.1, "unit": "V"},
+      {"name": "current_dc_string_4", "regs": [32269], "type": "signed", "factor": 0.1, "unit": "A"},
+      {"name": "voltage_dc_string_5", "regs": [32270], "type": "signed", "factor": 0.1, "unit": "V"},
+      {"name": "current_dc_string_5", "regs": [32271], "type": "signed", "factor": 0.1, "unit": "A"},
+      {"name": "voltage_dc_string_6", "regs": [32272], "type": "signed", "factor": 0.1, "unit": "V"},
+      {"name": "current_dc_string_6", "regs": [32273], "type": "signed", "factor": 0.1, "unit": "A"},
+      {"name": "voltage_l1_l2", "regs": [32274], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "voltage_l2_l3", "regs": [32275], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "voltage_l3_l1", "regs": [32276], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "voltage_l1", "regs": [32277], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "voltage_l2", "regs": [32278], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "voltage_l3", "regs": [32279], "type": "unsigned", "factor": 0.1, "unit": "V"},
+      {"name": "current_l1", "regs": [32280], "type": "unsigned", "factor": 0.1, "unit": "A"},
+      {"name": "current_l2", "regs": [32281], "type": "unsigned", "factor": 0.1, "unit": "A"},
+      {"name": "current_l3", "regs": [32282], "type": "unsigned", "factor": 0.1, "unit": "A"},
+      {"name": "frequency", "regs": [32283], "type": "unsigned", "factor": 0.01, "unit": "Hz"},
+      {"name": "power_factor", "regs": [32284], "type": "signed", "factor": 0.001, "unit": null},
+      {"name": "efficiency", "regs": [32285], "type": "unsigned", "factor": 0.01, "unit": "%"},
+      {"name": "temperature_cabinet", "regs": [32286], "type": "signed", "factor": 0.1, "unit": "°C"},
+      {"name": "status", "regs": [32287], "type": "unsigned", "factor": 1, "unit": null},
+      {"name": "power_active_peak", "regs": [32288, 32289], "type": "long", "factor": 1, "unit": "W"},
+      {"name": "power_active", "regs": [32290, 32291], "type": "long", "factor": 1, "unit": "W"},
+      {"name": "power_reactive", "regs": [32292, 32293], "type": "long", "factor": 1, "unit": "var"},
+      {"name": "power_dc", "regs": [32294, 32295], "type": "ulong", "factor": 1, "unit": "W"},
+      {"name": "energy_active_hour", "regs": [32298, 32299], "type": "ulong", "factor": 10, "unit": "Wh"},
+      {"name": "energy_active_day", "regs": [32300, 32301], "type": "ulong", "factor": 10, "unit": "Wh"},
+      {"name": "energy_active_month", "regs": [32302, 32303], "type": "ulong", "factor": 10, "unit": "Wh"},
+      {"name": "energy_active_year", "regs": [32304, 32305], "type": "ulong", "factor": 10, "unit": "Wh"},
+      {"name": "energy_active_total", "regs": [32306, 32307], "type": "ulong", "factor": 10, "unit": "Wh"},
+      {"name": "voltage_dc_string_7", "regs": [32314], "type": "signed", "factor": 0.1, "unit": "V"},
+      {"name": "current_dc_string_7", "regs": [32315], "type": "signed", "factor": 0.1, "unit": "A"},
+      {"name": "voltage_dc_string_8", "regs": [32316], "type": "signed", "factor": 0.1, "unit": "V"},
+      {"name": "current_dc_string_8", "regs": [32317], "type": "signed", "factor": 0.1, "unit": "A"},
+      {"name": "insulation_resistance", "regs": [32323], "type": "unsigned", "factor": 1000, "unit": "Ω"},
+      {"name": "energy_active_previous_hour", "regs": [32345, 32346], "type": "ulong", "factor": 10, "unit": "Wh"},
+      {"name": "energy_active_yesterday", "regs": [32349, 32350], "type": "ulong", "factor": 10, "unit": "Wh"},
+      {"name": "energy_active_last_month", "regs": [32353, 32354], "type": "ulong", "factor": 10, "unit": "Wh"},
+      {"name": "energy_active_last_year", "regs": [32357, 32358], "type": "ulong", "factor": 10, "unit": "Wh"},
+      {"name": "power_dc_mppt_1", "regs": [33022, 33023], "type": "ulong", "factor": 1, "unit": "W"},
+      {"name": "power_dc_mppt_2", "regs": [33024, 33025], "type": "ulong", "factor": 1, "unit": "W"},
+      {"name": "power_dc_mppt_3", "regs": [33026, 33027], "type": "ulong", "factor": 1, "unit": "W"},
+      {"name": "power_dc_mppt_4", "regs": [33070, 33071], "type": "ulong", "factor": 1, "unit": "W"}
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "project": "Modbus-Maps",
+        "path": "maps/huawei/huawei-default.json",
+        "commit": "62a31781171870b432c9450f15700e03f41b0006"
+      }
+    ],
+    "documents": [
+      {
+        "title": "Huawei SUN2000 V200R002 MODBUS Interface Definitions, Issue 05, 2017-04-27 (copia pubblica)",
+        "url": "https://www.photovoltaikforum.com/core/attachment/87214-sun2000-v200r002-modbus-interface-definitions-pdf/",
+        "sha256": "4af57dfe3bd50f59cac9ae162a0b7876cea0900fe76d06d2efc470b8a7adcc42"
+      }
+    ],
+    "verification": "documento",
+    "notes": "Cap. 1 e tabella 2-1, FC03, PDU decimale e ordine big-endian. Il protocollo distingue le otto coppie PV dai quattro ingressi MPPT. Il punto 33070 per MPPT4 è separato dagli altri tre. Nessuna scrittura trasferita da altri profili.",
+    "doubts": [
+      "Firmware V200R002C00/C01 o successivo secondo il documento. Verificare anche la tabella attiva, alcuni modelli compaiono in più revisioni.",
+      "Verificare la disponibilità degli ingressi PV7–8 e del quarto MPPT."
+    ]
+  },
+  "check": "huawei-sun2000-v200r002-doc-2017-04-27-check"
+}

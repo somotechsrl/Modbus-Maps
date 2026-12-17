@@ -1,9 +1,9 @@
 {
-  "name": "huawei-sun2000-v3",
+  "name": "huawei-sun2000-modbus-v3-0-i01-doc-2023-01-17",
   "directory": "huawei/sun2000-v3",
   "family": "huawei",
   "firm": "HUAWEI",
-  "model": "SUN2000 trifase, protocollo V3.0",
+  "model": "SUN2000 · Modbus V3.0 Issue 01 · doc. 2023-01-17",
   "description": "Profilo di lettura SUN2000 V3.0 per uscite trifase e ingressi PV per stringa. Verificare modello, firmware e numero di canali. Include statistiche, allarmi e stati stringa.",
   "status": "active",
   "check": "huawei-sun2000-check",
@@ -13,7 +13,7 @@
   ],
   "decoder": {
     "kind": "inverter",
-    "model": "SUN2000 trifase, protocollo V3.0",
+    "model": "SUN2000 · Modbus V3.0 Issue 01 · doc. 2023-01-17",
     "fields": [
       {"name": "device_model", "regs": [30000, 30001, 30002, 30003, 30004, 30005, 30006, 30007, 30008, 30009, 30010, 30011, 30012, 30013, 30014], "type": "string", "factor": 1, "unit": null},
       {"name": "device_serial", "regs": [30015, 30016, 30017, 30018, 30019, 30020, 30021, 30022, 30023, 30024], "type": "string", "factor": 1, "unit": null},
@@ -177,5 +177,8 @@
       "I segnali PV1 e PV2 possono riferirsi al tracker in base alla configurazione. Usare questo profilo solo nella modalità per stringa.",
       "Ordine delle parole alte prima delle basse in continuità con gli altri profili Huawei. Verificare sul dispositivo."
     ]
-  }
+  },
+  "aliases": [
+    "huawei-sun2000-v3"
+  ]
 }
