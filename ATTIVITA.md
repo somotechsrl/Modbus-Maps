@@ -6,6 +6,15 @@ per progetto». Voci più recenti in alto, in forma estesa; nessun segreto.
 
 ## Voci
 
+### 2026-12-17 — Preparazione del push e avvio della fase 2
+
+L’utente ha autorizzato il push su main e chiesto di comunicare al worker
+di NoWireOS-U di procedere con la fase 2 su Linux ed ESP. Controllati i sei
+commit locali fino a `4094516` e la cronologia in uscita. Superati 40 test
+e validazione delle 166 mappe. Il push riguarda il repository. Rimane
+bloccata la release dei cataloghi. La conservazione delle definizioni in uso
+va verificata nei consumatori con prove di aggiornamento.
+
 ### 2026-12-17 — Versioni per mappa e controllo delle release
 
 Su richiesta dell’utente avviata la fase 1, con criterio uniforme per tutti
