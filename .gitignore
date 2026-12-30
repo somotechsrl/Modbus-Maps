@@ -1,3 +1,6 @@
 dist/
 __pycache__/
 *.pyc
+
+# Registro delle attività: solo in locale, su richiesta dell’utente (30 dicembre 2026).
+/ATTIVITA.md
